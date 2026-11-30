@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT.parent / 'local-llm-public' / 'docs' / 'WEBSITE-SUMMARY.md'
-UPDATED = '2026-11-25'
+UPDATED = '2026-11-30'
 GH = 'https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/'
 
 # 1. Enabled routes ---------------------------------------------------------------------------------------
@@ -25,7 +25,7 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
     ('qwen3.8-27b-vllm', 'Qwen3.8-27B AutoRound W4A16 (GPTQ)',
      'vLLM TP2 `0.33.0rc1.dev229+g3966924d5.rocm72`', 163840, '19 GB, shared SATA SSD (same files as SGLang)', 'VRAM only (both cards)'),
     ('ripple-65b-vllm', 'Ripple-65B-Preview GPTQ W4A16',
-     'vLLM TP2 `0.33.0rc1.dev229+g3966924d5.rocm72`', 65536, '33 GB, shared SATA SSD', 'VRAM only (both cards)'),
+     'vLLM TP2 `0.34.0+rocm100` (ROCm 10.0 in its own environment, since November 30)', 65536, '33 GB, shared SATA SSD', 'VRAM only (both cards)'),
     ('kolibri-1.1-iq4_xs', 'Aleph Alpha Kolibri 1.1 (75B MoE, 3.4B active) IQ4_XS GGUF',
      'llama.cpp HIP, pull request 32891 at `5f4d222898dd` (unmerged, pinned for this route)', 262144, '40.2 GB, shared SATA SSD', 'VRAM only (both cards)'),
     ('inkling-2-mini-sq-20-strata-2gpu', 'Inkling 2 Mini SQ-20 `.strata` + vision',
@@ -48,7 +48,7 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
 SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer tokens, date, evidence)
     'qwen3.8-27b-sglang-dflash2': (1736, 3.86, 208.5, 6705, 80, '2026-11-09', 'hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json'),
     'qwen3.8-27b-vllm': (1766, 3.64, 153.1, 6420, 77, '2026-11-09', 'hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json'),
-    'ripple-65b-vllm': (764, 8.18, 27.6, 6244, 76, '2026-11-09', 'hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json'),
+    'ripple-65b-vllm': (752, 8.49, None, 6381, 99, '2026-11-30', 'hardware/VLLM-034-RIPPLE-2026-11-30.md'),
     'kolibri-1.1-iq4_xs': (2466, 2.58, 80.2, 6351, 82, '2026-11-24', 'hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md'),
     'inkling-2-mini-sq-20-strata-2gpu': (2160, 3.60, 148.3, 7776, 134, '2026-11-30', 'hardware/DAILY-UPDATES.md'),
     'hy4-flash-sq-64-strata': (614, 10.15, 79.5, 6233, 67, '2026-11-30', 'hardware/DAILY-UPDATES.md'),
@@ -61,7 +61,8 @@ SPEED_NOTES = [
     'Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.23 was installed on November 30 (one check each on the new engine). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30 (0.2.23 dropped DSpark; the owner had the DFlash 2 file downloaded); the figures shown are from the recheck with it (90.7 t/s on 0.2.22 with DSpark).',
     'DeepSeek on Maya and GLM: checked after Maya 1.1.86 was installed on November 30 (one check each on the new engine). The DeepSeek check ran right after two source builds had displaced the file cache; its slower first token than on November 25 (94.5 s) most likely comes from that.',
     'DeepSeek on Strata: checked after its last engine update on November 12; the engine is frozen.',
-    'The Qwen3.8-27B routes and Ripple: their engines have not changed since the November 9 check.',
+    'Ripple: checked after its move to vLLM 0.34.0 on November 30. No decode figure: the native reasoning parser holds back the first tokens, so the burst formula overstates it (43 t/s); the isolated run on the same build decoded at 30.3 t/s.',
+    'The Qwen3.8-27B routes: their engines have not changed since the November 9 check.',
     'Decode here is a short burst (54-134 answer tokens), not a sustained rate.',
     'Each evidence link is the page that records the check or the engine update it followed; the raw per-request timings stay in the private stage folders.',
 ]
@@ -127,6 +128,8 @@ QUICK = [  # model, route, agent core/12, agent extra/8, tool calls/16, general/
 
 # 6. Trials (not router entries) ---------------------------------------------------------------------------
 TRIALS = [
+    ('vLLM 0.34.0 + ROCm 10.0', 'isolated environment (ROCm 10.0 SDK as pip wheels), both cards, Qwen3.8-27B and Ripple', '2026-11-30',
+     'both pass the strict check; Ripple reads a 30K prompt at 845 against 616 t/s with the same decode and became its route on 0.34 (gBench 6/6); Qwen decodes 30K answers about 10% slower and stays on dev229', 'hardware/VLLM-034-RIPPLE-2026-11-30.md'),
     ('Hy4-Flash Maya-M, tensor parallel', 'Maya 1.1.78 side copy, both cards, `--tp 2` with experts partly in RAM, 32,768 context', '2026-11-25',
      'decode 7-22 t/s and a 10.9K prompt in 37-65 s, no faster than the layer split; the Strata route is far ahead (41-45 t/s)', 'hardware/HY4-FLASH-RETRY-2026-11-24.md'),
     ('Hy4-Flash SQ-64 (retry)', 'Strata 0.2.21.1 side server, both cards (expert parallel), 32,768 context', '2026-11-24',

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Ripple-65B-Preview GPTQ W4A16 on both RX 7900 XTX cards, vLLM 0.34.0+rocm100 TP2 over RCCL P2P
+# (owner, November 30: "Qualify and promote Ripple only"). Uses the isolated venv with the ROCm 10.0
+# SDK as pip wheels in hardware/generated/vllm-034-rocm10-2026-11-30/.venv; system ROCm 7.2 and
+# vllm/.venv-rocm (Qwen route) are untouched. 0.34 supports Ripple natively, so the out-of-tree
+# plugin is not loaded and the native "ripple" tool and reasoning parsers are used.
+# Same weights, context, TP and memory settings as start-ripple-rocm (kept for rollback).
+set -euo pipefail
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+S="$ROOT/hardware/generated/vllm-034-rocm10-2026-11-30"
+python3 "$ROOT/dsh/shared_storage.py"
+unset ROCM_PATH ROCM_HOME HIP_PATH CUDA_VISIBLE_DEVICES CUDA_HOME VLLM_NCCL_SO_PATH PYTHONPATH
+# The rocm_sdk wheels leave a stale RUNPATH in libtorch_cpu; without this, vLLM's early preload
+# resolves the /opt/rocm 7.2 libhsa and fails (undefined symbol hsa_amd_vmem_export_fabric_handle).
+export LD_LIBRARY_PATH="$S/.venv/lib/python3.12/site-packages/_rocm_sdk_core/lib"
+export HIP_VISIBLE_DEVICES=0,1 ROCR_VISIBLE_DEVICES=0,1
+export HSA_ENABLE_SDMA=0 NCCL_P2P_DISABLE=0 NCCL_PROTO=Simple
+export VLLM_ROCM_USE_AITER=0 TOKENIZERS_PARALLELISM=false
+export HF_HOME="$ROOT/models/huggingface"
+export XDG_CACHE_HOME="$S/cache" VLLM_CACHE_ROOT="$S/cache/vllm" TRITON_CACHE_DIR="$S/cache/triton"
+export VLLM_WORKER_MULTIPROC_METHOD=spawn VLLM_ENGINE_READY_TIMEOUT_S=1800
+exec "$S/.venv/bin/vllm" serve <model drive>/vLLM-Models/Ripple-65B-Preview-GPTQ-W4A16-v2 \
+ --host 127.0.0.1 --port 30011 --served-model-name ripple-65b-vllm \
+ --tensor-parallel-size 2 --disable-custom-all-reduce --dtype bfloat16 \
+ --max-model-len 65536 --max-num-seqs 1 --max-num-batched-tokens 2048 \
+ --gpu-memory-utilization 0.92 --kv-cache-memory-bytes 3221225472 \
+ --kv-cache-dtype bfloat16 --attention-backend TRITON_ATTN \
+ --compilation-config '{"mode":3,"cudagraph_mode":"FULL_DECODE_ONLY"}' \
+ --cudagraph-capture-sizes 1 4 \
+ --enable-auto-tool-choice --tool-call-parser ripple --reasoning-parser ripple "$@"

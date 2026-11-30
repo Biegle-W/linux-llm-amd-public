@@ -2,7 +2,7 @@
 
 Sanitized public reference for a separately maintained private operational repository. The Linux tree is in [`linux/`](linux/). Example paths use `/opt/local-llm`, `/mnt/shared` and `/mnt/shared-nvme`; configure them locally.
 
-Ten qualified routes are served through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. State on this page: November 25, 2026.
+Ten qualified routes are served through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. State on this page: November 30, 2026.
 
 ## Project overview
 
@@ -16,7 +16,7 @@ Ten qualified routes are served through one OpenAI-compatible API on TCP 10000. 
 
 | Engine | Version | Used for |
 |---|---|---|
-| vLLM (ROCm) | `0.33.0rc1.dev229+g3966924d5.rocm72` | Weights fully in VRAM, two-card tensor parallel: `qwen3.8-27b-vllm`, `ripple-65b-vllm` |
+| vLLM (ROCm) | `0.33.0rc1.dev229+g3966924d5.rocm72`; `0.34.0+rocm100` for Ripple (ROCm 10.0 in its own environment, November 30) | Weights fully in VRAM, two-card tensor parallel: `qwen3.8-27b-vllm` (dev229), `ripple-65b-vllm` (0.34.0) |
 | SGLang (gfx1100 build) | `f84475ccf593` | Weights fully in VRAM, two-card tensor parallel, with a DFlash2 draft model: `qwen3.8-27b-sglang-dflash2` |
 | Strata | upstream `v0.2.23` (`4560d0379348`; `strata` and `strata-inkling` 0.1.70, `strata-hy4` 0.1.67), built from source (November 30) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
 | Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
@@ -56,7 +56,8 @@ Every enabled route has passed a tool round trip through the hub. The latest che
 - Kolibri 1.1: strict tool check, November 24, on the pull-request build ([report](linux/hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md)).
 - Both Maya routes: strict tool check and gBench, November 30, on Maya 1.1.86 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Strata DeepSeek: strict tool check, November 12, on `13eedf552417` (changelog).
-- Both Qwen3.8-27B routes and Ripple: guarded short tool-call check, November 7 and November 9. vLLM and SGLang have had no update since (changelog, handoff).
+- Ripple: strict tool check and gBench, November 30, on vLLM 0.34.0 ([report](linux/hardware/VLLM-034-RIPPLE-2026-11-30.md)).
+- Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
 
 ### Trials (not hub routes)
 
@@ -113,6 +114,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17–30)
 
+- **Nov 30 (later):** Ripple moved to vLLM 0.34.0 with ROCm 10.0 in its own environment (owner: "Qualify and promote Ripple only"): gBench 6 of 6 and the strict tool check passed; it reads a 30K prompt about 37% faster and decodes at the same speed. Qwen on vLLM stays on the old build ([report](linux/hardware/VLLM-034-RIPPLE-2026-11-30.md)).
 - **Nov 30:** engine update. Maya 1.1.86 (GLM, DeepSeek) and Strata 0.2.23 (Flash-Next, Inkling, Hy4-Flash) promoted after the strict tool check and the six gBench template and tool cases on every affected route; llama.cpp updated to build b12858 (no route uses it; kernel tests on each card and a guarded two-card smoke passed). Flash-Next and Hy4-Flash run at the same speed. Inkling drafts only with DFlash 2 on 0.2.23; at the owner's request its file was downloaded and tested, and agent-turn decode is now 128 tok/s (92 with the old DSpark, 57 with no drafter). vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Nov 26:** daily engine update. llama.cpp updated to build b12782 (no route uses it; kernel tests on each card and a guarded two-card smoke passed). vLLM, SGLang, Maya and Strata are current; vLLM 0.34.0 is out only for ROCm 10.0 and was not installed ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Nov 26:** the API now lists the same model names as the NVIDIA server ([table](linux/benchmarks/shared/README.md#api-names)), for example `qwen3.8-27b-sglang` and `kolibri-1.1-llamacpp`. The old names in the table below still work.

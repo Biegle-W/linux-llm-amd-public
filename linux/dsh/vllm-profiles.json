@@ -33,7 +33,7 @@
     "memory_fraction": 0.92,
     "kv_cache_bytes": 3221225472,
     "runtime": "rocm",
-    "launcher": "vllm/start-ripple-rocm",
+    "launcher": "vllm/start-ripple-rocm-034",
     "min_free_vram_gib": 21.0,
     "kv_cache_dtype": "bfloat16",
     "context_validation": "November 7: loads 17.03 GiB/card, 74,842-token KV; short/tool/8K-prefill probes and 12/12 known-answer check; decode 28-29 tok/s, prefill ~755 tok/s. Out-of-tree plugin vllm/ripple-plugin (backport of vLLM PR #65745) on dev229.",

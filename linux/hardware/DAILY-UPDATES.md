@@ -4,6 +4,14 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## 2026-11-30 (later) — Ripple moved to vLLM 0.34.0+rocm100 (owner: "Qualify and promote Ripple only")
+
+| Engine | From → to | Check | Result | What the new version changes |
+|---|---|---|---|---|
+| vLLM, `ripple-65b-vllm` only | `0.33.0rc1.dev229+g3966924d5.rocm72` with the out-of-tree Ripple plugin → `0.34.0+rocm100` (ROCm 10.0 SDK as pip wheels in an isolated environment) | Isolated trial with the strict check and a speed set, the six gBench cases on the isolated port, then the route switched to a new launcher and the strict DSH read-tool check and gBench through the hub; Qwen rechecked on dev229 | **Promoted for Ripple.** gBench 6 of 6 on both the isolated port and the hub, both pairs healthy. Hub check: load 32.7 s, first token 8.49 s on 6,381 tokens, follow-up 0.48 s. Isolated speed: 30K prompt read 845 against 616 tok/s, decode the same (30.3 against 29.9). Qwen passed on dev229 (first token 3.81 s, about 148 tok/s). Lowest free VRAM 2.28 GiB per card, no spill | Native Ripple model and `ripple` tool and reasoning parsers (no plugin). Needs `LD_LIBRARY_PATH` set to the venv's `_rocm_sdk_core/lib` (otherwise the system ROCm 7.2 `libhsa` is loaded). `qwen3.8-27b-vllm` stays on dev229 (owner) |
+
+Rollback: copy `<private tune folder>/promote-ripple034-before/vllm-profiles.json` back to `dsh/vllm-profiles.json`; the old launcher `vllm/start-ripple-rocm` is unchanged ([report](VLLM-034-RIPPLE-2026-11-30.md)).
+
 ## 2026-11-30 — Maya 1.1.86, Strata 0.2.23 and llama.cpp b12858 promoted (owner: "run engine updates for both servers")
 
 Every engine was checked against upstream, and the candidates were researched first (release notes, the commit ranges and open issues). **vLLM:** the installed nightly `0.33.0rc1.dev229+g3966924d5.rocm72` is still the newest ROCm 7.2 wheel; 0.34.0 for ROCm 10.0 stays the owner's call (November 26). **SGLang:** the gfx1100 fork's head is still `f84475ccf593`. **Strata DeepSeek:** frozen (no upstream). **Kolibri:** pull request #32891 has not moved (`5f4d222898dd`, open). Every route below also passed the six shared gBench template and tool cases (`run_golden.py --engine-check`, 6 of 6 each, both chat-template pairs healthy), the first time that check ran here.
