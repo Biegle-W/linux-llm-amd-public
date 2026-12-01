@@ -2,6 +2,10 @@
 
 Newest first. One line per change, with a link to the dated report holding its evidence. Current state lives in the [runtime handoff](../network/LINUX-LLM-RUNTIME-HANDOFF.md), not here. Engine updates, manual since November 9, have their own [ledger](DAILY-UPDATES.md).
 
+## December 2026
+
+- **Dec 1, engine update (owner: "run engine update on both server").** Maya `38f1b77fdf42` (v1.1.86) → `c9f5560142fc` (v1.1.89): parity 17 of 18 per card as before, strict check and gBench 6 of 6 passed on GLM and DeepSeek at the same speed. llama.cpp b12858 → b12910 (`6d0716cff496`): kernel tests on each card and a guarded two-card smoke passed; no route uses it. vLLM (both tracks), SGLang and Strata 0.2.23 current; Strata DeepSeek frozen; Kolibri's pull request unchanged ([ledger](DAILY-UPDATES.md)).
+
 ## November 2026
 
 - **Nov 30, Ripple moved to vLLM 0.34.0+rocm100 (owner: "Qualify and promote Ripple only").** `ripple-65b-vllm` now starts through the new `vllm/start-ripple-rocm-034` from an isolated environment with the ROCm 10.0 SDK as pip wheels (library-path fix for the venv's `_rocm_sdk_core`), with native Ripple support instead of the plugin; same name, weights, context and TP. gBench 6 of 6 on the isolated port and through the hub, strict hub check passed; Qwen stays on dev229 and passed its check. Rollback: restore the profile backup; the old launcher is kept ([report](VLLM-034-RIPPLE-2026-11-30.md)).

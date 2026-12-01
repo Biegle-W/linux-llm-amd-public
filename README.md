@@ -20,8 +20,8 @@ Ten qualified routes are served through one OpenAI-compatible API on TCP 10000. 
 | SGLang (gfx1100 build) | `f84475ccf593` | Weights fully in VRAM, two-card tensor parallel, with a DFlash2 draft model: `qwen3.8-27b-sglang-dflash2` |
 | Strata | upstream `v0.2.23` (`4560d0379348`; `strata` and `strata-inkling` 0.1.70, `strata-hy4` 0.1.67), built from source (November 30) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
 | Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
-| Maya | `38f1b77fdf42` (v1.1.86, November 30) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
-| llama.cpp | installed build b12858 (`bf062c60187c`, November 30); pull request ggml-org/llama.cpp#32891 at `5f4d222898dd` | `kolibri-1.1-iq4_xs` runs on its own pinned build of the pull request (unmerged); no route uses the installed release |
+| Maya | `c9f5560142fc` (v1.1.89, December 1) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
+| llama.cpp | installed build b12910 (`6d0716cff496`, December 1); pull request ggml-org/llama.cpp#32891 at `5f4d222898dd` | `kolibri-1.1-iq4_xs` runs on its own pinned build of the pull request (unmerged); no route uses the installed release |
 | ComfyUI | 0.45.5 | Image and video ([graphics](linux/graphics/README.md)); not part of the LLM hub |
 
 ### Enabled models
@@ -54,7 +54,7 @@ Speed figures come from the standard short tool-call check: one DSH read-tool ro
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
 - Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check and gBench, November 30, on Strata 0.2.23 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Kolibri 1.1: strict tool check, November 24, on the pull-request build ([report](linux/hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md)).
-- Both Maya routes: strict tool check and gBench, November 30, on Maya 1.1.86 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
+- Both Maya routes: strict tool check and gBench, December 1, on Maya 1.1.89 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Strata DeepSeek: strict tool check, November 12, on `13eedf552417` (changelog).
 - Ripple: strict tool check and gBench, November 30, on vLLM 0.34.0 ([report](linux/hardware/VLLM-034-RIPPLE-2026-11-30.md)).
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
@@ -108,12 +108,13 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - [Current results](linux/hardware/CURRENT-AMD-BENCHMARKS.md): speed table, the broad quality ranking, the tool-use ranking, the old 216-item ranking and the quick-test table.
 - [Kolibri 1.1 trial](linux/hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md) and its [results JSON](linux/hardware/results/kolibri-1.1-trial-2026-11-24.json).
 - [Strata 0.2.19/0.2.20 report](linux/hardware/STRATA-0219-RESEARCH-2026-11-22.md): Flash-Next and Inkling on upstream Strata, the fork comparison, and the November 23 update to 0.2.20.
-- [Engine update ledger](linux/hardware/DAILY-UPDATES.md): engine version changes and their checks, latest November 30 (Maya 1.1.86, Strata 0.2.23 and llama.cpp b12858). The November 23 Strata 0.2.20 update is in the Strata report and the changelog.
+- [Engine update ledger](linux/hardware/DAILY-UPDATES.md): engine version changes and their checks, latest December 1 (Maya 1.1.89 and llama.cpp b12910). The November 23 Strata 0.2.20 update is in the Strata report and the changelog.
 - [Changelog](linux/hardware/CHANGELOG.md): every change, with links to dated reports.
 - [Validation](VALIDATION.md): validation scope of this public reference.
 
 ### Latest changes (November 17–30)
 
+- **Dec 1:** engine update. Maya 1.1.89 (GLM, DeepSeek) promoted after the strict tool check and the six gBench template and tool cases, at the same speed; llama.cpp updated to build b12910 (no route uses it; kernel tests on each card and a guarded two-card smoke passed). vLLM, SGLang and Strata current ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Nov 30 (later):** Ripple moved to vLLM 0.34.0 with ROCm 10.0 in its own environment (owner: "Qualify and promote Ripple only"): gBench 6 of 6 and the strict tool check passed; it reads a 30K prompt about 37% faster and decodes at the same speed. Qwen on vLLM stays on the old build ([report](linux/hardware/VLLM-034-RIPPLE-2026-11-30.md)).
 - **Nov 30:** engine update. Maya 1.1.86 (GLM, DeepSeek) and Strata 0.2.23 (Flash-Next, Inkling, Hy4-Flash) promoted after the strict tool check and the six gBench template and tool cases on every affected route; llama.cpp updated to build b12858 (no route uses it; kernel tests on each card and a guarded two-card smoke passed). Flash-Next and Hy4-Flash run at the same speed. Inkling drafts only with DFlash 2 on 0.2.23; at the owner's request its file was downloaded and tested, and agent-turn decode is now 128 tok/s (92 with the old DSpark, 57 with no drafter). vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Nov 26:** daily engine update. llama.cpp updated to build b12782 (no route uses it; kernel tests on each card and a guarded two-card smoke passed). vLLM, SGLang, Maya and Strata are current; vLLM 0.34.0 is out only for ROCm 10.0 and was not installed ([ledger](linux/hardware/DAILY-UPDATES.md)).

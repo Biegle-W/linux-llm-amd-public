@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT.parent / 'local-llm-public' / 'docs' / 'WEBSITE-SUMMARY.md'
-UPDATED = '2026-11-30'
+UPDATED = '2026-12-01'
 GH = 'https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/'
 
 # 1. Enabled routes ---------------------------------------------------------------------------------------
@@ -35,11 +35,11 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
     ('qwen3.8-flash-next-iq3_xxs', 'Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS GGUF',
      'Strata `v0.2.23` (`4560d0379348`)', 262144, '71 GB + 2.3 GB pack and MTP head, system NVMe SSD', 'Partly in system memory (experts in RAM, streamed from SSD)'),
     ('deepseek-v4.1-flash-1017-maya-unsloth-q1', 'DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF',
-     'Maya 1.1.86 (`38f1b77fdf42`)', 32768, '217 GB, system NVMe SSD (shared with the Strata route)', 'Partly in system memory (RAM expert tier, streamed from SSD)'),
+     'Maya 1.1.89 (`c9f5560142fc`)', 32768, '217 GB, system NVMe SSD (shared with the Strata route)', 'Partly in system memory (RAM expert tier, streamed from SSD)'),
     ('deepseek-v4.1-flash-1017-strata-unsloth-q1', 'DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF',
      'Strata DeepSeek `13eedf552417` (frozen)', 32768, '217 GB, system NVMe SSD (shared with the Maya route)', 'Partly in system memory (streamed from SSD, RAM store off)'),
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF',
-     'Maya 1.1.86 (`38f1b77fdf42`)', 32768, '91 GB, system NVMe SSD', 'Partly in system memory (40 GB RAM tier, streamed from SSD)'),
+     'Maya 1.1.89 (`c9f5560142fc`)', 32768, '91 GB, system NVMe SSD', 'Partly in system memory (40 GB RAM tier, streamed from SSD)'),
 ]
 
 # 2. Speed rows: the standard short tool-call check (one DSH read-tool round trip, about 6.2-7.6K prompt tokens,
@@ -53,13 +53,13 @@ SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer
     'inkling-2-mini-sq-20-strata-2gpu': (2160, 3.60, 148.3, 7776, 134, '2026-11-30', 'hardware/DAILY-UPDATES.md'),
     'hy4-flash-sq-64-strata': (614, 10.15, 79.5, 6233, 67, '2026-11-30', 'hardware/DAILY-UPDATES.md'),
     'qwen3.8-flash-next-iq3_xxs': (1500, 4.22, 178.3, 6332, 83, '2026-11-30', 'hardware/DAILY-UPDATES.md'),
-    'deepseek-v4.1-flash-1017-maya-unsloth-q1': (40, 160.38, 7.1, 6448, 105, '2026-11-30', 'hardware/DAILY-UPDATES.md'),
+    'deepseek-v4.1-flash-1017-maya-unsloth-q1': (41, 158.51, 6.6, 6448, 104, '2026-12-01', 'hardware/DAILY-UPDATES.md'),
     'deepseek-v4.1-flash-1017-strata-unsloth-q1': (108, 58.91, 4.4, 6338, 107, '2026-11-12', 'hardware/DAILY-UPDATES.md'),
-    'glm-5.3-flash-maya': (171, 35.64, 11.2, 6104, 54, '2026-11-30', 'hardware/DAILY-UPDATES.md'),
+    'glm-5.3-flash-maya': (166, 36.84, 13.1, 6104, 54, '2026-12-01', 'hardware/DAILY-UPDATES.md'),
 }
 SPEED_NOTES = [
     'Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.23 was installed on November 30 (one check each on the new engine). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30 (0.2.23 dropped DSpark; the owner had the DFlash 2 file downloaded); the figures shown are from the recheck with it (90.7 t/s on 0.2.22 with DSpark).',
-    'DeepSeek on Maya and GLM: checked after Maya 1.1.86 was installed on November 30 (one check each on the new engine). The DeepSeek check ran right after two source builds had displaced the file cache; its slower first token than on November 25 (94.5 s) most likely comes from that.',
+    'DeepSeek on Maya and GLM: checked after Maya 1.1.89 was installed on December 1 (one check each on the new engine). The DeepSeek check ran right after two source builds had displaced the file cache, as on November 30; its slower first token than on November 25 (94.5 s) most likely comes from that.',
     'DeepSeek on Strata: checked after its last engine update on November 12; the engine is frozen.',
     'Ripple: checked after its move to vLLM 0.34.0 on November 30. No decode figure: the native reasoning parser holds back the first tokens, so the burst formula overstates it (43 t/s); the isolated run on the same build decoded at 30.3 t/s.',
     'The Qwen3.8-27B routes: their engines have not changed since the November 9 check.',
