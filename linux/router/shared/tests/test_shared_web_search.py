@@ -1,4 +1,4 @@
-"""CPU/HTTP/SDK contracts for genuine local Responses search execution."""
+"""CPU/HTTP/SDK contracts for genuine local Responses search execution (shared by both servers)."""
 from copy import deepcopy
 from http.server import BaseHTTPRequestHandler
 import json
@@ -6,11 +6,11 @@ from pathlib import Path
 import sys
 import unittest
 from unittest.mock import Mock, patch
-ROOT=Path(__file__).resolve().parents[1]
-sys.path[:0]=[str(ROOT/'dsh'),str(ROOT/'hardware'),str(ROOT/'network/search')]
-import responses_web_search as w
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'search'))
+import fixture
+import shared_hub
+import shared_web_search as w
 import local_news_rss as news
-import test_router_admission as fixture
 try:
  from openai.types.responses import Response, ResponseCompletedEvent
 except ImportError:
@@ -30,7 +30,7 @@ def call():
 def answer():
  return {'id':'msg1','type':'message','role':'assistant','status':'completed','content':[{'type':'output_text','text':'It was released October7,2025.[1]','annotations':[],'logprobs':[]}]}
 def request(**values):
- return {'model':'qwen3.8-27b-vllm','input':'Search the official Python release date.','tools':[{'type':'web_search'}],'max_output_tokens':256,**values}
+ return {'model':'shared-chat','input':'Search the official Python release date.','tools':[{'type':'web_search'}],'max_output_tokens':256,**values}
 def mixed_tools():
  return [{'type':'function','name':'client_lookup','description':'Executed by the client.',
           'parameters':{'type':'object','properties':{},'additionalProperties':False},'strict':False},
@@ -254,10 +254,7 @@ class News(unittest.TestCase):
   row='<item><title>Title</title><link>https://news.google.com/rss/articles/example</link><pubDate>Fri, 09 Oct 2026 07:00:00 GMT</pubDate></item>'
   self.assertEqual(len(news.response(Mock(content=('<rss><channel>'+row*60+'</channel></rss>').encode()))),50)
 
-class HTTP(unittest.TestCase):
- setUp=fixture.HttpTests.setUp
- server=fixture.HttpTests.server
- request=fixture.HttpTests.request
+class HTTP(fixture.HttpFixture,unittest.TestCase):
  def prepare(self):
   owner=self;self.calls=[]
   class Backend(BaseHTTPRequestHandler):
@@ -309,13 +306,12 @@ class HTTP(unittest.TestCase):
  def test_auth_and_held_model_validation_precede_search(self):
   with patch.object(w,'provider_search') as provider:
    self.assertEqual(self.request(path='/v1/responses',data=request(),auth=False)[0],401)
-   # qwen3.8-flash-next-iq3_xxs (held when c8dd699 wrote this) is now a live route; use the
-   # UD-IQ1_M route retired in e65e559 as the unknown/retired model.
-   retired='qwen3.8-flash-next-unsloth-iq1_m';self.assertNotIn(retired,fixture.gw.catalog())
+   retired='qwen3.8-flash-next-unsloth-iq1_m';self.assertNotIn(retired,self.driver.catalog())
    self.assertEqual(self.request(path='/v1/responses',data=request(model=retired))[0],404)
   provider.assert_not_called()
  def test_gpu_reservation_rejection_never_runs_search(self):
-  with patch.object(fixture.mh.hub,'serving',return_value=False),patch.object(w,'provider_search') as provider:
+  self.driver.ensure_error=shared_hub.HubError(503,'GPUs are reserved; no backend was started.','gpu_reserved')
+  with patch.object(w,'provider_search') as provider:
    status,_,body=self.request(path='/v1/responses',data=request())
   self.assertEqual(status,503);provider.assert_not_called();self.assertIn(b'local_response_error',body)
  def test_provider_failures_are_errors_with_no_false_completed(self):

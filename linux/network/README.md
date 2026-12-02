@@ -10,10 +10,17 @@ contexts, storage, runtime pins, backend launching and troubleshooting.
 It replaces the separate Shared client, Windows-network and upgrade guides.
 
 The authenticated gateway uses TCP **10000** and OpenAI-compatible chat,
-completion and native Responses (`POST /v1/responses`) APIs. Request any of the **nine enabled routes** from `/v1/models`;
+completion and native Responses (`POST /v1/responses`) APIs. Request any enabled model from `/v1/models`
+(shared API names; the internal id is in `route` and is still accepted);
 the loopback model hub starts or switches its backend through the guarded launcher.
+`POST /router/select {"model": ...}` preloads a model and `POST /router/unload {}` stops an idle one.
 Catalog/health reads do not start a model. Existing explicit Desktop/CLI launches
 remain supported.
+
+Since December 2026 the gateway, hub, queue and web-search bridge are the shared router in
+[`router/shared/`](../router/shared/README.md), identical on the NVIDIA server. AMD-specific parts
+(launchers, guards, idle detection) are in `dsh/router_driver.py`; settings in `router/server.json`.
+The free search service moved to `router/shared/search/start-search.py`.
 
 The [router admission report](../hardware/ROUTER-ADMISSION-2026-10-28.md) describes
 validated FIFO admission, pending count/body bounds, consistent health and preserved

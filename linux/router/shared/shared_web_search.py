@@ -19,13 +19,23 @@ import urllib.parse
 import urllib.request
 import uuid
 
-SEARCH_URL = 'http://127.0.0.1:10001/search'
+SEARCH_URL = 'http://127.0.0.1:10001/search'  # Loopback SearXNG (router/shared/search/); see configure().
 WEB_TYPES = frozenset(('web_search', 'web_search_2025_08_26', 'web_search_preview', 'web_search_preview_2025_03_11'))
 FUNCTION = 'local_web_search'
 PREFIX = 'resp_localws_'
 SLOTS = threading.BoundedSemaphore(2)
 MAX_SEARCHES = 3
 HEARTBEAT_SECONDS = 5
+
+
+def configure(options):
+    """Apply router/server.json "web_search" settings: {"url": loopback SearXNG /search URL}."""
+    global SEARCH_URL
+    url = (options or {}).get('url', SEARCH_URL)
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme != 'http' or parts.hostname not in ('127.0.0.1', 'localhost') or parts.username or parts.query:
+        raise ValueError('The search service must be a plain loopback HTTP URL.')
+    SEARCH_URL = url
 
 
 class SearchError(Exception):
@@ -535,7 +545,7 @@ class Session:
         self.event('response.completed' if final['status'] == 'completed' else 'response.incomplete', response=final)
 
 
-def serve(handler, data, hub_port):
+def serve(handler, data, hub_port, hub_headers=None):
     """Authenticated gateway entry. Search-enabled answers use bounded buffering.
 
     Typed search progress and comments keep streams active while planning/search
@@ -586,7 +596,7 @@ def serve(handler, data, hub_port):
         connection = http.client.HTTPConnection('127.0.0.1', hub_port, timeout=86400)
         active[0] = connection
         try:
-            connection.request('POST', '/v1/responses', json.dumps(payload), {'Content-Type': 'application/json'})
+            connection.request('POST', '/v1/responses', json.dumps(payload), dict(hub_headers or {}, **{'Content-Type': 'application/json'}))
             response = connection.getresponse()
             if response.status >= 400:
                 # Never expose arbitrary model/provider error bodies or paths.
