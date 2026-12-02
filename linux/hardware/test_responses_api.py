@@ -85,7 +85,7 @@ class ResponsesHttpTests(unittest.TestCase):
         self.assertEqual(self.request(path='/v1/responses',data={'model':'not-enabled','input':'Hi'})[0],404)
 
     def test_reservation_failure_uses_typed_error_and_never_launches(self):
-        with patch.object(fixture.mh.hub,'serving',return_value=False),patch.object(fixture.mh.hub,'launch') as launch:
+        with patch.object(self.driver,'serving',return_value=False),patch.object(self.driver,'launch') as launch:
             status,_,body=self.request(path='/v1/responses',data={'model':'qwen3.8-27b-vllm','input':'Hi','stream':True})
             self.assertEqual(status,200);self.assertIn(b'gpu_reserved',body);self.assertIn(b'"type": "error"',body)
             self.assertNotIn(b'[DONE]',body);launch.assert_not_called()
@@ -103,7 +103,7 @@ class ResponsesHttpTests(unittest.TestCase):
 
     def test_maya_responses_uses_same_guarded_native_route(self):
         self.payload=b'{"id":"resp_maya","object":"response","output":[]}'
-        with patch.dict(fixture.mh.BACKENDS,{'maya':('maya-profiles.json',self.backend.server_port,'Maya')}):
+        with patch.dict(fixture.rd.BACKENDS,{'maya':('maya-profiles.json',self.backend.server_port,'Maya')}):
             status,_,body=self.request(path='/v1/responses',data={'model':'glm-5.3-flash-maya','input':'Hi'})
         self.assertEqual(status,200);self.assertEqual(body,self.payload)
 

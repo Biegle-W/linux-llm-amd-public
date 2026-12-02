@@ -20,6 +20,7 @@ import router_driver as rd  # noqa: E402
 import shared_config  # noqa: E402
 import shared_gateway  # noqa: E402
 import shared_hub  # noqa: E402
+import shared_transport as tr  # noqa: E402  (test_responses_api.py)
 from inference_idle import Activity  # noqa: E402
 
 CONFIG = shared_config.load(ROOT)
@@ -32,6 +33,15 @@ def until(predicate, timeout=3):
         if time.monotonic() > end:
             raise AssertionError('Timed out waiting for fixture state')
         time.sleep(.005)
+
+
+class Response:
+    """A chunked upstream body for relay_sse tests."""
+    def __init__(self, chunks):
+        self.chunks = iter(chunks)
+
+    def read1(self, _):
+        return next(self.chunks, b'')
 
 
 class DriverTests(unittest.TestCase):
@@ -174,13 +184,15 @@ class HttpTests(unittest.TestCase):
             def do_POST(inner):
                 owner.headers = dict(inner.headers)
                 owner.body = inner.rfile.read(int(inner.headers['Content-Length']))
-                inner.send_response(200)
-                inner.send_header('Content-Type', 'application/json')
+                inner.send_response(owner.backend_status)
+                inner.send_header('Content-Type', owner.backend_type)
                 inner.send_header('Content-Length', str(len(owner.payload)))
+                inner.send_header('Retry-After', '7')
                 inner.end_headers()
                 inner.wfile.write(owner.payload)
         self.backend = self.server(Backend)
         self.payload = b'{"model":"qwen3.8-27b-vllm","choices":[]}'
+        self.backend_status, self.backend_type = 200, 'application/json'
         backends = {kind: (f, self.backend.server_port, label) for kind, (f, _, label) in rd.BACKENDS.items()}
         p = patch.dict(rd.BACKENDS, backends)
         p.start()
@@ -194,10 +206,12 @@ class HttpTests(unittest.TestCase):
         self.addCleanup(s.shutdown)
         return s
 
-    def request(self, method='POST', path='/v1/chat/completions', data=None, hub=False):
+    def request(self, method='POST', path='/v1/chat/completions', data=None, hub=False, auth=True):
         s = self.hub_server if hub else self.gateway
         c = http.client.HTTPConnection('127.0.0.1', s.server_port, timeout=5)
-        headers = {'Content-Type': 'application/json', 'Authorization': 'Bearer fixture-external-secret'}
+        headers = {'Content-Type': 'application/json'}
+        if auth:
+            headers['Authorization'] = 'Bearer fixture-external-secret'
         c.request(method, path, json.dumps(data or {'model': 'qwen3.8-27b-vllm', 'messages': []})
                   if method == 'POST' else None, headers)
         r = c.getresponse()
