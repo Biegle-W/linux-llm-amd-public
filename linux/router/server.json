@@ -1,0 +1,14 @@
+{
+  "server": "amd",
+  "api_port": 10000,
+  "hub_port": 30100,
+  "access_config": "dsh/data/network-access.json",
+  "default_allowed_subnets": ["127.0.0.0/8", "100.64.0.0/10"],
+  "key_owner_only": true,
+  "hub_requires_key": false,
+  "log_requests": true,
+  "idle_timeout_s": 600,
+  "queue": {"max_queued": "catalog", "max_queued_bytes": 33554432, "wait_timeout_s": 900, "capacity": 1},
+  "web_search": {"url": "http://127.0.0.1:10001/search", "data_dir": "dsh/data/search"},
+  "notes": "AMD: 2x RX 7900 XTX. The hub stays keyless on loopback because local benchmark and DSH clients call 127.0.0.1:30100 directly. Model start/stop, guards and idle detection live in dsh/router_driver.py."
+}

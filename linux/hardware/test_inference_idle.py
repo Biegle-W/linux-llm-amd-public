@@ -11,7 +11,8 @@ from unittest.mock import Mock, patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'dsh'))
 import inference_idle as idle
-import model_hub
+import router_driver
+import shared_hub
 
 
 class IdleTests(unittest.TestCase):
@@ -59,11 +60,14 @@ class IdleTests(unittest.TestCase):
 
     def test_status_poll_does_not_reset_idle_clock(self):
         self.now += 600
-        request = object.__new__(model_hub.Handler)
+        request = object.__new__(shared_hub.Handler)
         request.path = '/health'
         request.send_json = Mock()
-        with patch.object(model_hub.hub, 'serving', return_value=False), patch.object(idle, 'activity', self.activity):
+        request.server = Mock(hub=shared_hub.Hub(router_driver.Driver(serving=Mock(return_value=False))),
+                              config={'server': 'amd', 'root': str(ROOT), 'hub_requires_key': False})
+        with patch.object(idle, 'activity', self.activity), patch.object(router_driver, 'gpu_lock_owner', return_value=None):
             request.do_GET()
+        request.server.hub.driver.serving.assert_not_called()
         self.assertEqual(self.activity.elapsed(), 600)
 
     def test_post_tracking_covers_native_or_direct_inference_and_completion(self):
@@ -137,15 +141,15 @@ class IdleTests(unittest.TestCase):
             pass
 
     def test_hub_stops_only_through_existing_owned_backend_cleanup(self):
-        hub = model_hub.Hub()
-        hub.active = 'vllm'
+        hub = shared_hub.Hub(router_driver.Driver())
+        hub.active = 'qwen3.8-27b-vllm'
         with patch('backend_switch.stop_other_backends') as stop:
             hub.inflight = 1
             self.assertFalse(hub.unload_idle())
             stop.assert_not_called()
             hub.inflight = 0
             self.assertTrue(hub.unload_idle())
-            stop.assert_called_once_with(model_hub.ROOT.parent, model_hub.ROOT / 'data/backend-owner.json', idle=True)
+            stop.assert_called_once_with(router_driver.ROOT, router_driver.DSH / 'data/backend-owner.json', idle=True)
         self.assertIsNone(hub.active)
         self.assertFalse(hub.switching)
 
@@ -154,12 +158,12 @@ class IdleTests(unittest.TestCase):
         def launch(*_):
             running[0] = True
             return Mock(poll=Mock(return_value=None))
-        hub = model_hub.Hub(serving=lambda *_: running[0], launch=launch)
-        hub.active = 'vllm'
+        hub = shared_hub.Hub(router_driver.Driver(serving=lambda *_: running[0], launch=launch))
+        hub.active = 'qwen3.8-27b-vllm'
         with patch('backend_switch.stop_other_backends', side_effect=lambda *_, **kw: running.__setitem__(0, False)):
             self.assertTrue(hub.unload_idle())
-        with patch.object(model_hub, 'gpu_lock_owner', return_value=None):
-            hub.acquire('vllm', 'test-model')
+        with patch.object(router_driver, 'gpu_lock_owner', return_value=None):
+            hub.acquire('qwen3.8-27b-vllm')
         self.assertTrue(running[0])
         hub.release()
 
