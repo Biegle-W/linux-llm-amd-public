@@ -4,6 +4,10 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## 2026-12-04 — `qwen4-35b-strata` moved to Strata 0.2.27 (owner: "yes, update both")
+
+Pinned route, moved by hand: Strata PR #7774 build `ac85058cad20` (0.1.73) → release `v0.2.27` `117c554a849e` (engine 0.1.74.2, HIP gfx1100, q4_lite), built in `hardware/generated/strata-0227-qwen4-2026-12-04`, resealed, then one strict DSH read-tool check through the hub (validation test only). **Pass**: load 26.7 s, first token 4.2 s on 6.6K tokens (4.27 before), decode 143.4 tok/s (189.8 before; about 25% lower, a warning under the policy), follow-up 128.9 tok/s (170.8). MTP tried once on a side server: drafts now accepted on HIP (31 of 33) but not faster on turn 1 (104 against 109 tok/s), so the route keeps no MTP. Rollback: pre-images in `hardware/generated/strata-0227-qwen4-2026-12-04/pre-images/`; the PR build stays. [Report](QWEN4-STRATA-0227-2026-12-04.md)
+
 ## 2026-12-04 (daily) — Strata 0.2.25 and Maya 1.1.94 promoted (owner: "update the engines to the latest version for both servers. this should be a daily task, verify them only through the short tool call validation test")
 
 Every engine was checked against upstream and the candidates were researched first (release notes and commit ranges). Validation test only (owner, December 4): one strict DSH read-tool round trip with an owned unload per route; no gBench and no quality test. **vLLM** (dev229 for Qwen) and **SGLang** (`f84475ccf593`): current. **Strata DeepSeek**: frozen. **llama.cpp**: a newer build (`a4e5552dbbb8`) exists; no route uses it and the owner would rather not use llama.cpp, so it was not installed.
