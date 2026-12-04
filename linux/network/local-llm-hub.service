@@ -12,6 +12,9 @@ KillMode=process
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
+# Strata --ple-io ram mlocks the Qwen4-35B-A3B n-gram (PLE) table, 10.7 GiB. Needs the user manager hard limit
+# raised to 12G first: network/systemd/user@1000.service.d/memlock.conf (installed in /etc/systemd/system).
+LimitMEMLOCK=12G
 
 [Install]
 WantedBy=default.target
