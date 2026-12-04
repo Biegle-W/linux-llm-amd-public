@@ -37,8 +37,10 @@ def require_package(cfg, *, root=None):
         if path.is_absolute() or '..' in path.parts or digest(control / path) != expected:
             raise RuntimeError('Qualified Strata Control source changed.')
     identities = record.get('backing_identity', {})
-    from strata_runtime import required_weight_assets, inkling_weight_assets, hy4_weight_assets
+    from strata_runtime import required_weight_assets, inkling_weight_assets, hy4_weight_assets, qwen4_weight_assets
     assets = {'strata-inkling': inkling_weight_assets, 'strata-hy4': hy4_weight_assets}.get(family, required_weight_assets)
+    if family == 'strata-qwen' and '--mtp' not in cfg['args']:
+        assets = qwen4_weight_assets   # Qwen4-35B on the PR #7774 build runs without an MTP drafter
     required = {str(p) for p in assets(cfg)}
     required.update(record.get('gguf_files', []))
     if not record.get('gguf_files') or not required.issubset(identities):

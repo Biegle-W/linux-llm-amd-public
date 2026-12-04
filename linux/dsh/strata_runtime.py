@@ -176,6 +176,40 @@ def check_hy4_config(cfg, total, available, *, check_available=True):
         raise RuntimeError(' '.join(problems))
 
 
+def qwen4_weight_assets(cfg):
+    """Qwen4-35B-A3B on the Strata PR #7774 build: the trunk view, the n-gram shard, the pack, the expert profile and the tokenizer."""
+    args = cfg['args']
+    pack = Path(args[args.index('--pack') + 1])
+    return ([Path(args[args.index(flag) + 1]) for flag in ('--native', '--ple-gguf', '--expert-profile')]
+            + [pack/'dense.bin', pack/'index.txt', pack/'native_experts.txt']
+            + [Path(cfg['tokenizer'])/name for name in ('tokenizer.json', 'chat_template.jinja', 'vocab.json', 'merges.txt')])
+
+
+def check_qwen4_config(cfg, total, available, *, check_available=True):
+    """One session on ROCm 0 in identity card order, no MTP drafter (its drafts were not accepted on HIP,
+    December 4), one value per flag. The host-wide free-RAM floor applies like every other model."""
+    args = cfg['args']
+    if (cfg.get('arch') or cfg.get('backend') != 'hip' or cfg.get('gpu') != [0]
+            or cfg.get('parallel') != 1 or 'layer_split' in cfg
+            or any(a.split('=')[0] in ('--parallel', '--gpu', '--gpus', '--layer-split', '--ep-split', '--mtp') for a in args)):
+        raise RuntimeError('Strata Qwen4 requires its one-card HIP profile with one session and no MTP drafter.')
+    flags = ('--pack', '--native', '--ple-gguf', '--expert-profile', '--max-context', '--spec', '--vram-reserve-mib')
+    if (any(a.startswith(f + '=') for a in args for f in flags) or any(args.count(f) != 1 for f in flags)
+            or args[-1] in flags):
+        raise RuntimeError('Strata Qwen4 flags must appear once each, as separate tokens with a value.')
+    if int(args[args.index('--vram-reserve-mib') + 1]) < 128:
+        raise RuntimeError('Strata per-card reserve is below the active resource policy.')
+    env = cfg.get('env', {})
+    if env.get('ROCR_VISIBLE_DEVICES') != '0,1' or env.get('HIP_VISIBLE_DEVICES') != '0,1':
+        raise RuntimeError('Strata Qwen4 must keep the identity card order so it runs on ROCm 0, as qualified.')
+    if 'worker_swap_max_bytes' not in cfg or cfg['worker_swap_max_bytes'] is not None:
+        raise RuntimeError('Strata uses phase-aware swap without a fixed resident-byte cap.')
+    scope_limits(cfg)
+    problems = memory_blockers(total, available, cfg['minimum_host_ram_gib'], check_available=check_available)
+    if problems:
+        raise RuntimeError(' '.join(problems))
+
+
 def require_weight_assets(cfg):
     required = required_weight_assets(cfg)
     if not all(p.is_file() and p.stat().st_size for p in required):
@@ -189,7 +223,7 @@ def require_strata(before_handover=False,model=None):
     enabled = {k:p for k,p in profiles.items() if p.get('enabled', True)}
     if not enabled:
         raise RuntimeError('All Strata profiles are paused or disabled. Wait for owner-authorized resume; no backend has been stopped.')
-    qwen = {k:p for k,p in enabled.items() if p.get('family') not in ('deepseek41', 'inkling2', 'hy4')}
+    qwen = {k:p for k,p in enabled.items() if p.get('family') not in ('deepseek41', 'inkling2', 'hy4', 'qwen4')}
     if not qwen:
         raise RuntimeError('No validated Strata Qwen profile is enabled. No backend has been stopped.')
     # Preserve the existing GSQ default when another independently sealed quant is added.
@@ -204,18 +238,20 @@ def require_strata(before_handover=False,model=None):
         if cfg['model_name']!=selected or profile['context']!=32768:
             raise RuntimeError('Strata DeepSeek catalog and sealed model/context must match.')
         return require_profile(cfg,before_handover=before_handover)
-    if profile.get('family') in ('inkling2', 'hy4'):
-        hy4 = profile['family'] == 'hy4'
-        label = 'Strata Hy4' if hy4 else 'Strata Inkling'
+    if profile.get('family') in ('inkling2', 'hy4', 'qwen4'):
+        family = profile['family']
+        hy4, qwen4 = family == 'hy4', family == 'qwen4'
+        label = {'hy4': 'Strata Hy4', 'qwen4': 'Strata Qwen4'}.get(family, 'Strata Inkling')
         cfg = json.loads((ROOT / 'dsh' / profile['config']).read_text())
         args = cfg['args']
         if cfg.get('model_name') != selected or int(args[args.index('--max-context') + 1]) != profile['context']:
             raise RuntimeError(label + ' catalog and sealed model/context must match.')
-        if cfg.get('arch') != ('hy4flash' if hy4 else 'inkling2_loop'):
+        if cfg.get('arch') != {'hy4': 'hy4flash', 'qwen4': None}.get(family, 'inkling2_loop'):
             raise RuntimeError(label + ' catalog family and sealed architecture must match.')
         from strata_qwen_qualification import require_package
         require_package(cfg)
-        (check_hy4_config if hy4 else check_inkling_config)(cfg, *host_memory(), check_available=not before_handover)
+        {'hy4': check_hy4_config, 'qwen4': check_qwen4_config}.get(family, check_inkling_config)(
+            cfg, *host_memory(), check_available=not before_handover)
         amd_devices()
         if not shutil.which('systemd-run'):
             raise RuntimeError('Strata requires systemd-run for its worker-only no-swap scope.')
@@ -226,7 +262,7 @@ def require_strata(before_handover=False,model=None):
             raise RuntimeError('The user service manager is unavailable; cannot enforce Strata-only no-swap.') from error
         if not os.access('/dev/kfd', os.R_OK | os.W_OK) or not os.access(cfg['exe'], os.X_OK):
             raise RuntimeError(label + ' requires KFD access and its sealed engine. No backend has been stopped.')
-        if not all(p.is_file() and p.stat().st_size for p in (hy4_weight_assets if hy4 else inkling_weight_assets)(cfg)):
+        if not all(p.is_file() and p.stat().st_size for p in {'hy4': hy4_weight_assets, 'qwen4': qwen4_weight_assets}.get(family, inkling_weight_assets)(cfg)):
             raise RuntimeError(label + ' files are missing. Check the model drive.')
         return cfg
     # A sealed package (qualified_qwen_package) is checked against its seal whatever its name;

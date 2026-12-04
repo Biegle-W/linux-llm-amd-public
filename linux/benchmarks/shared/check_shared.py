@@ -70,7 +70,8 @@ def check(server, root=ROOT, tooluse_manifest=None, check_routes=True):
         missing = want - routes
         if missing and check_routes:
             errors.append(f"{m['model']}: route(s) not enabled here: {', '.join(sorted(missing))}")
-    pending = {r for u in models['extra'] if u['server'] == server for r in u['routes']}
+    pending = {r for u in models['extra'] if server in ([u['server']] if isinstance(u['server'], str) else u['server'])
+               for r in u['routes']}
     for r in sorted(routes - listed):
         (notes if r in pending else errors).append(
             f"{r}: enabled here, {'server-specific extra route (models.json "extra")' if r in pending else 'not in models.json'}")
@@ -91,7 +92,7 @@ def check(server, root=ROOT, tooluse_manifest=None, check_routes=True):
     else:
         notes.append(f'{path}: not found, tool-use items not checked')
 
-    if gbench_tasks(server, root) != spec['validation_test']['gbench_tasks']:
+    if gbench_tasks(server, root) != spec['gbench_template_cases']['gbench_tasks']:
         errors.append('gBench validation cases differ from the shared six')
     return errors, notes
 
