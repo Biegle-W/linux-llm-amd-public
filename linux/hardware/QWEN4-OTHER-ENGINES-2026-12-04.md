@@ -26,7 +26,7 @@ Weights: `models/streaming/Strata/qwen4-35b-a3b/UD-IQ4_XS/` (both shards). Reque
 Settings for (d): `-dev ROCm0 -ngl 99 -fa on -c 49152 -ub 512 -ctk f16 -ctv f16 --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --reasoning off --spec-type draft-mtp --spec-draft-n-max 2 -np 1 --jinja`. The n-gram table (shard 2) stays in system RAM, read through mmap, as Unsloth suggests. Loading took 4 to 5 s from the file cache.
 
 - **MTP works on llama.cpp.** On the Strata route it was dropped because Strata's HIP build accepted 1 of 194 drafts. Depth 2 is the best overall; depth 3 gains about 1% on code and loses on prose.
-- **The separate Q8_0 MTP file** (`MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf`) gives the same acceptance as the head built into shard 1 and uses 1.4 GB more VRAM, so it brings nothing here.
+- **The separate Q8_0 MTP file** (`MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf`) gives the same acceptance as the head built into shard 1 and uses 1.4 GB more VRAM, so it brings nothing here. It was deleted afterwards at the owner's request (2.0 GB freed).
 - **Two cards** read prompts about 1.6 to 2 times faster but decode slower (68 against 81 tok/s without MTP).
 - **Outputs differ slightly** with and without MTP at temperature 0 (for example 1,469 against 1,332 characters of code). Upstream reports the same on HIP.
 
