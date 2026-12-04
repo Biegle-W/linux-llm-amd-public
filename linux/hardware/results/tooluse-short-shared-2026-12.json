@@ -1,0 +1,12 @@
+{
+  "test": "short tool-use test on the shared items (benchmarks/shared/tooluse-short-manifest.json, NVIDIA's frozen fast-1 list)",
+  "manifest_hash": "9241163fe3c1c9ac7c9ed9c1470ae42b812fd6205816875c8e160373e003aa01",
+  "score": "50 x single-turn correct / 40 + 50 x core multi-turn episodes passed / 9",
+  "note": "Partial run, stopped by the owner on December 4 (\"stop the run\"). Strata routes on 0.2.23. Not run: ripple-65b-vllm (stopped mid-run), glm-5.3-flash-maya, both DeepSeek Q1 routes, hy4-flash-sq-64-strata, qwen3.8-flash-next-iq3_xxs (setup failure on December 2 with no error logged; answered normally on December 4). One run per route.",
+  "runs": [
+    {"model": "qwen3.8-27b-sglang-dflash2", "group": "small", "score": 77.1, "single_correct": 35, "episodes_passed": 6, "coverage": "single 40/40, episodes 9/9", "timeouts": 0, "load_seconds": 85.3, "item_seconds": 188.6, "start_utc": "2026-12-02T05:42:14Z"},
+    {"model": "qwen3.8-27b-vllm", "group": "small", "score": 66.5, "single_correct": 31, "episodes_passed": 5, "coverage": "single 40/40, episodes 9/9", "timeouts": 0, "load_seconds": 45.3, "item_seconds": 189.3, "start_utc": "2026-12-02T05:56:55Z"},
+    {"model": "inkling-2-mini-sq-20-strata-2gpu", "group": "small", "score": 64.7, "single_correct": 34, "episodes_passed": 4, "coverage": "single 40/40, episodes 9/9", "timeouts": 0, "load_seconds": 88.2, "item_seconds": 343.4, "start_utc": "2026-12-04T08:49:45Z"},
+    {"model": "kolibri-1.1-iq4_xs", "group": "small", "score": 44.3, "single_correct": 31, "episodes_passed": 1, "coverage": "single 40/40, episodes 9/9", "timeouts": 0, "load_seconds": 84.8, "item_seconds": 160.4, "start_utc": "2026-12-02T05:38:09Z"}
+  ]
+}
