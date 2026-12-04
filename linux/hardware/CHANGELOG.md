@@ -4,6 +4,7 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 4, two test types (owner).** Both servers now have a validation test that runs in minutes on every engine update, new model, new weights or route setting change (the strict DSH read-tool round trip, then `run_golden.py --engine-check`), and quality rankings (short tool-use test, rank tier, 216-item suite) that run only when the owner asks. [Shared tests](../benchmarks/shared/README.md#tests)
 - **Dec 1, engine update (owner: "run engine update on both server").** Maya `38f1b77fdf42` (v1.1.86) → `c9f5560142fc` (v1.1.89): parity 17 of 18 per card as before, strict check and gBench 6 of 6 passed on GLM and DeepSeek at the same speed. llama.cpp b12858 → b12910 (`6d0716cff496`): kernel tests on each card and a guarded two-card smoke passed; no route uses it. vLLM (both tracks), SGLang and Strata 0.2.23 current; Strata DeepSeek frozen; Kolibri's pull request unchanged ([ledger](DAILY-UPDATES.md)).
 
 ## November 2026
