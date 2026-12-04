@@ -442,7 +442,7 @@ def main():
     parser.add_argument('--data',type=Path,default=HERE.parent/'data')
     parser.add_argument('--speeds',type=Path,default=HERE/'speeds.json')
     parser.add_argument('--pub',type=Path,default=HERE.parent/'pub')
-    parser.add_argument('--out',type=Path,default=HERE/'rank-items.json')
+    parser.add_argument('--out',type=Path,default=HERE.parents[2]/'benchmarks/shared/rank/rank-items.json')  # the frozen list moved to benchmarks/shared on December 4
     parser.add_argument('--report',type=Path,default=HERE/'selection-report.md')
     args=parser.parse_args()
     artifact,md=build(args.data,args.speeds,args.pub)

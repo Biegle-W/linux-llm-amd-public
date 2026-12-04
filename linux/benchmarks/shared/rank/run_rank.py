@@ -12,13 +12,14 @@ import fcntl
 import hashlib
 import json
 import math
+import os
 import multiprocessing
 from pathlib import Path
 import sys
 import time
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "pub"))
+sys.path.insert(0, str(HERE / "pub"))
 import run_pub
 
 BUDGET_MIN = {"small": 15, "large": 30}
@@ -268,11 +269,16 @@ def main(argv=None, **clock):
     p.add_argument("route")
     p.add_argument("--items", type=Path, required=True)
     p.add_argument("--rank-items", type=Path, default=HERE / "rank-items.json")
-    p.add_argument("--speeds", type=Path, default=HERE / "speeds.json")
+    # Per server: the speed file, the class and the chat-completions URL stay in each server's repository.
+    p.add_argument("--speeds", type=Path, required=True)
     p.add_argument("--class", dest="route_class", choices=BUDGET_MIN, required=True)
-    p.add_argument("--url", default=run_pub.DEFAULT_URL)
+    p.add_argument("--url", required=True, help="full chat-completions URL of the server's hub or router")
+    p.add_argument("--key-file", type=Path, help="file holding a bearer token, for a router that needs one (NVIDIA)")
     p.add_argument("--abort-file", type=Path)
     args = p.parse_args(argv)
+    if args.key_file:
+        # Read by run_pub.post in the spawned HTTP worker; the token never enters run.json or the answer file.
+        os.environ["PUB_API_KEY_FILE"] = str(args.key_file.resolve())
     try:
         return run(args, **clock)
     except (ValueError, KeyError, RuntimeError, OSError) as exc:

@@ -1,5 +1,7 @@
 # Rank tier: quality under a time limit
 
+**Moved to [`benchmarks/shared/rank/`](../../../benchmarks/shared/rank/README.md) on December 4, 2026** (owner: both servers have the same quality tests). The frozen list, the runner and the scorer are shared with the NVIDIA server there; this folder keeps what is AMD-only: the [speed file](speeds.json) and its [calibration](speeds.md), the [selector](rank_select.py) and its [report](selection-report.md) that built the frozen list on November 25, and the [design](DESIGN.md). Run from `benchmarks/shared/rank/` with `--speeds ../../../hardware/quant-eval/rank/speeds.json --url http://127.0.0.1:30100/v1/chat/completions`; the commands below are the November 25 originals, so read `rank-items.json`, `run_rank.py` and `score_rank.py` as the shared copies.
+
 Every route must answer the same first **30 items**. This is the core. After the core, the runner keeps going in the same frozen order, up to **144 items**, while the next request fits. Small routes get **15 minutes**; large routes get **30 minutes**. Use the core to compare all routes that finished it. Use extensions to compare routes that reached the same checkpoint. Do not rank routes by how far they got or by percentages on different items.
 
 | Category | Source | Core | Full list (includes core) |
@@ -12,7 +14,7 @@ Every route must answer the same first **30 items**. This is the core. After the
 | Tools | BFCL, single turn | 5 | 20 |
 | **Total** | | **30** | **144** |
 
-Source: [frozen manifest](rank-items.json), fields `core_n`, `order`, `core_counts` and `counts`. The manifest refers to items by ID. Requests and grading material stay in the existing public suite.
+Source: [frozen manifest](../../../benchmarks/shared/rank/rank-items.json), fields `core_n`, `order`, `core_counts` and `counts`. The manifest refers to items by ID. Requests and grading material stay in the existing public suite.
 
 ## What should fit?
 
@@ -84,6 +86,6 @@ python3.14 -m unittest
 python3.14 score_rank.py --rescore ../data --output-prefix replay/historical
 ```
 
-The first command runs offline tests for [selection](test_rank_select.py), [deadlines](test_run_rank.py) and [scoring](test_score_rank.py). The regeneration test needs the archive; without it that test can skip. With the archive, all 34 tests passed. The freeze and selection report reproduced byte for byte. Fake-clock tests covered stops before and after the core. Archive rescoring reproduced the selector counts for all 17 snapshots: 14 had all 144 grades, and three lacked a complete core. See `rescored_saved_runs` in the [manifest](rank-items.json); the second command writes the historical comparison, not a current leaderboard.
+The first command runs offline tests for [selection](test_rank_select.py), [deadlines](../../../benchmarks/shared/rank/test_run_rank.py) and [scoring](../../../benchmarks/shared/rank/test_score_rank.py). The regeneration test needs the archive; without it that test can skip. With the archive, all 34 tests passed. The freeze and selection report reproduced byte for byte. Fake-clock tests covered stops before and after the core. Archive rescoring reproduced the selector counts for all 17 snapshots: 14 had all 144 grades, and three lacked a complete core. See `rescored_saved_runs` in the [manifest](../../../benchmarks/shared/rank/rank-items.json); the second command writes the historical comparison, not a current leaderboard.
 
 **Not verified here:** live route readiness, current answer lengths or quality, actual deadlines, backend cancellation, or sandbox operation on the deployment machine. No held-out selection fold supplied all 144 items. Current ranks and achieved prefixes require graded, timed runs. The [design and validation results](DESIGN.md) show what the shorter checkpoints can support.

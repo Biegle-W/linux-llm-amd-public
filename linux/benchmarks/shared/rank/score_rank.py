@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / 'pub'))
+sys.path.insert(0, str(HERE / 'pub'))
 from analyze import CONFIG, STATUSES, exact_mcnemar, holm, wilson
 
 NO_ATTEMPT = {'pending', 'missing', 'not_run'}
@@ -348,7 +348,7 @@ def main(argv=None):
     parser.add_argument('graded', nargs='*', type=Path, help='grade_pub JSON (one or more)')
     parser.add_argument('--rank-items', type=Path, default=HERE/'rank-items.json')
     parser.add_argument('--run', action='append', type=Path, default=[], help='runner run.json; repeat per route')
-    parser.add_argument('--rescore', nargs='?', const=HERE.parent/'data', type=Path, metavar='DATA',
+    parser.add_argument('--rescore', type=Path, metavar='DATA',
                         help='historical only: read DATA/*/graded*.json (default: ../data)')
     parser.add_argument('--output-prefix', '--prefix', type=Path, default=Path('rank-report'))
     args = parser.parse_args(argv)

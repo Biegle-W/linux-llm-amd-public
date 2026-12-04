@@ -40,6 +40,8 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
      'Strata DeepSeek `13eedf552417` (frozen)', 32768, '217 GB, system NVMe SSD (shared with the Maya route)', 'Partly in system memory (streamed from SSD, RAM store off)'),
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF',
      'Maya 1.1.94 (`cacbe736262f`)', 32768, '91 GB, system NVMe SSD', 'Partly in system memory (40 GB RAM tier, streamed from SSD)'),
+    ('qwen4-35b-strata', 'Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata)',
+     'Strata pull request #7774 build `ac85058` (HIP gfx1100, pinned for this route)', 131072, '57 GB, system NVMe SSD', 'One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM'),
 ]
 
 # 2. Speed rows: the standard short tool-call check (one DSH read-tool round trip, about 6.2-7.6K prompt tokens,
@@ -56,11 +58,13 @@ SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer
     'deepseek-v4.1-flash-1017-maya-unsloth-q1': (63, 104.9, 6.5, 6448, 105, '2026-12-04', 'hardware/DAILY-UPDATES.md'),
     'deepseek-v4.1-flash-1017-strata-unsloth-q1': (108, 58.91, 4.4, 6338, 107, '2026-11-12', 'hardware/DAILY-UPDATES.md'),
     'glm-5.3-flash-maya': (172, 36.4, 12.6, 6104, 54, '2026-12-04', 'hardware/DAILY-UPDATES.md'),
+    'qwen4-35b-strata': (1586, 4.27, 189.8, 6607, 83, '2026-12-04', 'hardware/CHANGELOG.md'),
 }
 SPEED_NOTES = [
     'Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.25 was installed on December 4 (one check each on the new engine; Inkling decode is the count the engine reports, since 0.2.25 streams its hidden thinking tokens differently). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.',
     'DeepSeek on Maya and GLM: checked after Maya 1.1.94 was installed on December 4 (one check each on the new engine).',
     'DeepSeek on Strata: checked after its last engine update on November 12; the engine is frozen.',
+    'Qwen4-35B-A3B: checked on December 4 after its n-gram table was locked in RAM (decode helped by prompt-lookup drafts, 43 of 48 accepted).',
     'Ripple: checked after its move to vLLM 0.34.0 on November 30. No decode figure: the native reasoning parser holds back the first tokens, so the burst formula overstates it (43 t/s); the isolated run on the same build decoded at 30.3 t/s.',
     'The Qwen3.8-27B routes: their engines have not changed since the November 9 check.',
     'Decode here is a short burst (54-134 answer tokens), not a sustained rate.',
@@ -98,13 +102,16 @@ TOOLUSE = [  # route, model and quant, engine at the run, score, single/40, epis
     ('inkling-2-mini-sq-20-strata-2gpu', 'Inkling 2 Mini SQ-20', 'Strata 0.2.20 `strata-inkling`', 60.4, 35, 3, None, 'complete'),
     ('qwen3.8-flash-next-iq3_xxs', 'Qwen3.8-Flash-Next IQ3_XXS', 'Strata 0.2.20', 52.9, 29, 3, None, 'complete'),
     ('kolibri-1.1-iq4_xs', 'Kolibri 1.1 IQ4_XS', 'llama.cpp PR 32891 `5f4d222898dd`', 45.6, 32, 1, None, 'complete'),
+    ('qwen4-35b-strata', 'Qwen4-35B-A3B UD-IQ4_XS', 'Strata PR #7774 `ac85058`', 54.9, 35, 2, 63.8,
+     'complete; December 4 on the shared items (the NVIDIA list), not the November 24 draw'),
 ]
-BROAD = [  # rank, route, correct/45, format-tolerant/45, group, core/30, items answered (Nov 25-26, hardware/RANK-TEST-2026-11-26.md)
-    (1, 'qwen3.8-flash-next-iq3_xxs', 37, 37, 'A B', 24, 137), (2, 'qwen3.8-27b-sglang-dflash2', 36, 36, 'A', 26, 134),
-    (3, 'deepseek-v4.1-flash-1017-maya-unsloth-q1', 35, 35, 'A C', 24, 51), (4, 'kolibri-1.1-iq4_xs', 34, 34, 'A B C D', 23, 144),
+BROAD = [  # rank, route, correct/45, format-tolerant/45, group, core/30, items answered (Nov 25-26 and Qwen4 Dec 4, scored together: hardware/results/rank-test-2026-12-04)
+    (1, 'qwen3.8-flash-next-iq3_xxs', 37, 37, 'A B', 24, 137), (2, 'qwen3.8-27b-sglang-dflash2', 36, 36, 'A C', 26, 134),
+    (3, 'deepseek-v4.1-flash-1017-maya-unsloth-q1', 35, 35, 'A B C D', 24, 51), (4, 'kolibri-1.1-iq4_xs', 34, 34, 'A B C D', 23, 144),
     (4, 'qwen3.8-27b-vllm', 34, 34, 'A B C D', 25, 123), (6, 'deepseek-v4.1-flash-1017-strata-unsloth-q1', 33, 34, 'A B C D', 23, 50),
-    (7, 'ripple-65b-vllm', 29, 29, 'A B C D', 21, 47), (8, 'hy4-flash-sq-64-strata', 28, 29, 'A B C D', 18, 144),
-    (9, 'inkling-2-mini-sq-20-strata-2gpu', 23, 27, 'C D', 16, 144), (10, 'glm-5.3-flash-maya', 22, 22, 'B D', 16, 111),
+    (7, 'qwen4-35b-strata', 31, 31, 'A B C D', 23, 144),
+    (8, 'ripple-65b-vllm', 29, 29, 'A B C D', 21, 47), (9, 'hy4-flash-sq-64-strata', 28, 29, 'A B C D', 18, 144),
+    (10, 'inkling-2-mini-sq-20-strata-2gpu', 23, 27, 'C D', 16, 144), (11, 'glm-5.3-flash-maya', 22, 22, 'B D', 16, 111),
 ]
 RANKING_216 = [  # model, best route, correct/216, score, 95% interval, code/20, instr/32, knowledge/60, math/40, reasoning/32, tools/32, other engines
     ('Qwen3.8-Flash-Next IQ3_XXS', 'qwen3.8-flash-next-iq3_xxs', 169, '78.2%', '72.3-83.2%', 12, 30, 48, 33, 23, 23,
@@ -178,12 +185,12 @@ def render():
     L += [f'| {r[0] if "," in r[0] or " " in r[0] else "`" + r[0] + "`"} | {r[1]} | {r[2]} |' for r in RETIRED]
     L += ['', '## 4. Quality ranking', '',
           '**Standard (owner, November 26): the broad ranking test.** A broad mix (knowledge, math, code, instructions, reasoning, tool calls) in 15 minutes for smaller models and 30 for large ones. '
-          'Every route answers the same 30-item core from the public suite, then up to 144 items while the next one fits. Ranked on the first 45 items, which all ten routes reached on November 25-26; '
+          'Every route answers the same 30-item core from the public suite, then up to 144 items while the next one fits. Ranked on the first 45 items, which every route reached (ten routes on November 25-26, Qwen4-35B-A3B on December 4, scored together); shared with the NVIDIA server since December 4; '
           'routes sharing a letter are not separated (exact McNemar, Holm). Temperature 0, thinking off, through the hub.', '',
           '| Rank | Route | Correct /45 | Format-tolerant /45 | Group | Core /30 | Items answered in budget |', '|---:|---|---:|---:|---|---:|---:|']
     L += [f'| {b[0]} | `{b[1]}` | {b[2]} | {b[3]} | {b[4]} | {b[5]} | {b[6]} |' for b in BROAD]
-    L += ['', '- About ±12 points of uncertainty at 45 items; only four pairs are separated. Format-tolerant re-grades answers the frozen grader could not read (bold final lines, run-together answer markers); with it, Flash-Next and SGLang are no longer separated from Inkling.',
-          f'- Source: [report]({GH}hardware/RANK-TEST-2026-11-26.md), [results]({GH}hardware/results/rank-test-2026-11-26/ranking.md), [test code]({GH}hardware/quant-eval/rank/README.md).', '',
+    L += ['', '- About ±12 points of uncertainty at 45 items; only two pairs are separated (Flash-Next above Inkling, SGLang above GLM). Format-tolerant re-grades answers the frozen grader could not read (bold final lines, run-together answer markers); with it, Flash-Next and SGLang are no longer separated from Inkling.',
+          f'- Source: [report]({GH}hardware/RANK-TEST-2026-11-26.md), [Qwen4 report]({GH}hardware/QWEN4-QUALITY-2026-12-04.md), [results]({GH}hardware/results/rank-test-2026-12-04/ranking.md), [test code]({GH}benchmarks/shared/rank/README.md).', '',
           '### Tool-calling ranking: short tool-use test (the standard November 24-26)', '',
           'The same test the NVIDIA server ranks by. 40 single-turn BFCL v4 tool-calling items '
           '(parallel calls, irrelevance, simple calls) and 9 multi-turn episodes; score = 50 x single-turn correct / 40 + 50 x episodes passed / 9, out of 100. '

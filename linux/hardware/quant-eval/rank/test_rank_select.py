@@ -11,7 +11,7 @@ import rank_select as select
 class SelectionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.manifest = json.loads((select.HERE/'rank-items.json').read_text())
+        cls.manifest = json.loads((select.HERE.parents[2]/'benchmarks/shared/rank/rank-items.json').read_text())
         cls.speeds = json.loads((select.HERE/'speeds.json').read_text())
 
     def test_complete_interleaved_coverage(self):
@@ -99,7 +99,7 @@ class SelectionTests(unittest.TestCase):
             self.skipTest('saved archive unavailable; set RANK_DATA for full regeneration')
         generated, report = select.build(data,select.HERE/'speeds.json',pub)
         canonical = json.dumps(generated,indent=2,sort_keys=True)+'\n'
-        self.assertEqual(canonical,(select.HERE/'rank-items.json').read_text())
+        self.assertEqual(canonical,(select.HERE.parents[2]/'benchmarks/shared/rank/rank-items.json').read_text())
         self.assertEqual(report,(select.HERE/'selection-report.md').read_text())
 
 

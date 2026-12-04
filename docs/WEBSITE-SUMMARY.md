@@ -16,6 +16,7 @@ Machine-readable summary for biegle.ca (read every 6 hours). AMD server only (tw
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF | Maya 1.1.94 (`cacbe736262f`) | 32,768 | 217 GB, system NVMe SSD (shared with the Strata route) | Partly in system memory (RAM expert tier, streamed from SSD) |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF | Strata DeepSeek `13eedf552417` (frozen) | 32,768 | 217 GB, system NVMe SSD (shared with the Maya route) | Partly in system memory (streamed from SSD, RAM store off) |
 | `glm-5.3-flash-maya` | GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF | Maya 1.1.94 (`cacbe736262f`) | 32,768 | 91 GB, system NVMe SSD | Partly in system memory (40 GB RAM tier, streamed from SSD) |
+| `qwen4-35b-strata` | Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata) | Strata pull request #7774 build `ac85058` (HIP gfx1100, pinned for this route) | 131,072 | 57 GB, system NVMe SSD | One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM |
 
 One model is loaded at a time through one OpenAI-compatible API; an idle model unloads after 600 s.
 
@@ -35,10 +36,12 @@ One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K p
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | 63 | 104.90 s | 6.5 | 6,448 / 105 | 2026-12-04 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | 108 | 58.91 s | 4.4 | 6,338 / 107 | 2026-11-12 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `glm-5.3-flash-maya` | 172 | 36.40 s | 12.6 | 6,104 / 54 | 2026-12-04 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
+| `qwen4-35b-strata` | 1,586 | 4.27 s | 189.8 | 6,607 / 83 | 2026-12-04 | [CHANGELOG.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/CHANGELOG.md) |
 
 - Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.25 was installed on December 4 (one check each on the new engine; Inkling decode is the count the engine reports, since 0.2.25 streams its hidden thinking tokens differently). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.
 - DeepSeek on Maya and GLM: checked after Maya 1.1.94 was installed on December 4 (one check each on the new engine).
 - DeepSeek on Strata: checked after its last engine update on November 12; the engine is frozen.
+- Qwen4-35B-A3B: checked on December 4 after its n-gram table was locked in RAM (decode helped by prompt-lookup drafts, 43 of 48 accepted).
 - Ripple: checked after its move to vLLM 0.34.0 on November 30. No decode figure: the native reasoning parser holds back the first tokens, so the burst formula overstates it (43 t/s); the isolated run on the same build decoded at 30.3 t/s.
 - The Qwen3.8-27B routes: their engines have not changed since the November 9 check.
 - Decode here is a short burst (54-134 answer tokens), not a sustained rate.
@@ -61,23 +64,24 @@ One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K p
 
 ## 4. Quality ranking
 
-**Standard (owner, November 26): the broad ranking test.** A broad mix (knowledge, math, code, instructions, reasoning, tool calls) in 15 minutes for smaller models and 30 for large ones. Every route answers the same 30-item core from the public suite, then up to 144 items while the next one fits. Ranked on the first 45 items, which all ten routes reached on November 25-26; routes sharing a letter are not separated (exact McNemar, Holm). Temperature 0, thinking off, through the hub.
+**Standard (owner, November 26): the broad ranking test.** A broad mix (knowledge, math, code, instructions, reasoning, tool calls) in 15 minutes for smaller models and 30 for large ones. Every route answers the same 30-item core from the public suite, then up to 144 items while the next one fits. Ranked on the first 45 items, which every route reached (ten routes on November 25-26, Qwen4-35B-A3B on December 4, scored together); shared with the NVIDIA server since December 4; routes sharing a letter are not separated (exact McNemar, Holm). Temperature 0, thinking off, through the hub.
 
 | Rank | Route | Correct /45 | Format-tolerant /45 | Group | Core /30 | Items answered in budget |
 |---:|---|---:|---:|---|---:|---:|
 | 1 | `qwen3.8-flash-next-iq3_xxs` | 37 | 37 | A B | 24 | 137 |
-| 2 | `qwen3.8-27b-sglang-dflash2` | 36 | 36 | A | 26 | 134 |
-| 3 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | 35 | 35 | A C | 24 | 51 |
+| 2 | `qwen3.8-27b-sglang-dflash2` | 36 | 36 | A C | 26 | 134 |
+| 3 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | 35 | 35 | A B C D | 24 | 51 |
 | 4 | `kolibri-1.1-iq4_xs` | 34 | 34 | A B C D | 23 | 144 |
 | 4 | `qwen3.8-27b-vllm` | 34 | 34 | A B C D | 25 | 123 |
 | 6 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | 33 | 34 | A B C D | 23 | 50 |
-| 7 | `ripple-65b-vllm` | 29 | 29 | A B C D | 21 | 47 |
-| 8 | `hy4-flash-sq-64-strata` | 28 | 29 | A B C D | 18 | 144 |
-| 9 | `inkling-2-mini-sq-20-strata-2gpu` | 23 | 27 | C D | 16 | 144 |
-| 10 | `glm-5.3-flash-maya` | 22 | 22 | B D | 16 | 111 |
+| 7 | `qwen4-35b-strata` | 31 | 31 | A B C D | 23 | 144 |
+| 8 | `ripple-65b-vllm` | 29 | 29 | A B C D | 21 | 47 |
+| 9 | `hy4-flash-sq-64-strata` | 28 | 29 | A B C D | 18 | 144 |
+| 10 | `inkling-2-mini-sq-20-strata-2gpu` | 23 | 27 | C D | 16 | 144 |
+| 11 | `glm-5.3-flash-maya` | 22 | 22 | B D | 16 | 111 |
 
-- About ±12 points of uncertainty at 45 items; only four pairs are separated. Format-tolerant re-grades answers the frozen grader could not read (bold final lines, run-together answer markers); with it, Flash-Next and SGLang are no longer separated from Inkling.
-- Source: [report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/RANK-TEST-2026-11-26.md), [results](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/rank-test-2026-11-26/ranking.md), [test code](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/quant-eval/rank/README.md).
+- About ±12 points of uncertainty at 45 items; only two pairs are separated (Flash-Next above Inkling, SGLang above GLM). Format-tolerant re-grades answers the frozen grader could not read (bold final lines, run-together answer markers); with it, Flash-Next and SGLang are no longer separated from Inkling.
+- Source: [report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/RANK-TEST-2026-11-26.md), [Qwen4 report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/QWEN4-QUALITY-2026-12-04.md), [results](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/rank-test-2026-12-04/ranking.md), [test code](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/benchmarks/shared/rank/README.md).
 
 ### Tool-calling ranking: short tool-use test (the standard November 24-26)
 
@@ -93,8 +97,9 @@ The same test the NVIDIA server ranks by. 40 single-turn BFCL v4 tool-calling it
 | 6 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | DeepSeek-V4.1-Flash-1017 UD-IQ1_S | Maya 1.1.73 | 62.2 | 32 | 4 | 56.7 | core complete; 2 of 6 extra episodes cut by the time budget |
 | 6 | `ripple-65b-vllm` | Ripple-65B-Preview GPTQ W4A16 | vLLM TP2 0.33.0rc1 | 62.2 | 32 | 4 | 56.7 | complete |
 | 8 | `inkling-2-mini-sq-20-strata-2gpu` | Inkling 2 Mini SQ-20 | Strata 0.2.20 `strata-inkling` | 60.4 | 35 | 3 | — | complete |
-| 9 | `qwen3.8-flash-next-iq3_xxs` | Qwen3.8-Flash-Next IQ3_XXS | Strata 0.2.20 | 52.9 | 29 | 3 | — | complete |
-| 10 | `kolibri-1.1-iq4_xs` | Kolibri 1.1 IQ4_XS | llama.cpp PR 32891 `5f4d222898dd` | 45.6 | 32 | 1 | — | complete |
+| 9 | `qwen4-35b-strata` | Qwen4-35B-A3B UD-IQ4_XS | Strata PR #7774 `ac85058` | 54.9 | 35 | 2 | 63.8 | complete; December 4 on the shared items (the NVIDIA list), not the November 24 draw |
+| 10 | `qwen3.8-flash-next-iq3_xxs` | Qwen3.8-Flash-Next IQ3_XXS | Strata 0.2.20 | 52.9 | 29 | 3 | — | complete |
+| 11 | `kolibri-1.1-iq4_xs` | Kolibri 1.1 IQ4_XS | llama.cpp PR 32891 `5f4d222898dd` | 45.6 | 32 | 1 | — | complete |
 
 - One episode moves the score by 5.6 points and one single-turn item by 1.25; routes a few points apart are not separated (no significance test).
 - Every route ran all 40 single-turn items and all 9 core episodes with no timeout, so every score is complete.

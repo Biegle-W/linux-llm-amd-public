@@ -14,7 +14,7 @@ Choose the largest tested core that fits within 85% of **every** route’s conse
 
 Keep that core intact. For each next position, take the highest-priority unused item in the available category furthest below its target share. Stop the list at the longest prefix any small route can fit in 15 minutes at conservative speed. That route is Kolibri; it sets the limit at 144, not 147. Category pools run out at different times: the last seven items are math. The final mix is **not** a fresh quota sample or a harder version of each category. [README](README.md) gives the actual counts at both ends.
 
-Sources: [selector](rank_select.py), [selection report](selection-report.md#coverage-and-selection), and [frozen order and counts](rank-items.json). The cutoff, like Kolibri’s forecast, depends on estimated lengths for items absent from its short saved run.
+Sources: [selector](rank_select.py), [selection report](selection-report.md#coverage-and-selection), and [frozen order and counts](../../../benchmarks/shared/rank/rank-items.json). The cutoff, like Kolibri’s forecast, depends on estimated lengths for items absent from its short saved run.
 
 ## Why keep the public answer caps?
 
@@ -40,7 +40,7 @@ Use that route’s lengths for that item when available, including failed or cap
 
 The rates combine historical fits with current throughput checks. The fixed cost comes from residual time on short requests, not a direct time-to-first-token measurement. DeepSeek’s historical request times vary substantially around its fitted model. A conservative forecast has no assigned probability. It is not a worst case. The [calibration and route-specific evidence](speeds.md) and [parameters](speeds.json) document each input.
 
-The [runner](run_rank.py) reuses the public HTTP client. After warm-up it measures elapsed time on a monotonic clock. It adjusts the typical estimate by the ratio of observed to predicted time on completed non-error requests, anchored by one modeled average request. It never skips ahead to a cheaper item. A started request that expires counts as an attempted error; an unstarted suffix does not count wrong. Checkpoints do not stop the runner. The live deadline limits the client, not necessarily backend compute after disconnect.
+The [runner](../../../benchmarks/shared/rank/run_rank.py) reuses the public HTTP client. After warm-up it measures elapsed time on a monotonic clock. It adjusts the typical estimate by the ratio of observed to predicted time on completed non-error requests, anchored by one modeled average request. It never skips ahead to a cheaper item. A started request that expires counts as an attempted error; an unstarted suffix does not count wrong. Checkpoints do not stop the runner. The live deadline limits the client, not necessarily backend compute after disconnect.
 
 ## Held-out validation by checkpoint
 
@@ -62,7 +62,7 @@ Spearman uses average ranks for ties; Kendall uses τ-b. `p05` is the fifth perc
 
 Fewer training panels have enough mixed-outcome items at longer prefixes. Do not read the higher means as gains measured on all the same folds. A separate check held out three families at a time, leaving more training data. At 135 items, 63/128 such folds worked: Spearman 0.9424 / 0.8000, Kendall 0.9042 / 0.6667, agreement 1 over 72 comparisons. At 144, none worked. **There is no held-out accuracy estimate for the full list.** The split results evaluate the selection procedure on historical deployments. They are not a blind test of the published IDs, present engines or the subset of routes fast enough to reach each checkpoint.
 
-Sources: [checkpoint validation tables](selection-report.md#nested-checkpoints) and `prefix_validation` / `prefix_validation_hold_three_families_out` in [rank-items.json](rank-items.json).
+Sources: [checkpoint validation tables](selection-report.md#nested-checkpoints) and `prefix_validation` / `prefix_validation_hold_three_families_out` in [rank-items.json](../../../benchmarks/shared/rank/rank-items.json).
 
 ## How to read the rankings
 
@@ -76,10 +76,10 @@ Use the **paired test**, not overlap of Wilson intervals, to read a difference. 
 
 **How coarse is the core?** In the historical rescore, GLM’s 16/30 gave a Wilson interval of 36.1%–69.8%, about 34 percentage points wide. DeepSeek Strata (28/30) separated from Flint (4/30). It did **not** separate from Ripple (17/30; Holm-adjusted p = 0.078125), or from DeepSeek Maya (27/30). The two Qwen 27B engines both scored 25/30. Of 91 historical core pairs, only ten separated; every one involved Flint. There is no fixed score gap that assures separation. The pattern of disagreements and the other pairs matter. Getting the direction right in a held-out fold is **not** the same as proving a difference in a run.
 
-Source: [score_rank.py](score_rank.py) and the historical `core.routes` / `core.pairs` tables. Reproduce those tables with the `--rescore` command in [README](README.md#verification-and-limits). They use all available historical snapshots, not just the validation panel.
+Source: [score_rank.py](../../../benchmarks/shared/rank/score_rank.py) and the historical `core.routes` / `core.pairs` tables. Reproduce those tables with the `--rescore` command in [README](README.md#verification-and-limits). They use all available historical snapshots, not just the validation panel.
 
 ## Where evidence is missing
 
 The archived score replay has 17 snapshots. Fourteen cover all 144 IDs because the old public runs covered them, **not** because those routes finished in time. The Kolibri and two Hy4 quick snapshots each cover only nine scattered core IDs. None can be ranked even on the core. The current Inkling SQ-20 has no saved full run; the two Q8 snapshots are older family proxies, not scores for SQ-20. Hy4’s current deployment also lacks a saved complete run. Kolibri and Hy4 timing estimates rely on 26-item quick samples. Flash-Next changed engines. Even reused route IDs are not evidence of unchanged behavior.
 
-Sources: the [speed calibration](speeds.md#length-reference-and-audit-inputs), `rescored_saved_runs` in the [manifest](rank-items.json), and the historical replay. Live timed runs with a verified sandbox are still needed for current quality, prefix lengths and elapsed minutes. A missing core means the fleet comparison is missing a route; an extension table cannot repair that.
+Sources: the [speed calibration](speeds.md#length-reference-and-audit-inputs), `rescored_saved_runs` in the [manifest](../../../benchmarks/shared/rank/rank-items.json), and the historical replay. Live timed runs with a verified sandbox are still needed for current quality, prefix lengths and elapsed minutes. A missing core means the fleet comparison is missing a route; an extension table cannot repair that.

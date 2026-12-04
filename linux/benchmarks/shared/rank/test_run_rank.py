@@ -2,6 +2,7 @@
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 from types import SimpleNamespace
 import tempfile
@@ -32,6 +33,7 @@ class Handler(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         server = self.server
         server.requests.append(body)
+        server.auth.append(self.headers.get("Authorization"))
         message = body["messages"][-1]["content"]
         server.clock.now += server.durations.get(message, 1)
         if message == server.abort_at:
@@ -66,6 +68,7 @@ class RunnerTest(unittest.TestCase):
         self.server.clock = self.clock
         self.server.abort_file = self.root / "hold"
         self.server.requests = []
+        self.server.auth = []
         self.server.durations = {}
         self.server.abort_at = self.server.malformed_at = None
         self.server.release = threading.Event()
@@ -94,11 +97,11 @@ class RunnerTest(unittest.TestCase):
                                            "decode_tok_s": 1, "prefill_tok_s": 8, "overhead_s": 4,
                                            "verbosity": 1}}}))
 
-    def invoke(self, route="stub"):
+    def invoke(self, route="stub", extra=()):
         url = f"http://localhost:{self.server.server_port}/"
         code = run_rank.main([str(self.out), route, "--items", str(self.items), "--rank-items",
                               str(self.rank), "--speeds", str(self.speeds), "--class", "small",
-                              "--url", url, "--abort-file", str(self.server.abort_file)],
+                              "--url", url, "--abort-file", str(self.server.abort_file), *extra],
                              wall=self.clock.wall, monotonic=self.clock.monotonic)
         self.report = json.loads((self.out / "run.json").read_text())
         self.answers = json.loads((self.out / f"{route}.json").read_text())
@@ -208,9 +211,18 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(self.invoke(), 0)
         self.assertEqual(self.report["counts"]["attempted"], len(self.ids))
 
+    def test_key_file_sends_bearer_token(self):
+        key = self.root / "key"
+        key.write_text("secret-token\n")
+        self.addCleanup(os.environ.pop, "PUB_API_KEY_FILE", None)
+        self.assertEqual(self.invoke(extra=("--key-file", str(key))), 0)
+        self.assertEqual(set(self.server.auth), {"Bearer secret-token"})
+        self.assertNotIn("secret-token", (self.out / "run.json").read_text() + (self.out / "stub.json").read_text())
+
+    @unittest.skipUnless(os.environ.get("RANK_SPEEDS"), "set RANK_SPEEDS to the speed file the frozen list was built with (AMD: hardware/quant-eval/rank/speeds.json)")
     def test_shipped_estimates_and_in_place_speed_edit(self):
         self.rank.write_bytes((run_rank.HERE / "rank-items.json").read_bytes())
-        self.speeds.write_bytes((run_rank.HERE / "speeds.json").read_bytes())
+        self.speeds.write_bytes(Path(os.environ["RANK_SPEEDS"]).read_bytes())
         ranked = json.loads(self.rank.read_text())
         speeds = json.loads(self.speeds.read_text())
         self.assertEqual(ranked["speeds_sha256"], hashlib.sha256(self.speeds.read_bytes()).hexdigest())
