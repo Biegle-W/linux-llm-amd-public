@@ -1,0 +1,109 @@
+{
+ "date": "2026-12-04",
+ "owner": "test the qwen4 weights on the latest llama.cpp",
+ "weights": "unsloth/Qwen4-35B-A3B-GGUF UD-IQ4_XS (both shards)",
+ "engine": "llama.cpp b12981 df636cd876f2 (stage build, not installed)",
+ "kernel_tests_each_card": {
+  "FLASH_ATTN_EXT": "4466/4466",
+  "MUL_MAT": "2845/2845",
+  "MUL_MAT_ID": "1099/1099"
+ },
+ "setups_llama_timings": {
+  "a_1card_no_mtp": {
+   "decode_tool_code_prose": [
+    77.1,
+    81.1,
+    80.5
+   ],
+   "prompt_7k_tps": 3220,
+   "vram_gb": 20.5
+  },
+  "b_2card_no_mtp": {
+   "decode_tool_code_prose": [
+    67.6,
+    68.4,
+    68.3
+   ],
+   "prompt_7k_tps": 4959,
+   "prompt_42k_tps": 4664,
+   "vram_gb": [
+    11.5,
+    10.9
+   ]
+  },
+  "c_1card_mtp1": {
+   "decode_tool_code_prose": [
+    108.0,
+    117.1,
+    103.4
+   ],
+   "accept_code": "250/261",
+   "accept_prose": "101/141",
+   "prompt_7k_tps": 2991,
+   "prompt_42k_tps": 2365
+  },
+  "d_1card_mtp2": {
+   "decode_tool_code_prose": [
+    114.5,
+    131.9,
+    118.0
+   ],
+   "accept_code": "307/407",
+   "accept_prose": "126/206",
+   "prompt_7k_tps": 2978,
+   "prompt_42k_tps": 2357,
+   "vram_gb": 22.0
+  },
+  "e_1card_mtp3": {
+   "decode_tool_code_prose": [
+    116.7,
+    133.8,
+    111.3
+   ],
+   "accept_code": "328/548",
+   "accept_prose": "140/321",
+   "prompt_7k_tps": 2981,
+   "prompt_42k_tps": 2359
+  },
+  "f_1card_mtp_q8_file_2": {
+   "decode_tool_code_prose": [
+    114.8,
+    130.6,
+    106.7
+   ],
+   "accept_code": "309/403",
+   "accept_prose": "141/262",
+   "prompt_7k_tps": 2965,
+   "prompt_42k_tps": 2347,
+   "vram_gb": 23.3
+  }
+ },
+ "streaming_same_cases": {
+  "strata_route": {
+   "tool_first_token_s": 3.41,
+   "tool_decode": 169.4,
+   "followup": [
+    0.14,
+    131.9
+   ],
+   "code": 130.2,
+   "prose": 114.1,
+   "prompt_42k_first_token_s": 16.98
+  },
+  "llama_d": {
+   "tool_first_token_s": 2.45,
+   "tool_decode": 165.9,
+   "followup": [
+    0.13,
+    135.8
+   ],
+   "code": 133.0,
+   "prose": 119.3,
+   "prompt_42k_first_token_s": 18.06
+  }
+ },
+ "all_cases_passed": true,
+ "gpu_errors": 0,
+ "production_changed": false,
+ "sglang": "research only, nothing downloaded; see the report"
+}
