@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT.parent / 'local-llm-public' / 'docs' / 'WEBSITE-SUMMARY.md'
-UPDATED = '2026-12-01'
+UPDATED = '2026-12-04'
 GH = 'https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/'
 
 # 1. Enabled routes ---------------------------------------------------------------------------------------
@@ -29,11 +29,11 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
     ('kolibri-1.1-iq4_xs', 'Aleph Alpha Kolibri 1.1 (75B MoE, 3.4B active) IQ4_XS GGUF',
      'llama.cpp HIP, pull request 32891 at `5f4d222898dd` (unmerged, pinned for this route)', 262144, '40.2 GB, shared SATA SSD', 'VRAM only (both cards)'),
     ('inkling-2-mini-sq-20-strata-2gpu', 'Inkling 2 Mini SQ-20 `.strata` + vision',
-     'Strata `v0.2.23` (`4560d0379348`) `strata-inkling`', 262144, '19 GB, shared NVMe SSD', 'VRAM only (both cards, expert parallel)'),
+     'Strata `v0.2.24` (`70ac2f24647c`) `strata-inkling`', 262144, '19 GB, shared NVMe SSD', 'VRAM only (both cards, expert parallel)'),
     ('hy4-flash-sq-64-strata', 'Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision',
-     'Strata `v0.2.23` (`4560d0379348`) `strata-hy4`', 32768, '130 GB, shared NVMe SSD', 'Partly in system memory (experts split between both cards and RAM, nothing streamed from SSD)'),
+     'Strata `v0.2.24` (`70ac2f24647c`) `strata-hy4`', 32768, '130 GB, shared NVMe SSD', 'Partly in system memory (experts split between both cards and RAM, nothing streamed from SSD)'),
     ('qwen3.8-flash-next-iq3_xxs', 'Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS GGUF',
-     'Strata `v0.2.23` (`4560d0379348`)', 262144, '71 GB + 2.3 GB pack and MTP head, system NVMe SSD', 'Partly in system memory (experts in RAM, streamed from SSD)'),
+     'Strata `v0.2.24` (`70ac2f24647c`)', 262144, '71 GB + 2.3 GB pack and MTP head, system NVMe SSD', 'Partly in system memory (experts in RAM, streamed from SSD)'),
     ('deepseek-v4.1-flash-1017-maya-unsloth-q1', 'DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF',
      'Maya 1.1.89 (`c9f5560142fc`)', 32768, '217 GB, system NVMe SSD (shared with the Strata route)', 'Partly in system memory (RAM expert tier, streamed from SSD)'),
     ('deepseek-v4.1-flash-1017-strata-unsloth-q1', 'DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF',
@@ -50,15 +50,15 @@ SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer
     'qwen3.8-27b-vllm': (1766, 3.64, 153.1, 6420, 77, '2026-11-09', 'hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json'),
     'ripple-65b-vllm': (752, 8.49, None, 6381, 99, '2026-11-30', 'hardware/VLLM-034-RIPPLE-2026-11-30.md'),
     'kolibri-1.1-iq4_xs': (2466, 2.58, 80.2, 6351, 82, '2026-11-24', 'hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md'),
-    'inkling-2-mini-sq-20-strata-2gpu': (2160, 3.60, 148.3, 7776, 134, '2026-11-30', 'hardware/DAILY-UPDATES.md'),
-    'hy4-flash-sq-64-strata': (614, 10.15, 79.5, 6233, 67, '2026-11-30', 'hardware/DAILY-UPDATES.md'),
-    'qwen3.8-flash-next-iq3_xxs': (1500, 4.22, 178.3, 6332, 83, '2026-11-30', 'hardware/DAILY-UPDATES.md'),
+    'inkling-2-mini-sq-20-strata-2gpu': (2194, 3.54, 148.4, 7767, 130, '2026-12-04', 'hardware/DAILY-UPDATES.md'),
+    'hy4-flash-sq-64-strata': (614, 10.15, 69.0, 6236, 68, '2026-12-04', 'hardware/DAILY-UPDATES.md'),
+    'qwen3.8-flash-next-iq3_xxs': (1398, 4.53, 172.9, 6332, 83, '2026-12-02', 'hardware/DAILY-UPDATES.md'),
     'deepseek-v4.1-flash-1017-maya-unsloth-q1': (41, 158.51, 6.6, 6448, 104, '2026-12-01', 'hardware/DAILY-UPDATES.md'),
     'deepseek-v4.1-flash-1017-strata-unsloth-q1': (108, 58.91, 4.4, 6338, 107, '2026-11-12', 'hardware/DAILY-UPDATES.md'),
     'glm-5.3-flash-maya': (166, 36.84, 13.1, 6104, 54, '2026-12-01', 'hardware/DAILY-UPDATES.md'),
 }
 SPEED_NOTES = [
-    'Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.23 was installed on November 30 (one check each on the new engine). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30 (0.2.23 dropped DSpark; the owner had the DFlash 2 file downloaded); the figures shown are from the recheck with it (90.7 t/s on 0.2.22 with DSpark).',
+    'Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.24 was installed (Flash-Next December 2, Inkling and Hy4-Flash December 4; one check each on the new engine). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.',
     'DeepSeek on Maya and GLM: checked after Maya 1.1.89 was installed on December 1 (one check each on the new engine). The DeepSeek check ran right after two source builds had displaced the file cache, as on November 30; its slower first token than on November 25 (94.5 s) most likely comes from that.',
     'DeepSeek on Strata: checked after its last engine update on November 12; the engine is frozen.',
     'Ripple: checked after its move to vLLM 0.34.0 on November 30. No decode figure: the native reasoning parser holds back the first tokens, so the burst formula overstates it (43 t/s); the isolated run on the same build decoded at 30.3 t/s.',
