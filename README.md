@@ -2,7 +2,7 @@
 
 Sanitized public reference for a separately maintained private operational repository. The Linux tree is in [`linux/`](linux/). Example paths use `/opt/local-llm`, `/mnt/shared` and `/mnt/shared-nvme`; configure them locally.
 
-Ten qualified routes are served through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. State on this page: November 30, 2026.
+Nine qualified routes are served through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. State on this page: November 30, 2026.
 
 ## Project overview
 
@@ -16,12 +16,12 @@ Ten qualified routes are served through one OpenAI-compatible API on TCP 10000. 
 
 | Engine | Version | Used for |
 |---|---|---|
-| vLLM (ROCm) | `0.33.0rc1.dev229+g3966924d5.rocm72`; `0.34.0+rocm100` for Ripple (ROCm 10.0 in its own environment, November 30) | Weights fully in VRAM, two-card tensor parallel: `qwen3.8-27b-vllm` (dev229), `ripple-65b-vllm` (0.34.0) |
+| vLLM (ROCm) | `0.33.0rc1.dev229+g3966924d5.rocm72` | Weights fully in VRAM, two-card tensor parallel: `qwen3.8-27b-vllm` |
 | SGLang (gfx1100 build) | `f84475ccf593` | Weights fully in VRAM, two-card tensor parallel, with a DFlash2 draft model: `qwen3.8-27b-sglang-dflash2` |
 | Strata | upstream `v0.2.28` (`e654c31512de`; `strata` 0.1.75.0, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 5) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
 | Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
 | Maya | `cacbe736262f` (v1.1.94, December 4) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
-| llama.cpp | installed build b12910 (`6d0716cff496`, December 1); pull request ggml-org/llama.cpp#32891 at `5f4d222898dd` | `kolibri-1.1-iq4_xs` runs on its own pinned build of the pull request (unmerged); no route uses the installed release |
+| llama.cpp | installed build b12910 (`6d0716cff496`, December 1) | No route since Kolibri 1.1 was retired on December 5 |
 | ComfyUI | 0.45.5 | Image and video ([graphics](linux/graphics/README.md)); not part of the LLM hub |
 
 ### Enabled models
@@ -32,31 +32,24 @@ Speed figures come from the standard short tool-call check: one DSH read-tool ro
 |---|---|---|---:|---|---:|---:|---|
 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.28 | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS | 262,144 | SSD streaming, both cards (layer split 26) | 86.3¹; on 0.2.20: code 119–146, prose 82–106² | 740¹; on 0.2.20: 4,137–4,149 at 47,716 tokens² | 52.9 (169/216¹) |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S | 32,768 | SSD streaming, `64gb-q1-v1` RAM tier | 6.8 (9.5–17.1 on 400-token answers) | 35 | 62.2 (168/216) |
-| `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | same UD-IQ1_S weights | 32,768 | SSD streaming, RAM store off | 5.6 with the store on; 10.7–12.2 on 400-token answers with it off⁵ | 111 with the store on; 125–143 with it off⁵ | 64.0 (166/216) |
+| `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | same UD-IQ1_S weights | 32,768 | SSD streaming, RAM store off | 5.6 with the store on; 10.7–12.2 on 400-token answers with it off⁴ | 111 with the store on; 125–143 with it off⁴ | 64.0 (166/216) |
 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | Qwen3.8-27B AutoRound W4A16 + DFlash2 drafter | 163,840 | VRAM, both cards | 211.2 | 1,736 | 74.6 (163/216) |
 | `qwen3.8-27b-vllm` | vLLM TP2 | Qwen3.8-27B AutoRound W4A16 | 163,840 | VRAM, both cards | 155.1 | 1,766 | 71.5 (157/216) |
 | `glm-5.3-flash-maya` | Maya | GLM-5.3-Flash Maya-S v2 IQ2_XXS | 32,768 | SSD streaming, 40 GB RAM tier | 5.2 (17.8–22.1 on 400-token answers) | 57 | 72.1 (136/216) |
-| `ripple-65b-vllm` | vLLM TP2 | Ripple-65B-Preview GPTQ W4A16 | 65,536 | VRAM, both cards | 28.0 | 764 | 62.2 (134/216³) |
-| `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.28 `strata-inkling` (DFlash 2 drafter since Nov 30) | Inkling 2 Mini SQ-20 `.strata` + vision | 262,144 | VRAM, both cards, expert parallel (second card leads; about 9.6 GB on the display card) | 81–84 (code, 1,500-token limit)² | 2,020 at 38K; 1,396 at 112K; 961 at 217,533 tokens² | 60.4; quick test 12/12 and 8/8 harness, 11/16 function calls, 4/10 general⁴; no 216-item run |
-| `hy4-flash-sq-64-strata` | Strata 0.2.28 `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | 32,768 | Both cards, expert parallel: about 34 GB of experts in VRAM and 22 GB in RAM, nothing streamed from SSD; about 36 GiB of RAM left | 73.2⁸; 41–45 on 256-token answers⁹ | 613⁸; 833 on a 10.9K-token agent prompt⁹ | 72.1⁹; quick test 12/12 and 8/8 harness, 9/16 function calls, 5/10 general (one card, Strata 0.2.18, November 22); no 216-item run |
-| `kolibri-1.1-iq4_xs` | llama.cpp, pull-request build | Aleph Alpha Kolibri 1.1 IQ4_XS GGUF (40.2 GB) | 262,144 | VRAM, both cards (layer split 1:1, 16-bit cache; about 2.2 GB left free per card) | 80⁶; 77 short, 52 at 21K, 26 at 84K, 12 at 238K tokens⁷ | 2,470⁶; 1,413 at 84K, 666 at 238K⁷ | 45.6; quick test G 14/14, harness 8/12 and 7/8, function calls 12/16, general 7/10⁷; no 216-item run |
+| `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.28 `strata-inkling` (DFlash 2 drafter since Nov 30) | Inkling 2 Mini SQ-20 `.strata` + vision | 262,144 | VRAM, both cards, expert parallel (second card leads; about 9.6 GB on the display card) | 81–84 (code, 1,500-token limit)² | 2,020 at 38K; 1,396 at 112K; 961 at 217,533 tokens² | 60.4; quick test 12/12 and 8/8 harness, 11/16 function calls, 4/10 general³; no 216-item run |
+| `hy4-flash-sq-64-strata` | Strata 0.2.28 `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | 32,768 | Both cards, expert parallel: about 34 GB of experts in VRAM and 22 GB in RAM, nothing streamed from SSD; about 36 GiB of RAM left | 73.2⁵; 41–45 on 256-token answers⁶ | 613⁵; 833 on a 10.9K-token agent prompt⁶ | 72.1⁶; quick test 12/12 and 8/8 harness, 9/16 function calls, 5/10 general (one card, Strata 0.2.18, November 22); no 216-item run |
 
 1. Measured on the Strata RDNA3 fork, which was replaced and deleted on November 23. The weights are the same, and quality was not rerun (owner rule).
 2. Source: [Strata 0.2.19/0.2.20 report](linux/hardware/STRATA-0219-RESEARCH-2026-11-22.md). These requests differ from the table's standard 6.4K-token tool check.
-3. 65 of Ripple's 216 answers were cut off at the token limit while still reasoning, so its score is a lower bound.
-4. Scored on the retired one-card entry `inkling-2-mini-sq-20-strata` (Strata 0.2.19), which used the same weights. Thinking is always off on this route.
-5. The route has run with the RAM store off since November 12. The standard tool check (5.6 and 111) was measured with the store on and has not been rerun. The store-off figures are 400-token answers through the hub on November 12. The 166 was scored with the store off on engine `13eedf552417` (sources: current results, handoff open item 2).
-6. Strict tool check through the hub on November 24: an 82-token answer to a 6,351-token prompt from a cold start, load 83 s.
-7. Source: [Kolibri 1.1 report](linux/hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md). Measured on the side server before the route was added, with the same build and settings, one request at a time.
-8. Strict tool check through the hub on November 25, when the route was added: a 69-token answer to a 6,239-token prompt from a cold start, load 35 s, at least 2.4 GiB free on each card. The follow-up turn reused the prompt cache (first token 0.8 s).
-9. Source: [Hy4-Flash retry report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md). Measured on a side server on November 24 with the same engine and settings, before the route was added.
+3. Scored on the retired one-card entry `inkling-2-mini-sq-20-strata` (Strata 0.2.19), which used the same weights. Thinking is always off on this route.
+4. The route has run with the RAM store off since November 12. The standard tool check (5.6 and 111) was measured with the store on and has not been rerun. The store-off figures are 400-token answers through the hub on November 12. The 166 was scored with the store off on engine `13eedf552417` (sources: current results, handoff open item 2).
+5. Strict tool check through the hub on November 25, when the route was added: a 69-token answer to a 6,239-token prompt from a cold start, load 35 s, at least 2.4 GiB free on each card. The follow-up turn reused the prompt cache (first token 0.8 s).
+6. Source: [Hy4-Flash retry report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md). Measured on a side server on November 24 with the same engine and settings, before the route was added.
 
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
 - Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 5, on Strata 0.2.28 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
-- Kolibri 1.1: strict tool check, November 24, on the pull-request build ([report](linux/hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md)).
 - Both Maya routes: strict tool check, December 4, on Maya 1.1.94 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Strata DeepSeek: strict tool check, November 12, on `13eedf552417` (changelog).
-- Ripple: strict tool check and gBench, November 30, on vLLM 0.34.0 ([report](linux/hardware/VLLM-034-RIPPLE-2026-11-30.md)).
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
 
 ### Trials (not hub routes)
@@ -71,7 +64,7 @@ New models tried on side servers. Adding one to the hub is the owner's decision.
 | Hy4-Flash SQ-64 | Nov 22 | Strata 0.2.18 side install | one card, 32,768 context | 26–30 | 1,146 | harness 12/12 and 8/8, function calls 9/16, general 5/10 |
 | Hy4-Flash Maya-M | Nov 22 | Maya 1.1.73 side copy | both cards | 13–32 | — | harness 11/12 and 8/8, function calls 9/16, general 6/10 |
 
-Kolibri 1.1 was tried on a side server first and became the hub route `kolibri-1.1-iq4_xs` on November 24 (table above). No engine other than llama.cpp can run it on these cards yet: Aleph Alpha's vLLM plugin needs NVIDIA H100 or B200, and vLLM, SGLang and the rest support only Kolibri 1. Hy4-Flash SQ-64 on Strata became the hub route `hy4-flash-sq-64-strata` on November 25. Reports: [Kolibri 1.1](linux/hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md), [Hy4-Flash on Strata](linux/hardware/HY4-FLASH-SQ64-2026-11-22.md), [Hy4-Flash on Maya](linux/hardware/HY4-FLASH-MAYA-M-2026-11-22.md).
+Kolibri 1.1 was tried on a side server first and was the hub route `kolibri-1.1-iq4_xs` from November 24 until it was retired on December 5 (owner). Hy4-Flash SQ-64 on Strata became the hub route `hy4-flash-sq-64-strata` on November 25. Reports: [Kolibri 1.1](linux/hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md), [Hy4-Flash on Strata](linux/hardware/HY4-FLASH-SQ64-2026-11-22.md), [Hy4-Flash on Maya](linux/hardware/HY4-FLASH-MAYA-M-2026-11-22.md).
 
 ### Retired models
 
@@ -114,6 +107,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17–30)
 
+- **Dec 5:** `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` retired at the owner's request ("retire Kolibri 1.1 and Ripple-65B from both server"): route entries, the Ripple launchers and plugin removed; weights and the Kolibri llama.cpp build stay on disk. Nine routes remain ([changelog](linux/hardware/CHANGELOG.md)).
 - **Dec 5:** `qwen4-35b-strata` now runs the PR #7774 build with the rdna_gr fix and the MTP drafter (`--spec 4 --spec-min-p 0.5`): MTP drafts are accepted on the 7900 XTX (77-100%, 1 of 194 before), warm decode 173 against 140 tok/s on a short test; strict check passed at 192 tok/s ([report](linux/hardware/QWEN4-STRATA-MTP-2026-12-05.md)).
 - **Dec 4:** Qwen4-35B-A3B tested on llama.cpp b12981 (not installed): with its built-in MTP head on one card it matches the Strata route on the same cases (code 133 against 130 tok/s; faster on a 7K prompt, slower on a 42.6K one). SGLang needs other weights and a port; researched only, nothing downloaded ([report](linux/hardware/QWEN4-OTHER-ENGINES-2026-12-04.md)).
 - **Dec 1:** engine update. Maya 1.1.89 (GLM, DeepSeek) promoted after the strict tool check and the six gBench template and tool cases, at the same speed; llama.cpp updated to build b12910 (no route uses it; kernel tests on each card and a guarded two-card smoke passed). vLLM, SGLang and Strata current ([ledger](linux/hardware/DAILY-UPDATES.md)).

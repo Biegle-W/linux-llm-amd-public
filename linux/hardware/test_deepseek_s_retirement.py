@@ -10,7 +10,9 @@ from model_catalog import catalog
 class Retirement(unittest.TestCase):
     def test_both_xs_aliases_remain_and_retired_s_cannot_be_selected(self):
         models = catalog(ROOT)
-        self.assertEqual(len(models), 11)  # kolibri-1.1-iq4_xs added by owner Nov 24, hy4-flash-sq-64-strata Nov 25, qwen4-35b-strata Dec 4
+        self.assertEqual(len(models), 9)  # hy4-flash-sq-64-strata added Nov 25, qwen4-35b-strata Dec 4; kolibri-1.1-iq4_xs and ripple-65b-vllm retired by owner Dec 5
+        for model in ['kolibri-1.1-iq4_xs', 'ripple-65b-vllm']:  # retired by owner Dec 5, weights kept
+            self.assertNotIn(model, models)
         for model in ['empero-qwen3.8-35b-a3b', 'nemotron-3.5-bolt-vllm', 'inkling-2-mini-q8', 'inkling-2-mini-sq-20-strata']:  # retired by owner Nov 23, weights kept
             self.assertNotIn(model, models)
         for model in ['flint-40b-a2.5b', 'ornith-1.5-122b', 'sage-a1.5']:  # removed by owner Nov 11

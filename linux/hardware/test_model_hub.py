@@ -45,8 +45,10 @@ class FakeBackends:
         return Mock(poll=Mock(return_value=None))
 
 
-# A llama.cpp route this checkout has (the public mirror's registries lag the private ones).
-LLAMA = next(route for route, row in mh.model_catalog.catalog(ROOT).items() if row['backend'] == 'llama')
+# A non-vLLM route this checkout has (the public mirror's registries lag the private ones). It was a
+# llama.cpp route until Kolibri 1.1, the last one, was retired on December 5; a Strata route stands in.
+OTHER_KIND = 'strata'
+OTHER = next(route for route, row in mh.model_catalog.catalog(ROOT).items() if row['backend'] == OTHER_KIND)
 
 
 def make_hub(**driver):
@@ -67,16 +69,16 @@ class HubTests(unittest.TestCase):
         self.assertNotIn('qwen3.8-27b-q4', models)
 
     def test_serving_backend_is_used_without_launching(self):
-        fake = FakeBackends(running={'llama'})
+        fake = FakeBackends(running={OTHER_KIND})
         hub = make_hub(serving=fake.serving, launch=fake.launch, sleep=lambda _: None)
-        hub.acquire(LLAMA); hub.release()
+        hub.acquire(OTHER); hub.release()
         self.assertEqual(fake.launches, [])
-        self.assertEqual(hub.active, LLAMA)
+        self.assertEqual(hub.active, OTHER)
 
     def test_switch_waits_for_inflight_reply_then_launches(self):
-        fake = FakeBackends(running={'llama'})
+        fake = FakeBackends(running={OTHER_KIND})
         hub = make_hub(serving=fake.serving, launch=fake.launch, sleep=lambda _: None)
-        hub.acquire(LLAMA)
+        hub.acquire(OTHER)
         done = threading.Event()
         def other():
             hub.acquire('qwen3.8-27b-vllm'); done.set()
@@ -96,7 +98,7 @@ class HubTests(unittest.TestCase):
         with patch.object(mh, 'gpu_lock_owner', return_value='Codex-Test'):
             hub.acquire('qwen3.8-27b-vllm'); hub.release()
             with self.assertRaises(mh.HubError) as raised:
-                hub.acquire(LLAMA)
+                hub.acquire(OTHER)
         self.assertEqual(raised.exception.code, 'gpu_reserved')
         self.assertEqual(fake.launches, [])
         self.assertFalse(hub.switching)
