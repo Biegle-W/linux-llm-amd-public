@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 
-from qualified_native_runtime import backing_digest, config_fingerprint, digest
+from qualified_native_runtime import backing_digest, config_fingerprint, digest, filesystem_uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 _VERIFIED_BACKING_CONTENT = set()
@@ -51,10 +51,17 @@ def require_package(cfg, *, root=None):
         actual = {'bytes': stat.st_size, 'mtime_ns': stat.st_mtime_ns,
                   'inode': stat.st_ino, 'device': stat.st_dev}
         if actual != {k: identity[k] for k in actual}:
+            # Block-device numbers can change across boots (NVMe partitions are numbered in probe
+            # order). A recorded filesystem UUID admits that device-number alias, as in
+            # qualified_native_runtime; without one a device change is still refused.
+            same_filesystem = actual['device'] == identity['device'] or bool(
+                identity.get('filesystem_uuid') and filesystem_uuid(path) == identity['filesystem_uuid'])
+            if actual['bytes'] != identity['bytes'] or not same_filesystem:
+                raise RuntimeError('Qualified Strata Qwen backing identity changed.')
+            if all(actual[k] == identity[k] for k in ('mtime_ns', 'inode')):
+                continue
             # exFAT can assign another inode, and engine reinstalls (daily updater) can rewrite
             # mtime, without changing file content: those fall back to the sealed sha256.
-            if any(actual[k] != identity[k] for k in ('bytes', 'device')):
-                raise RuntimeError('Qualified Strata Qwen backing identity changed.')
             key = (name, *actual.values(), identity['sha256'])
             if key not in _VERIFIED_BACKING_CONTENT:
                 if backing_digest(path) != identity['sha256']:
