@@ -66,8 +66,8 @@ SPEED_NOTES = [
 
 # 3. Retired or removed routes -----------------------------------------------------------------------------
 RETIRED = [
-    ('kolibri-1.1-iq4_xs', '2026-12-05', 'retired (owner); entries removed, weights and the llama.cpp build kept on disk'),
-    ('ripple-65b-vllm', '2026-12-05', 'retired (owner); entries and launchers removed, weights kept on disk'),
+    ('kolibri-1.1-iq4_xs', '2026-12-05', 'retired (owner); entries removed; weights and llama.cpp build deleted 2026-12-05'),
+    ('ripple-65b-vllm', '2026-12-05', 'retired (owner); entries and launchers removed; weights deleted 2026-12-05'),
     ('inkling-2-mini-sq-20-strata', '2026-11-23', 'retired; replaced by the two-card entry (same weights)'),
     ('inkling-2-mini-q8', '2026-11-23', 'retired; weights kept'),
     ('empero-qwen3.8-35b-a3b', '2026-11-23', 'retired; weights kept'),

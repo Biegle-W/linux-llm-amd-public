@@ -1,6 +1,6 @@
 # LLM model storage — change notes and November 3 inventory
 
-**December 5 (current):** `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` retired (owner); their weights stay on the shared SATA drive, unused: `GGUF-Models/Kolibri-1.1` and `vLLM-Models/Ripple-65B-Preview-GPTQ-W4A16-v2`. Also unused: the Kolibri llama.cpp build `hardware/generated/kolibri-trial-2026-11-23` and the vLLM 0.34 environment `hardware/generated/vllm-034-rocm10-2026-11-30`.
+**December 5 (current):** `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` retired (owner); their files were deleted the same day at the owner's request (about 92 GB freed), namely `GGUF-Models/Kolibri-1.1` and `vLLM-Models/Ripple-65B-Preview-GPTQ-W4A16-v2`. Also unused: the Kolibri llama.cpp build `hardware/generated/kolibri-trial-2026-11-23` and the vLLM 0.34 environment `hardware/generated/vllm-034-rocm10-2026-11-30`.
 
 **November 23–24:** retired with weights kept, deletable when a new model needs the space (owner rule, November 23): `vLLM-Models/Nemotron-3.5-Bolt-74B-A9B-AutoRound-W4A16` (41 GB), `GGUF-Models/Inkling-2-Mini` (22 GB) and `GGUF-Models/Empero-Qwen3.8-35B-A3B-Distill` (19 GB) on the shared SATA drive. The Inkling SQ-20 `.strata` files on the shared NVMe drive stay: the two-card Inkling uses them. Added November 24: `GGUF-Models/Kolibri-1.1/Kolibri-1.1-IQ4_XS.gguf` (40.2 GB; used by the route `kolibri-1.1-iq4_xs` since November 24, so it is not a retired weight). Usage on November 24: shared SATA drive 36%, shared NVMe drive 30%, system drive 74%.
 
