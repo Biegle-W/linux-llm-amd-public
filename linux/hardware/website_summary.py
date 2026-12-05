@@ -41,7 +41,7 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF',
      'Maya 1.1.94 (`cacbe736262f`)', 32768, '91 GB, system NVMe SSD', 'Partly in system memory (40 GB RAM tier, streamed from SSD)'),
     ('qwen4-35b-strata', 'Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata)',
-     'Strata pull request #7774 build `ac85058` (HIP gfx1100, pinned for this route)', 131072, '57 GB, system NVMe SSD', 'One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM'),
+     'Strata pull request #7774 build `ac85058` + rdna_gr fix `34c5ec6` (HIP gfx1100, MTP drafter, pinned for this route)', 131072, '57 GB, system NVMe SSD', 'One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM'),
 ]
 
 # 2. Speed rows: the standard short tool-call check (one DSH read-tool round trip, about 6.2-7.6K prompt tokens,
@@ -58,7 +58,7 @@ SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer
     'deepseek-v4.1-flash-1017-maya-unsloth-q1': (63, 104.9, 6.5, 6448, 105, '2026-12-04', 'hardware/DAILY-UPDATES.md'),
     'deepseek-v4.1-flash-1017-strata-unsloth-q1': (108, 58.91, 4.4, 6338, 107, '2026-11-12', 'hardware/DAILY-UPDATES.md'),
     'glm-5.3-flash-maya': (172, 36.4, 12.6, 6104, 54, '2026-12-04', 'hardware/DAILY-UPDATES.md'),
-    'qwen4-35b-strata': (1586, 4.27, 189.8, 6607, 83, '2026-12-04', 'hardware/CHANGELOG.md'),
+    'qwen4-35b-strata': (1525, 4.49, 192.3, 6601, 81, '2026-12-05', 'hardware/QWEN4-STRATA-MTP-2026-12-05.md'),
 }
 SPEED_NOTES = [
     'Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.28 was installed on December 5 (first check on the new engine; a repeat gave Flash-Next 139 and Hy4-Flash 54 tok/s, about 18% and 25% below 0.2.25; Inkling decode is the count the engine reports). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.',

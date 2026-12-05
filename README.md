@@ -114,6 +114,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17–30)
 
+- **Dec 5:** `qwen4-35b-strata` now runs the PR #7774 build with the rdna_gr fix and the MTP drafter (`--spec 4 --spec-min-p 0.5`): MTP drafts are accepted on the 7900 XTX (77-100%, 1 of 194 before), warm decode 173 against 140 tok/s on a short test; strict check passed at 192 tok/s ([report](linux/hardware/QWEN4-STRATA-MTP-2026-12-05.md)).
 - **Dec 4:** Qwen4-35B-A3B tested on llama.cpp b12981 (not installed): with its built-in MTP head on one card it matches the Strata route on the same cases (code 133 against 130 tok/s; faster on a 7K prompt, slower on a 42.6K one). SGLang needs other weights and a port; researched only, nothing downloaded ([report](linux/hardware/QWEN4-OTHER-ENGINES-2026-12-04.md)).
 - **Dec 1:** engine update. Maya 1.1.89 (GLM, DeepSeek) promoted after the strict tool check and the six gBench template and tool cases, at the same speed; llama.cpp updated to build b12910 (no route uses it; kernel tests on each card and a guarded two-card smoke passed). vLLM, SGLang and Strata current ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Nov 30 (later):** Ripple moved to vLLM 0.34.0 with ROCm 10.0 in its own environment (owner: "Qualify and promote Ripple only"): gBench 6 of 6 and the strict tool check passed; it reads a 30K prompt about 37% faster and decodes at the same speed. Qwen on vLLM stays on the old build ([report](linux/hardware/VLLM-034-RIPPLE-2026-11-30.md)).
