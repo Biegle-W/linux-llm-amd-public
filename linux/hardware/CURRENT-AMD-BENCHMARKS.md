@@ -10,12 +10,12 @@ One row per route measured in the November 9–11 runs (routes retired since are
 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | passed | 211.2 | 1,736 | 34.4 | 52 | 62 | 163 | 4 | 74.6 |
 | `nemotron-3.5-bolt-vllm` (retired Nov 23) | vLLM | passed | 40.1 | 1,963 | 219.4 | 52 | 61 | 143 | 8 | — |
 | `ripple-65b-vllm` | vLLM TP2 0.34.0 since Nov 30 (figures from dev229) | passed | 28.0 | 764 | 117.6 | 53* | 63* | 134§ | 10 | 62.2 |
-| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.25 since Dec 4 (figures from the RDNA3 fork‖) | passed | 86.3‖ | 740‖ | 86.8 | 51 | 62 | 169‖ | 1 | 52.9 |
+| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.28 since Dec 5 (figures from the RDNA3 fork‖) | passed | 86.3‖ | 740‖ | 86.8 | 51 | 62 | 169‖ | 1 | 52.9 |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | passed | 5.6 (7.5–10.1†) | 111 | 140.1 | 54 | 62 | 166¶ | 3 | 64.0 |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya | passed | 6.8 (9.5–17.1†) | 35 | 72.7 | 54 | 63 | 168 | 2 | 62.2 |
 | `glm-5.3-flash-maya` | Maya | passed‡ | 5.2 (17.8–22.1†) | 57 | 119.0 | 53 | 62 | 136 | 9 | 72.1 |
 | `kolibri-1.1-iq4_xs` (added Nov 24) | llama.cpp (pull-request build) | passed | 80.3 | 2,466 | 82.8 | — | — | — | — | 45.6 |
-| `hy4-flash-sq-64-strata` (added Nov 25) | Strata 0.2.25 `strata-hy4` (figures from 0.2.21.1) | passed | 73.2 | 613 | 34.7 | — | — | — | — | 72.1 |
+| `hy4-flash-sq-64-strata` (added Nov 25) | Strata 0.2.28 `strata-hy4` (figures from 0.2.21.1) | passed | 73.2 | 613 | 34.7 | — | — | — | — | 72.1 |
 
 How to read it:
 - **Tool call:** one DSH read-tool round trip with about 6.4K prompt tokens and 25 tool definitions, under the guarded harness ([standard](AMD-ALL-MODELS-SHORT-TOOL-2026-11-07.md)).
