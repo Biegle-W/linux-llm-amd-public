@@ -52,9 +52,9 @@ One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K p
 | Route | Date | What happened |
 |---|---|---|
 | `inkling-2-mini-sq-20-strata` | 2026-11-23 | retired; replaced by the two-card entry (same weights) |
-| `inkling-2-mini-q8` | 2026-11-23 | retired; weights kept |
-| `empero-qwen3.8-35b-a3b` | 2026-11-23 | retired; weights kept |
-| `nemotron-3.5-bolt-vllm` | 2026-11-23 | retired; weights kept |
+| `inkling-2-mini-q8` | 2026-11-23 | retired; weights and entries deleted 2026-12-05 |
+| `empero-qwen3.8-35b-a3b` | 2026-11-23 | retired; weights and entries deleted 2026-12-05 |
+| `nemotron-3.5-bolt-vllm` | 2026-11-23 | retired; weights and entries deleted 2026-12-05 |
 | `qwen3.8-flash-next-iq3_xxs-upstream` | 2026-11-23 | merged into `qwen3.8-flash-next-iq3_xxs` |
 | `ornith-1.5-122b` | 2026-11-11 | removed; weights deleted |
 | `sage-a1.5` | 2026-11-11 | removed; weights deleted |
