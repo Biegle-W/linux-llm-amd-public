@@ -41,7 +41,7 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF',
      'Maya 1.1.94 (`cacbe736262f`)', 32768, '91 GB, system NVMe SSD', 'Partly in system memory (40 GB RAM tier, streamed from SSD)'),
     ('qwen4-35b-strata', 'Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata)',
-     'Strata 0.2.27 `117c554a` (HIP gfx1100 q4_lite build, pinned for this route)', 131072, '57 GB, system NVMe SSD', 'One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM'),
+     'Strata pull request #7774 build `ac85058` (HIP gfx1100, pinned for this route)', 131072, '57 GB, system NVMe SSD', 'One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM'),
 ]
 
 # 2. Speed rows: the standard short tool-call check (one DSH read-tool round trip, about 6.2-7.6K prompt tokens,

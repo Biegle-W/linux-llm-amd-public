@@ -4,6 +4,10 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## 2026-12-04 (late) — `qwen4-35b-strata` rolled back to the PR #7774 build (owner: "roll back AMD Qwen4 to the PR build")
+
+The six pre-images in `hardware/generated/strata-0227-qwen4-2026-12-04/pre-images/` were copied back (they equal the files before the 0.2.27 commit; only the Qwen4 entries differ). The pin is again PR #7774 `ac85058cad20` (binary `10ce542fcebd`, seal checked), with the same flags: card 0, `--spec 2`, no MTP. One strict DSH read-tool check through the hub in a transient unit with `LimitMEMLOCK=12G` (validation test only): **pass**. Load 23.7 s, first token 4.3 s on 6.6K tokens, decode 191.0 tok/s (42 of 46 drafts), follow-up 180.1 tok/s, PLE table locked, owned unload, no GPU-LOCK. [Report](QWEN4-STRATA-ROLLBACK-2026-12-04.md)
+
 ## 2026-12-04 — `qwen4-35b-strata` moved to Strata 0.2.27 (owner: "yes, update both")
 
 Pinned route, moved by hand: Strata PR #7774 build `ac85058cad20` (0.1.73) → release `v0.2.27` `117c554a849e` (engine 0.1.74.2, HIP gfx1100, q4_lite), built in `hardware/generated/strata-0227-qwen4-2026-12-04`, resealed, then one strict DSH read-tool check through the hub (validation test only). **Pass**: load 26.7 s, first token 4.2 s on 6.6K tokens (4.27 before), decode 143.4 tok/s (189.8 before; about 25% lower, a warning under the policy), follow-up 128.9 tok/s (170.8). MTP tried once on a side server: drafts now accepted on HIP (31 of 33) but not faster on turn 1 (104 against 109 tok/s), so the route keeps no MTP. Rollback: pre-images in `hardware/generated/strata-0227-qwen4-2026-12-04/pre-images/`; the PR build stays. [Report](QWEN4-STRATA-0227-2026-12-04.md)
