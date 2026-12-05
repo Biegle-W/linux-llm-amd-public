@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT.parent / 'local-llm-public' / 'docs' / 'WEBSITE-SUMMARY.md'
-UPDATED = '2026-12-04'
+UPDATED = '2026-12-05'
 GH = 'https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/'
 
 # 1. Enabled routes ---------------------------------------------------------------------------------------
@@ -24,10 +24,6 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
      'SGLang TP2, gfx1100 build `f84475ccf593`', 163840, '19 GB + 1.2 GB drafter, shared SATA SSD', 'VRAM only (both cards)'),
     ('qwen3.8-27b-vllm', 'Qwen3.8-27B AutoRound W4A16 (GPTQ)',
      'vLLM TP2 `0.33.0rc1.dev229+g3966924d5.rocm72`', 163840, '19 GB, shared SATA SSD (same files as SGLang)', 'VRAM only (both cards)'),
-    ('ripple-65b-vllm', 'Ripple-65B-Preview GPTQ W4A16',
-     'vLLM TP2 `0.34.0+rocm100` (ROCm 10.0 in its own environment, since November 30)', 65536, '33 GB, shared SATA SSD', 'VRAM only (both cards)'),
-    ('kolibri-1.1-iq4_xs', 'Aleph Alpha Kolibri 1.1 (75B MoE, 3.4B active) IQ4_XS GGUF',
-     'llama.cpp HIP, pull request 32891 at `5f4d222898dd` (unmerged, pinned for this route)', 262144, '40.2 GB, shared SATA SSD', 'VRAM only (both cards)'),
     ('inkling-2-mini-sq-20-strata-2gpu', 'Inkling 2 Mini SQ-20 `.strata` + vision',
      'Strata `v0.2.28` (`e654c31512de`) `strata-inkling`', 262144, '19 GB, shared NVMe SSD', 'VRAM only (both cards, expert parallel)'),
     ('hy4-flash-sq-64-strata', 'Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision',
@@ -50,8 +46,6 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
 SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer tokens, date, evidence)
     'qwen3.8-27b-sglang-dflash2': (1736, 3.86, 208.5, 6705, 80, '2026-11-09', 'hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json'),
     'qwen3.8-27b-vllm': (1766, 3.64, 153.1, 6420, 77, '2026-11-09', 'hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json'),
-    'ripple-65b-vllm': (752, 8.49, None, 6381, 99, '2026-11-30', 'hardware/VLLM-034-RIPPLE-2026-11-30.md'),
-    'kolibri-1.1-iq4_xs': (2466, 2.58, 80.2, 6351, 82, '2026-11-24', 'hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md'),
     'inkling-2-mini-sq-20-strata-2gpu': (2147, 3.69, 140.5, 7927, 131, '2026-12-05', 'hardware/DAILY-UPDATES.md'),
     'hy4-flash-sq-64-strata': (595, 10.74, 60.3, 6385, 68, '2026-12-05', 'hardware/DAILY-UPDATES.md'),
     'qwen3.8-flash-next-iq3_xxs': (1334, 4.86, 168.0, 6485, 84, '2026-12-05', 'hardware/DAILY-UPDATES.md'),
@@ -65,7 +59,6 @@ SPEED_NOTES = [
     'DeepSeek on Maya and GLM: checked after Maya 1.1.94 was installed on December 4 (one check each on the new engine).',
     'DeepSeek on Strata: checked after its last engine update on November 12; the engine is frozen.',
     'Qwen4-35B-A3B: checked on December 4 after its n-gram table was locked in RAM (decode helped by prompt-lookup drafts, 43 of 48 accepted).',
-    'Ripple: checked after its move to vLLM 0.34.0 on November 30. No decode figure: the native reasoning parser holds back the first tokens, so the burst formula overstates it (43 t/s); the isolated run on the same build decoded at 30.3 t/s.',
     'The Qwen3.8-27B routes: their engines have not changed since the November 9 check.',
     'Decode here is a short burst (54-134 answer tokens), not a sustained rate.',
     'Each evidence link is the page that records the check or the engine update it followed; the raw per-request timings stay in the private stage folders.',
@@ -73,6 +66,8 @@ SPEED_NOTES = [
 
 # 3. Retired or removed routes -----------------------------------------------------------------------------
 RETIRED = [
+    ('kolibri-1.1-iq4_xs', '2026-12-05', 'retired (owner); entries removed; weights and llama.cpp build deleted 2026-12-05'),
+    ('ripple-65b-vllm', '2026-12-05', 'retired (owner); entries and launchers removed; weights deleted 2026-12-05'),
     ('inkling-2-mini-sq-20-strata', '2026-11-23', 'retired; replaced by the two-card entry (same weights)'),
     ('inkling-2-mini-q8', '2026-11-23', 'retired; weights kept'),
     ('empero-qwen3.8-35b-a3b', '2026-11-23', 'retired; weights kept'),
@@ -98,20 +93,17 @@ TOOLUSE = [  # route, model and quant, engine at the run, score, single/40, epis
      'core complete; 4 of 6 extra episodes cut by the time budget'),
     ('deepseek-v4.1-flash-1017-maya-unsloth-q1', 'DeepSeek-V4.1-Flash-1017 UD-IQ1_S', 'Maya 1.1.73', 62.2, 32, 4, 56.7,
      'core complete; 2 of 6 extra episodes cut by the time budget'),
-    ('ripple-65b-vllm', 'Ripple-65B-Preview GPTQ W4A16', 'vLLM TP2 0.33.0rc1', 62.2, 32, 4, 56.7, 'complete'),
     ('inkling-2-mini-sq-20-strata-2gpu', 'Inkling 2 Mini SQ-20', 'Strata 0.2.20 `strata-inkling`', 60.4, 35, 3, None, 'complete'),
     ('qwen3.8-flash-next-iq3_xxs', 'Qwen3.8-Flash-Next IQ3_XXS', 'Strata 0.2.20', 52.9, 29, 3, None, 'complete'),
-    ('kolibri-1.1-iq4_xs', 'Kolibri 1.1 IQ4_XS', 'llama.cpp PR 32891 `5f4d222898dd`', 45.6, 32, 1, None, 'complete'),
     ('qwen4-35b-strata', 'Qwen4-35B-A3B UD-IQ4_XS', 'Strata PR #7774 `ac85058`', 54.9, 35, 2, 63.8,
      'complete; December 4 on the shared items (the NVIDIA list), not the November 24 draw'),
 ]
 BROAD = [  # rank, route, correct/45, format-tolerant/45, group, core/30, items answered (Nov 25-26 and Qwen4 Dec 4, scored together: hardware/results/rank-test-2026-12-04)
     (1, 'qwen3.8-flash-next-iq3_xxs', 37, 37, 'A B', 24, 137), (2, 'qwen3.8-27b-sglang-dflash2', 36, 36, 'A C', 26, 134),
-    (3, 'deepseek-v4.1-flash-1017-maya-unsloth-q1', 35, 35, 'A B C D', 24, 51), (4, 'kolibri-1.1-iq4_xs', 34, 34, 'A B C D', 23, 144),
-    (4, 'qwen3.8-27b-vllm', 34, 34, 'A B C D', 25, 123), (6, 'deepseek-v4.1-flash-1017-strata-unsloth-q1', 33, 34, 'A B C D', 23, 50),
-    (7, 'qwen4-35b-strata', 31, 31, 'A B C D', 23, 144),
-    (8, 'ripple-65b-vllm', 29, 29, 'A B C D', 21, 47), (9, 'hy4-flash-sq-64-strata', 28, 29, 'A B C D', 18, 144),
-    (10, 'inkling-2-mini-sq-20-strata-2gpu', 23, 27, 'C D', 16, 144), (11, 'glm-5.3-flash-maya', 22, 22, 'B D', 16, 111),
+    (3, 'deepseek-v4.1-flash-1017-maya-unsloth-q1', 35, 35, 'A B C D', 24, 51),
+    (4, 'qwen3.8-27b-vllm', 34, 34, 'A B C D', 25, 123), (5, 'deepseek-v4.1-flash-1017-strata-unsloth-q1', 33, 34, 'A B C D', 23, 50),
+    (6, 'qwen4-35b-strata', 31, 31, 'A B C D', 23, 144), (7, 'hy4-flash-sq-64-strata', 28, 29, 'A B C D', 18, 144),
+    (8, 'inkling-2-mini-sq-20-strata-2gpu', 23, 27, 'C D', 16, 144), (9, 'glm-5.3-flash-maya', 22, 22, 'B D', 16, 111),
 ]
 RANKING_216 = [  # model, best route, correct/216, score, 95% interval, code/20, instr/32, knowledge/60, math/40, reasoning/32, tools/32, other engines
     ('Qwen3.8-Flash-Next IQ3_XXS', 'qwen3.8-flash-next-iq3_xxs', 169, '78.2%', '72.3-83.2%', 12, 30, 48, 33, 23, 23,
@@ -122,12 +114,11 @@ RANKING_216 = [  # model, best route, correct/216, score, 95% interval, code/20,
      'vLLM 157 (72.7%)'),
     ('GLM-5.3-Flash Maya-S v2 IQ2_XXS', 'glm-5.3-flash-maya', 136, '63.0%', '56.3-69.1%', 10, 25, 43, 11, 21, 26, ''),
     ('Ripple-65B-Preview GPTQ W4A16', 'ripple-65b-vllm', 134, '62.0%', '55.4-68.2%', 5, 17, 42, 32, 14, 24,
-     'lower bound: 65 answers cut off while still reasoning'),
+     'lower bound: 65 answers cut off while still reasoning; route retired 2026-12-05'),
 ]
 
 # 5. Short quality test run here so far (AMD quick quality test; not a ranking test) -----------------
 QUICK = [  # model, route, agent core/12, agent extra/8, tool calls/16, general/10, date, note
-    ('Kolibri 1.1 IQ4_XS', 'kolibri-1.1-iq4_xs', 8, 7, 12, 7, '2026-11-24', 'llama.cpp; gBench Golden Set 14/14'),
     ('Hy4-Flash SQ-64', 'hy4-flash-sq-64-strata', 12, 8, 9, 5, '2026-11-22', 'tested on the one-card Strata 0.2.18 trial with the same weights'),
     ('Inkling 2 Mini SQ-20', 'inkling-2-mini-sq-20-strata-2gpu', 12, 8, 11, 4, '2026-11-23',
      'tested on the retired one-card entry (Strata 0.2.19) with the same weights'),
@@ -214,7 +205,7 @@ def render():
     for i, r in enumerate(RANKING_216, 1):
         L.append(f'| {i} | {r[0]} | `{r[1]}` | {r[2]} | {r[3]} | {r[4]} | ' + ' | '.join(str(x) for x in r[5:11]) + f' | {r[11]} |')
     L += ['', '- Old-standard ties: ranks 1-3 are not statistically separated, nor are ranks 4-5 (exact McNemar, Holm-corrected).',
-          '- Not on the old standard: `kolibri-1.1-iq4_xs`, `inkling-2-mini-sq-20-strata-2gpu` and `hy4-flash-sq-64-strata` (no 216-item run).',
+          '- Not on the old standard: `inkling-2-mini-sq-20-strata-2gpu` and `hy4-flash-sq-64-strata` (no 216-item run).',
           f'- Source: [current results]({GH}hardware/CURRENT-AMD-BENCHMARKS.md#old-quality-ranking-216-item-public-suite).', '']
     L += ['## 5. Short quality test', '',
           'The AMD quick quality test for new models (run once per new model or new weights since November 22). It is neither ranking test and is too small to rank models.', '',

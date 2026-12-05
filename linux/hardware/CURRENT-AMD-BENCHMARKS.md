@@ -1,6 +1,6 @@
 # Current AMD results — November 25, 2026
 
-One row per route measured in the November 9–11 runs (routes retired since are marked; ten routes are enabled now), from the [November 9 rerun](AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.md) and the [November 10–11 public-benchmark suite](PUBLIC-QUALITY-SUITE-2026-11-11.md). Every number comes from a short guarded check or the graded quality suites; none is a sustained or full-context benchmark. Older results are in the [benchmark history](BENCHMARK-HISTORY.md) and the [changelog](CHANGELOG.md). **December 4, 2026: `qwen4-35b-strata` quality tests (owner): rank tier 31 of 45, seventh of eleven; short tool-use 54.9 on the shared items; gBench 6 of 6** ([report](QWEN4-QUALITY-2026-12-04.md)). **Last updated December 1, 2026: engine update to Maya 1.1.89 and llama.cpp b12910** ([ledger](DAILY-UPDATES.md); both Maya routes pass at the same speed). November 30: engine update to Maya 1.1.86, Strata 0.2.23 and llama.cpp b12858 ([ledger](DAILY-UPDATES.md); Inkling now drafts with DFlash 2, agent-turn decode 128 against 92 tok/s with DSpark on 0.2.22). **November 26, 2026: broad ranking test on all ten routes (November 25–26), now the main quality ranking** ([report](RANK-TEST-2026-11-26.md), table [below](#broad-ranking-test-november-26)). November 25 (evening): engine update to Strata 0.2.22, Maya 1.1.81 and llama.cpp b12738 ([ledger](DAILY-UPDATES.md)). Earlier that day: **Hy4-Flash SQ-64 became the hub route `hy4-flash-sq-64-strata`** (owner decision; strict tool check in the first table, tool-use score 72.1 from its November 24 side-server run; [report](HY4-FLASH-RETRY-2026-11-24.md)). November 24 (evening): the short tool-use test ran on all nine routes then enabled and is now the quality ranking ([report](TOOLUSE-SHORT-TEST-2026-11-24.md), table [below](#short-tool-use-ranking)). Earlier that day: Kolibri 1.1 was tried, then became the hub route `kolibri-1.1-iq4_xs` (owner decision; its strict tool check is in the first table, its quick test in the last; [report](KOLIBRI-1.1-TRIAL-2026-11-24.md)). November 23: Flash-Next moved to upstream Strata 0.2.20, and `empero-qwen3.8-35b-a3b`, `nemotron-3.5-bolt-vllm`, `inkling-2-mini-q8` and the one-card `inkling-2-mini-sq-20-strata` were retired. **November 22:** the `inkling-2-mini-q8` speed columns now come from the RX 7900 XTX build of llama.cpp that the route moved to that day. November 21: `inkling-2-mini-q8` added ([report](INKLING-2-MINI-2026-11-21.md)); the other rows were not remeasured on the new llama.cpp build. November 18: the Flash-Next speed columns now come from the current engine and profile, and the November 18 memory-guard changes are noted at the end of the notes; no other row was rerun.
+One row per route measured in the November 9–11 runs (routes retired since are marked; nine routes are enabled now; `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5), from the [November 9 rerun](AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.md) and the [November 10–11 public-benchmark suite](PUBLIC-QUALITY-SUITE-2026-11-11.md). Every number comes from a short guarded check or the graded quality suites; none is a sustained or full-context benchmark. Older results are in the [benchmark history](BENCHMARK-HISTORY.md) and the [changelog](CHANGELOG.md). **December 4, 2026: `qwen4-35b-strata` quality tests (owner): rank tier 31 of 45, seventh of eleven; short tool-use 54.9 on the shared items; gBench 6 of 6** ([report](QWEN4-QUALITY-2026-12-04.md)). **Last updated December 1, 2026: engine update to Maya 1.1.89 and llama.cpp b12910** ([ledger](DAILY-UPDATES.md); both Maya routes pass at the same speed). November 30: engine update to Maya 1.1.86, Strata 0.2.23 and llama.cpp b12858 ([ledger](DAILY-UPDATES.md); Inkling now drafts with DFlash 2, agent-turn decode 128 against 92 tok/s with DSpark on 0.2.22). **November 26, 2026: broad ranking test on all ten routes (November 25–26), now the main quality ranking** ([report](RANK-TEST-2026-11-26.md), table [below](#broad-ranking-test-november-26)). November 25 (evening): engine update to Strata 0.2.22, Maya 1.1.81 and llama.cpp b12738 ([ledger](DAILY-UPDATES.md)). Earlier that day: **Hy4-Flash SQ-64 became the hub route `hy4-flash-sq-64-strata`** (owner decision; strict tool check in the first table, tool-use score 72.1 from its November 24 side-server run; [report](HY4-FLASH-RETRY-2026-11-24.md)). November 24 (evening): the short tool-use test ran on all nine routes then enabled and is now the quality ranking ([report](TOOLUSE-SHORT-TEST-2026-11-24.md), table [below](#short-tool-use-ranking)). Earlier that day: Kolibri 1.1 was tried, then became the hub route `kolibri-1.1-iq4_xs` (owner decision; its strict tool check is in the first table, its quick test in the last; [report](KOLIBRI-1.1-TRIAL-2026-11-24.md)). November 23: Flash-Next moved to upstream Strata 0.2.20, and `empero-qwen3.8-35b-a3b`, `nemotron-3.5-bolt-vllm`, `inkling-2-mini-q8` and the one-card `inkling-2-mini-sq-20-strata` were retired. **November 22:** the `inkling-2-mini-q8` speed columns now come from the RX 7900 XTX build of llama.cpp that the route moved to that day. November 21: `inkling-2-mini-q8` added ([report](INKLING-2-MINI-2026-11-21.md)); the other rows were not remeasured on the new llama.cpp build. November 18: the Flash-Next speed columns now come from the current engine and profile, and the November 18 memory-guard changes are noted at the end of the notes; no other row was rerun.
 
 | Route | Engine | Tool call | Decode tok/s | Prompt read tok/s | Load s | 54-item suite | 64-item suite | Public suite (216) | Old rank (216) | Tool-use /100 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -9,12 +9,12 @@ One row per route measured in the November 9–11 runs (routes retired since are
 | `qwen3.8-27b-vllm` | vLLM TP2 | passed | 155.1 | 1,766 | 89.5 | 52 | 62 | 157 | 5 | 71.5 |
 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | passed | 211.2 | 1,736 | 34.4 | 52 | 62 | 163 | 4 | 74.6 |
 | `nemotron-3.5-bolt-vllm` (retired Nov 23) | vLLM | passed | 40.1 | 1,963 | 219.4 | 52 | 61 | 143 | 8 | — |
-| `ripple-65b-vllm` | vLLM TP2 0.34.0 since Nov 30 (figures from dev229) | passed | 28.0 | 764 | 117.6 | 53* | 63* | 134§ | 10 | 62.2 |
+| `ripple-65b-vllm` (retired Dec 5) | vLLM TP2 0.34.0 since Nov 30 (figures from dev229) | passed | 28.0 | 764 | 117.6 | 53* | 63* | 134§ | 10 | 62.2 |
 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.28 since Dec 5 (figures from the RDNA3 fork‖) | passed | 86.3‖ | 740‖ | 86.8 | 51 | 62 | 169‖ | 1 | 52.9 |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | passed | 5.6 (7.5–10.1†) | 111 | 140.1 | 54 | 62 | 166¶ | 3 | 64.0 |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya | passed | 6.8 (9.5–17.1†) | 35 | 72.7 | 54 | 63 | 168 | 2 | 62.2 |
 | `glm-5.3-flash-maya` | Maya | passed‡ | 5.2 (17.8–22.1†) | 57 | 119.0 | 53 | 62 | 136 | 9 | 72.1 |
-| `kolibri-1.1-iq4_xs` (added Nov 24) | llama.cpp (pull-request build) | passed | 80.3 | 2,466 | 82.8 | — | — | — | — | 45.6 |
+| `kolibri-1.1-iq4_xs` (added Nov 24, retired Dec 5) | llama.cpp (pull-request build) | passed | 80.3 | 2,466 | 82.8 | — | — | — | — | 45.6 |
 | `hy4-flash-sq-64-strata` (added Nov 25) | Strata 0.2.28 `strata-hy4` (figures from 0.2.21.1) | passed | 73.2 | 613 | 34.7 | — | — | — | — | 72.1 |
 
 How to read it:
@@ -48,11 +48,11 @@ How to read it:
 | 1 | `qwen3.8-flash-next-iq3_xxs` | 37 | 37 | A B | 24 | 137 | 14.8 |
 | 2 | `qwen3.8-27b-sglang-dflash2` | 36 | 36 | A C | 26 | 134 | 14.8 |
 | 3 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | 35 | 35 | A B C D | 24 | 51 | 30.0 |
-| 4 | `kolibri-1.1-iq4_xs` | 34 | 34 | A B C D | 23 | 144 | 13.0 |
+| 4 | `kolibri-1.1-iq4_xs` (retired Dec 5) | 34 | 34 | A B C D | 23 | 144 | 13.0 |
 | 4 | `qwen3.8-27b-vllm` | 34 | 34 | A B C D | 25 | 123 | 15.0 |
 | 6 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | 33 | 34 | A B C D | 23 | 50 | 30.0 |
 | 7 | `qwen4-35b-strata` (December 4) | 31 | 31 | A B C D | 23 | 144 | 10.3 |
-| 8 | `ripple-65b-vllm` | 29 | 29 | A B C D | 21 | 47 | 29.4 |
+| 8 | `ripple-65b-vllm` (retired Dec 5) | 29 | 29 | A B C D | 21 | 47 | 29.4 |
 | 9 | `hy4-flash-sq-64-strata` | 28 | 29 | A B C D | 18 | 144 | 16.4 |
 | 10 | `inkling-2-mini-sq-20-strata-2gpu` | 23 | 27 | C D | 16 | 144 | 13.9 |
 | 11 | `glm-5.3-flash-maya` | 22 | 22 | B D | 16 | 111 | 30.0 |
@@ -74,10 +74,10 @@ The quality ranking from November 24 to 26 (owner: "Use the short tool-use test 
 | 4 | `qwen3.8-27b-vllm` | vLLM TP2 | 71.5 | 35 | 5 | 45 | 3.5 |
 | 5 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek `13eedf552417` | 64.0 (52.9†) | 29 | 5 | 72 | 56.0 |
 | 6 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.1.73 | 62.2 (56.7†) | 32 | 4 | 70 | 56.0 |
-| 6 | `ripple-65b-vllm` | vLLM TP2 | 62.2 (56.7) | 32 | 4 | 121 | 35.3 |
+| 6 | `ripple-65b-vllm` (retired Dec 5) | vLLM TP2 | 62.2 (56.7) | 32 | 4 | 121 | 35.3 |
 | 8 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.20 `strata-inkling` | 60.4 | 35 | 3 | 58 | 10.0 |
 | 9 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.20 | 52.9 | 29 | 3 | 149 | 9.1 |
-| 10 | `kolibri-1.1-iq4_xs` | llama.cpp PR 32891 | 45.6 | 32 | 1 | 85 | 2.7 |
+| 10 | `kolibri-1.1-iq4_xs` (retired Dec 5) | llama.cpp PR 32891 | 45.6 | 32 | 1 | 85 | 2.7 |
 
 - One episode moves the score by 5.6 points, one single-turn item by 1.25; routes a few points apart are not separated (no significance test was run).
 - † The 56-minute item budget ended before the last extra episodes (DeepSeek on Strata ran 11 of 15, on Maya 13 of 15); unrun episodes count as not passed in the bracket. The ranking score is complete.
@@ -101,7 +101,7 @@ Ranked by correct answers on the 216-item public suite, the only quality test he
 | 7 | `inkling-2-mini-q8` (retired Nov 23) | 149 | 69.0% | 62.5–74.8% | 45 | 8 | 26 | 41 | 33 | 19 | 22 | not tested |
 | 8 | `nemotron-3.5-bolt-vllm` (retired Nov 23) | 143 | 66.2% | 59.7–72.2% | 13 | 7 | 23 | 46 | 30 | 15 | 22 | — |
 | 9 | `glm-5.3-flash-maya` | 136 | 63.0% | 56.3–69.1% | 0 | 10 | 25 | 43 | 11 | 21 | 26 | — |
-| 10 | `ripple-65b-vllm` | 134 | 62.0% | 55.4–68.2% | 65 | 5 | 17 | 42 | 32 | 14 | 24 | — |
+| 10 | `ripple-65b-vllm` (retired Dec 5) | 134 | 62.0% | 55.4–68.2% | 65 | 5 | 17 | 42 | 32 | 14 | 24 | — |
 
 - **Ranks 1–5 are a tie.** No difference among DeepSeek on Strata, DeepSeek on Maya, Flash-Next and the two Qwen3.8-27B routes is statistically detected. The same holds among ranks 6–9.
 - **Measurably better than** lists the routes a route beats on the paired test (exact McNemar, Holm-corrected over the 55 pairs of the eleven routes scored on November 11, before three were removed). An empty cell means the suite cannot tell the route from any route below it.
@@ -118,7 +118,7 @@ Not measured yet: a sustained, matched benchmark across all 9 enabled routes, th
 | Hy4-Flash SQ-64 on Strata 0.2.18 | trial on a side install (one card); the same weights became the hub route `hy4-flash-sq-64-strata` on November 25 | 12 | 8 | 9 | 5 | 26–30 | 11 |
 | `inkling-2-mini-sq-20-strata` (Inkling 2 Mini SQ-20 on Strata 0.2.19, one card) | hub route November 23, retired the same day for `inkling-2-mini-sq-20-strata-2gpu` (same weights) | 12 | 8 | 11 | 4 | 86–90 | 11 |
 | Hy4-Flash Maya-M on Maya 1.1.73, both cards | trial on a side copy, not a hub route | 11 | 8 | 9 | 6 | 13–32 (median 26.5) | 11 |
-| Kolibri 1.1 IQ4_XS on a llama.cpp pull-request build, both cards | hub route `kolibri-1.1-iq4_xs` since November 24 (tested as a trial with the same build and settings); block G 14 of 14 | 8 | 7 | 12 | 7 | 77 short, 52 at 21K, 12 at 238K tokens | 3 |
+| Kolibri 1.1 IQ4_XS on a llama.cpp pull-request build, both cards | hub route `kolibri-1.1-iq4_xs` from November 24 to December 5, when it was retired (tested as a trial with the same build and settings); block G 14 of 14 | 8 | 7 | 12 | 7 | 77 short, 52 at 21K, 12 at 238K tokens | 3 |
 
 The function-call and general columns use 26 items shared with the 216-item suite. Rescored from saved answers, without rerunning, the existing routes get 8–14 and 3–10 on them (Flash-Next 9 and 7, DeepSeek on Maya 12 and 10, GLM 12 and 4, Inkling 10 and 4). Twenty-six items do not rank models. [Hy4-Flash on Strata](HY4-FLASH-SQ64-2026-11-22.md) · [Hy4-Flash on Maya](HY4-FLASH-MAYA-M-2026-11-22.md) · [Kolibri 1.1](KOLIBRI-1.1-TRIAL-2026-11-24.md) · [How the test works](quant-eval/quick/README.md)
 
