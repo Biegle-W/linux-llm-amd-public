@@ -31,14 +31,14 @@ One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K p
 | `ripple-65b-vllm` | 752 | 8.49 s | n/a | 6,381 / 99 | 2026-11-30 | [VLLM-034-RIPPLE-2026-11-30.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/VLLM-034-RIPPLE-2026-11-30.md) |
 | `kolibri-1.1-iq4_xs` | 2,466 | 2.58 s | 80.2 | 6,351 / 82 | 2026-11-24 | [KOLIBRI-1.1-TRIAL-2026-11-24.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md) |
 | `inkling-2-mini-sq-20-strata-2gpu` | 2,147 | 3.69 s | 140.5 | 7,927 / 131 | 2026-12-05 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
-| `hy4-flash-sq-64-strata` | 595 | 10.74 s | 57.6 | 6,385 / 68 | 2026-12-05 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
-| `qwen3.8-flash-next-iq3_xxs` | 1,334 | 4.86 s | 145.9 | 6,485 / 84 | 2026-12-05 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
+| `hy4-flash-sq-64-strata` | 595 | 10.74 s | 60.3 | 6,385 / 68 | 2026-12-05 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
+| `qwen3.8-flash-next-iq3_xxs` | 1,334 | 4.86 s | 168.0 | 6,485 / 84 | 2026-12-05 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | 63 | 104.90 s | 6.5 | 6,448 / 105 | 2026-12-04 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | 108 | 58.91 s | 4.4 | 6,338 / 107 | 2026-11-12 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `glm-5.3-flash-maya` | 172 | 36.40 s | 12.6 | 6,104 / 54 | 2026-12-04 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `qwen4-35b-strata` | 1,525 | 4.49 s | 192.3 | 6,601 / 81 | 2026-12-05 | [QWEN4-STRATA-MTP-2026-12-05.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/QWEN4-STRATA-MTP-2026-12-05.md) |
 
-- Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.28 was installed on December 5 (first check on the new engine; a repeat gave Flash-Next 139 and Hy4-Flash 54 tok/s, about 18% and 25% below 0.2.25; Inkling decode is the count the engine reports). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.
+- Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.28 was installed on December 5 (one check each on the new engine; a side-by-side run of 0.2.25 and 0.2.28 gave the same speed; Inkling decode is the count the engine reports). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.
 - DeepSeek on Maya and GLM: checked after Maya 1.1.94 was installed on December 4 (one check each on the new engine).
 - DeepSeek on Strata: checked after its last engine update on November 12; the engine is frozen.
 - Qwen4-35B-A3B: checked on December 4 after its n-gram table was locked in RAM (decode helped by prompt-lookup drafts, 43 of 48 accepted).

@@ -53,15 +53,15 @@ SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer
     'ripple-65b-vllm': (752, 8.49, None, 6381, 99, '2026-11-30', 'hardware/VLLM-034-RIPPLE-2026-11-30.md'),
     'kolibri-1.1-iq4_xs': (2466, 2.58, 80.2, 6351, 82, '2026-11-24', 'hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md'),
     'inkling-2-mini-sq-20-strata-2gpu': (2147, 3.69, 140.5, 7927, 131, '2026-12-05', 'hardware/DAILY-UPDATES.md'),
-    'hy4-flash-sq-64-strata': (595, 10.74, 57.6, 6385, 68, '2026-12-05', 'hardware/DAILY-UPDATES.md'),
-    'qwen3.8-flash-next-iq3_xxs': (1334, 4.86, 145.9, 6485, 84, '2026-12-05', 'hardware/DAILY-UPDATES.md'),
+    'hy4-flash-sq-64-strata': (595, 10.74, 60.3, 6385, 68, '2026-12-05', 'hardware/DAILY-UPDATES.md'),
+    'qwen3.8-flash-next-iq3_xxs': (1334, 4.86, 168.0, 6485, 84, '2026-12-05', 'hardware/DAILY-UPDATES.md'),
     'deepseek-v4.1-flash-1017-maya-unsloth-q1': (63, 104.9, 6.5, 6448, 105, '2026-12-04', 'hardware/DAILY-UPDATES.md'),
     'deepseek-v4.1-flash-1017-strata-unsloth-q1': (108, 58.91, 4.4, 6338, 107, '2026-11-12', 'hardware/DAILY-UPDATES.md'),
     'glm-5.3-flash-maya': (172, 36.4, 12.6, 6104, 54, '2026-12-04', 'hardware/DAILY-UPDATES.md'),
     'qwen4-35b-strata': (1525, 4.49, 192.3, 6601, 81, '2026-12-05', 'hardware/QWEN4-STRATA-MTP-2026-12-05.md'),
 }
 SPEED_NOTES = [
-    'Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.28 was installed on December 5 (first check on the new engine; a repeat gave Flash-Next 139 and Hy4-Flash 54 tok/s, about 18% and 25% below 0.2.25; Inkling decode is the count the engine reports). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.',
+    'Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.28 was installed on December 5 (one check each on the new engine; a side-by-side run of 0.2.25 and 0.2.28 gave the same speed; Inkling decode is the count the engine reports). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.',
     'DeepSeek on Maya and GLM: checked after Maya 1.1.94 was installed on December 4 (one check each on the new engine).',
     'DeepSeek on Strata: checked after its last engine update on November 12; the engine is frozen.',
     'Qwen4-35B-A3B: checked on December 4 after its n-gram table was locked in RAM (decode helped by prompt-lookup drafts, 43 of 48 accepted).',

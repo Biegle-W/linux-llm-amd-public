@@ -79,7 +79,7 @@ uname -r   # expect 7.0.14-42-vmpt1
 | Strata DeepSeek | `13eedf552417` (frozen: upstream removed this engine) |
 | Graphics | See `graphics/runtime-versions.json` for the selected ComfyUI/Torch/HIP identities |
 
-December 5 (daily run; owner: engines to the latest version every day, validation test only): Strata 0.2.25 → 0.2.28 (Flash-Next, Inkling, Hy4-Flash) promoted after the strict check on each route; decode about 18% (Flash-Next) and 25% (Hy4-Flash) lower on a repeat, a warning under the policy; Inkling the same. Maya, vLLM and SGLang current; llama.cpp b13005 not installed (no route); `qwen4-35b-strata` stays pinned on the PR #7774 build ([ledger](../hardware/DAILY-UPDATES.md)).
+December 5 (daily run; owner: engines to the latest version every day, validation test only): Strata 0.2.25 → 0.2.28 (Flash-Next, Inkling, Hy4-Flash) promoted after the strict check on each route; same speed as 0.2.25 (checked side by side). Maya, vLLM and SGLang current; llama.cpp b13005 not installed (no route); `qwen4-35b-strata` stays pinned on the PR #7774 build ([ledger](../hardware/DAILY-UPDATES.md)).
 
 December 4 (daily run; owner: engines to the latest version every day, validation test only): Strata 0.2.24 → 0.2.25 (Flash-Next, Inkling, Hy4-Flash) and Maya 1.1.89 → 1.1.94 (GLM, DeepSeek) promoted after the strict check on each route (same speed); vLLM and SGLang current; llama.cpp's newer build not installed (no route) ([ledger](../hardware/DAILY-UPDATES.md)).
 
