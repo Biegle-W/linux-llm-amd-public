@@ -133,6 +133,59 @@ class PackageAdmission(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'content changed'):
                 self.admit()
 
+    def test_device_alias_on_the_recorded_filesystem_is_admitted_without_rehash(self):
+        path = str(self.root / 'a.gguf')
+        self.record['backing_identity'][path]['device'] += 1
+        self.record['backing_identity'][path]['filesystem_uuid'] = '12345678-abcd-4321-abcd-123456789abc'
+        self.save()
+        with patch.object(strata_qwen_qualification, 'filesystem_uuid',
+                          return_value='12345678-abcd-4321-abcd-123456789abc'), \
+                patch.object(strata_qwen_qualification, 'backing_digest') as check:
+            self.admit()
+            check.assert_not_called()
+
+    def test_device_alias_on_another_filesystem_is_refused(self):
+        path = str(self.root / 'a.gguf')
+        self.record['backing_identity'][path]['device'] += 1
+        self.record['backing_identity'][path]['filesystem_uuid'] = '12345678-abcd-4321-abcd-123456789abc'
+        self.save()
+        with patch.object(strata_qwen_qualification, 'filesystem_uuid', return_value='87654321-dcba-1234-dcba-cba987654321'):
+            with self.assertRaisesRegex(RuntimeError, 'backing identity changed'):
+                self.admit()
+
+    def test_device_alias_without_recorded_filesystem_is_refused(self):
+        path = str(self.root / 'a.gguf')
+        self.record['backing_identity'][path]['device'] += 1
+        self.save()
+        with self.assertRaisesRegex(RuntimeError, 'backing identity changed'):
+            self.admit()
+
+    def test_device_alias_with_new_exfat_inode_requires_content_proof(self):
+        path = str(self.root / 'a.gguf')
+        self.record['backing_identity'][path]['device'] += 1
+        self.record['backing_identity'][path]['inode'] += 1
+        self.record['backing_identity'][path]['filesystem_uuid'] = 'EEFB-D9FA'
+        self.save()
+        with patch.object(strata_qwen_qualification, 'filesystem_uuid', return_value='EEFB-D9FA'):
+            with patch.object(strata_qwen_qualification, 'backing_digest', return_value=digest(path)) as check:
+                self.admit()
+                check.assert_called_once_with(Path(path))
+            with patch.object(strata_qwen_qualification, 'backing_digest', return_value='0' * 64):
+                strata_qwen_qualification._VERIFIED_BACKING_CONTENT.clear()
+                with self.assertRaisesRegex(RuntimeError, 'content changed'):
+                    self.admit()
+
+    def test_device_alias_with_changed_size_is_refused(self):
+        path = str(self.root / 'a.gguf')
+        self.record['backing_identity'][path]['device'] += 1
+        self.record['backing_identity'][path]['bytes'] += 1
+        self.record['backing_identity'][path]['filesystem_uuid'] = '12345678-abcd-4321-abcd-123456789abc'
+        self.save()
+        with patch.object(strata_qwen_qualification, 'filesystem_uuid',
+                          return_value='12345678-abcd-4321-abcd-123456789abc'):
+            with self.assertRaisesRegex(RuntimeError, 'backing identity changed'):
+                self.admit()
+
 
 class SelectionAdmission(unittest.TestCase):
     def setUp(self):
