@@ -20,7 +20,7 @@ Nine qualified routes are served through one OpenAI-compatible API on TCP 10000.
 | SGLang (gfx1100 build) | `f84475ccf593` | Weights fully in VRAM, two-card tensor parallel, with a DFlash2 draft model: `qwen3.8-27b-sglang-dflash2` |
 | Strata | upstream `v0.2.28` (`e654c31512de`; `strata` 0.1.75.0, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 5) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
 | Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
-| Maya | `cacbe736262f` (v1.1.94, December 4) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
+| Maya | `2d09df1a4509` (v1.2.2, December 6) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
 | llama.cpp | installed build b12910 (`6d0716cff496`, December 1) | No route since Kolibri 1.1 was retired on December 5 |
 | ComfyUI | 0.45.5 | Image and video ([graphics](linux/graphics/README.md)); not part of the LLM hub |
 
@@ -48,7 +48,7 @@ Speed figures come from the standard short tool-call check: one DSH read-tool ro
 
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
 - Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 5, on Strata 0.2.28 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
-- Both Maya routes: strict tool check, December 4, on Maya 1.1.94 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
+- Both Maya routes: strict tool check, December 6, on Maya 1.2.2 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Strata DeepSeek: strict tool check, November 12, on `13eedf552417` (changelog).
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
 
@@ -101,12 +101,13 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - [Current results](linux/hardware/CURRENT-AMD-BENCHMARKS.md): speed table, the broad quality ranking, the tool-use ranking, the old 216-item ranking and the quick-test table.
 - [Kolibri 1.1 trial](linux/hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md) and its [results JSON](linux/hardware/results/kolibri-1.1-trial-2026-11-24.json).
 - [Strata 0.2.19/0.2.20 report](linux/hardware/STRATA-0219-RESEARCH-2026-11-22.md): Flash-Next and Inkling on upstream Strata, the fork comparison, and the November 23 update to 0.2.20.
-- [Engine update ledger](linux/hardware/DAILY-UPDATES.md): engine version changes and their checks, latest December 1 (Maya 1.1.89 and llama.cpp b12910). The November 23 Strata 0.2.20 update is in the Strata report and the changelog.
+- [Engine update ledger](linux/hardware/DAILY-UPDATES.md): engine version changes and their checks, latest December 6 (Maya 1.2.2). The November 23 Strata 0.2.20 update is in the Strata report and the changelog.
 - [Changelog](linux/hardware/CHANGELOG.md): every change, with links to dated reports.
 - [Validation](VALIDATION.md): validation scope of this public reference.
 
 ### Latest changes (November 17–30)
 
+- **Dec 6:** daily engine update. Maya 1.2.2 (GLM, DeepSeek) promoted after parity and the strict tool check; DeepSeek at the same speed, GLM 8.9 against 12.6 tok/s on its check because of a longer SSD wait (same work per token). Strata, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 5:** `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` retired at the owner's request ("retire Kolibri 1.1 and Ripple-65B from both server"): route entries, the Ripple launchers and plugin removed; weights and the Kolibri llama.cpp build stay on disk. Nine routes remain ([changelog](linux/hardware/CHANGELOG.md)).
 - **Dec 5:** `qwen4-35b-strata` now runs the PR #7774 build with the rdna_gr fix and the MTP drafter (`--spec 4 --spec-min-p 0.5`): MTP drafts are accepted on the 7900 XTX (77-100%, 1 of 194 before), warm decode 173 against 140 tok/s on a short test; strict check passed at 192 tok/s ([report](linux/hardware/QWEN4-STRATA-MTP-2026-12-05.md)).
 - **Dec 4:** Qwen4-35B-A3B tested on llama.cpp b12981 (not installed): with its built-in MTP head on one card it matches the Strata route on the same cases (code 133 against 130 tok/s; faster on a 7K prompt, slower on a 42.6K one). SGLang needs other weights and a port; researched only, nothing downloaded ([report](linux/hardware/QWEN4-OTHER-ENGINES-2026-12-04.md)).

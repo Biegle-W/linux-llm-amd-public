@@ -65,7 +65,7 @@ uname -r   # expect 7.0.14-42-vmpt1
 ## Runtime and source identities
 
 <!-- daily-update:begin -->
-**Engine versions in production** (last update December 5, by hand (daily run): Strata 0.2.28 for Flash-Next, Inkling and Hy4-Flash; December 4: Maya 1.1.94; December 1: llama.cpp b12910; the scripted updater is retired; details in `hardware/DAILY-UPDATES.md`):
+**Engine versions in production** (last update December 6, by hand (daily run): Maya 1.2.2; December 5: Strata 0.2.28 for Flash-Next, Inkling and Hy4-Flash; December 1: llama.cpp b12910; the scripted updater is retired; details in `hardware/DAILY-UPDATES.md`):
 
 | Engine | Production |
 |---|---|
@@ -73,13 +73,15 @@ uname -r   # expect 7.0.14-42-vmpt1
 | vLLM | `0.33.0rc1.dev229+g3966924d5.rocm72` (`qwen3.8-27b-vllm`); `0.34.0+rocm100` in its own environment `hardware/generated/vllm-034-rocm10-2026-11-30/.venv` served only `ripple-65b-vllm` (retired December 5; environment kept on disk, unused) |
 | SGLang | `f84475ccf593` |
 | Strata (Flash-Next, Inkling, Hy4-Flash) | upstream `v0.2.28` (`e654c31512de`; `strata` 0.1.75.0, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source in `hardware/generated/strata-0228-2026-12-05/` (December 5; `strata-inkling` is linked by hand with `-no-pie`, as since 0.2.19; rollback: the 0.2.25 build in `strata-0225-2026-12-04/` with the files in the promotion backup `~/tune/promote-0228-before`). Earlier (owner, November 23: replaced the RDNA3 fork, which was then deleted at the owner's request; `strata/` keeps only `.venv`, the Python environment the Strata launchers use) |
-| Maya | `cacbe736262f` (v1.1.94), stage `hardware/generated/daily-update/2026-12-04T-maya/` |
+| Maya | `2d09df1a4509` (v1.2.2), stage `hardware/generated/daily-update/2026-12-06T-maya/` (rollback to 1.1.94 with that stage) |
 | Strata DeepSeek | `13eedf552417` (frozen: upstream removed this engine) |
 | Graphics | See `graphics/runtime-versions.json` for the selected ComfyUI/Torch/HIP identities |
 
 December 5: drive device numbers changed with a reboot; the Strata seals were refreshed (device, inode, mtime only, content hashes verified) and all four Strata routes passed the validation test ([changelog](../hardware/CHANGELOG.md)).
 
 December 5: `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` retired (owner: "retire Kolibri 1.1 and Ripple-65B from both server"); entries in `dsh/models.json`, `dsh/models-hip.ini`, `dsh/llama-runtime.json`, `dsh/moe-offload.json` and `dsh/vllm-profiles.json`, the Ripple launchers and `vllm/ripple-plugin` removed; the VRAM-only guard tests use the former Kolibri preset as a fixture (`hardware/fixtures/vram-only-preset.json`). Their weights, the Kolibri llama.cpp build and the vLLM 0.34 environment were deleted later that day at the owner's request (about 92 GB freed).
+
+December 6 (daily run; owner: engines to the latest version every day, validation test only): Maya 1.1.94 → 1.2.2 (GLM, DeepSeek) promoted after parity and the strict check on each route. DeepSeek at the same speed; GLM 8.9 against 12.6 tok/s with the same disk reads per token and a longer SSD wait (a drive-side warning). Strata, vLLM and SGLang current; llama.cpp b13030 not installed (no route); `qwen4-35b-strata` stays pinned ([ledger](../hardware/DAILY-UPDATES.md)).
 
 December 5 (daily run; owner: engines to the latest version every day, validation test only): Strata 0.2.25 → 0.2.28 (Flash-Next, Inkling, Hy4-Flash) promoted after the strict check on each route; same speed as 0.2.25 (checked side by side). Maya, vLLM and SGLang current; llama.cpp b13005 not installed (no route); `qwen4-35b-strata` stays pinned on the PR #7774 build ([ledger](../hardware/DAILY-UPDATES.md)).
 
