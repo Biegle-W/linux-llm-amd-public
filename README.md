@@ -107,6 +107,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17–30)
 
+- **Dec 7:** weights moved off the system SSD at the owner's request: GLM, DeepSeek and Flash-Next to the second NVMe, Qwen4-35B to the SATA SSD. All five routes pass the tool check from the new drives; GLM 13.5 tok/s (11.3) with 73 ms SSD wait per token (94), DeepSeek on Maya 8.1 (7.7), Flash-Next 172.7 (168.0), loads 30-55% shorter; Qwen4 at the same speed with a longer load (about 80 s). System SSD 82% → 31% used ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)).
 - **Dec 7:** daily engine update. Maya 1.2.5 (GLM, DeepSeek) promoted after parity and the strict tool check. The first check ran one minute after the build and was slow on SSD reads (DeepSeek 1.8, GLM 5.0 tok/s); the repeat 6 minutes later gave DeepSeek 7.7 (6.3 on 1.2.2) and GLM 11.3 tok/s (8.9; SSD wait 94 ms per token against 145). Strata, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 6:** daily engine update. Maya 1.2.2 (GLM, DeepSeek) promoted after parity and the strict tool check; DeepSeek at the same speed, GLM 8.9 against 12.6 tok/s on its check because of a longer SSD wait (same work per token). Strata, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 5:** `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` retired at the owner's request ("retire Kolibri 1.1 and Ripple-65B from both server"): route entries, the Ripple launchers and plugin removed; weights and the Kolibri llama.cpp build stay on disk. Nine routes remain ([changelog](linux/hardware/CHANGELOG.md)).
@@ -176,7 +177,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - No drive may go above 90% used. Before any download or copy, run `python3 dsh/shared_storage.py --place static|streaming --size-gb N`. It refuses when the drive would pass 90%. For `streaming` it creates the target folder; for `static` the folder must already exist.
   - `static` goes to the shared SATA drive's `vLLM-Models`.
   - `streaming` goes to the shared NVMe drive's `LLM-Models`.
-- Existing streaming packs stay in `models/streaming/` on the system drive. Never move validated assets as housekeeping.
+- Streaming packs, tokenizers and profiles stay in `models/streaming/` on the system drive; since December 7 (owner) the large weight files of GLM, DeepSeek and Flash-Next are symlinks from there to `sharedNVME1/LLM-Models`, and those of Qwen4-35B to `sharedSATA1/GGUF-Models` ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)). Never move validated assets as housekeeping.
 - The check is advisory: downloaders do not call it themselves.
 - Usage on November 24: shared SATA drive (`/mnt/shared`) 36% (332G of 932G), shared NVMe drive (`/mnt/shared-nvme`) 30% (272G of 932G), system drive 74% (612G of 882G).
 
