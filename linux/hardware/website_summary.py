@@ -37,7 +37,7 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF',
      'Maya 1.2.2 (`2d09df1a4509`)', 32768, '91 GB, system NVMe SSD', 'Partly in system memory (40 GB RAM tier, streamed from SSD)'),
     ('qwen4-35b-strata', 'Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata)',
-     'Strata pull request #7774 build `ac85058` + rdna_gr fix `34c5ec6` (HIP gfx1100, MTP drafter, pinned for this route)', 131072, '57 GB, system NVMe SSD', 'One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM'),
+     'Strata 0.2.28 source build `f60fcb3` + pull request #7797 (HIP gfx1100, DFlash2 drafter, pinned for this route)', 131072, '57 GB, system NVMe SSD', 'One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM'),
 ]
 
 # 2. Speed rows: the standard short tool-call check (one DSH read-tool round trip, about 6.2-7.6K prompt tokens,
@@ -52,7 +52,7 @@ SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer
     'deepseek-v4.1-flash-1017-maya-unsloth-q1': (65, 101.4, 6.3, 6448, 105, '2026-12-06', 'hardware/DAILY-UPDATES.md'),
     'deepseek-v4.1-flash-1017-strata-unsloth-q1': (108, 58.91, 4.4, 6338, 107, '2026-11-12', 'hardware/DAILY-UPDATES.md'),
     'glm-5.3-flash-maya': (150, 41.6, 8.9, 6104, 54, '2026-12-06', 'hardware/DAILY-UPDATES.md'),
-    'qwen4-35b-strata': (1525, 4.49, 192.3, 6601, 81, '2026-12-05', 'hardware/QWEN4-STRATA-MTP-2026-12-05.md'),
+    'qwen4-35b-strata': (1596, 4.37, 165.9, 6595, 79, '2026-12-07', 'hardware/QWEN4-STRATA-DFLASH2-2026-12-07.md'),
 }
 SPEED_NOTES = [
     'Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.28 was installed on December 5 (one check each on the new engine; a side-by-side run of 0.2.25 and 0.2.28 gave the same speed; Inkling decode is the count the engine reports). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.',
@@ -69,9 +69,9 @@ RETIRED = [
     ('kolibri-1.1-iq4_xs', '2026-12-05', 'retired (owner); entries removed; weights and llama.cpp build deleted 2026-12-05'),
     ('ripple-65b-vllm', '2026-12-05', 'retired (owner); entries and launchers removed; weights deleted 2026-12-05'),
     ('inkling-2-mini-sq-20-strata', '2026-11-23', 'retired; replaced by the two-card entry (same weights)'),
-    ('inkling-2-mini-q8', '2026-11-23', 'retired; weights kept'),
-    ('empero-qwen3.8-35b-a3b', '2026-11-23', 'retired; weights kept'),
-    ('nemotron-3.5-bolt-vllm', '2026-11-23', 'retired; weights kept'),
+    ('inkling-2-mini-q8', '2026-11-23', 'retired; weights and entries deleted 2026-12-05'),
+    ('empero-qwen3.8-35b-a3b', '2026-11-23', 'retired; weights and entries deleted 2026-12-05'),
+    ('nemotron-3.5-bolt-vllm', '2026-11-23', 'retired; weights and entries deleted 2026-12-05'),
     ('qwen3.8-flash-next-iq3_xxs-upstream', '2026-11-23', 'merged into `qwen3.8-flash-next-iq3_xxs`'),
     ('ornith-1.5-122b', '2026-11-11', 'removed; weights deleted'),
     ('sage-a1.5', '2026-11-11', 'removed; weights deleted'),
