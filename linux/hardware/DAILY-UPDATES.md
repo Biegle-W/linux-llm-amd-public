@@ -4,6 +4,18 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## 2026-12-07 (daily) — Maya 1.2.5 promoted for GLM and DeepSeek (standing daily task: engines to the latest version, validation test only)
+
+Every engine was checked against upstream. **Strata** v0.2.28 (`e654c31512de`): current. **vLLM** (dev229) and **SGLang** (`f84475ccf593`): current. **Strata DeepSeek**: frozen. **llama.cpp**: b13046 exists; installed is b12910. No route uses it, so it was not installed (listed only). **`qwen4-35b-strata`**: pinned on its DFlash2 source build (moved earlier today on the owner's word), left alone.
+
+Research (`2d09df1a4509..0131599a9178`; v1.2.3, v1.2.4, v1.2.5): 1.2.3 and 1.2.4 are speed work on the `maya-qwen4moe` engine (no route here uses it). 1.2.5 adds per-request refusal ablation for Qwen4 (off by default) and fixes: DeepSeek `DS4_PROF` diagnostic-build deadlock, a failed expert load names its step, new `MAYA_DS4_BAR1_GB` (#1555, #1549); server reports an engine crash as a crash, not as a lack of RAM (#1533); Hy4, Inkling and MiniMax fixes for models not served here. No GLM kernel source changed and no setting was renamed.
+
+| Engine | From → to | Check | Result |
+|---|---|---|---|
+| Maya (GLM, DeepSeek) | `2d09df1a4509` (v1.2.2) → `0131599a9178` (v1.2.5) | Isolated build, parity tests on each card, provisional install, one strict DSH read-tool check per route (validation test only), owned unload; repeated once | **Promoted.** Parity 17 of 18 per card as before (`hip_prefill_fused_parity`, not blocking). First check: DeepSeek load 210 s, first token 70.1 s, 1.8 tok/s; GLM load 115 s, first token 53.8 s, 5.0 tok/s. Repeat: DeepSeek load 131 s, first token 93.1 s, 7.7 tok/s (6.3 on 1.2.2), follow-up first token 5.5 s; GLM load 141 s, first token 37.7 s, 11.3 tok/s (8.9), follow-up first token 9.4 s. All four runs called the read tool, followed up and unloaded; no GPU-LOCK, no swap. |
+
+Decode is the harness figure on every run and version: answer tokens ÷ (elapsed − first token), first request. **The first check was slow because of the drive, not the engine.** It started one minute after the 25-minute build finished writing to the same system NVMe drive (Crucial P3 Plus, 82% full). The engine's own counts for GLM's first turn, first check against repeat: disk reads per token 11.1 and 11.4, expert-cache hits 66.5% and 66.4%, CPU lane 31.0 and 32.3 ms/token; only the wait on the SSD differs, 283 against 94 ms/token (145 on December 6, when the check also followed the build by a minute; 86 on December 4). The repeat ran 6 minutes later with nothing else writing. So the December 6 warning has the same cause: time a Maya route only after the drive has been quiet for a few minutes. Rollback: `rollback maya` with the stage `hardware/generated/daily-update/2026-12-07T-maya/` (script `~/tune/manualupd-2026-12-07T-maya.py`; repeat check `~/tune/manualupd-r-2026-12-07T-maya-recheck.py`).
+
 ## 2026-12-06 (daily) — Maya 1.2.2 promoted for GLM and DeepSeek (owner: "try amd again"; standing daily task: engines to the latest version, validation test only)
 
 Every engine was checked against upstream. **Strata** v0.2.28 (`e654c31512de`): current. **vLLM** (dev229) and **SGLang** (`f84475ccf593`): current. **Strata DeepSeek**: frozen. **llama.cpp**: b13030 (`527b67126eda`) exists; installed is b12910. No route uses it, so it was not installed (listed only). **`qwen4-35b-strata`**: pinned on the PR #7774 build `ac85058cad20` + `34c5ec664257` with MTP, left alone.
