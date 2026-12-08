@@ -121,6 +121,13 @@ try:
    for scope in owned.values():
     if scope.populated():
      reading=sample_owned_memory(scope)
+     if reading is None and json.loads((W/(label+'.progress.private.json')).read_text()).get('phase')!='cleanup':
+      # A worker that is exiting (the owned unload between two cases) can still count as populated while its
+      # processes no longer give a reading. Give it up to 3 s to finish or to be readable again before the
+      # missing reading counts as a failure (December 2 and December 8 2026: this race latched a hold).
+      grace=time.monotonic()+3
+      while reading is None and scope.populated() and time.monotonic()<grace:
+       time.sleep(.05);reading=sample_owned_memory(scope)
      if reading is None:
       if not scope.populated():continue # worker exited between population check and sample
       from cleanup_boundary import drain_completed_scope
