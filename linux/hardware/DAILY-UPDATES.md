@@ -4,6 +4,21 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## 2026-12-08 (daily) — seals refreshed after a reboot; Maya 1.2.7 and Strata 0.2.29 staged, not promoted (fault hold open)
+
+Every engine was checked against upstream. **Maya** v1.2.7 (`b416f306a0f9`) and **Strata** v0.2.29 (`3f72fa282604`; `strata` 0.1.77, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67 as built) are new. **vLLM** (dev229) and **SGLang** (`f84475ccf593`): current. **Strata DeepSeek**: frozen. **llama.cpp**: b13085 exists; installed is b12910, not installed (no route). **`qwen4-35b-strata`**: pinned, left alone.
+
+Research: Maya 1.2.6 and 1.2.7 are Qwen4 engine work (multi-GPU layer split, AMD HIP prompt and decode kernels, a separate MTP drafter file, GSQ-RCO quants) plus setup and `maya.py` changes; no GLM or DeepSeek kernel source changed. Strata 0.2.29 is control 0.1.77 with fixes in the main engine (a STOP sent right after a GEN line is not lost, a borrow that finds its donor gone prefills plainly, RDNA2/3 review fixes, narrower DFlash2 verify windows on out-of-memory) and app work; the #7919 root-checkpoint split is reverted.
+
+| Engine | From → to | Check | Result |
+|---|---|---|---|
+| Maya (GLM, DeepSeek) | `0131599a9178` (v1.2.5) → `b416f306a0f9` (v1.2.7) | Isolated build, parity 17 of 18 per card as before, provisional install | **Not promoted, rolled back to 1.2.5.** The DeepSeek check stopped before the engine started: "Qualified native backing identity changed". The cause was the reboot, not the engine (below). |
+| Strata (Flash-Next, Inkling, Hy4-Flash) | `v0.2.28` → `v0.2.29` | Isolated CPU build in `hardware/generated/strata-0229-2026-12-08` (`strata-inkling` linked by hand with `-no-pie`) | **Staged only.** Promotion script `~/tune/promote0229.py` and gate `~/tune/s0229_gate.sh` are ready, not run. |
+
+**Seals after the reboot.** The server rebooted this morning. The two NVMe drives swapped device numbers and exFAT gave the weight files moved on December 7 new inode numbers. The native check (`dsh/qualified_native_runtime.py`) admits a device change with the same inode, or an inode change with the same device, but not both, so `glm-5.3-flash-maya` and both DeepSeek routes refused to load; `qwen4-35b-strata` failed on `draft_vocab.bin`, sealed on December 7 without a filesystem UUID; the other Strata routes fell back to hashing their weights at each load. `~/tune/reseal-20261208.py` (the December 5 repair for both registries) re-hashed the 27 affected files and refreshed an identity only where size and sha256 matched: 33 entries, all routes pass admission again. One Flash-Next shard (47 GB) gave a wrong sha256 once and the sealed one on three further reads. Backup: `~/tune/reseal-20261208-before/`. This will recur at every reboot until the check or the storage layout changes (owner's decision).
+
+**Fault hold (open).** The Maya rerun used the stage folder of the first attempt. It still held that run's `update.watchdog-stop.private.json`, so the prevention watchdog exited at once ("Independent prevention watchdog unavailable") and the guard latched `hardware/generated/GPU-LOCK` as a fault hold: one sample, no model loaded, no kernel fault, no KFD client left. No GPU work until the owner releases it. Lesson: a guarded stage is never rerun in a used stage folder; make a new stage.
+
 ## 2026-12-07 (daily) — Maya 1.2.5 promoted for GLM and DeepSeek (standing daily task: engines to the latest version, validation test only)
 
 Every engine was checked against upstream. **Strata** v0.2.28 (`e654c31512de`): current. **vLLM** (dev229) and **SGLang** (`f84475ccf593`): current. **Strata DeepSeek**: frozen. **llama.cpp**: b13046 exists; installed is b12910. No route uses it, so it was not installed (listed only). **`qwen4-35b-strata`**: pinned on its DFlash2 source build (moved earlier today on the owner's word), left alone.
