@@ -18,7 +18,7 @@ Nine qualified routes are served through one OpenAI-compatible API on TCP 10000.
 |---|---|---|
 | vLLM (ROCm) | `0.33.0rc1.dev229+g3966924d5.rocm72` | Weights fully in VRAM, two-card tensor parallel: `qwen3.8-27b-vllm` |
 | SGLang (gfx1100 build) | `f84475ccf593` | Weights fully in VRAM, two-card tensor parallel, with a DFlash2 draft model: `qwen3.8-27b-sglang-dflash2` |
-| Strata | upstream `v0.2.28` (`e654c31512de`; `strata` 0.1.75.0, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 5) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
+| Strata | upstream `v0.2.29` (`3f72fa282604`; `strata` 0.1.77, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 8) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
 | Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
 | Maya | `0131599a9178` (v1.2.5, December 7) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
 | llama.cpp | installed build b12910 (`6d0716cff496`, December 1) | No route since Kolibri 1.1 was retired on December 5 |
@@ -30,14 +30,14 @@ Speed figures come from the standard short tool-call check: one DSH read-tool ro
 
 | Hub name | Engine | Weights / quant | Context | Placement | Decode tok/s | Prompt read tok/s | Quality: tool-use /100 (old 216) |
 |---|---|---|---:|---|---:|---:|---|
-| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.28 | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS | 262,144 | SSD streaming, both cards (layer split 26) | 86.3¹; on 0.2.20: code 119–146, prose 82–106² | 740¹; on 0.2.20: 4,137–4,149 at 47,716 tokens² | 52.9 (169/216¹) |
+| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.29 | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS | 262,144 | SSD streaming, both cards (layer split 26) | 86.3¹; on 0.2.20: code 119–146, prose 82–106² | 740¹; on 0.2.20: 4,137–4,149 at 47,716 tokens² | 52.9 (169/216¹) |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S | 32,768 | SSD streaming, `64gb-q1-v1` RAM tier | 6.8 (9.5–17.1 on 400-token answers) | 35 | 62.2 (168/216) |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | same UD-IQ1_S weights | 32,768 | SSD streaming, RAM store off | 5.6 with the store on; 10.7–12.2 on 400-token answers with it off⁴ | 111 with the store on; 125–143 with it off⁴ | 64.0 (166/216) |
 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | Qwen3.8-27B AutoRound W4A16 + DFlash2 drafter | 163,840 | VRAM, both cards | 211.2 | 1,736 | 74.6 (163/216) |
 | `qwen3.8-27b-vllm` | vLLM TP2 | Qwen3.8-27B AutoRound W4A16 | 163,840 | VRAM, both cards | 155.1 | 1,766 | 71.5 (157/216) |
 | `glm-5.3-flash-maya` | Maya | GLM-5.3-Flash Maya-S v2 IQ2_XXS | 32,768 | SSD streaming, 40 GB RAM tier | 5.2 (17.8–22.1 on 400-token answers) | 57 | 72.1 (136/216) |
-| `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.28 `strata-inkling` (DFlash 2 drafter since Nov 30) | Inkling 2 Mini SQ-20 `.strata` + vision | 262,144 | VRAM, both cards, expert parallel (second card leads; about 9.6 GB on the display card) | 81–84 (code, 1,500-token limit)² | 2,020 at 38K; 1,396 at 112K; 961 at 217,533 tokens² | 60.4; quick test 12/12 and 8/8 harness, 11/16 function calls, 4/10 general³; no 216-item run |
-| `hy4-flash-sq-64-strata` | Strata 0.2.28 `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | 32,768 | Both cards, expert parallel: about 34 GB of experts in VRAM and 22 GB in RAM, nothing streamed from SSD; about 36 GiB of RAM left | 73.2⁵; 41–45 on 256-token answers⁶ | 613⁵; 833 on a 10.9K-token agent prompt⁶ | 72.1⁶; quick test 12/12 and 8/8 harness, 9/16 function calls, 5/10 general (one card, Strata 0.2.18, November 22); no 216-item run |
+| `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.29 `strata-inkling` (DFlash 2 drafter since Nov 30) | Inkling 2 Mini SQ-20 `.strata` + vision | 262,144 | VRAM, both cards, expert parallel (second card leads; about 9.6 GB on the display card) | 81–84 (code, 1,500-token limit)² | 2,020 at 38K; 1,396 at 112K; 961 at 217,533 tokens² | 60.4; quick test 12/12 and 8/8 harness, 11/16 function calls, 4/10 general³; no 216-item run |
+| `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | 32,768 | Both cards, expert parallel: about 34 GB of experts in VRAM and 22 GB in RAM, nothing streamed from SSD; about 36 GiB of RAM left | 73.2⁵; 41–45 on 256-token answers⁶ | 613⁵; 833 on a 10.9K-token agent prompt⁶ | 72.1⁶; quick test 12/12 and 8/8 harness, 9/16 function calls, 5/10 general (one card, Strata 0.2.18, November 22); no 216-item run |
 
 1. Measured on the Strata RDNA3 fork, which was replaced and deleted on November 23. The weights are the same, and quality was not rerun (owner rule).
 2. Source: [Strata 0.2.19/0.2.20 report](linux/hardware/STRATA-0219-RESEARCH-2026-11-22.md). These requests differ from the table's standard 6.4K-token tool check.
@@ -47,7 +47,7 @@ Speed figures come from the standard short tool-call check: one DSH read-tool ro
 6. Source: [Hy4-Flash retry report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md). Measured on a side server on November 24 with the same engine and settings, before the route was added.
 
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
-- Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 5, on Strata 0.2.28 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
+- Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 8, on Strata 0.2.29 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Both Maya routes: strict tool check, December 7, on Maya 1.2.5 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Strata DeepSeek: strict tool check, November 12, on `13eedf552417` (changelog).
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
@@ -107,6 +107,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17–30)
 
+- **Dec 8:** daily engine update. Strata 0.2.29 (control 0.1.77) promoted for Flash-Next, Inkling and Hy4-Flash after the strict tool check on each: Flash-Next 180.3 tok/s (172.7), Inkling 146.5 by the engine count (140.5), Hy4-Flash 69.3 (60.3-62.5). Also that day: the seal check accepts files on the two exFAT model drives by drive ID, size and timestamp after a reboot, and the update guard keeps a GPU hold only on fault evidence (both owner decisions; [changelog](linux/hardware/CHANGELOG.md)).
 - **Dec 7:** weights moved off the system SSD at the owner's request: GLM, DeepSeek and Flash-Next to the second NVMe, Qwen4-35B to the SATA SSD. All five routes pass the tool check from the new drives; GLM 13.5 tok/s (11.3) with 73 ms SSD wait per token (94), DeepSeek on Maya 8.1 (7.7), Flash-Next 172.7 (168.0), loads 30-55% shorter; Qwen4 at the same speed with a longer load (about 80 s). System SSD 82% → 31% used ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)).
 - **Dec 7:** daily engine update. Maya 1.2.5 (GLM, DeepSeek) promoted after parity and the strict tool check. The first check ran one minute after the build and was slow on SSD reads (DeepSeek 1.8, GLM 5.0 tok/s); the repeat 6 minutes later gave DeepSeek 7.7 (6.3 on 1.2.2) and GLM 11.3 tok/s (8.9; SSD wait 94 ms per token against 145). Strata, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 6:** daily engine update. Maya 1.2.2 (GLM, DeepSeek) promoted after parity and the strict tool check; DeepSeek at the same speed, GLM 8.9 against 12.6 tok/s on its check because of a longer SSD wait (same work per token). Strata, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
