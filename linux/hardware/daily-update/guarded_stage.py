@@ -8,6 +8,7 @@ from strata_memory import MemoryGuard,vram_snapshot,startup_vram_blocker
 from moe_memory import host_memory
 from gpu_telemetry import snapshot
 from temperature_policy import temperature_failure
+from fault_hold_policy import needs_fault_hold
 from inference_swap import OwnedScope,sample_owned_memory
 label=sys.argv[2];spec=json.loads((W/(label+'.stage.private.json')).read_text());owner='daily-update-'+uuid.uuid4().hex[:12];lock=R/'hardware/generated/GPU-LOCK';proc=None;locked=False;owned={};frozen=[];watchdog=None
 result={'label':label,'owner':owner,'controller_pid':os.getpid(),'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'status':'starting','samples':0,'max_owned_swap_bytes':0,'max_owned_spill_bytes':0,'min_available_bytes':2**63,'min_free_VRAM_bytes':[2**63]*2}
@@ -95,6 +96,10 @@ try:
  guard=MemoryGuard();start=time.monotonic();last_kernel=0;last_discover=0
  if spec.get('prevention'):
   from prevention_guard import start_ticks,DEFAULT
+  # A used stage folder still holds the last run's watchdog markers: an old fault refuses the start (nothing has run yet),
+  # and an old stop marker is removed, or the new watchdog would exit at once (December 8 2026).
+  assert not (W/(label+'.watchdog-fault.private.json')).exists(),'Earlier watchdog fault in this stage folder; start a new stage'
+  (W/(label+'.watchdog-stop.private.json')).unlink(missing_ok=True)
   save();watchdog_log=(W/(label+'.watchdog.private.log')).open('w')
   watchdog=subprocess.Popen([sys.executable,str(R/'hardware/daily-update/prevention_guard.py'),str(W),label,str(os.getpid()),start_ticks(os.getpid()),owner,json.dumps(spec.get('watchdog_limits',DEFAULT))],stdout=watchdog_log,stderr=subprocess.STDOUT,start_new_session=True)
   result['watchdog_pid']=watchdog.pid
@@ -191,7 +196,8 @@ finally:
  except BaseException as e:result.update(status='failed',thaw_error=type(e).__name__+': '+str(e))
  result['remaining_KFD_clients']=[p.name for p in Path('/sys/class/kfd/kfd/proc').glob('[0-9]*')]
  if locked and json.loads(lock.read_text()).get('owner')==owner:
-  if result.get('new_kernel_faults') or result.get('watchdog_fault') or ((spec.get('resume_fault_hold') or spec.get('prevention')) and result['status']!='passed') or result['remaining_KFD_clients']:
+  # Owner, December 8 2026 ("fix the guard"): a hold needs fault evidence; a clean failure releases the lock (fault_hold_policy.py).
+  if needs_fault_hold(result,spec):
    hold=result.get('prior_fault_hold',{'owner':'daily-update-fault-'+label,'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip()})
    hold.update(purpose='Persistent fault hold after guarded daily updater failure; review before any GPU continuation',last_failed_stage=label,new_kernel_faults=result.get('new_kernel_faults',[]))
    temp=lock.with_name('GPU-LOCK.'+owner+'.tmp');temp.write_text(json.dumps(hold,indent=2)+'\n');temp.replace(lock);result['fault_hold_latched']=True
