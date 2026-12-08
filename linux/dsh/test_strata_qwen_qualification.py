@@ -160,13 +160,55 @@ class PackageAdmission(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'backing identity changed'):
             self.admit()
 
-    def test_device_alias_with_new_exfat_inode_requires_content_proof(self):
+    def relaxed(self, **change):
+        path = str(self.root / 'a.gguf')
+        identity = self.record['backing_identity'][path]
+        identity['device'] += 1
+        identity['inode'] += 1
+        identity['filesystem_uuid'] = 'EEFB-D9FA'
+        for key, delta in change.items():
+            identity[key] += delta
+        self.save()
+        return path
+
+    def test_model_drive_admits_new_inode_and_device_without_rehash(self):
+        self.relaxed()
+        with patch.object(strata_qwen_qualification, 'filesystem_uuid', return_value='EEFB-D9FA'), \
+                patch.object(strata_qwen_qualification, 'backing_digest') as check:
+            self.admit()
+            check.assert_not_called()
+
+    def test_model_drive_with_changed_timestamp_still_needs_content_proof(self):
+        path = self.relaxed(mtime_ns=1)
+        with patch.object(strata_qwen_qualification, 'filesystem_uuid', return_value='EEFB-D9FA'):
+            with patch.object(strata_qwen_qualification, 'backing_digest', return_value='0' * 64):
+                with self.assertRaisesRegex(RuntimeError, 'content changed'):
+                    self.admit()
+            with patch.object(strata_qwen_qualification, 'backing_digest', return_value=digest(path)) as check:
+                self.admit()
+                check.assert_called_once_with(Path(path))
+
+    def test_model_drive_with_changed_size_is_refused(self):
+        self.relaxed(bytes=1)
+        with patch.object(strata_qwen_qualification, 'filesystem_uuid', return_value='EEFB-D9FA'), \
+                patch.object(strata_qwen_qualification, 'backing_digest') as check:
+            with self.assertRaisesRegex(RuntimeError, 'backing identity changed'):
+                self.admit()
+            check.assert_not_called()
+
+    def test_model_drive_seal_on_another_filesystem_is_refused(self):
+        self.relaxed()
+        with patch.object(strata_qwen_qualification, 'filesystem_uuid', return_value='2AA6-C9F0'):
+            with self.assertRaisesRegex(RuntimeError, 'backing identity changed'):
+                self.admit()
+
+    def test_device_alias_with_new_inode_on_another_drive_requires_content_proof(self):
         path = str(self.root / 'a.gguf')
         self.record['backing_identity'][path]['device'] += 1
         self.record['backing_identity'][path]['inode'] += 1
-        self.record['backing_identity'][path]['filesystem_uuid'] = 'EEFB-D9FA'
+        self.record['backing_identity'][path]['filesystem_uuid'] = '1A2B-3C4D'
         self.save()
-        with patch.object(strata_qwen_qualification, 'filesystem_uuid', return_value='EEFB-D9FA'):
+        with patch.object(strata_qwen_qualification, 'filesystem_uuid', return_value='1A2B-3C4D'):
             with patch.object(strata_qwen_qualification, 'backing_digest', return_value=digest(path)) as check:
                 self.admit()
                 check.assert_called_once_with(Path(path))

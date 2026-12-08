@@ -21,6 +21,16 @@ def filesystem_uuid(path):
         raise RuntimeError('Cannot verify qualified backing filesystem UUID')
     return value
 
+# Owner, December 8 2026 ("Relax the check on those drives"): the two exFAT model drives renumber inodes at every
+# mount, and NVMe device numbers change across boots. A sealed file on one of them is admitted without a re-hash
+# when its recorded filesystem UUID, size and mtime all match; any other difference keeps the checks below.
+RELAXED_IDENTITY_FILESYSTEMS=frozenset({'EEFB-D9FA','2AA6-C9F0'})  # sharedNVME1, sharedSATA1
+
+def relaxed_identity(path,identity,actual):
+    uuid=identity.get('filesystem_uuid')
+    return bool(uuid in RELAXED_IDENTITY_FILESYSTEMS and actual['bytes']==identity['bytes']
+                and actual['mtime_ns']==identity['mtime_ns'] and filesystem_uuid(path)==uuid)
+
 def backing_digest(path):
     """Keep thermal/storage monitoring active during a large identity recheck."""
     sys.path.insert(0,str(ROOT/'hardware'))
@@ -124,6 +134,7 @@ def require_profile(cfg,record,before_handover=False):
         actual={'bytes':stat.st_size,'mtime_ns':stat.st_mtime_ns,'inode':stat.st_ino,'device':stat.st_dev}
         expected={k:identity[k] for k in actual}
         if actual!=expected:
+            if relaxed_identity(path,identity,actual):continue
             # A UUID must have been recorded from reviewed filesystem provenance.
             # It admits only a device-number alias: inode, size and mtime still match.
             if (all(actual[k]==expected[k] for k in ['bytes','mtime_ns','inode'])

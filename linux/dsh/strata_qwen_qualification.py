@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 
-from qualified_native_runtime import backing_digest, config_fingerprint, digest, filesystem_uuid
+from qualified_native_runtime import RELAXED_IDENTITY_FILESYSTEMS, backing_digest, config_fingerprint, digest, filesystem_uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 _VERIFIED_BACKING_CONTENT = set()
@@ -51,6 +51,12 @@ def require_package(cfg, *, root=None):
         actual = {'bytes': stat.st_size, 'mtime_ns': stat.st_mtime_ns,
                   'inode': stat.st_ino, 'device': stat.st_dev}
         if actual != {k: identity[k] for k in actual}:
+            # Owner, December 8 2026: on the exFAT model drives the recorded filesystem UUID with the same size
+            # and mtime admits the file without a re-hash (see qualified_native_runtime.relaxed_identity).
+            uuid = identity.get('filesystem_uuid')
+            if (uuid in RELAXED_IDENTITY_FILESYSTEMS and actual['bytes'] == identity['bytes']
+                    and actual['mtime_ns'] == identity['mtime_ns'] and filesystem_uuid(path) == uuid):
+                continue
             # Block-device numbers can change across boots (NVMe partitions are numbered in probe
             # order). A recorded filesystem UUID admits that device-number alias, as in
             # qualified_native_runtime; without one a device change is still refused.

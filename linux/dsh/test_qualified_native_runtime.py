@@ -63,6 +63,29 @@ class QualificationAdmission(unittest.TestCase):
                 identity=self.stable_filesystem_backing();identity[field]+=1
                 with patch.object(self.module,'filesystem_uuid',return_value=identity['filesystem_uuid']):
                     self.assertRaisesRegex(RuntimeError,'backing identity changed',self.require)
+    def model_drive_backing(self,**change):
+        path=self.pack/'ds4.txt';st=path.stat()
+        identity={'bytes':st.st_size,'mtime_ns':st.st_mtime_ns,'inode':st.st_ino+1,'device':st.st_dev+1,'filesystem_uuid':'EEFB-D9FA'}
+        for key,delta in change.items():identity[key]+=delta
+        self.record['backing_identity']={str(path):identity};return identity
+    def test_model_drive_admits_new_inode_and_device_without_rehash(self):
+        self.model_drive_backing()
+        with patch.object(self.module,'filesystem_uuid',return_value='EEFB-D9FA'),patch.object(self.module,'backing_digest') as check:
+            self.assertIs(self.require(),self.cfg);check.assert_not_called()
+    def test_model_drive_cannot_waive_size_or_time(self):
+        for field in ['bytes','mtime_ns']:
+            with self.subTest(field=field):
+                self.model_drive_backing(**{field:1})
+                with patch.object(self.module,'filesystem_uuid',return_value='EEFB-D9FA'):
+                    self.assertRaisesRegex(RuntimeError,'backing identity changed',self.require)
+    def test_model_drive_seal_on_another_filesystem_is_refused(self):
+        self.model_drive_backing()
+        with patch.object(self.module,'filesystem_uuid',return_value='925baca5-e8ad-48d8-a92c-8db252bf2964'):
+            self.assertRaisesRegex(RuntimeError,'backing identity changed',self.require)
+    def test_other_filesystems_keep_the_inode_and_device_rule(self):
+        identity=self.model_drive_backing();identity['filesystem_uuid']='12345678-abcd-4321-abcd-123456789abc'
+        with patch.object(self.module,'filesystem_uuid',return_value=identity['filesystem_uuid']):
+            self.assertRaisesRegex(RuntimeError,'backing identity changed',self.require)
     def test_unavailable_filesystem_query_fails_closed(self):
         self.stable_filesystem_backing()
         with patch.object(self.module,'filesystem_uuid',side_effect=RuntimeError('Cannot verify filesystem')):
