@@ -8,7 +8,7 @@ from strata_memory import MemoryGuard,vram_snapshot,startup_vram_blocker
 from moe_memory import host_memory
 from gpu_telemetry import snapshot
 from temperature_policy import temperature_failure
-from fault_hold_policy import needs_fault_hold
+from fault_hold_policy import fault_evidence,needs_fault_hold
 from inference_swap import OwnedScope,sample_owned_memory
 label=sys.argv[2];spec=json.loads((W/(label+'.stage.private.json')).read_text());owner='daily-update-'+uuid.uuid4().hex[:12];lock=R/'hardware/generated/GPU-LOCK';proc=None;locked=False;owned={};frozen=[];watchdog=None
 result={'label':label,'owner':owner,'controller_pid':os.getpid(),'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'status':'starting','samples':0,'max_owned_swap_bytes':0,'max_owned_spill_bytes':0,'min_available_bytes':2**63,'min_free_VRAM_bytes':[2**63]*2}
@@ -114,7 +114,8 @@ try:
     fault=W/(label+'.watchdog-fault.private.json')
     if fault.exists():result['watchdog_fault']=json.loads(fault.read_text());raise RuntimeError('Independent prevention watchdog stopped the stage')
     if watchdog.poll() is not None:raise RuntimeError('Independent prevention watchdog unavailable')
-   storage_health.check()
+   try:storage_health.check()
+   except Exception as e:result['resource_trip']='storage: '+str(e);raise
    readings=vram_snapshot();available=host_memory()[1];thermal=snapshot();now=time.monotonic()
    if now-last_discover>=.5:discover();last_discover=now
    totals={'swap':0,'spill':0,'processes':0}
@@ -173,7 +174,7 @@ try:
     if swap_activity.failures():reason='Inference swap activity: '+str(swap_activity.failures())
    if totals['spill']:reason='Dedicated VRAM spill'
    reason=temperature_failure(thermal,check_cpu=bool(spec.get('prevention'))) or reason
-   if reason:raise RuntimeError(reason)
+   if reason:result['resource_trip']=str(reason);raise RuntimeError(reason)
    if now-last_kernel>=.5:check_kernel();last_kernel=now;save()
    if now-start>spec.get('timeout',10800):raise TimeoutError('Daily updater stage deadline')
    time.sleep(.25)
@@ -203,10 +204,12 @@ finally:
  except BaseException as e:result.update(status='failed',thaw_error=type(e).__name__+': '+str(e))
  result['remaining_KFD_clients']=[p.name for p in Path('/sys/class/kfd/kfd/proc').glob('[0-9]*')]
  if locked and json.loads(lock.read_text()).get('owner')==owner:
-  # Owner, December 8 2026 ("fix the guard"): a hold needs fault evidence; a clean failure releases the lock (fault_hold_policy.py).
+  # Owner, December 8 2026 ("fix the guard", "fix the hold"): a hold needs fault evidence; a guard false alarm or any
+  # other clean failure releases the lock (fault_hold_policy.py). The evidence is recorded with the result.
+  result['fault_evidence']=fault_evidence(result)
   if needs_fault_hold(result,spec):
    hold=result.get('prior_fault_hold',{'owner':'daily-update-fault-'+label,'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip()})
-   hold.update(purpose='Persistent fault hold after guarded daily updater failure; review before any GPU continuation',last_failed_stage=label,new_kernel_faults=result.get('new_kernel_faults',[]))
+   hold.update(purpose='Persistent fault hold after guarded daily updater failure; review before any GPU continuation',last_failed_stage=label,new_kernel_faults=result.get('new_kernel_faults',[]),evidence=result['fault_evidence'])
    temp=lock.with_name('GPU-LOCK.'+owner+'.tmp');temp.write_text(json.dumps(hold,indent=2)+'\n');temp.replace(lock);result['fault_hold_latched']=True
   elif result.get('owned_cgroups_empty') and result.get('runner_exited'):
    # One bounded trial is not permission to resume the held task.

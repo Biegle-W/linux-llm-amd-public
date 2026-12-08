@@ -162,7 +162,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 **Runtime safety**
 - Preserve installed paths, exact source and weight pins, manual runtime pins, every guard, the owner-selected kernel default (`7.0.14-42-vmpt1`, with the stock kernel installed as fallback), unrelated applications and paused schedules. Documentation upkeep never authorizes a trial, engine upgrade, restart, hold release or schedule change.
-- GPU work is serialized behind an owned `hardware/generated/GPU-LOCK`. A lock you do not own, or unknown KFD ownership, blocks you. After a GPU fault the lock is a fault hold: no GPU work, retries or reboots until the owner releases it.
+- GPU work is serialized behind an owned `hardware/generated/GPU-LOCK`. A lock you do not own, or unknown KFD ownership, blocks you. After a GPU fault the lock is a fault hold: no GPU work, retries or reboots until the owner releases it. Since December 8 (owner) a hold needs fault evidence (kernel fault, watchdog fault, GPU client left behind, failed cleanup, or a real memory, temperature, VRAM-spill or storage trip); a failed run without it releases the lock.
 - Qualified native profiles are sealed (`config_sha256`) in `dsh/qualified-native-profiles.json` and, for the upstream Strata packages, in `dsh/qualified-strata-qwen-profiles.json`. The Strata file holds three seals: `qwen3.8-flash-next-iq3_xxs`, `inkling-2-mini-sq-20-strata-2gpu`, and the retired `inkling-2-mini-sq-20-strata`, whose seal is kept while its route is disabled. Editing a sealed profile breaks admission until it is requalified and resealed; never fake a seal.
 
 **Engines and models**
