@@ -65,7 +65,7 @@ uname -r   # expect 7.0.14-42-vmpt1
 ## Runtime and source identities
 
 <!-- daily-update:begin -->
-**Engine versions in production** (last update December 8, by hand (daily run): Strata 0.2.29 for Flash-Next, Inkling and Hy4-Flash; December 7: Maya 1.2.5; December 1: llama.cpp b12910; the scripted updater is retired; details in `hardware/DAILY-UPDATES.md`):
+**Engine versions in production** (last update December 8, by hand (daily run): Strata 0.2.29 for Flash-Next, Inkling and Hy4-Flash, and Maya 1.2.8; December 1: llama.cpp b12910; the scripted updater is retired; details in `hardware/DAILY-UPDATES.md`):
 
 | Engine | Production |
 |---|---|
@@ -73,7 +73,7 @@ uname -r   # expect 7.0.14-42-vmpt1
 | vLLM | `0.33.0rc1.dev229+g3966924d5.rocm72` (`qwen3.8-27b-vllm`); `0.34.0+rocm100` in its own environment `hardware/generated/vllm-034-rocm10-2026-11-30/.venv` served only `ripple-65b-vllm` (retired December 5; environment kept on disk, unused) |
 | SGLang | `f84475ccf593` |
 | Strata (Flash-Next, Inkling, Hy4-Flash) | upstream `v0.2.29` (`3f72fa282604`; `strata` 0.1.77, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source in `hardware/generated/strata-0229-2026-12-08/` (December 8; rollback: the 0.2.28 build in `strata-0228-2026-12-05/` with the files in `~/tune/promote-0229-before`). Before that 0.2.28 (December 5; `strata-inkling` is linked by hand with `-no-pie`, as since 0.2.19; rollback: the 0.2.25 build in `strata-0225-2026-12-04/` with the files in the promotion backup `~/tune/promote-0228-before`). Earlier (owner, November 23: replaced the RDNA3 fork, which was then deleted at the owner's request; `strata/` keeps only `.venv`, the Python environment the Strata launchers use) |
-| Maya | `0131599a9178` (v1.2.5), stage `hardware/generated/daily-update/2026-12-07T-maya/` (rollback to 1.2.2 with that stage) |
+| Maya | `78a565993b98` (v1.2.8), stage `hardware/generated/daily-update/2026-12-08T-maya-d/` (rollback to 1.2.5 with that stage; the build was made in `2026-12-08T-maya-b`, whose `source` is now a link to this stage, kept for the parity tests' paths) |
 | Strata DeepSeek | `13eedf552417` (frozen: upstream removed this engine) |
 | Graphics | See `graphics/runtime-versions.json` for the selected ComfyUI/Torch/HIP identities |
 
@@ -81,7 +81,7 @@ December 5: drive device numbers changed with a reboot; the Strata seals were re
 
 December 5: `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` retired (owner: "retire Kolibri 1.1 and Ripple-65B from both server"); entries in `dsh/models.json`, `dsh/models-hip.ini`, `dsh/llama-runtime.json`, `dsh/moe-offload.json` and `dsh/vllm-profiles.json`, the Ripple launchers and `vllm/ripple-plugin` removed; the VRAM-only guard tests use the former Kolibri preset as a fixture (`hardware/fixtures/vram-only-preset.json`). Their weights, the Kolibri llama.cpp build and the vLLM 0.34 environment were deleted later that day at the owner's request (about 92 GB freed).
 
-December 8, 19:28 UTC: hold released on the owner's word ("fix the hold"). Since then a failed guarded stage keeps a hold only with fault evidence (`hardware/daily-update/fault_hold_policy.py`: kernel fault, watchdog fault, GPU client left behind, failed cleanup, live owned worker, or a real memory/temperature/VRAM-spill/storage trip); a false alarm of the guard releases the lock.
+December 8, 19:37 UTC: Maya 1.2.8 promoted for GLM and DeepSeek (stage `2026-12-08T-maya-d`; both passed the strict check, no hold). December 8, 19:28 UTC: hold released on the owner's word ("fix the hold"). Since then a failed guarded stage keeps a hold only with fault evidence (`hardware/daily-update/fault_hold_policy.py`: kernel fault, watchdog fault, GPU client left behind, failed cleanup, live owned worker, or a real memory/temperature/VRAM-spill/storage trip); a false alarm of the guard releases the lock.
 
 December 8, 17:45 UTC: `GPU-LOCK` was a fault hold again. The Maya 1.2.8 check (`78a565993b98`, stage `2026-12-08T-maya-b`) passed DeepSeek, then the guard's sampling race at the worker exit between the two cases stopped the stage ("Missing memory telemetry outside owned cleanup"); no kernel fault, nothing left on the cards. The provisional install was restored to 1.2.5 and the race has a 3 s grace since. No GPU work until the owner releases the hold; then run Maya from a new stage folder.
 

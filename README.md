@@ -20,7 +20,7 @@ Nine qualified routes are served through one OpenAI-compatible API on TCP 10000.
 | SGLang (gfx1100 build) | `f84475ccf593` | Weights fully in VRAM, two-card tensor parallel, with a DFlash2 draft model: `qwen3.8-27b-sglang-dflash2` |
 | Strata | upstream `v0.2.29` (`3f72fa282604`; `strata` 0.1.77, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 8) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
 | Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
-| Maya | `0131599a9178` (v1.2.5, December 7) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
+| Maya | `78a565993b98` (v1.2.8, December 8) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
 | llama.cpp | installed build b12910 (`6d0716cff496`, December 1) | No route since Kolibri 1.1 was retired on December 5 |
 | ComfyUI | 0.45.5 | Image and video ([graphics](linux/graphics/README.md)); not part of the LLM hub |
 
@@ -48,7 +48,7 @@ Speed figures come from the standard short tool-call check: one DSH read-tool ro
 
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
 - Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 8, on Strata 0.2.29 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
-- Both Maya routes: strict tool check, December 7, on Maya 1.2.5 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
+- Both Maya routes: strict tool check, December 8, on Maya 1.2.8 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Strata DeepSeek: strict tool check, November 12, on `13eedf552417` (changelog).
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
 
@@ -101,12 +101,13 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - [Current results](linux/hardware/CURRENT-AMD-BENCHMARKS.md): speed table, the broad quality ranking, the tool-use ranking, the old 216-item ranking and the quick-test table.
 - [Kolibri 1.1 trial](linux/hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md) and its [results JSON](linux/hardware/results/kolibri-1.1-trial-2026-11-24.json).
 - [Strata 0.2.19/0.2.20 report](linux/hardware/STRATA-0219-RESEARCH-2026-11-22.md): Flash-Next and Inkling on upstream Strata, the fork comparison, and the November 23 update to 0.2.20.
-- [Engine update ledger](linux/hardware/DAILY-UPDATES.md): engine version changes and their checks, latest December 7 (Maya 1.2.5). The November 23 Strata 0.2.20 update is in the Strata report and the changelog.
+- [Engine update ledger](linux/hardware/DAILY-UPDATES.md): engine version changes and their checks, latest December 8 (Strata 0.2.29, Maya 1.2.8). The November 23 Strata 0.2.20 update is in the Strata report and the changelog.
 - [Changelog](linux/hardware/CHANGELOG.md): every change, with links to dated reports.
 - [Validation](VALIDATION.md): validation scope of this public reference.
 
 ### Latest changes (November 17–30)
 
+- **Dec 8:** Maya 1.2.8 (GLM, DeepSeek) promoted after parity and the strict tool check: GLM 13.4 tok/s (13.5 on 1.2.5), SSD wait 75 ms per token (73); DeepSeek 6.8 tok/s (8.1), a warning ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 8:** daily engine update. Strata 0.2.29 (control 0.1.77) promoted for Flash-Next, Inkling and Hy4-Flash after the strict tool check on each: Flash-Next 180.3 tok/s (172.7), Inkling 146.5 by the engine count (140.5), Hy4-Flash 69.3 (60.3-62.5). Also that day: the seal check accepts files on the two exFAT model drives by drive ID, size and timestamp after a reboot, and the update guard keeps a GPU hold only on fault evidence (both owner decisions; [changelog](linux/hardware/CHANGELOG.md)).
 - **Dec 7:** weights moved off the system SSD at the owner's request: GLM, DeepSeek and Flash-Next to the second NVMe, Qwen4-35B to the SATA SSD. All five routes pass the tool check from the new drives; GLM 13.5 tok/s (11.3) with 73 ms SSD wait per token (94), DeepSeek on Maya 8.1 (7.7), Flash-Next 172.7 (168.0), loads 30-55% shorter; Qwen4 at the same speed with a longer load (about 80 s). System SSD 82% → 31% used ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)).
 - **Dec 7:** daily engine update. Maya 1.2.5 (GLM, DeepSeek) promoted after parity and the strict tool check. The first check ran one minute after the build and was slow on SSD reads (DeepSeek 1.8, GLM 5.0 tok/s); the repeat 6 minutes later gave DeepSeek 7.7 (6.3 on 1.2.2) and GLM 11.3 tok/s (8.9; SSD wait 94 ms per token against 145). Strata, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
