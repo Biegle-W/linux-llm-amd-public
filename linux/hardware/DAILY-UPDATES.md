@@ -4,6 +4,18 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## 2026-12-09 (daily) — Maya 1.2.9 promoted for GLM and DeepSeek
+
+Both servers were off in the morning (clean shutdown at 04:22) and back at 14:25 EST. After the boot all six sealed routes passed admission in seconds with new exFAT inode numbers (the December 8 rule); no lock. Every engine was checked against upstream. **Strata** v0.2.29 (`3f72fa282604`): current. **vLLM** (dev229) and **SGLang** (`f84475ccf593`): current. **Strata DeepSeek**: frozen. **llama.cpp**: b13119 exists; installed is b12910, not installed (no route). **`qwen4-35b-strata`**: pinned, left alone.
+
+Research (`78a565993b98..07d488cd75c6`; v1.2.9 and one commit that only changes how a Qwen4 test runs under ctest): Qwen4 engine fixes and setup changes. No GLM or DeepSeek kernel source changed.
+
+| Engine | From → to | Check | Result |
+|---|---|---|---|
+| Maya (GLM, DeepSeek) | `78a565993b98` (v1.2.8) → `07d488cd75c6` (v1.2.9) | Isolated build in a fresh stage, 3 minutes for the drives to settle, parity tests on each card, provisional install, one strict DSH read-tool check per route (validation test only), owned unload | **Promoted.** Parity 17 of 18 per card as before (`hip_prefill_fused_parity`, not blocking). DeepSeek load 61 s, first token 84.4 s, 7.4 tok/s (6.8 on 1.2.8, 8.1 on 1.2.5), follow-up first token 4.8 s. GLM load 107 s, first token 35.8 s, 13.2 tok/s (13.4), follow-up first token 4.2 s; SSD wait 78 ms per token (75), same reads per token and cache hits. Both called the read tool, followed up and unloaded; the stage released its lock, no hold, no swap. |
+
+Decode is the harness figure: answer tokens ÷ (elapsed − first token), first request. Rollback: `rollback maya` with the stage `hardware/generated/daily-update/2026-12-09T-maya/` (script `~/tune/manualupd-2026-12-09T-maya.py`).
+
 ## 2026-12-08 (daily) — Strata 0.2.29 and Maya 1.2.8 promoted; seals refreshed after a reboot
 
 Every engine was checked against upstream. **Maya** v1.2.7 (`b416f306a0f9`) and **Strata** v0.2.29 (`3f72fa282604`; `strata` 0.1.77, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67 as built) are new. **vLLM** (dev229) and **SGLang** (`f84475ccf593`): current. **Strata DeepSeek**: frozen. **llama.cpp**: b13085 exists; installed is b12910, not installed (no route). **`qwen4-35b-strata`**: pinned, left alone.

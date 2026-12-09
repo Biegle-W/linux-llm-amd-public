@@ -65,7 +65,7 @@ uname -r   # expect 7.0.14-42-vmpt1
 ## Runtime and source identities
 
 <!-- daily-update:begin -->
-**Engine versions in production** (last update December 8, by hand (daily run): Strata 0.2.29 for Flash-Next, Inkling and Hy4-Flash, and Maya 1.2.8; December 1: llama.cpp b12910; the scripted updater is retired; details in `hardware/DAILY-UPDATES.md`):
+**Engine versions in production** (last update December 9, by hand (daily run): Maya 1.2.9; December 8: Strata 0.2.29 for Flash-Next, Inkling and Hy4-Flash; December 1: llama.cpp b12910; the scripted updater is retired; details in `hardware/DAILY-UPDATES.md`):
 
 | Engine | Production |
 |---|---|
@@ -73,7 +73,7 @@ uname -r   # expect 7.0.14-42-vmpt1
 | vLLM | `0.33.0rc1.dev229+g3966924d5.rocm72` (`qwen3.8-27b-vllm`); `0.34.0+rocm100` in its own environment `hardware/generated/vllm-034-rocm10-2026-11-30/.venv` served only `ripple-65b-vllm` (retired December 5; environment kept on disk, unused) |
 | SGLang | `f84475ccf593` |
 | Strata (Flash-Next, Inkling, Hy4-Flash) | upstream `v0.2.29` (`3f72fa282604`; `strata` 0.1.77, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source in `hardware/generated/strata-0229-2026-12-08/` (December 8; rollback: the 0.2.28 build in `strata-0228-2026-12-05/` with the files in `~/tune/promote-0229-before`). Before that 0.2.28 (December 5; `strata-inkling` is linked by hand with `-no-pie`, as since 0.2.19; rollback: the 0.2.25 build in `strata-0225-2026-12-04/` with the files in the promotion backup `~/tune/promote-0228-before`). Earlier (owner, November 23: replaced the RDNA3 fork, which was then deleted at the owner's request; `strata/` keeps only `.venv`, the Python environment the Strata launchers use) |
-| Maya | `78a565993b98` (v1.2.8), stage `hardware/generated/daily-update/2026-12-08T-maya-d/` (rollback to 1.2.5 with that stage; the build was made in `2026-12-08T-maya-b`, whose `source` is now a link to this stage, kept for the parity tests' paths) |
+| Maya | `07d488cd75c6` (v1.2.9 and one test-only commit), stage `hardware/generated/daily-update/2026-12-09T-maya/` (rollback to 1.2.8 with that stage) |
 | Strata DeepSeek | `13eedf552417` (frozen: upstream removed this engine) |
 | Graphics | See `graphics/runtime-versions.json` for the selected ComfyUI/Torch/HIP identities |
 
