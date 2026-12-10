@@ -82,11 +82,7 @@ future choices, not duplicate model quants to retain now.
 
 ## Hardware placement and limits
 
-Current hardware is two 24 GB gfx1100 GPUs; the live host exposes 30.56 GiB
-RAM after the October28 reboot, up from the preceding 14.83 GiB state. Earlier
-generation timings below retain their October18 32 GB hardware attribution. The
-new host-staged trial and current control RAM-floor failures are recorded above.
-The saved validated
+Current hardware is two 24 GB gfx1100 GPUs and 64 GB DDR5 (61.5 GiB OS-visible RAM; earlier October 18–28 generation timings below retain their 32 GB / 30.56 GiB attribution). The saved validated
 workflows use the denoiser on GPU 0 and encoder/VAEs on GPU 1. Direct loaders set
 the target at construction to avoid native retargeting's second encoder copy.
 This is staged component placement, not TP or a combined 48 GB allocation. Since November 7 the production server runs projected-8B H3 as two-card TP over RCCL P2P instead; see the [production report](H3-TP2-PRODUCTION-2026-11-07.md).

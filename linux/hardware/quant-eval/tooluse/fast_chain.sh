@@ -2,8 +2,8 @@
 # Nov 24 (owner: "Use the short tool-use test as the ranking", "Rebuild it on AMD"): short tool-use test on every enabled route, one after another, through the hub.
 # usage: fast_chain.sh OUTDIR route:group [route:group ...]
 # Guards: no GPU hold (also the abort file between items), no build, CPU <= 60 C, hub idle at the start, nobody else's model loaded between routes, no game.
-R=~/Desktop/local-llm; LOCK=$R/hardware/generated/GPU-LOCK; HUB=http://127.0.0.1:30100; H=$R/hardware/quant-eval/tooluse
-O=$1; shift
+R=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../.." && pwd); LOCK=$R/hardware/generated/GPU-LOCK; HUB=http://127.0.0.1:30100; H=$R/hardware/quant-eval/tooluse
+O=$(mkdir -p "$1" && cd "$1" && pwd); shift
 maxt() { for z in /sys/class/hwmon/hwmon*; do [ "$(cat $z/name 2>/dev/null)" = coretemp ] && for t in $z/temp*_input; do echo $(( $(cat $t)/1000 )); done; done | sort -n | tail -1; }
 hub() { curl -s -m 5 $HUB/health; }
 log() { echo "$(date -Is) $*" | tee -a $O/chain.out; }

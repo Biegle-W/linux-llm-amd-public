@@ -40,6 +40,24 @@ CHAT_AND_RESPONSES = frozenset(('/v1/chat/completions', '/v1/responses'))
 ALL_ENDPOINTS = CHAT_AND_RESPONSES | {'/v1/completions'}
 
 
+def backend_health(kind, timeout=2):
+    """Health JSON a backend router reports right now; None when it does not answer."""
+    if kind not in BACKENDS:
+        return None
+    try:
+        with opener.open(f'http://127.0.0.1:{BACKENDS[kind][1]}/health', timeout=timeout) as response:
+            data = json.load(response)
+            return data if isinstance(data, dict) else None
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def is_degraded(health):
+    return isinstance(health, dict) and (
+        health.get('status') == 'degraded' or bool(health.get('memory_fault')) or bool(health.get('fault'))
+    )
+
+
 def backend_models(kind, timeout=3):
     """Model ids a backend router lists right now; empty when it does not answer."""
     try:
@@ -50,8 +68,11 @@ def backend_models(kind, timeout=3):
 
 
 def serving(kind, model):
-    """True when the backend's router answers and lists the model."""
-    return model in backend_models(kind)
+    """True when the backend's router answers, is healthy, and lists the model."""
+    if model not in backend_models(kind):
+        return False
+    health = backend_health(kind)
+    return not is_degraded(health)
 
 
 def gpu_lock_owner():
@@ -100,7 +121,13 @@ class Driver:
         return entry['backend'] if entry else None
 
     def loaded(self, route):
-        return True  # The hub already requires route == its active model.
+        if self.serving is not serving:
+            return True  # Unit tests inject a stub serving() predicate.
+        kind = self.kind(route)
+        health = backend_health(kind, timeout=2)
+        if isinstance(health, dict) and 'active_model' in health:
+            return not is_degraded(health) and health.get('active_model') == route
+        return True
 
     def available(self):
         """Routes their backend router lists now (catalog flag only; never starts anything)."""
@@ -144,6 +171,19 @@ class Driver:
             raise HubError(404, 'Unknown or retired model. Use GET /v1/models.', 'model_not_found')
         if self.serving(kind, route):
             self.detected = kind
+            if self.serving is serving and kind in ('strata', 'maya'):
+                health = backend_health(kind, timeout=2)
+                if isinstance(health, dict) and health.get('active_model') != route:
+                    req = urllib.request.Request(
+                        f'http://127.0.0.1:{BACKENDS[kind][1]}/models/load',
+                        data=json.dumps({'model': route}).encode(),
+                        headers={'Content-Type': 'application/json'},
+                    )
+                    try:
+                        with opener.open(req, timeout=LOAD_TIMEOUT) as resp:
+                            resp.read()
+                    except Exception as error:
+                        raise HubError(503, clean_text(str(error)), 'backend_start_failed') from error
             return
         if gpu_lock_owner():
             raise HubError(503, 'GPUs are reserved; no backend was started.', 'gpu_reserved')
@@ -205,12 +245,23 @@ class Driver:
     # Guards and status -----------------------------------------------------------------
 
     def latched(self, route):
-        return (LATCHES / (route + '.json')).exists()
+        if (LATCHES / (route + '.json')).exists():
+            return True
+        if self.serving is serving:
+            kind = self.kind(route)
+            active_kind = self.kind(getattr(self.hub, 'active', None)) or self.detected
+            if kind and kind == active_kind and is_degraded(backend_health(kind, timeout=1)):
+                return True
+        return False
 
     def clear_latch(self, route):
         if gpu_lock_owner():
             raise HubError(503, 'GPUs are reserved; an explicit reload is blocked.', 'gpu_reserved')
         (LATCHES / (route + '.json')).unlink(missing_ok=True)
+        if self.serving is serving:
+            kind = self.kind(route)
+            if kind and is_degraded(backend_health(kind, timeout=1)):
+                self.stop()
 
     def reserved(self):
         return gpu_lock_owner()

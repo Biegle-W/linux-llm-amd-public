@@ -1,21 +1,23 @@
-# Current AMD results — November 25, 2026
+# Current AMD results — December 9, 2026
 
-One row per route measured in the November 9–11 runs (routes retired since are marked; nine routes are enabled now; `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5), from the [November 9 rerun](AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.md) and the [November 10–11 public-benchmark suite](PUBLIC-QUALITY-SUITE-2026-11-11.md). Every number comes from a short guarded check or the graded quality suites; none is a sustained or full-context benchmark. Older results are in the [benchmark history](BENCHMARK-HISTORY.md) and the [changelog](CHANGELOG.md). **December 4, 2026: `qwen4-35b-strata` quality tests (owner): rank tier 31 of 45, seventh of eleven; short tool-use 54.9 on the shared items; gBench 6 of 6** ([report](QWEN4-QUALITY-2026-12-04.md)). **Last updated December 9, 2026: engine update to Maya 1.2.9** ([ledger](DAILY-UPDATES.md); both Maya routes pass the strict check; DeepSeek at the same speed, GLM 8.9 against 12.6 tok/s on that check from a longer SSD wait, same work per token). December 1: engine update to Maya 1.1.89 and llama.cpp b12910. November 30: engine update to Maya 1.1.86, Strata 0.2.23 and llama.cpp b12858 ([ledger](DAILY-UPDATES.md); Inkling now drafts with DFlash 2, agent-turn decode 128 against 92 tok/s with DSpark on 0.2.22). **November 26, 2026: broad ranking test on all ten routes (November 25–26), now the main quality ranking** ([report](RANK-TEST-2026-11-26.md), table [below](#broad-ranking-test-november-26)). November 25 (evening): engine update to Strata 0.2.22, Maya 1.1.81 and llama.cpp b12738 ([ledger](DAILY-UPDATES.md)). Earlier that day: **Hy4-Flash SQ-64 became the hub route `hy4-flash-sq-64-strata`** (owner decision; strict tool check in the first table, tool-use score 72.1 from its November 24 side-server run; [report](HY4-FLASH-RETRY-2026-11-24.md)). November 24 (evening): the short tool-use test ran on all nine routes then enabled and is now the quality ranking ([report](TOOLUSE-SHORT-TEST-2026-11-24.md), table [below](#short-tool-use-ranking)). Earlier that day: Kolibri 1.1 was tried, then became the hub route `kolibri-1.1-iq4_xs` (owner decision; its strict tool check is in the first table, its quick test in the last; [report](KOLIBRI-1.1-TRIAL-2026-11-24.md)). November 23: Flash-Next moved to upstream Strata 0.2.20, and `empero-qwen3.8-35b-a3b`, `nemotron-3.5-bolt-vllm`, `inkling-2-mini-q8` and the one-card `inkling-2-mini-sq-20-strata` were retired. **November 22:** the `inkling-2-mini-q8` speed columns now come from the RX 7900 XTX build of llama.cpp that the route moved to that day. November 21: `inkling-2-mini-q8` added ([report](INKLING-2-MINI-2026-11-21.md)); the other rows were not remeasured on the new llama.cpp build. November 18: the Flash-Next speed columns now come from the current engine and profile, and the November 18 memory-guard changes are noted at the end of the notes; no other row was rerun.
+Nine routes are enabled (routes retired since November 9 are marked below; `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, completed across all nine enabled routes on December 2–9 ([results JSON](results/tooluse-short-shared-2026-12.json)). **Last engine update:** December 9, Maya 1.2.9 (GLM 13.2 tok/s, DeepSeek 7.4 tok/s; [ledger](DAILY-UPDATES.md)); December 8, Strata 0.2.29 (Flash-Next 180.3 tok/s, Inkling 146.5, Hy4-Flash 69.3). Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
 
-| Route | Engine | Tool call | Decode tok/s | Prompt read tok/s | Load s | 54-item suite | 64-item suite | Public suite (216) | Old rank (216) | Tool-use /100 |
+| Route | Engine | Tool call | Decode tok/s | Prompt read tok/s | Load s | 54-item suite | 64-item suite | Public suite (216) | Old rank (216) | Shared tool-use /100 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | passed | 208.5 | 1,736 | 34.4 | 52 | 62 | 163 | 4 | 77.1 |
+| `qwen3.8-27b-vllm` | vLLM TP2 | passed | 153.1 | 1,766 | 89.5 | 52 | 62 | 157 | 5 | 66.5 |
+| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.29 (Dec 8) | passed | 180.3 | 1,581 | 114.0 | 51 | 62 | 169‖ | 1 | 66.5 |
+| `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.29 `strata-inkling` (DFlash 2) | passed | 146.5 | 2,202 | 35.0 | — | — | — | — | 64.7 |
+| `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` (Dec 8) | passed | 69.3 | 602 | 32.0 | — | — | — | — | 54.2 |
+| `qwen4-35b-strata` (added Dec 4) | Strata 0.2.28 + PR #7797 DFlash2 (pinned) | passed | 192.9 | 1,495 | 79–84 | — | — | — | — | 54.9 |
+| `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek `13eedf552417` (frozen) | passed | 5.7 (10.7–12.2†) | 135 | 59.0 | 54 | 62 | 166¶ | 3 | 70.3 |
+| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.9 (Dec 9) | passed | 7.4 (9.5–17.1†) | 78 | 58.0 | 54 | 63 | 168 | 2 | 63.5 |
+| `glm-5.3-flash-maya` | Maya 1.2.9 (Dec 9) | passed‡ | 13.2 (17.8–22.1†) | 175 | 95.0 | 53 | 62 | 136 | 9 | 53.6 |
 | `empero-qwen3.8-35b-a3b` (retired Nov 23) | llama.cpp | passed | 173.3 | 2,893 | 47.7 | 53 | 62 | 151 | 6 | — |
 | `inkling-2-mini-q8` (retired Nov 23) | llama.cpp (RDNA3 branch) | passed | 43.0 | 1,508 | 48.7 | — | — | 149# | 7 | — |
-| `qwen3.8-27b-vllm` | vLLM TP2 | passed | 155.1 | 1,766 | 89.5 | 52 | 62 | 157 | 5 | 71.5 |
-| `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | passed | 211.2 | 1,736 | 34.4 | 52 | 62 | 163 | 4 | 74.6 |
 | `nemotron-3.5-bolt-vllm` (retired Nov 23) | vLLM | passed | 40.1 | 1,963 | 219.4 | 52 | 61 | 143 | 8 | — |
-| `ripple-65b-vllm` (retired Dec 5) | vLLM TP2 0.34.0 since Nov 30 (figures from dev229) | passed | 28.0 | 764 | 117.6 | 53* | 63* | 134§ | 10 | 62.2 |
-| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.29 since Dec 8 (figures from the RDNA3 fork‖) | passed | 86.3‖ | 740‖ | 86.8 | 51 | 62 | 169‖ | 1 | 52.9 |
-| `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | passed | 5.6 (7.5–10.1†) | 111 | 140.1 | 54 | 62 | 166¶ | 3 | 64.0 |
-| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya | passed | 6.8 (9.5–17.1†) | 35 | 72.7 | 54 | 63 | 168 | 2 | 62.2 |
-| `glm-5.3-flash-maya` | Maya | passed‡ | 5.2 (17.8–22.1†) | 57 | 119.0 | 53 | 62 | 136 | 9 | 72.1 |
-| `kolibri-1.1-iq4_xs` (added Nov 24, retired Dec 5) | llama.cpp (pull-request build) | passed | 80.3 | 2,466 | 82.8 | — | — | — | — | 45.6 |
-| `hy4-flash-sq-64-strata` (added Nov 25) | Strata 0.2.29 `strata-hy4` (figures from 0.2.21.1) | passed | 73.2 | 613 | 34.7 | — | — | — | — | 72.1 |
+| `ripple-65b-vllm` (retired Dec 5) | vLLM TP2 0.34.0 | passed | 28.0 | 764 | 117.6 | 53* | 63* | 134§ | 10 | — |
+| `kolibri-1.1-iq4_xs` (retired Dec 5) | llama.cpp (PR #32891) | passed | 80.3 | 2,466 | 82.8 | — | — | — | — | 44.3 |
 
 How to read it:
 - **Tool call:** one DSH read-tool round trip with about 6.4K prompt tokens and 25 tool definitions, under the guarded harness ([standard](AMD-ALL-MODELS-SHORT-TOOL-2026-11-07.md)).
@@ -64,25 +66,24 @@ How to read it:
 
 ## Short tool-use ranking
 
-The quality ranking from November 24 to 26 (owner: "Use the short tool-use test as the ranking", "Rebuild it on AMD"); since November 26 the tool-calling ranking beside the broad test above. The NVIDIA server's method, rebuilt from BFCL v4 with seed 20261122: 40 single-turn tool-call items (parallel calls 15, irrelevance 15, simple 10) and 9 multi-turn episodes, through the hub, temperature 0.6. Score = 50 x single-turn correct / 40 + 50 x episodes passed / 9. The larger models also ran 6 extra episodes (15-episode score in brackets). Every route covered all 49 scored items with no timeout. [Report](TOOLUSE-SHORT-TEST-2026-11-24.md) · [results JSON](results/tooluse-short-2026-11-24.json) · [test code](quant-eval/tooluse/README.md)
+Tool-calling ranking beside the broad test above, run on the **shared 55-item BFCL v4 list** (`benchmarks/shared/tooluse-short-manifest.json`, seed `20261122`, identical to the NVIDIA server): 40 single-turn tool-call items (parallel calls 15, irrelevance 15, simple 10) and 9 core multi-turn episodes, through the hub at temperature 0.6. Score = 50 × single-turn correct / 40 + 50 × episodes passed / 9. Larger models also ran 6 extra episodes (15-episode score in brackets). Completed across all nine enabled routes on December 2–9 with 0 timeouts. [Shared results JSON](results/tooluse-short-shared-2026-12.json) · [earlier Nov 24 unshared report](TOOLUSE-SHORT-TEST-2026-11-24.md) · [test code](quant-eval/tooluse/README.md)
 
 | Rank | Route | Engine at the run | Score /100 | Single-turn /40 | Episodes /9 | Load s | Items min |
 |---:|---|---|---:|---:|---:|---:|---:|
-| 1 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | 74.6 | 33 | 6 | 80 | 3.2 |
-| 2 | `glm-5.3-flash-maya` | Maya 1.1.73 | 72.1 (68.8) | 31 | 6 | 151 | 35.2 |
-| 2 | `hy4-flash-sq-64-strata` | Strata 0.2.21.1 `strata-hy4`, side server‡‡ | 72.1 (62.1) | 31 | 6 | under 60 | 47 |
-| 4 | `qwen3.8-27b-vllm` | vLLM TP2 | 71.5 | 35 | 5 | 45 | 3.5 |
-| 5 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek `13eedf552417` | 64.0 (52.9†) | 29 | 5 | 72 | 56.0 |
-| 6 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.1.73 | 62.2 (56.7†) | 32 | 4 | 70 | 56.0 |
-| 6 | `ripple-65b-vllm` (retired Dec 5) | vLLM TP2 | 62.2 (56.7) | 32 | 4 | 121 | 35.3 |
-| 8 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.20 `strata-inkling` | 60.4 | 35 | 3 | 58 | 10.0 |
-| 9 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.20 | 52.9 | 29 | 3 | 149 | 9.1 |
-| 10 | `kolibri-1.1-iq4_xs` (retired Dec 5) | llama.cpp PR 32891 | 45.6 | 32 | 1 | 85 | 2.7 |
+| 1 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 (Dec 2) | 77.1 | 35 | 6 | 85 | 3.1 |
+| 2 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek `13eedf552417` (Dec 9) | 70.3 (72.5) | 34 | 5 | 70 | 48.0 |
+| 3 | `qwen3.8-27b-vllm` | vLLM TP2 (Dec 2) | 66.5 | 31 | 5 | 45 | 3.2 |
+| 3 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.29 (Dec 9) | 66.5 (62.1) | 31 | 5 | 112 | 18.5 |
+| 5 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.23 `strata-inkling` DFlash 2 (Dec 4) | 64.7 | 34 | 4 | 88 | 5.7 |
+| 6 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.9 (Dec 9) | 63.5 (57.9) | 33 | 4 | 63 | 46.8 |
+| 7 | `qwen4-35b-strata` | Strata PR #7774 `ac85058` (Dec 4) | 54.9 (63.8) | 35 | 2 | 25 | 7.8 |
+| 8 | `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` (Dec 9) | 54.2 (54.2†) | 30 | 3 | 51 | 56.0 |
+| 9 | `glm-5.3-flash-maya` | Maya 1.2.9 (Dec 9) | 53.6 (52.5) | 34 | 2 | 104 | 34.4 |
+| — | `kolibri-1.1-iq4_xs` (retired Dec 5) | llama.cpp PR 32891 (Dec 2) | 44.3 | 31 | 1 | 85 | 2.7 |
 
 - One episode moves the score by 5.6 points, one single-turn item by 1.25; routes a few points apart are not separated (no significance test was run).
-- † The 56-minute item budget ended before the last extra episodes (DeepSeek on Strata ran 11 of 15, on Maya 13 of 15); unrun episodes count as not passed in the bracket. The ranking score is complete.
-- The items were drawn by the NVIDIA rule but need not match the NVIDIA server's frozen list; compare ranks within one machine.
-- ‡‡ Hy4-Flash ran through a Strata 0.2.21.1 side server on November 24 (55 items, 7 of 15 episodes in the large group), before it became the route `hy4-flash-sq-64-strata` on November 25 with the same engine and settings; the other routes ran through the hub ([report](HY4-FLASH-RETRY-2026-11-24.md)).
+- † Hy4-Flash completed all 40 single-turn items and 9/9 core episodes; the 56-minute item budget ended after 14 of 15 total episodes (1 extra episode unrun).
+- Earlier November 24 scores (unshared AMD draw; [report](TOOLUSE-SHORT-TEST-2026-11-24.md), [JSON](results/tooluse-short-2026-11-24.json)) are kept as historical reference and are not directly comparable with the shared list above.
 
 ## Old quality ranking (216-item public suite)
 

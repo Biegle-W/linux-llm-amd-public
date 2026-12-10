@@ -15,11 +15,13 @@ from inference_swap import WorkerSwapGuard
 from rocm_runtime import require_rocm_headroom
 from shared_storage import ensure_sglang_models
 
-ROOT = Path('/opt/local-llm/dsh')
+ROOT = Path(__file__).resolve().parent
 PROFILES = json.loads((ROOT / 'sglang-profiles.json').read_text())
 MODEL = '/mnt/shared/vLLM-Models/Qwen3.8-27B-W4A16-AutoRound-GPTQ'
 DEFAULT = 'qwen3.8-27b-sglang-dflash2'
 lock = threading.Lock()
+lifecycle = threading.RLock()
+closing = threading.Event()
 worker = None
 active = None
 logfile = None
@@ -27,16 +29,17 @@ swap_guard = WorkerSwapGuard()
 
 def stop_worker():
     global worker, active, logfile
-    swap_guard.stop(worker)
-    if worker is not None:
-        # The guard verified the owned cgroup empty; only reap the parent.
-        # Its numeric PID/PGID may already have been reused.
-        worker.wait(timeout=20)
-    worker = None
-    active = None
-    if logfile is not None:
-        logfile.close()
-        logfile = None
+    with lifecycle:
+        swap_guard.stop(worker)
+        if worker is not None:
+            # The guard verified the owned cgroup empty; only reap the parent.
+            # Its numeric PID/PGID may already have been reused.
+            worker.wait(timeout=20)
+        worker = None
+        active = None
+        if logfile is not None:
+            logfile.close()
+            logfile = None
 
 def get_worker(path):
     with urllib.request.urlopen('http://127.0.0.1:30001' + path, timeout=2) as response:
@@ -93,11 +96,16 @@ def ensure_worker(model):
     if cfg.get('scope_memory_max'):
         args = ['systemd-run', '--user', '--scope', '--quiet',
                 '-p', 'MemoryMax=' + cfg['scope_memory_max'], *args]
-    logfile = (ROOT / 'logs' / ('sglang-' + model + '.log')).open('a')
-    worker = swap_guard.spawn(args, stdout=logfile, stderr=subprocess.STDOUT,
-                              env=env,
-                              start_new_session=True)
+    with lifecycle:
+        if closing.is_set():
+            raise RuntimeError('SGLang router is stopping')
+        logfile = (ROOT / 'logs' / ('sglang-' + model + '.log')).open('a')
+        worker = swap_guard.spawn(args, stdout=logfile, stderr=subprocess.STDOUT,
+                                  env=env,
+                                  start_new_session=True)
     for _ in range(600):
+        if closing.is_set():
+            raise RuntimeError('SGLang router is stopping')
         if worker.poll() is not None:
             stop_worker()
             raise RuntimeError('SGLang failed to load; see Desktop/local-llm/dsh/logs/sglang-' + model + '.log')
@@ -141,7 +149,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path not in ('/v1/chat/completions', '/v1/completions', '/v1/responses', '/generate'):
             return self.send_json(404, {'error': 'Unknown endpoint'})
         try:
-            data = json.loads(self.rfile.read(int(self.headers.get('Content-Length', '0'))))
+            length = int(self.headers.get('Content-Length', '0'))
+            if not 0 < length <= 32 * 1024**2:
+                return self.send_json(413, {'error': 'Request body exceeds the 32 MiB limit'})
+            data = json.loads(self.rfile.read(length))
+            if not isinstance(data, dict):
+                raise ValueError('Expected an object')
             model = data.get('model', DEFAULT)
             if model not in PROFILES:
                 return self.send_json(400, {'error': 'Unknown model: ' + str(model)})
@@ -180,11 +193,14 @@ def interrupted(*args):
 
 if __name__ == '__main__':
     signal.signal(signal.SIGTERM, interrupted)
+    signal.signal(signal.SIGHUP, interrupted)
+    ThreadingHTTPServer.daemon_threads = True
     server = ThreadingHTTPServer(('127.0.0.1', 30000), Handler)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
+        closing.set()
         server.server_close()
         stop_worker()

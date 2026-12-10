@@ -182,18 +182,30 @@ def qwen4_weight_assets(cfg):
     pack = Path(args[args.index('--pack') + 1])
     return ([Path(args[args.index(flag) + 1]) for flag in ('--native', '--ple-gguf', '--expert-profile')]
             + [pack/'dense.bin', pack/'index.txt', pack/'native_experts.txt']
-            + [Path(cfg['tokenizer'])/name for name in ('tokenizer.json', 'chat_template.jinja', 'vocab.json', 'merges.txt')])
+            + [Path(cfg['tokenizer'])/name for name in ('tokenizer.json', 'chat_template.jinja', 'vocab.json', 'merges.txt')]
+            + ([Path(args[args.index('--mtp') + 1])/name for name in ('dense.bin', 'dense.txt', 'experts.bin', 'experts.txt')]
+               if '--mtp' in args else [])
+            + ([Path(cfg['draft_model']), Path(cfg['cwd'])/'data/draft_vocab.bin'] if cfg.get('drafting') == 'dflash2' else []))
 
 
 def check_qwen4_config(cfg, total, available, *, check_available=True):
-    """One session on ROCm 0 in identity card order, no MTP drafter (its drafts were not accepted on HIP,
-    December 4), one value per flag. The host-wide free-RAM floor applies like every other model."""
+    """One session on ROCm 0 in identity card order, one drafter: the MTP layer (accepted on HIP since the rdna_gr fix,
+    December 5) or the DFlash2 pack the run config names (December 7; the control writes its flags), one value per flag. The host-wide free-RAM floor applies like every other model."""
     args = cfg['args']
     if (cfg.get('arch') or cfg.get('backend') != 'hip' or cfg.get('gpu') != [0]
             or cfg.get('parallel') != 1 or 'layer_split' in cfg
-            or any(a.split('=')[0] in ('--parallel', '--gpu', '--gpus', '--layer-split', '--ep-split', '--mtp') for a in args)):
-        raise RuntimeError('Strata Qwen4 requires its one-card HIP profile with one session and no MTP drafter.')
-    flags = ('--pack', '--native', '--ple-gguf', '--expert-profile', '--max-context', '--spec', '--vram-reserve-mib')
+            or any(a.split('=')[0] in ('--parallel', '--gpu', '--gpus', '--layer-split', '--ep-split') for a in args)):
+        raise RuntimeError('Strata Qwen4 requires its one-card HIP profile with one session.')
+    flags = ('--pack', '--native', '--ple-gguf', '--expert-profile', '--max-context', '--vram-reserve-mib')
+    if cfg.get('drafting') == 'dflash2':
+        if (cfg.get('draft_tap') != 'block-input' or not cfg.get('draft_model') or cfg.get('user_args')
+                or any(a.split('=')[0].startswith(('--mtp', '--spec', '--draft')) for a in args)):
+            raise RuntimeError('Strata Qwen4 with DFlash2 names its pack and the block-input tap in the run config and carries no draft flags.')
+    else:
+        if any(k in cfg for k in ('draft_model', 'draft_tap', 'user_args')):
+            raise RuntimeError('Strata Qwen4 draft keys need drafting set to dflash2.')
+        flags += ('--spec',)
+    flags += tuple(f for f in ('--mtp', '--spec-min-p') if any(a.split('=')[0] == f for a in args))
     if (any(a.startswith(f + '=') for a in args for f in flags) or any(args.count(f) != 1 for f in flags)
             or args[-1] in flags):
         raise RuntimeError('Strata Qwen4 flags must appear once each, as separate tokens with a value.')
@@ -224,11 +236,15 @@ def require_strata(before_handover=False,model=None):
     if not enabled:
         raise RuntimeError('All Strata profiles are paused or disabled. Wait for owner-authorized resume; no backend has been stopped.')
     qwen = {k:p for k,p in enabled.items() if p.get('family') not in ('deepseek41', 'inkling2', 'hy4', 'qwen4')}
-    if not qwen:
-        raise RuntimeError('No validated Strata Qwen profile is enabled. No backend has been stopped.')
     # Preserve the existing GSQ default when another independently sealed quant is added.
-    selected = model or ('qwen3.8-flash-next-iq3_xxs'
-                         if 'qwen3.8-flash-next-iq3_xxs' in qwen else next(iter(qwen)))
+    if model is not None:
+        selected = model
+    elif 'qwen3.8-flash-next-iq3_xxs' in qwen:
+        selected = 'qwen3.8-flash-next-iq3_xxs'
+    elif qwen:
+        selected = next(iter(qwen))
+    else:
+        selected = next(iter(enabled))
     if selected not in enabled:
         raise RuntimeError('Unknown or disabled Strata profile. No backend has been stopped.')
     profile=enabled[selected]

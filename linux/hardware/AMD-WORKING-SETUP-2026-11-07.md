@@ -48,7 +48,7 @@ cat /sys/bus/pci/devices/0000:{0b,13}:00.0/aer_dev_fatal | grep TOTAL   # TOTAL_
 cat /sys/module/amdgpu/parameters/pcie_p2p                # Y
 ls /sys/class/kfd/kfd/topology/nodes/{1,2}/p2p_links      # each GPU node lists peer link "0"
 journalctl -k -b | grep -i -E "amdgpu.*(error|fault|timeout|reset)"   # empty
-ls ~/Desktop/local-llm/hardware/generated/GPU-LOCK        # "No such file" = no hold
+ls /opt/local-llm/hardware/generated/GPU-LOCK        # "No such file" = no hold
 ```
 
 Full path for reference: PowerColor `00:01.0 → 01:00.0 → 02:04.0 → 07:00.0 → 08:00.0 → card 0b:00.0`; Sapphire `00:01.0 → 01:00.0 → 02:08.0 → 0f:00.0 → 10:00.0 → card 13:00.0`. The uplink and both branches run at Gen4 x16.

@@ -6,13 +6,14 @@ ROOT=Path(__file__).resolve().parents[1]
 class RuntimePin(unittest.TestCase):
  def launch(self,override=None):
   with tempfile.TemporaryDirectory() as directory:
-   root=Path(directory);(root/'vllm').mkdir();shutil.copy2(ROOT/'vllm/start-bolt-rocm',root/'vllm/start-bolt-rocm')
+   root=Path(directory);(root/'vllm').mkdir();(root/'dsh').mkdir()
+   (root/'dsh/shared_storage.py').write_text('pass\n')
+   shutil.copy2(ROOT/'vllm/start-qwen-rocm',root/'vllm/start-qwen-rocm')
    stub=root/'vllm/run-rocm';stub.write_text('#!/usr/bin/env python3\nimport os,json\nprint(json.dumps({"runtime":os.environ["VLLM_ENV_PATH"]}))\n');stub.chmod(0o755)
    env=os.environ.copy();env.pop('VLLM_ENV_PATH',None)
    if override:env['VLLM_ENV_PATH']=override
-   value=json.loads(subprocess.check_output(['bash',str(root/'vllm/start-bolt-rocm')],env=env,text=True));return value['runtime'],str(root/'vllm/.venv-rocm'),str(root/'vllm/bolt-dev435/.venv-rocm')
- def test_bolt_defaults_to_qualified_global_runtime(self):
-  # 8236444: Bolt qualified on the global runtime and left the dev435 hold.
+   value=json.loads(subprocess.check_output(['bash',str(root/'vllm/start-qwen-rocm')],env=env,text=True));return value['runtime'],str(root/'vllm/.venv-rocm'),str(root/'vllm/bolt-dev435/.venv-rocm')
+ def test_vllm_defaults_to_qualified_global_runtime(self):
   value,expected,old_hold=self.launch();self.assertEqual(value,expected);self.assertNotEqual(value,old_hold)
  def test_explicit_candidate_override_remains_testable(self):
   value,_,_=self.launch('/test/isolated-candidate');self.assertEqual(value,'/test/isolated-candidate')

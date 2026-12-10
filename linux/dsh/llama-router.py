@@ -172,7 +172,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         global active_model
         try:
-            body = self.rfile.read(int(self.headers.get('Content-Length', 0)))
+            length = int(self.headers.get('Content-Length', 0))
+            if length < 0 or length > 32 * 1024**2:
+                return self.respond(413, {'error': {'message': 'Request body exceeds the 32 MiB limit'}})
+            body = self.rfile.read(length)
             data = json.loads(body or b'{}')
             model = data.get('model')
             if model is None and urllib.parse.urlsplit(self.path).path == '/v1/streams/lookup':
@@ -249,6 +252,7 @@ if __name__ == '__main__':
     server = None
     memory_watch = None
     try:
+        ThreadingHTTPServer.daemon_threads = True
         server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
         activate_native(json.loads((ROOT / 'llama-runtime.json').read_text())['backend'],
                         (binary, preset, worker_env, enabled))

@@ -1,15 +1,15 @@
 {
   "qwen3.8-flash-next-iq3_xxs": {
-    "name": "Qwen3.8-Flash-Next Strata (256K, IQ3_XXS, dual AMD, MTP)",
+    "name": "Qwen3.8-Flash-Next Strata 0.2.29 (256K, IQ3_XXS, dual AMD layer split, MTP)",
     "context": 262144,
-    "config": "strata-iq3-profile.json",
+    "config": "strata-iq3-upstream-profile.json",
     "enabled": true,
-    "historical_disabled_reason": "Paused by owner October 29 until the owner explicitly reports more RAM is available; no automatic RAM-detection resume.",
+    "qualified_qwen_package": true,
     "qualification": {
-      "date": "2026-11-05",
-      "case": "strata-qwen-mtp",
-      "evidence": "hardware/results/ALL-MODEL-P2P-2026-11-05.json",
-      "scope": "One short strict DSH tool roundtrip plus retained admission/guards; no new sustained or full-context proof"
+      "status": "passed",
+      "date": "2026-12-08",
+      "evidence": "hardware/STRATA-0219-RESEARCH-2026-11-22.md",
+      "scope": "Six-request speed benchmark and one strict tool round trip; sustained and full-context use unqualified"
     }
   },
   "deepseek-v4.1-flash-1017-strata-xs": {
@@ -28,5 +28,64 @@
     "name": "DeepSeek-V4.1-Flash-1017 Strata Unsloth Q1 (32K, dual AMD, bounded CPU/NVMe tiers)",
     "context": 32768,
     "enabled": true
+  },
+  "inkling-2-mini-sq-20-strata": {
+    "name": "Inkling 2 Mini SQ-20 Strata 0.2.20 (128K, one AMD card, DSpark, thinking off)",
+    "context": 131072,
+    "config": "strata-inkling-sq20-profile.json",
+    "family": "inkling2",
+    "enabled": false,
+    "qualified_qwen_package": true,
+    "qualification": {
+      "status": "passed",
+      "date": "2026-11-23",
+      "evidence": "hardware/STRATA-0219-RESEARCH-2026-11-22.md",
+      "scope": "Speed benchmark, quick quality test and one strict tool round trip; sustained and full-context use unqualified"
+    },
+    "disabled_reason": "Retired by owner November 23 in favour of inkling-2-mini-sq-20-strata-2gpu; weights kept. No automatic resume; re-enable only on owner instruction.",
+    "resume_requires_owner_instruction": true
+  },
+  "inkling-2-mini-sq-20-strata-2gpu": {
+    "name": "Inkling 2 Mini SQ-20 Strata 0.2.29 (256K, both AMD cards, expert parallel, DFlash 2, thinking off)",
+    "context": 262144,
+    "config": "strata-inkling-sq20-2gpu-profile.json",
+    "family": "inkling2",
+    "enabled": true,
+    "qualified_qwen_package": true,
+    "qualification": {
+      "status": "passed",
+      "date": "2026-12-08",
+      "evidence": "hardware/STRATA-0219-RESEARCH-2026-11-22.md",
+      "scope": "Speed benchmark to 217,533 tokens and one strict tool round trip; quality shared with the one-card entry; sustained use unqualified"
+    }
+  },
+  "hy4-flash-sq-64-strata": {
+    "name": "Hy4-Flash SQ-64 Strata 0.2.29 (32K, both AMD cards, expert parallel, vision)",
+    "context": 32768,
+    "config": "strata-hy4-flash-sq64-2gpu-profile.json",
+    "family": "hy4",
+    "enabled": true,
+    "qualified_qwen_package": true,
+    "qualification": {
+      "status": "passed",
+      "date": "2026-12-08",
+      "evidence": "hardware/HY4-FLASH-RETRY-2026-11-24.md",
+      "scope": "Side-server speed run and short tool-use test (72.1) on November 24, one strict tool round trip through the hub; sustained use unqualified"
+    }
+  },
+  "qwen4-35b-strata": {
+    "name": "Qwen4-35B-A3B UD-IQ4_XS Strata 0.2.28 + PR #7797 (128K, one AMD card, DFlash2 drafter)",
+    "context": 131072,
+    "config": "strata-qwen4-35b-a3b-1card-profile.json",
+    "family": "qwen4",
+    "enabled": true,
+    "qualified_qwen_package": true,
+    "manual_runtime_pin": "9ebb780e29a35106be4387cdaf075de3d1f33445",
+    "qualification": {
+      "status": "passed",
+      "date": "2026-12-04",
+      "evidence": "hardware/QWEN4-35B-STRATA-2026-12-04.md",
+      "scope": "Side-server MTP vs no-MTP comparison (three short tool-call runs each) and one strict tool round trip through the hub; sustained and full-context use unqualified"
+    }
   }
 }

@@ -1,28 +1,15 @@
 {
   "backend": "hip-amd",
   "models": [
-    "empero-qwen3.8-35b-a3b",
-    "inkling-2-mini-q8",
     "nemotron-3.5-super-iq3"
   ],
-  "source_commit": "1fb8a269603b497fc1ce7dab2f2fc5c1be7a51cb",
+  "source_commit": "6d0716cff4966cb587c758b1c1baec13ee950fcd",
   "runtime_overrides": {},
-  "source_overrides": {
-    "inkling-2-mini-q8": {
-      "path": "/opt/local-llm/hardware/generated/inkling-trial-2026-11-21/llama.cpp-rdna3",
-      "source_commit": "cb0e469607c19b63b3d06a8b654fcebdd76fb889",
-      "manual_runtime_pin": "cb0e469607c19b63b3d06a8b654fcebdd76fb889",
-      "origin": "https://github.com/GodGMN/llama.cpp branch inkling-rdna3 (third-party, unreviewed upstream; owner decision November 22)"
-    }
-  },
+  "source_overrides": {},
   "paused_models": {
     "nemotron-3.5-super-iq3": "Removed by owner November 2 to reclaim storage; IQ3 retired. Await RAM and separate guarded vLLM INT4 qualification; no automatic fallback or resume."
   },
-  "p2p_models": [
-    "empero-qwen3.8-35b-a3b"
-  ],
-  "source_path": "hardware/generated/daily-update/2026-11-22T-llama/llama/llama.cpp",
-  "no_graph_models": [
-    "inkling-2-mini-q8"
-  ]
+  "p2p_models": [],
+  "source_path": "/opt/local-llm/hardware/generated/daily-update/2026-12-01T-llama-b12910/llama/llama.cpp",
+  "no_graph_models": []
 }

@@ -105,7 +105,7 @@ class OwnedScope:
             except OSError as error:
                 if error.errno not in (errno.ENOENT, errno.ENODEV):
                     raise
-        deadline = time.monotonic() + 3
+        deadline = time.monotonic() + 15
         while self.populated():
             if time.monotonic() >= deadline:
                 raise RuntimeError('Owned cgroup still populated; shutdown unverified')
@@ -432,6 +432,8 @@ class WorkerSwapGuard:
             self.fault = reason
             try:
                 self.terminator(watch.owner)
+                if isinstance(watch.owner, OwnedScope) and not watch.owner.populated():
+                    watch.owner.close()
             except Exception as error:
                 self.fault += '; termination_error:' + type(error).__name__
                 raise

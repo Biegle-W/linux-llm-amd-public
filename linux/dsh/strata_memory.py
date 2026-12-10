@@ -40,6 +40,7 @@ class MemoryGuard:
             if self.missing >= 3:
                 return 'AMD VRAM telemetry unavailable for three samples'
             return None
+        self.missing = 0
         if len(readings) != 2:
             return 'Both AMD cards must have valid VRAM telemetry'
         return resource_policy.headroom_failure(available, readings)

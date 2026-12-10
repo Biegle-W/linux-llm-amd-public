@@ -81,7 +81,6 @@ try:
         paths = [ROOT / 'logs/llama.cpp.log']
     elif kind in ('sglang', 'vllm'):
         cmd = [sys.executable, str(ROOT / (kind + '-router.py'))]
-        profiles = json.loads((ROOT / (kind + '-profiles.json')).read_text())
         paths = [ROOT / 'logs' / (kind + '.log'),
                  *[ROOT / 'logs' / (kind + '-' + model + '.log') for model in profiles]]
     elif kind == 'maya':

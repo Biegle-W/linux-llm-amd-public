@@ -13,24 +13,25 @@ import time
 
 SHARED = Path('/mnt/shared')
 MODELS = SHARED / 'GGUF-Models'
-UUID = 'CONFIGURE_SHARED_DRIVE_UUID'
-STREAM_SHARED = Path('/mnt/shared-nvme')
+UUID = '2AA6-C9F0'
+STREAM_SHARED = Path('/mnt/shared-nvme-old')
 # STREAM_SHARED is retained only to sanitize historical export paths.
-STREAM_UUID = 'CONFIGURE_SHARED_NVME_UUID'
+STREAM_UUID = '6AD7-305E'
 # SATA1 holds GGUF files and checkpoints; SATA2 was removed from the configured volumes.
 STATIC_MODELS = SHARED / 'vLLM-Models'
 # All retained streaming weights/packs migrated to system NVMe by owner November 2.
 INTERNAL_STREAM_MODELS = Path(__file__).resolve().parents[1] / 'models' / 'streaming'
 STREAM_MODELS = INTERNAL_STREAM_MODELS
 # November 3 owner instruction: NEW SSD-streaming models use the new NVMe.
-NEW_STREAM_SHARED = Path('/mnt/new-streaming-nvme')
-NEW_STREAM_UUID = 'CONFIGURE_NEW_STREAMING_NVME_UUID'
+NEW_STREAM_SHARED = Path('/mnt/shared-nvme')
+NEW_STREAM_UUID = 'EEFB-D9FA'
 NEW_STREAM_MODELS = NEW_STREAM_SHARED / 'LLM-Models'
 NEW_MODEL_DIRS = {'static': STATIC_MODELS, 'streaming': NEW_STREAM_MODELS}
 MAX_USE = 0.90
 # (label, UUID, mount point, required model directory or None, required)
 VOLUMES = (
     ('sharedSATA1', UUID, SHARED, MODELS, True),
+    ('new streaming NVMe', NEW_STREAM_UUID, NEW_STREAM_SHARED, NEW_STREAM_MODELS, True),
 )
 
 
@@ -113,10 +114,22 @@ def new_model_dir(kind, size_bytes):
     return target
 
 
+def _resolved_target(path):
+    """Resolve symlinks under INTERNAL_STREAM_MODELS so external-volume checks follow Dec 7 weight links."""
+    p = Path(path)
+    if p.is_symlink() or p.exists():
+        try:
+            return p.resolve()
+        except OSError:
+            return p
+    return p
+
+
 def ensure_model_paths(paths):
     """Mount exactly the model volumes these files live on; refuse unknown locations."""
     needed = set()
-    for path in map(Path, paths):
+    for raw in map(Path, paths):
+        path = _resolved_target(raw) if raw.is_relative_to(INTERNAL_STREAM_MODELS) else raw
         if path.is_relative_to(INTERNAL_STREAM_MODELS):
             continue   # system disk: always present
         if path.is_relative_to(NEW_STREAM_MODELS):
@@ -150,7 +163,7 @@ def ensure_llama_models(presets=None):
 def ensure_vllm_models(profiles):
     """Verify external model drives, including sanitized reference mount roots."""
     ensure_model_paths([p['model_path'] for p in profiles.values()
-                        if str(p.get('model_path', '')).startswith('/mnt/')
+                        if str(p.get('model_path', '')).startswith('/run/media/')
                         or (p.get('model_path') and Path(p['model_path']).is_relative_to(SHARED))])
 
 
@@ -173,15 +186,22 @@ def ensure_strata_models(config):
     config = Path(config)
     cfg = json.loads(config.read_text())
     args = cfg['args']
-    pack = Path(args[args.index('--pack' if '--pack' in args else '--native') + 1])
-    if pack.is_relative_to(INTERNAL_STREAM_MODELS):
-        ensure_streaming_models()
-    elif pack.is_relative_to(NEW_STREAM_MODELS):
-        ensure_model_drive(NEW_STREAM_SHARED, NEW_STREAM_MODELS, NEW_STREAM_UUID, 'new streaming NVMe')
-    elif pack.is_relative_to(MODELS):
-        ensure_shared_models()
-    else:
-        raise RuntimeError('Strata pack is outside the configured model volumes; review its storage configuration before starting.')
+    asset_flags = ('--pack', '--native', '--ple-gguf', '--vision', '--engram', '--mtp')
+    paths = [Path(args[args.index(f) + 1]) for f in asset_flags if f in args and args.index(f) + 1 < len(args)]
+    if cfg.get('draft_model'):
+        paths.append(Path(cfg['draft_model']))
+    if not paths:
+        raise RuntimeError('Strata profile lists no model weight paths.')
+    for raw in paths:
+        target = _resolved_target(raw) if raw.is_relative_to(INTERNAL_STREAM_MODELS) else raw
+        if target.is_relative_to(INTERNAL_STREAM_MODELS):
+            ensure_streaming_models()
+        elif target.is_relative_to(NEW_STREAM_MODELS):
+            ensure_model_drive(NEW_STREAM_SHARED, NEW_STREAM_MODELS, NEW_STREAM_UUID, 'new streaming NVMe')
+        elif target.is_relative_to(MODELS):
+            ensure_shared_models()
+        else:
+            raise RuntimeError('Strata pack is outside the configured model volumes; review its storage configuration before starting.')
 
 
 def mount_all(wait=120.0, poll=2.0):

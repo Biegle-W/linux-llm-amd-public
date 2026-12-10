@@ -118,7 +118,7 @@ The high idle state is not caused by the switch: it survives removing the switch
 
 ## Single-card Qwen3.8-27B on the motherboard — November 6, 20:51
 
-Owner request: "test models that would run on one card, qwen 3.8 27B". Same boot as the motherboard idle check (Sapphire alone, Gen4 x16, high idle state 61–67 W). `GPU-LOCK` was left in place so the hub and updater stayed blocked; vLLM was started by hand from `~/Documents/Codex/2026-11-06/single-card-27b/` with the qualified 27B W4A16 weights and the qualified launcher flags except: TP=1, 32K context (was 160K), 2.5 GiB BF16 KV (was 6 GiB), memory fraction 0.95, no MTP, port 30091. Single-card configuration is not a qualified route.
+Owner request: "test models that would run on one card, qwen 3.8 27B". Same boot as the motherboard idle check (Sapphire alone, Gen4 x16, high idle state 61–67 W). `GPU-LOCK` was left in place so the hub and updater stayed blocked; vLLM was started by hand from `<private work folder>/2026-11-06/single-card-27b/` with the qualified 27B W4A16 weights and the qualified launcher flags except: TP=1, 32K context (was 160K), 2.5 GiB BF16 KV (was 6 GiB), memory fraction 0.95, no MTP, port 30091. Single-card configuration is not a qualified route.
 
 A first start with a 2 GiB KV cache stopped at configuration (32K needs 2.15 GiB); no request was sent and the card was unaffected.
 
@@ -136,7 +136,7 @@ Directly on the motherboard, in the high idle state, the Sapphire sustained abou
 
 ## Single-card Empero and long-context runs on the motherboard — November 6–7
 
-Same boot (Sapphire alone in the CPU x16 slot, Gen4 x16, high idle state). `GPU-LOCK` retained throughout; every engine was started by hand from `~/Documents/Codex/2026-11-06/single-card-27b/` with per-run telemetry at 0.5 s. All single-card configurations below are unqualified owner-requested tests, not catalog routes.
+Same boot (Sapphire alone in the CPU x16 slot, Gen4 x16, high idle state). `GPU-LOCK` retained throughout; every engine was started by hand from `<private work folder>/2026-11-06/single-card-27b/` with per-run telemetry at 0.5 s. All single-card configurations below are unqualified owner-requested tests, not catalog routes.
 
 **Empero (owner: "Yes, run Empero").** llama.cpp HIP, same pinned build and route flags (MTP draft, q8_0 KV, batch 512/512, threads 6, `load-mode dio`), minus the dual-card split and P2P; 32K context. Loaded in 52 s; short `391` correct; tool call correct; 15,859-token prefill correct in 4.5 s; 1,113 tokens decoded at 148.6 tok/s. Peak 307 W, junction 65 °C. This is the route that lost the Sapphire about one second into its first prefill behind the switch the same afternoon.
 

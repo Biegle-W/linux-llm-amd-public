@@ -1,5 +1,7 @@
 [Unit]
 Description=Authenticated local LLM OpenAI API for LAN and Tailscale
+After=local-llm-hub.service
+Wants=local-llm-hub.service
 
 [Service]
 Type=simple

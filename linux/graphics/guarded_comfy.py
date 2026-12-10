@@ -12,6 +12,7 @@ from pathlib import Path
 import signal
 import sys
 import time
+import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,11 +49,59 @@ def busy(port):
         return True
 
 
+GPU_LOCK = ROOT / 'hardware/generated/GPU-LOCK'
+COMFY_OWNER = 'comfyui'
+
+
+def unload_idle_hub_backend():
+    """Ask the local LLM hub to unload an idle LLM backend before ComfyUI claims the GPUs."""
+    req = urllib.request.Request(
+        'http://127.0.0.1:30100/router/unload',
+        data=b'{}',
+        headers={'Content-Type': 'application/json'},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            resp.read()
+    except urllib.error.HTTPError as err:
+        if err.code == 409:
+            raise SystemExit('An LLM backend is actively answering a request; ComfyUI was not started.') from None
+        if err.code == 503:
+            raise SystemExit('GPUs are reserved or busy; ComfyUI was not started.') from None
+    except OSError:
+        pass  # Hub is not running.
+
+
+def claim_gpu_lock():
+    GPU_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    claim = {'owner': COMFY_OWNER, 'pid': os.getpid(), 'purpose': 'ComfyUI graphics server',
+             'expected_end': 'idle unload or manual stop'}
+    try:
+        fd = os.open(GPU_LOCK, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+    except FileExistsError:
+        raise SystemExit('GPUs are reserved by an existing task/fault hold; ComfyUI was not started.') from None
+    try:
+        os.write(fd, (json.dumps(claim) + '\n').encode())
+    finally:
+        os.close(fd)
+
+
+def release_gpu_lock():
+    try:
+        data = json.loads(GPU_LOCK.read_text())
+        if data.get('owner') == COMFY_OWNER and data.get('pid') == os.getpid():
+            GPU_LOCK.unlink(missing_ok=True)
+    except (OSError, ValueError):
+        pass
+
+
 def main():
-    if (ROOT / 'hardware/generated/GPU-LOCK').exists():
+    if GPU_LOCK.exists():
         raise SystemExit('GPUs are reserved by an existing task/fault hold; ComfyUI was not started.')
     if len(sys.argv) < 2:
         raise SystemExit('An explicit ComfyUI command is required.')
+    unload_idle_hub_backend()
+    claim_gpu_lock()
     timeout = float(os.environ.get('COMFY_IDLE_TIMEOUT_S', '600'))
     port = port_of(sys.argv[1:])
     guard = WorkerSwapGuard()
@@ -81,8 +130,11 @@ def main():
     except KeyboardInterrupt:
         return 130
     finally:
-        if proc is not None:
-            guard.stop(proc)
+        try:
+            if proc is not None:
+                guard.stop(proc)
+        finally:
+            release_gpu_lock()
 
 
 if __name__ == '__main__':

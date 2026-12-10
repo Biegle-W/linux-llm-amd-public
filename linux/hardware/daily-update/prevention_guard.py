@@ -56,12 +56,9 @@ def main():
   if last:break
   time.sleep(.1)
  if stop.exists():return
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ from fault_hold_policy import DEADLINE_REASONS
  record={'status':'latched','reason':last,'monotonic':time.monotonic(),'owner':owner,'controller_pid':pid,'owned_units':list(pinned)};durable(fault,record)
- lock=Path(__file__).resolve().parents[2]/'hardware/generated/GPU-LOCK'
- try:
-  old=json.loads(lock.read_text())
-  if old.get('owner')==owner:durable(lock,{'owner':'watchdog-fault-'+label,'purpose':'Persistent hold: '+str(last),'stage':label,'prior_owner':owner,'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip()})
- except OSError:pass
  try:
   if start_ticks(pid)==ticks:os.kill(pid,signal.SIGTERM)
  except OSError:pass
@@ -71,4 +68,12 @@ def main():
   try:scope.terminate();scope.close()
   except Exception as e:errors.append(unit+':'+type(e).__name__+':'+str(e))
  record['cleanup_errors']=errors;durable(fault,record)
+ # Latch GPU-LOCK directly when the supervisor is gone, cleanup failed, or the reason is not a clean phase deadline;
+ # otherwise let guarded_stage.py's finally evaluate fault_hold_policy.py after verifying KFD/cgroups/kernel.
+ if not controller_alive or errors or last not in DEADLINE_REASONS:
+  lock=Path(__file__).resolve().parents[2]/'hardware/generated/GPU-LOCK'
+  try:
+   old=json.loads(lock.read_text())
+   if old.get('owner')==owner:durable(lock,{'owner':'watchdog-fault-'+label,'purpose':'Persistent hold: '+str(last),'stage':label,'prior_owner':owner,'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip()})
+  except (OSError,ValueError):pass
 if __name__=='__main__':main()

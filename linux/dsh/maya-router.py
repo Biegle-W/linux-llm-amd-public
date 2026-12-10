@@ -332,6 +332,7 @@ if __name__ == '__main__':
     DEFAULT = args.model
     for sig in (signal.SIGTERM, signal.SIGHUP):
         signal.signal(sig, interrupted)
+    ThreadingHTTPServer.daemon_threads = True
     server = ThreadingHTTPServer(('127.0.0.1', 30030), Handler)
     from maya_web import make_web_handler
     web = ThreadingHTTPServer(('127.0.0.1', 30031), make_web_handler(

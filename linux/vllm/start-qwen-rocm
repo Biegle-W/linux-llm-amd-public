@@ -2,6 +2,7 @@
 set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 python3 "$ROOT/dsh/shared_storage.py"
+export VLLM_ENV_PATH="${VLLM_ENV_PATH:-$ROOT/vllm/.venv-rocm}"
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
 export VLLM_ENGINE_READY_TIMEOUT_S=1800
 exec "$ROOT/vllm/run-rocm" serve /mnt/shared/vLLM-Models/Qwen3.8-27B-W4A16-AutoRound-GPTQ \

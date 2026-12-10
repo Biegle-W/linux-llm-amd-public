@@ -7,13 +7,27 @@ releases the lock like a passed stage, as long as the cleanup left nothing behin
 """
 
 
+DEADLINE_REASONS = frozenset({
+    'model loading deadline',
+    'first output deadline',
+    'prefill phase deadline',
+    'post-first-output request deadline',
+    'request wall deadline',
+    'idle inter-request deadline',
+})
+
+
 def fault_evidence(result):
     """The reasons a hold is kept, as short strings; empty when there are none."""
     found = []
     if result.get('new_kernel_faults'):
         found.append('kernel GPU/bus/OOM fault')
-    if result.get('watchdog_fault'):
-        found.append('watchdog fault')
+    wf = result.get('watchdog_fault')
+    if wf:
+        reason = wf.get('reason') if isinstance(wf, dict) else None
+        cleanup_errors = wf.get('cleanup_errors') if isinstance(wf, dict) else None
+        if cleanup_errors or reason not in DEADLINE_REASONS:
+            found.append('watchdog fault')
     if result.get('remaining_KFD_clients'):
         found.append('GPU client left behind')
     if result.get('cleanup_error') or result.get('thaw_error'):

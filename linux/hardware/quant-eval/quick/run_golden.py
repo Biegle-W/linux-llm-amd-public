@@ -4,9 +4,9 @@
   run_golden.py <out_dir> <route> --tokenizer <HF id or local tokenizer folder>
                 [--url http://127.0.0.1:30100] [--class fast|slow] [--minutes M] [--abort-file PATH] [--engine-check]
 
---engine-check runs only the six chat-template and tool-call cases (FIRST below). That is the gBench part of
-the engine-update check both servers share (benchmarks/shared/README.md); NVIDIA runs the same six cases with
-scripts/gbench_template_check.py.
+--engine-check runs only the six chat-template and tool-call cases (FIRST below). Since December 4, 2026
+(owner decision; benchmarks/shared/README.md) gBench is part of quality testing and runs only when requested,
+not on routine engine updates; NVIDIA runs the same six cases with scripts/gbench_template_check.py.
 
 Owner rule (November 22, 2026): run only for a new model or new weights; existing routes are not rerun.
 
@@ -124,6 +124,16 @@ def warm_up(url, route):
     return ok, round(time.monotonic() - t, 1)
 
 
+def served_model_id(route):
+    """The name /v1/models lists for a route: its shared API name (benchmarks/shared/models.json, since the shared
+    router went live on December 2-4) or the route id itself. gBench refuses an id the endpoint does not list."""
+    try:
+        names = json.loads((HERE.parents[2] / 'benchmarks/shared/models.json').read_text()).get('api_names', {})
+    except (OSError, ValueError):
+        names = {}
+    return next((public for public, servers in names.items() if servers.get('amd') == route), route)
+
+
 def task_ids():
     out = subprocess.run([str(GB_PY), '-c', 'import gbench,os,json;d=os.path.join(os.path.dirname(gbench.__file__),"golden_dataset");'
                           'print(json.dumps(sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json"))))'], capture_output=True, text=True, check=True)
@@ -134,7 +144,7 @@ def task_ids():
 def run_group(out, name, route, tokenizer, tasks, timeout, hard_seconds, extra):
     res = out / 'gbench' / name; before = set(res.glob('*/summary.json')) if res.exists() else set()
     cmd = [str(GB_PY), '-c', LAUNCH, str(timeout), '--golden-only', '--remote-endpoint', f'http://127.0.0.1:{PORT}/v1',
-           '--models', route, '--served-model-id', route, '--tokenizer', tokenizer, '--results-dir', str(res),
+           '--models', route, '--served-model-id', served_model_id(route), '--tokenizer', tokenizer, '--results-dir', str(res),
            '--golden-tasks', *tasks, *extra]
     with open(out / 'gbench.log', 'a') as log:
         try: rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=max(hard_seconds, 30)).returncode
@@ -192,6 +202,7 @@ def main():
     rows, meta, rcs = [], {}, []
     try:
         for name, group in (('first', first), ('rest', rest)):
+            if not group: continue  # --engine-check has no second group; gBench refuses an empty --golden-tasks
             left = deadline - time.monotonic()
             if left <= 0: break
             rc, r, m = run_group(out, name, a.route, a.tokenizer, group, timeout, left + timeout + 30, extra)

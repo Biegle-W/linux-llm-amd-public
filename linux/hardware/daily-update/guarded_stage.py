@@ -10,7 +10,7 @@ from gpu_telemetry import snapshot
 from temperature_policy import temperature_failure
 from fault_hold_policy import fault_evidence,needs_fault_hold
 from inference_swap import OwnedScope,sample_owned_memory
-label=sys.argv[2];spec=json.loads((W/(label+'.stage.private.json')).read_text());owner='daily-update-'+uuid.uuid4().hex[:12];lock=R/'hardware/generated/GPU-LOCK';proc=None;locked=False;owned={};frozen=[];watchdog=None
+label=sys.argv[2];spec=json.loads((W/(label+'.stage.private.json')).read_text());owner='daily-update-'+uuid.uuid4().hex[:12];lock=R/'hardware/generated/GPU-LOCK';proc=None;locked=False;owned={};frozen=[];watchdog=None;watchdog_log=None
 result={'label':label,'owner':owner,'controller_pid':os.getpid(),'started_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'status':'starting','samples':0,'max_owned_swap_bytes':0,'max_owned_spill_bytes':0,'min_available_bytes':2**63,'min_free_VRAM_bytes':[2**63]*2}
 def save():
  target=W/(label+'.guard.private.json');temp=target.with_suffix('.tmp');temp.write_text(json.dumps(result,indent=2)+'\n');temp.replace(target)
@@ -70,16 +70,21 @@ def freeze_sources():
   else:
    assert any((cwd/x).resolve()==Path(item['script']) for x in cmd[1:]),'Download script ownership changed'
   if (cg/'cgroup.freeze').read_text().strip()=='1':continue
-  frozen.append(item)
   subprocess.run(['systemctl','--user','freeze',unit],check=True,timeout=10)
+  frozen.append(item)
  result['frozen_owned_downloads']=frozen
  save()
 def thaw_sources():
+ errors=[]
  for item in frozen:
-  subprocess.run(['systemctl','--user','thaw',item['unit']],check=True,timeout=10)
+  try:subprocess.run(['systemctl','--user','thaw',item['unit']],check=True,timeout=10)
+  except Exception as e:errors.append(item['unit']+':'+type(e).__name__+':'+str(e))
+ if errors:raise RuntimeError('Failed to thaw frozen units: '+'; '.join(errors))
  result['owned_downloads_thawed']=True
 try:
  assert not (R/'hardware/generated/STOP').exists(),'Persistent STOP hold; preserve it'
+ assert not any(is_inference(p) for p in processes().values()),'Unrelated inference active; preserve it'
+ assert not list(Path('/sys/class/kfd/kfd/proc').glob('[0-9]*')),'Existing KFD client; preserve it'
  claim={'owner':owner,'pid':os.getpid(),'purpose':spec.get('purpose',label),'expected_end':'bounded daily updater stage'}
  fd=os.open(lock,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o644);locked=True;os.write(fd,(json.dumps(claim)+'\n').encode());os.close(fd)
  assert not any(is_inference(p) for p in processes().values()),'Unrelated inference active; preserve it'
@@ -122,7 +127,10 @@ try:
    for scope in owned.values():
     if scope.populated():
      reading=sample_owned_memory(scope)
-     if reading is None and json.loads((W/(label+'.progress.private.json')).read_text()).get('phase')!='cleanup':
+     progress_path=W/(label+'.progress.private.json')
+     try:progress=json.loads(progress_path.read_text()) if progress_path.exists() else {}
+     except (OSError,ValueError):progress={}
+     if reading is None and progress.get('phase')!='cleanup':
       # A worker that is exiting (the owned unload between two cases) can still count as populated while its
       # processes no longer give a reading. Give it up to 3 s to finish or to be readable again before the
       # missing reading counts as a failure (December 2 and December 8 2026: this race latched a hold).
@@ -132,9 +140,18 @@ try:
      if reading is None:
       if not scope.populated():continue # worker exited between population check and sample
       from cleanup_boundary import drain_completed_scope
-      progress=json.loads((W/(label+'.progress.private.json')).read_text())
-      terminal_path=Path(json.loads((W/'active-terminal.private.json').read_text())['path']) if (W/'active-terminal.private.json').exists() else W/'result/result.private.json'
-      terminal=json.loads(terminal_path.read_text())
+      try:progress=json.loads(progress_path.read_text()) if progress_path.exists() else {}
+      except (OSError,ValueError):progress={}
+      active_term=W/'active-terminal.private.json'
+      terminal_path=Path(json.loads(active_term.read_text())['path']) if active_term.exists() else W/'result/result.private.json'
+      if not terminal_path.exists():
+       # In multi-case stages, case 2 can overwrite active-terminal.private.json while case 1's worker scope
+       # finishes draining; give the old scope up to 3 s to empty before failing.
+       grace=time.monotonic()+3
+       while scope.populated() and not terminal_path.exists() and time.monotonic()<grace:
+        time.sleep(.05)
+       if not scope.populated():continue
+      terminal=json.loads(terminal_path.read_text()) if terminal_path.exists() else {}
       drain_completed_scope(scope,progress,terminal)
       result.setdefault('owned_cleanup_drains',[]).append(scope.unit)
       continue # only after pinned termination proved this scope empty; no synthetic reading
@@ -162,7 +179,7 @@ try:
     free=min(r['free'] for r in readings)
     if now-last_graphics_sample>=1:
      graphics_low=graphics_low+1 if free<2*2**30 else 0;last_graphics_sample=now
-    reason='Graphics headroom guard' if free<1.5*2**30 or graphics_low>=4 or available<3*2**30 else None
+    if free<1.5*2**30 or graphics_low>=4 or available<3*2**30:reason=reason or 'Graphics headroom guard'
     event_path=Path(spec['phase_events'])
     if event_path.exists():
      with event_path.open() as ef:
@@ -186,10 +203,11 @@ finally:
  try:
   cleanup()
   # Keep the original 15-second independent cleanup deadline active while
-  # waiting for KFD's asynchronous client registration to disappear.
-  while list(Path('/sys/class/kfd/kfd/proc').glob('[0-9]*')):
-   if time.monotonic()-result['cleanup_started']>=15:raise RuntimeError('KFD clients remain after owned cleanup deadline')
-   time.sleep(.05)
+  # waiting for KFD's asynchronous client registration to disappear (only if we launched a runner or discovered scopes).
+  if proc is not None or owned:
+   while list(Path('/sys/class/kfd/kfd/proc').glob('[0-9]*')):
+    if time.monotonic()-result['cleanup_started']>=15:raise RuntimeError('KFD clients remain after owned cleanup deadline')
+    time.sleep(.05)
   if 'kernel_start_cursor' in result:check_kernel()
  except BaseException as e:result.update(status='failed',cleanup_error=type(e).__name__+': '+str(e))
  if watchdog is not None:
@@ -200,10 +218,15 @@ finally:
   except subprocess.TimeoutExpired:watchdog.kill();watchdog.wait(timeout=3)
   fault=W/(label+'.watchdog-fault.private.json')
   if fault.exists():result['watchdog_fault']=json.loads(fault.read_text());result['status']='failed'
+ if watchdog_log is not None:
+  try:watchdog_log.close()
+  except OSError:pass
  try:thaw_sources()
  except BaseException as e:result.update(status='failed',thaw_error=type(e).__name__+': '+str(e))
- result['remaining_KFD_clients']=[p.name for p in Path('/sys/class/kfd/kfd/proc').glob('[0-9]*')]
- if locked and json.loads(lock.read_text()).get('owner')==owner:
+ result['remaining_KFD_clients']=[p.name for p in Path('/sys/class/kfd/kfd/proc').glob('[0-9]*')] if (proc is not None or owned) else []
+ try:lock_owner=json.loads(lock.read_text()).get('owner') if locked and lock.exists() else None
+ except (OSError,ValueError):lock_owner=None
+ if locked and lock_owner==owner:
   # Owner, December 8 2026 ("fix the guard", "fix the hold"): a hold needs fault evidence; a guard false alarm or any
   # other clean failure releases the lock (fault_hold_policy.py). The evidence is recorded with the result.
   result['fault_evidence']=fault_evidence(result)

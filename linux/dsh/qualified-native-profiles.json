@@ -4,12 +4,12 @@
     "deepseek-v4.1-flash-1017-maya-unsloth-q1": {
       "status": "requires-local-validation",
       "family": "maya",
-      "source": "/opt/local-llm/qualified-sources/maya-7bf15ac68f9b",
-      "source_commit": "7bf15ac68f9bb5026bd5298849608c83be4ff6c2",
-      "binary": "/opt/local-llm/qualified-sources/maya-7bf15ac68f9b/build-hip/maya-ds4",
+      "source": "/opt/local-llm/qualified-sources/maya-07d488cd75c6",
+      "source_commit": "07d488cd75c6e1dfc60b3c92364174c264e87193",
+      "binary": "/opt/local-llm/qualified-sources/maya-07d488cd75c6/build-hip/maya-ds4",
       "binary_relative": "build-hip/maya-ds4",
-      "binary_sha256": "6f838f15683179253d33363cb4913acb6b0a1ceba4dcb0ca5f5f208bd0fac9ae",
-      "config_sha256": "208e8f53b545f572dadda923328b9152931adecbecb79357834bdb22c6afed8c",
+      "binary_sha256": "2fefdc06ee08c0f470b40fe188b316d0ff9f6a6d56362bdd9e1444c5517a00d7",
+      "config_sha256": "a713a62af2c7b9eb92a29f82d91fc8a8fe5df125cc3ff3093c096e8dd5068d68",
       "pack": "/opt/local-llm/models/streaming/Maya/DeepSeek-Unsloth-Q1-20261103/pack",
       "pack_metadata_sha256": {
         "ds4.txt": "ae88e4283625824e9edac1f65628748e03a698f16bfaea4b0cd685d4430cb6bf",
@@ -63,19 +63,19 @@
           "sha256": "71c6c54dd1f20008e2130188cc655742d3738a365de4571d21a56de503b206b7"
         }
       },
-      "evidence": "hardware/generated/daily-update/2026-11-07T183647-192f02/maya",
+      "evidence": "hardware/generated/daily-update/2026-12-09T-maya/maya",
       "transport": "Dual-card layer groups; no direct peer-copy claim",
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."
     },
     "glm-5.3-flash-maya": {
       "status": "requires-local-validation",
       "family": "maya",
-      "source": "/opt/local-llm/qualified-sources/maya-7bf15ac68f9b",
-      "source_commit": "7bf15ac68f9bb5026bd5298849608c83be4ff6c2",
-      "binary": "/opt/local-llm/qualified-sources/maya-7bf15ac68f9b/build-hip/maya",
+      "source": "/opt/local-llm/qualified-sources/maya-07d488cd75c6",
+      "source_commit": "07d488cd75c6e1dfc60b3c92364174c264e87193",
+      "binary": "/opt/local-llm/qualified-sources/maya-07d488cd75c6/build-hip/maya",
       "binary_relative": "build-hip/maya",
-      "binary_sha256": "5b562972ec071f53150d06b324c43a4d7d74a1304dcaac071ac72e235734d0b4",
-      "config_sha256": "3a0a6e9e30832657e3f2b0148bc2241cb7de98b63c8d0a13db88116870b52943",
+      "binary_sha256": "3d982ce67b178fcdd80fda88129ffab52711fe306006eea494bbf1566e8f6784",
+      "config_sha256": "9ec818928b1c883e873af9bb2dee959c9f90b3ff689701e5f2c1c979bd6e219c",
       "pack": "/opt/local-llm/models/streaming/Maya/Maya-S-v2-IQ2_XXS/pack",
       "pack_metadata_sha256": {
         "sources.json": "83c44378cff6b648e2edb9b3e2b5b8c40c2a500114ce249396d68dc03cb0d6a3",
@@ -117,28 +117,32 @@
           "bytes": 464640
         },
         "/opt/local-llm/models/streaming/Maya/Maya-S-v2-IQ2_XXS/GLM-5.3-Flash-Maya-S-v2-IQ2_XXS-00001-of-00003.gguf": {
-          "bytes": 47835993056
+          "bytes": 47835993056,
+          "sha256": "e56ef50efd71d81ddf6249e08bd2ef5af96ed348c2b7a004491d46168d0ecaa7"
         },
         "/opt/local-llm/models/streaming/Maya/Maya-S-v2-IQ2_XXS/GLM-5.3-Flash-Maya-S-v2-IQ2_XXS-00003-of-00003.gguf": {
-          "bytes": 835121120
+          "bytes": 835121120,
+          "sha256": "a6a981c4fee7a53d78bdbd97d8f465d48ddf439cf938ff90617f395e0351b5a6"
         },
         "/opt/local-llm/models/streaming/Maya/Maya-S-v2-IQ2_XXS/GLM-5.3-Flash-Maya-S-v2-IQ2_XXS-00002-of-00003.gguf": {
-          "bytes": 47797478080
+          "bytes": 47797478080,
+          "sha256": "2d65d88a69f8dc124c8d24bd33b33161ddab218918b4253ad4f500aeede84df5"
         }
       },
-      "evidence": "hardware/generated/daily-update/2026-11-07T183647-192f02/maya",
+      "evidence": "hardware/generated/daily-update/2026-12-09T-maya/maya",
       "transport": "Dual-card layer groups; no direct peer-copy claim",
+      "glm_ram_gb": 40,
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."
     },
     "deepseek-v4.1-flash-1017-strata-unsloth-q1": {
       "status": "requires-local-validation",
       "family": "strata",
-      "source": "/opt/local-llm/qualified-sources/strata-ffa80d73133e",
-      "source_commit": "ffa80d73133ea5c548aefe57889a16e8085a938f",
-      "binary": "/opt/local-llm/qualified-sources/strata-ffa80d73133e/build-hip/strata-dsv41",
+      "source": "/opt/local-llm/qualified-sources/strata-13eedf552417",
+      "source_commit": "13eedf552417a6a791a7d13c6597e24300ee3a09",
+      "binary": "/opt/local-llm/qualified-sources/strata-13eedf552417/build-hip/strata-dsv41",
       "binary_relative": "build-hip/strata-dsv41",
-      "binary_sha256": "581959940cff920e638a2b27241c5f8276ce92d849fc0905bf7ca58c17171acf",
-      "config_sha256": "89ba2dc5cd9d2b08d19efaafee9889731ee1ba9503188fbf49389b8dcc92732d",
+      "binary_sha256": "adff180bb24b6b818dda8c5c55b947d79188b066b7173d4d15cac57692cbddb9",
+      "config_sha256": "40c440b13085b91ff6180377ace5633ede615d2bde68dd67cc414d5d44b1da9c",
       "pack": "/opt/local-llm/models/streaming/Strata/DeepSeek-V4.1-Flash-1017/Unsloth-Q1-20261103/pack",
       "pack_metadata_sha256": {
         "ds4.txt": "ae88e4283625824e9edac1f65628748e03a698f16bfaea4b0cd685d4430cb6bf",
@@ -192,7 +196,7 @@
           "sha256": "71c6c54dd1f20008e2130188cc655742d3738a365de4571d21a56de503b206b7"
         }
       },
-      "evidence": "hardware/results/REALISTIC-LARGE-MODELS-2026-11-05.json",
+      "evidence": "hardware/generated/daily-update/2026-11-12T-manual/strata-dsv41",
       "transport": "Dual-card layer groups; no direct peer-copy claim",
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."
     }

@@ -99,6 +99,11 @@ def require_profile(cfg,record,before_handover=False):
             or not os.access(binary,os.X_OK) or digest(binary)!=record['binary_sha256']):
         raise RuntimeError('Qualified native executable identity changed')
     args=cfg['args']
+    checked_flags=('--max-context','--tp','--reserve-mib','--vram-reserve-mib','--vram-reserve-later-mib','--pack','--glm-pack')
+    if (any(a.startswith(f+'=') for a in args for f in checked_flags)
+            or any(args.count(f)>1 for f in checked_flags)
+            or (args and args[-1] in checked_flags)):
+        raise RuntimeError('Qualified native flags must appear at most once each as separate tokens with a value')
     def value(flag):return args[args.index(flag)+1] if flag in args else None
     if value('--max-context')!='32768':raise RuntimeError('Native context must remain the tested 32K')
     glm='--glm-pack' in args
@@ -137,15 +142,17 @@ def require_profile(cfg,record,before_handover=False):
             if relaxed_identity(path,identity,actual):continue
             # A UUID must have been recorded from reviewed filesystem provenance.
             # It admits only a device-number alias: inode, size and mtime still match.
-            if (all(actual[k]==expected[k] for k in ['bytes','mtime_ns','inode'])
-                    and identity.get('filesystem_uuid')
-                    and filesystem_uuid(path)==identity['filesystem_uuid']):
+            same_fs=actual['device']==expected['device'] or bool(
+                identity.get('filesystem_uuid') and filesystem_uuid(path)==identity['filesystem_uuid'])
+            if all(actual[k]==expected[k] for k in ['bytes','mtime_ns','inode']) and same_fs:
                 continue
-            # exFAT assigns a fresh inode number after cache eviction. An inode-only
-            # change requires the original content hash, never a blind re-seal.
+            # exFAT assigns a fresh inode number after cache eviction and can shift mtime across DST;
+            # verify the original sealed content hash rather than hard-failing when same filesystem & bytes match.
             expected_hash=identity.get('sha256','')
             key=(path,*actual.values(),expected_hash)
-            if (any(actual[k]!=expected[k] for k in ['bytes','mtime_ns','device'])
+            allow_mtime_hash=bool(identity.get('filesystem_uuid') in RELAXED_IDENTITY_FILESYSTEMS and same_fs)
+            if (actual['bytes']!=expected['bytes'] or not same_fs
+                    or (not allow_mtime_hash and (actual['mtime_ns']!=expected['mtime_ns'] or actual['device']!=expected['device']))
                     or not re.fullmatch('[0-9a-f]{64}',expected_hash)):
                 raise RuntimeError('Qualified native backing identity changed')
             if key not in _VERIFIED_BACKING_CONTENT:

@@ -19,7 +19,7 @@
     "0"
   ],
   "backend": "hip",
-  "cwd": "/opt/local-llm/qualified-sources/strata-ffa80d73133e",
+  "cwd": "/opt/local-llm/qualified-sources/strata-13eedf552417",
   "engine_ready_s": 1800,
   "env": {
     "DS4_ENGRAM_CACHE_MB": "1024",
@@ -37,7 +37,7 @@
     "STRATA_REQUEST_QUIET_S": "1800",
     "STRATA_ENGINE_STALL_S": "1800"
   },
-  "exe": "/opt/local-llm/qualified-sources/strata-ffa80d73133e/build-hip/strata-dsv41",
+  "exe": "/opt/local-llm/qualified-sources/strata-13eedf552417/build-hip/strata-dsv41",
   "expert_profile_seed_sha256": "82833f7218db53718a1467ac4b8825c01cf11baf7b2f5192574f23991f0086d9",
   "gpu": [
     0,
@@ -80,10 +80,10 @@
   "worker_swap_max_bytes": null,
   "local_validation": {
     "status": "requires-local-validation",
-    "source_commit": "ffa80d73133ea5c548aefe57889a16e8085a938f",
-    "binary_sha256": "581959940cff920e638a2b27241c5f8276ce92d849fc0905bf7ca58c17171acf",
-    "config_sha256": "89ba2dc5cd9d2b08d19efaafee9889731ee1ba9503188fbf49389b8dcc92732d",
-    "evidence": "hardware/results/REALISTIC-LARGE-MODELS-2026-11-05.json",
-    "scope": "Sanitized source-host short-test reference; independently qualify and seal on the receiving host."
+    "source_commit": "13eedf552417a6a791a7d13c6597e24300ee3a09",
+    "binary_sha256": "adff180bb24b6b818dda8c5c55b947d79188b066b7173d4d15cac57692cbddb9",
+    "scope": "Sanitized source-host short-test reference; independently qualify and seal on the receiving host.",
+    "config_sha256": "40c440b13085b91ff6180377ace5633ede615d2bde68dd67cc414d5d44b1da9c",
+    "evidence": "hardware/generated/daily-update/2026-11-12T-manual/strata-dsv41"
   }
 }

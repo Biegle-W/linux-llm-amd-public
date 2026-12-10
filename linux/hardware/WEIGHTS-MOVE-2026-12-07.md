@@ -10,10 +10,10 @@ The system drive (Crucial P3 Plus 1 TB, QLC, ext4) was 82% full and takes every 
 
 | Weights | Size | From | To | Routes |
 |---|---:|---|---|---|
-| GLM-5.3-Flash Maya-S v2 IQ2_XXS, 3 GGUF shards | 96.5 GB | `models/streaming/Maya/Maya-S-v2-IQ2_XXS` | `sharedNVME1/LLM-Models/GLM-5.3-Flash-Maya-S-v2-IQ2_XXS` | `glm-5.3-flash-maya` |
-| DeepSeek-V4.1-Flash-1017 UD-IQ1_S, shards 2-5 | 217 GB | `models/streaming/DeepSeek-Unsloth-Q1-20261103/UD-IQ1_S` | `sharedNVME1/LLM-Models/DeepSeek-V4.1-Flash-1017-UD-IQ1_S/UD-IQ1_S` | `deepseek-v4.1-flash-1017-maya-unsloth-q1`, `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
-| Qwen3.8-Flash-Next IQ3_XXS: 2 GGUF shards, pack `dense.bin`, MTP `dense.bin` and `experts.bin` | 78 GB | `models/streaming/Strata/{models,packs,mtp}` | `sharedNVME1/LLM-Models/Qwen3.8-Flash-Next-Strata` | `qwen3.8-flash-next-iq3_xxs` |
-| Qwen4-35B-A3B: both UD-IQ4_XS shards, the trunk GGUF, pack `dense.bin`, MTP files, DFlash2 pack | 52 GB | `models/streaming/Strata/qwen4-35b-a3b` | `sharedSATA1/GGUF-Models/Qwen4-35B-A3B-Strata` | `qwen4-35b-strata` |
+| GLM-5.3-Flash Maya-S v2 IQ2_XXS, 3 GGUF shards | 96.5 GB | `models/streaming/Maya/Maya-S-v2-IQ2_XXS` | `shared NVMe/LLM-Models/GLM-5.3-Flash-Maya-S-v2-IQ2_XXS` | `glm-5.3-flash-maya` |
+| DeepSeek-V4.1-Flash-1017 UD-IQ1_S, shards 2-5 | 217 GB | `models/streaming/DeepSeek-Unsloth-Q1-20261103/UD-IQ1_S` | `shared NVMe/LLM-Models/DeepSeek-V4.1-Flash-1017-UD-IQ1_S/UD-IQ1_S` | `deepseek-v4.1-flash-1017-maya-unsloth-q1`, `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
+| Qwen3.8-Flash-Next IQ3_XXS: 2 GGUF shards, pack `dense.bin`, MTP `dense.bin` and `experts.bin` | 78 GB | `models/streaming/Strata/{models,packs,mtp}` | `shared NVMe/LLM-Models/Qwen3.8-Flash-Next-Strata` | `qwen3.8-flash-next-iq3_xxs` |
+| Qwen4-35B-A3B: both UD-IQ4_XS shards, the trunk GGUF, pack `dense.bin`, MTP files, DFlash2 pack | 52 GB | `models/streaming/Strata/qwen4-35b-a3b` | `shared SATA/GGUF-Models/Qwen4-35B-A3B-Strata` | `qwen4-35b-strata` |
 
 ## How
 
@@ -23,7 +23,7 @@ The system drive (Crucial P3 Plus 1 TB, QLC, ext4) was 82% full and takes every 
 - One route at a time: switch, admission check, then the validation test (one strict DSH read-tool round trip, follow-up, owned unload). The old files were kept in a hold folder until every route had passed, then deleted.
 - All three drives are mounted from `/etc/fstab` by UUID.
 
-Tools and logs: `~/tune/move1207/` (`copy.sh`, `hash.sh`, `switch.py` with `undo`, the `.sha` lists, the seal backups `*-before/`); validation stages `hardware/generated/daily-update/2026-12-07T-move-*`.
+Tools and logs: `<private tune folder>/move1207/` (`copy.sh`, `hash.sh`, `switch.py` with `undo`, the `.sha` lists, the seal backups `*-before/`); validation stages `hardware/generated/daily-update/2026-12-07T-move-*`.
 
 ## Validation and speed
 
@@ -44,5 +44,5 @@ Free space afterwards: system SSD 586 GB (31% used, was 82%), second NVMe 412 GB
 ## Notes
 
 - The second NVMe is the same QLC model: after about 350 GB of writes its fast cache was full and it wrote at 70 MB/s. Leave large copies to idle time, and time a streaming route only after the drive has been quiet for a few minutes.
-- exFAT hands out inode numbers per mount. If one changes (after a reboot or a remount), the seal falls back to hashing the file on the next load of that route, which takes minutes for DeepSeek (217 GB), until the identities are refreshed with the pattern of `~/tune/reseal-device-20261205.py`. Hy4-Flash and Inkling on the same drive already work this way.
+- exFAT hands out inode numbers per mount. If one changes (after a reboot or a remount), the seal falls back to hashing the file on the next load of that route, which takes minutes for DeepSeek (217 GB), until the identities are refreshed with the pattern of `<private tune folder>/reseal-device-20261205.py`. Hy4-Flash and Inkling on the same drive already work this way.
 - Rollback: copy the files back and run `switch.py <name> undo` is no longer possible (the hold folder is deleted); to return a model, copy it from its new folder to the old path in place of the symlinks and refresh the seal the same way.

@@ -118,9 +118,7 @@ def ensure_worker(model):
         config = ROOT / (override or profile['config'])
         logfile = (ROOT / 'logs' / ('strata-' + model + '.log')).open('a')
         print('Loading', model, 'from its configured model volume; other Strata weights are unloaded.', flush=True)
-        script='run-strata-deepseek-backend' if profile.get('family')=='deepseek41' else 'run-strata-backend'
-        if profile.get('family')!='deepseek41' and (model!='qwen3.8-flash-next-iq3_xxs' or profile.get('qualified_qwen_package')):
-            script='run-strata-qwen-backend'
+        script='run-strata-deepseek-backend' if profile.get('family')=='deepseek41' else 'run-strata-qwen-backend'
         cfg=json.loads(config.read_text())
         from qualified_native_runtime import record_for
         if record_for(cfg,'strata') is not None:script='run-qualified-native-backend'
@@ -200,7 +198,10 @@ class Handler(BaseHTTPRequestHandler):
         if self.path not in ('/v1/chat/completions', '/v1/responses', '/models/load', '/models/unload'):
             return self.send_json(404, {'error': 'Unknown endpoint'})
         try:
-            data = json.loads(self.rfile.read(int(self.headers.get('Content-Length', '0'))))
+            length = int(self.headers.get('Content-Length', '0'))
+            if not 0 < length <= 32 * 1024**2:
+                return self.send_json(413, {'error': 'Request body exceeds the 32 MiB limit'})
+            data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise ValueError('Expected an object')
             model = data.get('model', DEFAULT)
@@ -271,6 +272,7 @@ if __name__ == '__main__':
     DEFAULT = args.model
     for sig in (signal.SIGTERM, signal.SIGHUP):
         signal.signal(sig, interrupted)
+    ThreadingHTTPServer.daemon_threads = True
     server = ThreadingHTTPServer(('127.0.0.1', 30020), Handler)
     threading.Thread(target=watch_memory, daemon=True).start()
     try:

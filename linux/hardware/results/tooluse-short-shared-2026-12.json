@@ -2,10 +2,11 @@
  "test": "short tool-use test on the shared items (benchmarks/shared/tooluse-short-manifest.json, NVIDIA's frozen fast-1 list)",
  "manifest_hash": "9241163fe3c1c9ac7c9ed9c1470ae42b812fd6205816875c8e160373e003aa01",
  "score": "50 x single-turn correct / 40 + 50 x core multi-turn episodes passed / 9",
- "note": "Partial run, stopped by the owner on December 4 (\"stop the run\"). Strata routes on 0.2.23. Not run: ripple-65b-vllm (stopped mid-run), glm-5.3-flash-maya, both DeepSeek Q1 routes, hy4-flash-sq-64-strata, qwen3.8-flash-next-iq3_xxs (setup failure on December 2 with no error logged; answered normally on December 4). One run per route. December 4: qwen4-35b-strata run on its own at the owner's request (\"run quality test for qwen 4 on both server, and add it to ranking\"); large group (its 10.7 GiB n-gram table is in RAM), so it also ran the 6 extra episodes.",
+ "note": "Complete across all 9 enabled AMD routes on the shared 55-item list (Dec 2-4: Qwen3.8-27B SGLang/vLLM, Inkling 2 Mini on Strata 0.2.23, Qwen4-35B on Strata PR #7774, plus retired Kolibri 1.1; Dec 9: Flash-Next and Hy4-Flash on Strata 0.2.29, GLM and DeepSeek on Maya 1.2.9, DeepSeek on frozen Strata DeepSeek). Every route completed all 40 single-turn items and all 9 core episodes with 0 timeouts; Hy4-Flash hit the 56-minute item budget at 14/15 extra episodes.",
  "runs": [
   {
    "model": "qwen3.8-27b-sglang-dflash2",
+   "engine": "SGLang TP2 f84475ccf593",
    "group": "small",
    "score": 77.1,
    "single_correct": 35,
@@ -17,7 +18,23 @@
    "start_utc": "2026-12-02T05:42:14Z"
   },
   {
+   "model": "deepseek-v4.1-flash-1017-strata-unsloth-q1",
+   "engine": "Strata DeepSeek 13eedf552417 (frozen)",
+   "group": "large",
+   "score": 70.3,
+   "single_correct": 34,
+   "episodes_passed": 5,
+   "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+   "timeouts": 0,
+   "episodes15_passed": 9,
+   "score15": 72.5,
+   "load_seconds": 70.2,
+   "item_seconds": 2880.8,
+   "start_utc": "2026-12-09T23:34:38Z"
+  },
+  {
    "model": "qwen3.8-27b-vllm",
+   "engine": "vLLM TP2 0.33.0rc1.dev229",
    "group": "small",
    "score": 66.5,
    "single_correct": 31,
@@ -29,7 +46,23 @@
    "start_utc": "2026-12-02T05:56:55Z"
   },
   {
+   "model": "qwen3.8-flash-next-iq3_xxs",
+   "engine": "Strata v0.2.29",
+   "group": "large",
+   "score": 66.5,
+   "single_correct": 31,
+   "episodes_passed": 5,
+   "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+   "timeouts": 0,
+   "episodes15_passed": 7,
+   "score15": 62.1,
+   "load_seconds": 112.5,
+   "item_seconds": 1107.3,
+   "start_utc": "2026-12-09T20:53:00Z"
+  },
+  {
    "model": "inkling-2-mini-sq-20-strata-2gpu",
+   "engine": "Strata v0.2.23 strata-inkling (DFlash 2)",
    "group": "small",
    "score": 64.7,
    "single_correct": 34,
@@ -41,7 +74,23 @@
    "start_utc": "2026-12-04T08:49:45Z"
   },
   {
+   "model": "deepseek-v4.1-flash-1017-maya-unsloth-q1",
+   "engine": "Maya 1.2.9",
+   "group": "large",
+   "score": 63.5,
+   "single_correct": 33,
+   "episodes_passed": 4,
+   "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+   "timeouts": 0,
+   "episodes15_passed": 5,
+   "score15": 57.9,
+   "load_seconds": 63.5,
+   "item_seconds": 2809.5,
+   "start_utc": "2026-12-09T22:46:40Z"
+  },
+  {
    "model": "qwen4-35b-strata",
+   "engine": "Strata PR #7774 ac85058",
    "group": "large",
    "score": 54.9,
    "single_correct": 35,
@@ -55,7 +104,38 @@
    "start_utc": "2026-12-04T12:12:24Z"
   },
   {
+   "model": "hy4-flash-sq-64-strata",
+   "engine": "Strata v0.2.29 strata-hy4",
+   "group": "large",
+   "score": 54.2,
+   "single_correct": 30,
+   "episodes_passed": 3,
+   "coverage": "single 40/40, episodes 9/9, episodes15 14/15",
+   "timeouts": 0,
+   "episodes15_passed": 5,
+   "score15": 54.2,
+   "load_seconds": 51.3,
+   "item_seconds": 3360.0,
+   "start_utc": "2026-12-09T21:13:25Z"
+  },
+  {
+   "model": "glm-5.3-flash-maya",
+   "engine": "Maya 1.2.9",
+   "group": "large",
+   "score": 53.6,
+   "single_correct": 34,
+   "episodes_passed": 2,
+   "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+   "timeouts": 0,
+   "episodes15_passed": 3,
+   "score15": 52.5,
+   "load_seconds": 104.0,
+   "item_seconds": 2063.2,
+   "start_utc": "2026-12-09T22:10:27Z"
+  },
+  {
    "model": "kolibri-1.1-iq4_xs",
+   "engine": "llama.cpp PR 32891 (retired Dec 5)",
    "group": "small",
    "score": 44.3,
    "single_correct": 31,

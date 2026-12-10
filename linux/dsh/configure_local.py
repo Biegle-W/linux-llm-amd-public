@@ -19,19 +19,19 @@ REPLACEMENTS = {
     'inkling-2-mini-q8': 'inkling-2-mini-sq-20-strata-2gpu',
     'inkling-2-mini-sq-20-strata': 'inkling-2-mini-sq-20-strata-2gpu',
     'qwen3.8-27b-q4': 'qwen3.8-27b-vllm',
-    'deepseek-v4.1-flash-1017-maya-s': 'deepseek-v4.1-flash-1017-maya',
-    'deepseek-v4.1-flash-1017-strata-s': 'deepseek-v4.1-flash-1017-strata-xs',
+    'deepseek-v4.1-flash-1017-maya-s': 'deepseek-v4.1-flash-1017-maya-unsloth-q1',
+    'deepseek-v4.1-flash-1017-strata-s': 'deepseek-v4.1-flash-1017-strata-unsloth-q1',
 }
 NAMES = {
-    'empero-qwen3.8-35b-a3b': 'Empero Qwen3.8 35B A3B',
-    'nemotron-3.5-super-iq3': 'Nemotron 3.5 Super VL 120B · IQ3',
     'qwen3.8-27b-sglang-dflash2': 'Qwen3.8 27B · SGLang DFlash2',
     'qwen3.8-27b-vllm': 'Qwen3.8 27B · vLLM MTP',
-    'nemotron-3.5-bolt-vllm': 'Nemotron 3.5 Bolt 74B A9B',
     'qwen3.8-flash-next-iq3_xxs': 'Qwen3.8 Flash Next · Strata',
-    'glm-5.3-flash-maya': 'GLM 5.3 Flash',
-    'deepseek-v4.1-flash-1017-maya': 'DeepSeek V4.1 Flash 1017 XS · Maya',
-    'deepseek-v4.1-flash-1017-strata-xs': 'DeepSeek V4.1 Flash 1017 XS · Strata',
+    'inkling-2-mini-sq-20-strata-2gpu': 'Inkling 2 Mini SQ-20 · Strata (2 GPU)',
+    'hy4-flash-sq-64-strata': 'Hy4-Flash SQ-64 · Strata (2 GPU)',
+    'qwen4-35b-strata': 'Qwen4 35B-A3B · Strata DFlash2',
+    'glm-5.3-flash-maya': 'GLM 5.3 Flash · Maya',
+    'deepseek-v4.1-flash-1017-maya-unsloth-q1': 'DeepSeek V4.1 Flash 1017 Q1 · Maya',
+    'deepseek-v4.1-flash-1017-strata-unsloth-q1': 'DeepSeek V4.1 Flash 1017 Q1 · Strata',
 }
 
 

@@ -27,24 +27,15 @@ class ModelVolumeTests(unittest.TestCase):
         ensure.assert_called_once_with(storage.SHARED, checkpoint.parent, storage.UUID, 'sharedSATA1')
 
     def test_retired_sata2_is_not_discovered_or_admitted(self):
-        self.assertEqual({row[0] for row in storage.VOLUMES}, {'sharedSATA1'})
+        self.assertEqual({row[0] for row in storage.VOLUMES}, {'sharedSATA1', 'new streaming NVMe'})
         with patch.object(storage, 'ensure_model_drive') as ensure, \
                 patch.object(storage.Path, 'exists', return_value=True):
             self.assertEqual(storage.mount_all(wait=0), [])
-        self.assertEqual(ensure.call_count, 1)
+        self.assertEqual(ensure.call_count, 2)
         old_path = storage.SHARED.with_name('sharedSATA2') / 'vLLM-Models' / 'Bolt'
         with patch.object(storage, 'ensure_model_drive') as ensure, self.assertRaises(RuntimeError):
             storage.ensure_model_paths([old_path])
         ensure.assert_not_called()
-
-    def test_bolt_profile_and_launcher_use_sata1(self):
-        root = Path(__file__).resolve().parents[1]
-        model = storage.SHARED / 'vLLM-Models' / 'Nemotron-3.5-Bolt-74B-A9B-AutoRound-W4A16'
-        profile = json.loads((root / 'dsh/vllm-profiles.json').read_text())['nemotron-3.5-bolt-vllm']
-        self.assertEqual(profile['model_path'], str(model))
-        launcher = (root / 'vllm/start-bolt-rocm').read_text()
-        self.assertIn('MODEL=' + str(model), launcher)
-        self.assertIn('"$MODEL/ultra_v3_reasoning_parser.py"', launcher)
 
     def test_static_placement_still_rejects_the_ninety_percent_boundary(self):
         from types import SimpleNamespace

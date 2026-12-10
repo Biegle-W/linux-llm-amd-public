@@ -16,11 +16,12 @@ from inference_swap import WorkerSwapGuard
 from rocm_runtime import require_rocm_headroom
 from shared_storage import ensure_vllm_models
 
-ROOT = Path('/opt/local-llm/dsh')
+ROOT = Path(__file__).resolve().parent
 BACKEND = os.environ.get('LOCAL_VLLM_BACKEND', 'vllm')
 if BACKEND != 'vllm':
     raise SystemExit('Unknown local vLLM backend: ' + BACKEND)
-PROFILES = json.loads((ROOT / (BACKEND + '-profiles.json')).read_text())
+PROFILES = {k: v for k, v in json.loads((ROOT / (BACKEND + '-profiles.json')).read_text()).items()
+            if v.get('enabled', True)}
 PUBLIC_PORT, WORKER_PORT = (30010, 30011)
 MODEL = '/mnt/shared/vLLM-Models/Qwen3.8-27B-W4A16-AutoRound-GPTQ'
 DEFAULT = 'qwen3.8-27b-vllm'
@@ -132,7 +133,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path not in ('/v1/chat/completions', '/v1/completions', '/v1/responses', '/generate'):
             return self.send_json(404, {'error': 'Unknown endpoint'})
         try:
-            data = json.loads(self.rfile.read(int(self.headers.get('Content-Length', '0'))))
+            length = int(self.headers.get('Content-Length', '0'))
+            if not 0 < length <= 32 * 1024**2:
+                return self.send_json(413, {'error': 'Request body exceeds the 32 MiB limit'})
+            data = json.loads(self.rfile.read(length))
+            if not isinstance(data, dict):
+                raise ValueError('Expected an object')
             model = data.get('model', DEFAULT)
             if model not in PROFILES:
                 return self.send_json(400, {'error': 'Unknown model: ' + str(model)})
