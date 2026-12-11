@@ -39,7 +39,7 @@
     "HY4_DEC_PCIE_SHARE": "0",
     "HY4_HIP_PEERS": "1"
   },
-  "tokenizer": "/opt/local-llm/hardware/generated/strata-0229-2026-12-08/data/hy4-tokenizer",
+  "tokenizer": "/opt/local-llm/runtimes/strata-0229-2026-12-08/data/hy4-tokenizer",
   "model_name": "hy4-flash-sq-64-strata",
   "log": "/opt/local-llm/dsh/logs/strata-hy4-flash-sq-64-strata.log",
   "port": 30021,

@@ -15,7 +15,7 @@
     "fp16"
   ],
   "cwd": "/opt/local-llm/qualified-packages/strata-hy4-ca26ff2bfbc5/control",
-  "tokenizer": "/opt/local-llm/hardware/generated/strata-0229-2026-12-08/data/inkling-tokenizer",
+  "tokenizer": "/opt/local-llm/runtimes/strata-0229-2026-12-08/data/inkling-tokenizer",
   "arch": "inkling2_loop",
   "lib_dirs": [
     "/opt/local-llm/llm-tools/rocm-sdk/opt/rocm-7.2.3/lib",

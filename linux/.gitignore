@@ -113,3 +113,6 @@ llm-tools/rccl-nohostcall/
 
 # Independently pinned Empero runtime build
 /llm-tools/llama-empero-*/
+
+# Pinned engine runtimes (hardware/pin_runtime.py)
+runtimes/

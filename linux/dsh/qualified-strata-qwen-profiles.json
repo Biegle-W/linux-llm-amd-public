@@ -2603,15 +2603,15 @@
           "bytes": 636526592,
           "sha256": "6589eff47f9c20bc3a032faa3d449f10bf4f04a84cc6b2ee8a44d51d2b6fc677"
         },
-        "/opt/local-llm/hardware/generated/strata-0220-2026-11-23/data/inkling-tokenizer/vocab.json": {
+        "/opt/local-llm/runtimes/strata-0220-2026-11-23/data/inkling-tokenizer/vocab.json": {
           "bytes": 4195928,
           "sha256": "e31303ccaacbe11b82275695f26c25515505210a379193a6336a760cf91888f6"
         },
-        "/opt/local-llm/hardware/generated/strata-0220-2026-11-23/data/inkling-tokenizer/merges.txt": {
+        "/opt/local-llm/runtimes/strata-0220-2026-11-23/data/inkling-tokenizer/merges.txt": {
           "bytes": 4643784,
           "sha256": "fe0bc77954037ef9863de7066fab02302f0f739a4122eaf2e9bfdaa5a63ac39f"
         },
-        "/opt/local-llm/hardware/generated/strata-0220-2026-11-23/data/inkling-tokenizer/chat_template.jinja": {
+        "/opt/local-llm/runtimes/strata-0220-2026-11-23/data/inkling-tokenizer/chat_template.jinja": {
           "bytes": 6868,
           "sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
         }
@@ -4019,15 +4019,15 @@
           "bytes": 636526592,
           "sha256": "6589eff47f9c20bc3a032faa3d449f10bf4f04a84cc6b2ee8a44d51d2b6fc677"
         },
-        "/opt/local-llm/hardware/generated/strata-0229-2026-12-08/data/inkling-tokenizer/vocab.json": {
+        "/opt/local-llm/runtimes/strata-0229-2026-12-08/data/inkling-tokenizer/vocab.json": {
           "bytes": 4195928,
           "sha256": "e31303ccaacbe11b82275695f26c25515505210a379193a6336a760cf91888f6"
         },
-        "/opt/local-llm/hardware/generated/strata-0229-2026-12-08/data/inkling-tokenizer/merges.txt": {
+        "/opt/local-llm/runtimes/strata-0229-2026-12-08/data/inkling-tokenizer/merges.txt": {
           "bytes": 4643784,
           "sha256": "fe0bc77954037ef9863de7066fab02302f0f739a4122eaf2e9bfdaa5a63ac39f"
         },
-        "/opt/local-llm/hardware/generated/strata-0229-2026-12-08/data/inkling-tokenizer/chat_template.jinja": {
+        "/opt/local-llm/runtimes/strata-0229-2026-12-08/data/inkling-tokenizer/chat_template.jinja": {
           "bytes": 6868,
           "sha256": "53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc"
         }
@@ -5439,23 +5439,23 @@
           "bytes": 934092800,
           "sha256": "ef09bceff8f01b8d226d2dc56aef09cec719b21b45783ee9b5d64e7241b72a09"
         },
-        "/opt/local-llm/hardware/generated/strata-0229-2026-12-08/data/hy4-tokenizer/vocab.json": {
+        "/opt/local-llm/runtimes/strata-0229-2026-12-08/data/hy4-tokenizer/vocab.json": {
           "bytes": 2539749,
           "sha256": "ad6c0cb94e4ec278a1ad22f3dcca53c5a5a0a07f14ae04002de1c6648bc6d0c6"
         },
-        "/opt/local-llm/hardware/generated/strata-0229-2026-12-08/data/hy4-tokenizer/merges.txt": {
+        "/opt/local-llm/runtimes/strata-0229-2026-12-08/data/hy4-tokenizer/merges.txt": {
           "bytes": 1409228,
           "sha256": "fd62cf9ad198e3252758cda475c00ac2e2398974d666064af81811bdfff5ea19"
         },
-        "/opt/local-llm/hardware/generated/strata-0229-2026-12-08/data/hy4-tokenizer/chat_template.jinja": {
+        "/opt/local-llm/runtimes/strata-0229-2026-12-08/data/hy4-tokenizer/chat_template.jinja": {
           "bytes": 17250,
           "sha256": "63ddd5de294df36f10c8f2c8e5f7b2a9dc2011c8481335422f04554256aee4ad"
         },
-        "/opt/local-llm/hardware/generated/strata-0229-2026-12-08/data/hy4-tokenizer/token_type.json": {
+        "/opt/local-llm/runtimes/strata-0229-2026-12-08/data/hy4-tokenizer/token_type.json": {
           "bytes": 362496,
           "sha256": "05d3ec42f0f52dd55d066d9ad88f161be62e66ffac8f514368d0cb36b1a190b7"
         },
-        "/opt/local-llm/hardware/generated/strata-0229-2026-12-08/data/hy4-tokenizer/tokenizer.json": {
+        "/opt/local-llm/runtimes/strata-0229-2026-12-08/data/hy4-tokenizer/tokenizer.json": {
           "bytes": 256,
           "sha256": "a9d4443a7605349585874c8f440116fbd3b01d6333534fece2ad180a1dd2234c"
         }

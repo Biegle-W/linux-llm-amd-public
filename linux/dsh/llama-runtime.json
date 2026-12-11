@@ -10,6 +10,6 @@
     "nemotron-3.5-super-iq3": "Removed by owner November 2 to reclaim storage; IQ3 retired. Await RAM and separate guarded vLLM INT4 qualification; no automatic fallback or resume."
   },
   "p2p_models": [],
-  "source_path": "/opt/local-llm/hardware/generated/daily-update/2026-12-01T-llama-b12910/llama/llama.cpp",
+  "source_path": "/opt/local-llm/runtimes/daily-update/2026-12-01T-llama-b12910/llama/llama.cpp",
   "no_graph_models": []
 }

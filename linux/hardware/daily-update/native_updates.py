@@ -49,6 +49,19 @@ def finalize(stage,revision):
   cfg=json.loads(path.read_text());cfg['local_validation'].update(status='passed',config_sha256=config_fingerprint(cfg),evidence=str(stage.relative_to(ROOT)),scope='One strict two-step DSH read-tool round trip and required per-card parity; no full-window or sustained-performance claim.')
   write(path,cfg);record.update(status='passed',evidence=str(stage.relative_to(ROOT)));record.pop('candidate_owner',None)
  write(registry_path,registry)
+ pin_promoted()
+
+def pin_promoted():
+ # Owner, December 11 2026: a promoted build must not keep running from the scratch stage folder.
+ # Copies it to runtimes/ and repoints the sealed profiles (hardware/pin_runtime.py); a failure leaves
+ # the promotion in place and says so, because the build still works from the stage until it is pinned.
+ try:
+  import importlib.util
+  spec=importlib.util.spec_from_file_location('pin_runtime',Path(__file__).resolve().parents[1]/'pin_runtime.py')
+  pin_runtime=importlib.util.module_from_spec(spec);spec.loader.exec_module(pin_runtime)
+  pin_runtime.pin(False,check_busy=False,root=ROOT)
+ except BaseException as error:
+  print('pin_runtime: promoted build still runs from hardware/generated; run python3 hardware/pin_runtime.py pin:',error,flush=True)
 
 def rollback(stage):
  path=stage/'native-rollback/files.private.json'
