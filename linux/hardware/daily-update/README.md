@@ -4,6 +4,10 @@
 
 The scheduled CLI is `daily_update.py`; it dispatches to `nightly.py`. The older builder APIs remain available to isolated preparation tools. The scheduled path uses **one strict two-step DSH read-tool round trip per enabled qualified profile**, then owned unload. That is the whole validation test after an engine update; the six gBench template and tool cases are a quality test and run only when the owner asks (owner, December 4). It does not run the former same-night baseline, routine full-window tests or throughput promotion gates.
 
+## Maya build time (owner, December 11)
+
+The Maya staging build leaves out Maya's own Qwen4 engine (no route uses it), builds only the two engines and the executables of the parity tests, and uses a compile cache outside the stage folders when `ccache` is installed (`sudo apt install ccache`; cache in `hardware/generated/build-cache/maya`, safe to delete). A fresh checkout in a fresh stage folder as before. Measured on v1.2.12: 3 min 31 s, against about 25 minutes. If a parity test ever needs a target outside that list, the build falls back to building everything; a new parity test whose executable has another name goes into `MAYA_PARITY_TARGETS`.
+
 ## Promotion policy (owner, November 7)
 
 Always update to the latest version unless the update breaks something; a minor performance decrease is never a reason to reject. The nightly path has no throughput gate. A kernel parity row that misses its tolerance by at most 1.5x, identically on both cards, is recorded as a warning (`parity-warnings.json`); crashes, larger misses and card mismatches still reject, and the strict tool check still decides promotion. The legacy comparison gate rejects only severe slowdowns (below 50% speed or above 3x TTFT).

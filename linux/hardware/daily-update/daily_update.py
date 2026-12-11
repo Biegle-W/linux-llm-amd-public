@@ -69,6 +69,62 @@ def sh(cmd, logfile, env=None, cwd=ROOT, timeout=None, check=True):
     return p.returncode
 
 
+
+def maya_compile_cache(stage):
+    """Shell prefix and CMake launcher options for a ccache kept outside the stage folders ('' and '' without ccache).
+
+    CCACHE_BASEDIR makes the absolute paths of each fresh stage relative, so unchanged files of another stage hit."""
+    ccache = shutil.which('ccache')
+    if not ccache:
+        return '', ''
+    store = ROOT/'hardware/generated/build-cache/maya'
+    store.mkdir(parents=True, exist_ok=True)
+    env = (f'CCACHE_DIR="{store}" CCACHE_BASEDIR="{stage}" CCACHE_NOHASHDIR=1 CCACHE_MAXSIZE=20G ')
+    return env, ''.join(f'-DCMAKE_{lang}_COMPILER_LAUNCHER="{ccache}" ' for lang in ('C', 'CXX', 'HIP'))
+
+
+def _maya_parity_commands(source, build, parity):
+    listing = json.loads(subprocess.check_output(
+        ['bash', '-c', f'source maya/build-env.sh >/dev/null 2>&1; exec "{source}/.venv/bin/ctest" --test-dir "{build}" --show-only=json-v1'],
+        cwd=ROOT, text=True, timeout=120))
+    return {test['name']: test.get('command') or [] for test in listing['tests'] if test['name'] in parity}
+
+
+# Parity tests whose executable is not named after the test (checked against the build's own target list).
+MAYA_PARITY_TARGETS = {'hip_device_selftest': 'strata-device', 'hip_expert_kernel_parity': 'hip_expert_kernel_bench',
+                       'glm_mv_parity': 'glm_mv_bench'}
+
+
+def maya_build_targets(source, build, binaries, parity):
+    """The engines plus the executable of every parity test; [] (build everything) when one is not a build target."""
+    try:
+        listing = subprocess.check_output(
+            ['bash', '-c', f'source maya/build-env.sh >/dev/null 2>&1; exec ninja -C "{build}" -t targets all'],
+            cwd=ROOT, text=True, timeout=120)
+    except (subprocess.SubprocessError, OSError):
+        return []
+    available = {line.split(':', 1)[0].strip() for line in listing.splitlines() if ':' in line}
+    targets = list(binaries)
+    for name in parity:
+        target = MAYA_PARITY_TARGETS.get(name, name)
+        if target not in available:
+            return []
+        if target not in targets:
+            targets.append(target)
+    return targets
+
+
+def maya_parity_inputs_missing(source, build, parity):
+    """Parity tests whose executable, or a file argument inside the build tree, does not exist after a targeted build."""
+    missing = []
+    for name, command in _maya_parity_commands(source, build, parity).items():
+        if not command or not Path(command[0]).is_file():
+            missing.append(name)
+        elif any(arg.startswith(str(build)) and not Path(arg).exists() for arg in command[1:]):
+            missing.append(name)
+    return sorted(missing)
+
+
 def out(cmd, cwd=ROOT, timeout=120):
     return subprocess.check_output(cmd, cwd=cwd, text=True, timeout=timeout).strip()
 
@@ -631,14 +687,31 @@ class Maya(Engine):
         (stage/'ggml-dir').write_text(str(ggml))
         os.symlink(self.src/'.venv', source/'.venv')
         cmake = str(self.src/'.venv/bin/cmake')
-        sh(f'source maya/build-env.sh && "{cmake}" -S "{source}" -B "{source}/build-hip" -G Ninja '
+        # Owner, December 11 2026 (build time): no route runs Maya's own Qwen4 engine (qwen4-35b-strata is on Strata),
+        # so it is configured out; only the two engines and the executables of the parity tests are built; and a
+        # compile cache outside the stage folders is used when ccache is installed. A fresh checkout in a fresh
+        # stage as before; parity, install and the checks are unchanged.
+        started = datetime.datetime.now()
+        build = source/'build-hip'
+        cache_env, launchers = maya_compile_cache(stage)
+        sh(f'source maya/build-env.sh && {cache_env}"{cmake}" -S "{source}" -B "{build}" -G Ninja '
            f'-DCMAKE_BUILD_TYPE=Release -DSTRATA_ENABLE_HIP=ON -DSTRATA_ENABLE_CUDA=OFF -DSTRATA_PREFILL_MMQ=ON '
-           f'-DSTRATA_BUILD_TESTS=ON -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_GGML_DIR="{ggml}" '
-           f'-DCMAKE_HIP_ARCHITECTURES=gfx1100 -DCMAKE_HIP_COMPILER="$ROCM_PATH/llvm/bin/clang++" && '
-           f'"{cmake}" --build "{source}/build-hip" -j {BUILD_JOBS}', logfile)
+           f'-DSTRATA_BUILD_TESTS=ON -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_GGML_DIR="{ggml}" -DMAYA_QWEN4MOE=OFF {launchers}'
+           f'-DCMAKE_HIP_ARCHITECTURES=gfx1100 -DCMAKE_HIP_COMPILER="$ROCM_PATH/llvm/bin/clang++"', logfile)
+        targets = maya_build_targets(source, build, self.binaries, self.parity)
+        mode = 'targets' if targets else 'all'
+        sh(f'source maya/build-env.sh && {cache_env}"{cmake}" --build "{build}" -j {BUILD_JOBS}'
+           + (' --target ' + ' '.join(targets) if targets else ''), logfile)
+        if targets and maya_parity_inputs_missing(source, build, self.parity):
+            # A parity test needs something outside its own executable: build everything, as before.
+            mode = 'all-after-targets'
+            sh(f'source maya/build-env.sh && {cache_env}"{cmake}" --build "{build}" -j {BUILD_JOBS}', logfile)
         for name in self.binaries:
-            if not (source/'build-hip'/name).is_file():
+            if not (build/name).is_file():
                 raise Step(f'build produced no {name}')
+        (stage/'build.json').write_text(json.dumps({
+            'mode': mode, 'targets': targets, 'jobs': int(BUILD_JOBS), 'qwen4moe': False, 'compile_cache': bool(cache_env),
+            'seconds': round((datetime.datetime.now() - started).total_seconds())}, indent=2) + '\n')
 
     def check(self, stage, logfile):
         source = stage/'source'
