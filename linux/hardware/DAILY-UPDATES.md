@@ -4,6 +4,20 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## 2026-12-11 (daily) — Maya 1.2.11 promoted for GLM and DeepSeek
+
+The server was off on December 10 (clean shutdown at 13:34) and back in the evening; this run covers both days. All six sealed routes passed admission, no lock. Every engine was checked (`manual_update.py check`). **Strata** v0.2.29: current. **vLLM** (dev229) and **SGLang** (`f84475ccf593`): current. **Strata DeepSeek**: frozen. **llama.cpp**: b13186 exists; installed is b12910, not installed (no route). **`qwen4-35b-strata`**: pinned, left alone.
+
+Research (`07d488cd75c6..f509cbac0669`; v1.2.10 and v1.2.11): mostly the Qwen4 engine (FITQ 4.0 bpw on every backend, hot experts in VRAM). For the routes here: the GLM fast path launches its multi-GPU kernels cooperatively to prevent grid-barrier decode freezes (#1545), and the DeepSeek engine changes its expert store, pool, prompt memory and vision reader. No setting renamed.
+
+| Engine | From → to | Check | Result |
+|---|---|---|---|
+| Maya (GLM, DeepSeek) | `07d488cd75c6` (v1.2.9) → `f509cbac0669` (v1.2.11) | Isolated build (`manual_update.py prepare`), 3 minutes for the drives to settle, parity tests on each card, provisional install, one strict DSH read-tool check per route (validation test only), owned unload | **Promoted** on the second try. Parity 17 of 18 per card as before (`hip_prefill_fused_parity`, not blocking). DeepSeek load 42 s, first token 86.4 s, 7.6 tok/s (7.4 on 1.2.9; 7.62 by the engine count), follow-up first token 4.7 s. GLM load 97 s, first token 35.7 s, 12.8 tok/s (13.2), follow-up first token 4.3 s; SSD wait 78 ms per token (78), same reads per token and cache hits. Both called the read tool, followed up and unloaded; lock released by the stage, no hold, no swap. |
+
+The first try (stage `2026-12-11T-maya`, 01:10 EST) stopped when DeepSeek loaded: "Maya whole-card startup headroom is below 1 GiB". A game running on the desktop held about 1.1 GB of VRAM on the first card before the load began; the engine plans for 2 GiB free per card. The stage rolled the provisional install back and released its lock (no fault evidence, so no hold). While such an app is open the two Maya routes cannot load in normal use either. After the owner closed it the same build passed in a fresh stage (`2026-12-11T-maya-b`; the build folder was moved there and a link left at the old path for the parity tests).
+
+Decode is the harness figure: answer tokens ÷ (elapsed − first token), first request. Rollback: `manual_update.py rollback maya --tag 2026-12-11T-maya-b`.
+
 ## 2026-12-09 (daily) — Maya 1.2.9 promoted for GLM and DeepSeek
 
 Both servers were off in the morning (clean shutdown at 04:22) and back at 14:25 EST. After the boot all six sealed routes passed admission in seconds with new exFAT inode numbers (the December 8 rule); no lock. Every engine was checked against upstream. **Strata** v0.2.29 (`3f72fa282604`): current. **vLLM** (dev229) and **SGLang** (`f84475ccf593`): current. **Strata DeepSeek**: frozen. **llama.cpp**: b13119 exists; installed is b12910, not installed (no route). **`qwen4-35b-strata`**: pinned, left alone.

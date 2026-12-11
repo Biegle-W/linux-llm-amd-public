@@ -21,7 +21,7 @@ Nine qualified routes are served through one OpenAI-compatible API on TCP 10000.
 | Strata | upstream `v0.2.29` (`3f72fa282604`; `strata` 0.1.77, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 8) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
 | Strata Qwen4 (pinned) | `f60fcb314` + PR #7797 `9ebb780e2` (FP8 K/V off, DFlash2 drafter, December 7) | `qwen4-35b-strata` (one card, experts in VRAM, 10.7 GiB PLE table mlocked in RAM) |
 | Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
-| Maya | `07d488cd75c6` (v1.2.9, December 9) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
+| Maya | `f509cbac0669` (v1.2.11, December 11) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
 | llama.cpp | installed build b12910 (`6d0716cff496`, December 1) | No route since Kolibri 1.1 was retired on December 5 |
 | ComfyUI | 0.45.5 | Image and video ([graphics](linux/graphics/README.md)); not part of the LLM hub |
 
@@ -33,13 +33,13 @@ Speed figures come from the latest standard short tool-call check on each route'
 |---|---|---|---:|---|---:|---:|---|
 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.29 | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS | 262,144 | SSD streaming (shared NVMe), both cards | 180.3 | 1,581 | 37/45 · 66.5 |
 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | Qwen3.8-27B AutoRound W4A16 + DFlash2 drafter | 163,840 | VRAM, both cards | 208.5 | 1,736 | 36/45 · 77.1 |
-| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.9 | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S | 32,768 | SSD streaming (shared NVMe), `64gb-q1-v1` RAM tier | 7.4 | 78 | 35/45 · 63.5 |
+| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.11 | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S | 32,768 | SSD streaming (shared NVMe), `64gb-q1-v1` RAM tier | 7.6 | 76 | 35/45 · 63.5 |
 | `qwen3.8-27b-vllm` | vLLM TP2 | Qwen3.8-27B AutoRound W4A16 | 163,840 | VRAM, both cards | 153.1 | 1,766 | 34/45 · 66.5 |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | same UD-IQ1_S weights | 32,768 | SSD streaming (shared NVMe), RAM store off | 5.7 (10.7–12.2⁴) | 135 | 33/45 · 70.3 |
 | `qwen4-35b-strata` | Strata 0.2.28 + PR #7797 DFlash2 (pinned) | Qwen4-35B-A3B UD-IQ4_XS (trunk-40 pack) | 131,072 | Card 0 VRAM + 10.7 GiB PLE table mlocked in RAM | 192.9 | 1,495 | 31/45 · 54.9 |
 | `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | 32,768 | Both cards EP (~34 GB VRAM, 22 GB RAM, ~36 GiB RAM free) | 69.3 | 602 | 28/45 · 54.2 |
 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.29 `strata-inkling` (DFlash 2) | Inkling 2 Mini SQ-20 `.strata` + vision | 262,144 | VRAM, both cards EP (~9.6 GB on display card) | 146.5 | 2,202 | 23/45 · 64.7 |
-| `glm-5.3-flash-maya` | Maya 1.2.9 | GLM-5.3-Flash Maya-S v2 IQ2_XXS | 32,768 | SSD streaming (shared NVMe), 40 GB RAM tier | 13.2 | 175 | 22/45 · 53.6 |
+| `glm-5.3-flash-maya` | Maya 1.2.11 | GLM-5.3-Flash Maya-S v2 IQ2_XXS | 32,768 | SSD streaming (shared NVMe), 40 GB RAM tier | 12.8 | 175 | 22/45 · 53.6 |
 
 1. Measured on the Strata RDNA3 fork, which was replaced and deleted on November 23. The weights are the same, and quality was not rerun (owner rule).
 2. Source: [Strata 0.2.19/0.2.20 report](linux/hardware/STRATA-0219-RESEARCH-2026-11-22.md). These requests differ from the table's standard 6.4K-token tool check.
@@ -50,7 +50,7 @@ Speed figures come from the latest standard short tool-call check on each route'
 
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
 - Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 8, on Strata 0.2.29 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
-- Both Maya routes: strict tool check, December 9, on Maya 1.2.9 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
+- Both Maya routes: strict tool check, December 11, on Maya 1.2.11 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Strata DeepSeek and Qwen4-35B: strict tool check, December 7, after the weight move ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)).
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
 
@@ -105,12 +105,13 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - [Current results](linux/hardware/CURRENT-AMD-BENCHMARKS.md): speed table, the broad quality ranking, the tool-use ranking, the old 216-item ranking and the quick-test table.
 - [Kolibri 1.1 trial](linux/hardware/KOLIBRI-1.1-TRIAL-2026-11-24.md) and its [results JSON](linux/hardware/results/kolibri-1.1-trial-2026-11-24.json).
 - [Strata 0.2.19/0.2.20 report](linux/hardware/STRATA-0219-RESEARCH-2026-11-22.md): Flash-Next and Inkling on upstream Strata, the fork comparison, and the November 23 update to 0.2.20.
-- [Engine update ledger](linux/hardware/DAILY-UPDATES.md): engine version changes and their checks, latest December 9 (Maya 1.2.9). The November 23 Strata 0.2.20 update is in the Strata report and the changelog.
+- [Engine update ledger](linux/hardware/DAILY-UPDATES.md): engine version changes and their checks, latest December 11 (Maya 1.2.11). The November 23 Strata 0.2.20 update is in the Strata report and the changelog.
 - [Changelog](linux/hardware/CHANGELOG.md): every change, with links to dated reports.
 - [Validation](VALIDATION.md): validation scope of this public reference.
 
 ### Latest changes (November 17 – December 9)
 
+- **Dec 11:** daily engine update (the server was off on December 10). Maya 1.2.11 (GLM, DeepSeek) promoted after parity and the strict tool check: DeepSeek 7.6 tok/s (7.4 on 1.2.9), GLM 12.8 tok/s (13.2). Strata 0.2.29, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 9:** completed the shared 55-item short tool-use ranking across all nine enabled routes (Qwen3.8-27B SGLang 77.1, DeepSeek on Strata 70.3, Qwen3.8-27B vLLM 66.5, Flash-Next 66.5, Inkling 64.7, DeepSeek on Maya 63.5, Qwen4-35B 54.9, Hy4-Flash 54.2, GLM 53.6; [results](linux/hardware/results/tooluse-short-shared-2026-12.json)), hardened guards/hub/routers/ComfyUI locking/weights tracker, added `manual_update.py`, pruned ~21 GB of superseded builds, and synced `local-llm-public` ([changelog](linux/hardware/CHANGELOG.md)).
 
 - **Dec 9:** daily engine update. Maya 1.2.9 (GLM, DeepSeek) promoted after parity and the strict tool check: GLM 13.2 tok/s (13.4 on 1.2.8), DeepSeek 7.4 tok/s (6.8). Strata 0.2.29, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
