@@ -29,8 +29,8 @@ uname -r   # expect 7.0.14-42-vmpt1
 | `hy4-flash-sq-64-strata` | Strata `v0.2.29` `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + Vision (`shared NVMe (`/mnt/shared-nvme`)`) | VRAM + RAM (both cards: ~34 GB VRAM, 22 GB RAM, ~36 GiB RAM free) | 32,768 | sealed package in `hardware/generated/strata-0229-2026-12-08/`, config `dsh/strata-hy4-flash-sq64-2gpu-profile.json`, `--vram-experts-gb 32.0 --ram-experts-gb 24.5`, `HY4_DEC_PCIE_SHARE=0`, `HY4_HIP_PEERS=1`, vision on |
 | `qwen4-35b-strata` | Strata source build (`f60fcb314` + PR #7797 `9ebb780e2`, FP8 K/V off, pinned) | Qwen4-35B-A3B UD-IQ4_XS (`shared SATA (`/mnt/shared`)`, trunk-40 pack) | VRAM (card 0 only: 24.3/25.8 GB; 10.7 GiB PLE table mlocked in RAM) | 131,072 | sealed package in `hardware/generated/strata-0228-qwen4-dflash2-2026-12-07/Strata/` (Dec 5 build kept for rollback), config `dsh/strata-qwen4-35b-a3b-1card-profile.json`, DFlash2 Q8 pack + `block-input` tap, `--kv int8`, `--ple-io ram` (`LimitMEMLOCK=12G`) ([report](../hardware/QWEN4-STRATA-DFLASH2-2026-12-07.md)) |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek (`13eedf552417`, frozen) | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S (`shared NVMe (`/mnt/shared-nvme`)`) | SSD streaming (both cards) | 32,768 | expert profile, RAM store off (`--ssd-cache 0`), reserve 2048 MiB, 14 threads |
-| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.11 (`f509cbac0669`) | same DeepSeek UD-IQ1_S (`shared NVMe (`/mnt/shared-nvme`)`) | SSD streaming (both cards) | 32,768 | expert profile, `64gb-q1-v1` tier, reserve 2048 MiB, 20 threads |
-| `glm-5.3-flash-maya` | Maya 1.2.11 (`f509cbac0669`) | GLM-5.3-Flash Maya-S v2 IQ2_XXS (`shared NVMe (`/mnt/shared-nvme`)`) | SSD streaming (both cards) | 32,768 | `MAYA_GLM_RAM_GB=40`, expert profile, reserves 2048/2048 MiB |
+| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.12 (`c3aeeefda94f`) | same DeepSeek UD-IQ1_S (`shared NVMe (`/mnt/shared-nvme`)`) | SSD streaming (both cards) | 32,768 | expert profile, `64gb-q1-v1` tier, reserve 2048 MiB, 20 threads |
+| `glm-5.3-flash-maya` | Maya 1.2.12 (`c3aeeefda94f`) | GLM-5.3-Flash Maya-S v2 IQ2_XXS (`shared NVMe (`/mnt/shared-nvme`)`) | SSD streaming (both cards) | 32,768 | `MAYA_GLM_RAM_GB=40`, expert profile, reserves 2048/2048 MiB |
 
 - **API names (owner, November 26):** clients see the shared names in [`benchmarks/shared/models.json`](../benchmarks/shared/README.md#api-names) through the gateway (`/v1/models`, requests and responses), matching the NVIDIA server. Internal route IDs remain accepted; loopback hub (`127.0.0.1:30100`) and DSH use internal IDs.
 - **Registries & seals:** `dsh/models.json` and `dsh/models-hip.ini` (llama; no active route since Dec 5), `dsh/vllm-profiles.json`, `dsh/sglang-profiles.json`, `dsh/strata-profiles.json`, `dsh/maya-profiles.json`, `dsh/qualified-native-profiles.json` (3 seals: GLM, DeepSeek Maya, DeepSeek Strata), and `dsh/qualified-strata-qwen-profiles.json` (5 seals: Flash-Next, 2-GPU Inkling, retired 1-GPU Inkling, Hy4-Flash, Qwen4-35B). `dsh/model_catalog.py` combines them.
@@ -62,7 +62,7 @@ uname -r   # expect 7.0.14-42-vmpt1
 ## Runtime and source identities
 
 <!-- daily-update:begin -->
-**Engine versions in production** (last update December 11, by hand: Maya 1.2.11; December 8: Strata 0.2.29; December 1: llama.cpp b12910; details in `hardware/DAILY-UPDATES.md`):
+**Engine versions in production** (last update December 11, by hand: Maya 1.2.12; December 8: Strata 0.2.29; December 1: llama.cpp b12910; details in `hardware/DAILY-UPDATES.md`):
 
 | Engine | Production |
 |---|---|
@@ -71,7 +71,7 @@ uname -r   # expect 7.0.14-42-vmpt1
 | SGLang | `f84475ccf593` (`qwen3.8-27b-sglang-dflash2`) |
 | Strata (Flash-Next, Inkling, Hy4-Flash) | upstream `v0.2.29` (`3f72fa282604`; `strata` 0.1.77, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67) in `hardware/generated/strata-0229-2026-12-08/` (rollback: `strata-0228-2026-12-05/` + `<private tune folder>/promote-0229-before`) |
 | Strata Qwen4 (pinned) | `f60fcb314` + PR #7797 `9ebb780e2` (FP8 K/V off, DFlash2) in `hardware/generated/strata-0228-qwen4-dflash2-2026-12-07/Strata/` (rollback: `strata-qwen4-ac85058-rdnagr-2026-12-05/`) |
-| Maya | `f509cbac0669` (v1.2.11, Dec 11) in `hardware/generated/daily-update/2026-12-11T-maya-b/` (rollback: `2026-12-09T-maya/`, v1.2.9; `2026-12-11T-maya/maya/source` is a link to the live stage, kept for the parity tests' paths) |
+| Maya | `c3aeeefda94f` (v1.2.12, Dec 11) in `hardware/generated/daily-update/2026-12-11T-maya-c/` (rollback: `2026-12-11T-maya-b/`, v1.2.11) |
 | Strata DeepSeek | `13eedf552417` (frozen: upstream removed this engine) in `hardware/generated/daily-update/2026-11-12T-manual/strata-dsv41/src` |
 | Graphics | ComfyUI 0.45.5; see `graphics/runtime-versions.json` |
 <!-- daily-update:end -->
@@ -84,7 +84,7 @@ ROCm SDK 7.2.3 and isolated runtime libraries are retained (`llm-tools/rocm-sdk`
 
 **Live paths outside tracked source (do not delete):**
 - Strata DeepSeek: `hardware/generated/daily-update/2026-11-12T-manual/strata-dsv41/src` (`build-hip/strata-dsv41`).
-- Maya 1.2.11 (live) & 1.2.9 (rollback): `hardware/generated/daily-update/2026-12-11T-maya-b/maya/source` and `hardware/generated/daily-update/2026-12-09T-maya/maya/source` (the 1.2.8 stage `2026-12-08T-maya-d` is no longer a rollback target) (keep `2026-12-08T-maya-b` symlink for rollback parity).
+- Maya 1.2.12 (live) & 1.2.11 (rollback): `hardware/generated/daily-update/2026-12-11T-maya-c/maya/source` and `hardware/generated/daily-update/2026-12-11T-maya-b/maya/source` (`2026-12-11T-maya/maya/source` is a link to the 1.2.11 stage, kept for its parity tests' paths; the 1.2.9 stage `2026-12-09T-maya` is no longer a rollback target)
 - Strata 0.2.29 (live) & 0.2.28 (rollback): `hardware/generated/strata-0229-2026-12-08/` and `hardware/generated/strata-0228-2026-12-05/` (plus `strata-0220-2026-11-23/` for disabled 1-card Inkling seal).
 - Strata Qwen4 (live & rollback): `hardware/generated/strata-0228-qwen4-dflash2-2026-12-07/` and `hardware/generated/strata-qwen4-ac85058-rdnagr-2026-12-05/`.
 - llama.cpp b12910 (installed) & b12858 (rollback): `hardware/generated/daily-update/2026-12-01T-llama-b12910/` and `hardware/generated/daily-update/2026-11-30T-llama-b12858/`.

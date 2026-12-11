@@ -4,6 +4,20 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## 2026-12-11 (scheduled run) — Maya 1.2.12 promoted for GLM and DeepSeek
+
+The server came back at 08:06 EST after a clean shutdown at 03:01. All six sealed routes passed admission, no lock, the first card free. Upstream (`manual_update.py check`): Maya had moved again. **Strata** v0.2.29, **vLLM** (dev229) and **SGLang** (`f84475ccf593`): current. **llama.cpp**: b13190 exists, installed is b12910, not installed (no route). **`qwen4-35b-strata`**: pinned, left alone.
+
+Research (`f509cbac0669..c3aeeefda94f`; v1.2.12): for GLM, Tesla V100 (`sm_70`) kernels and 3-GPU tensor parallelism (NVIDIA only), multi-shard v4 packs, a documented `MAYA_GLM_PRESTAGE` setting and a new expert-eviction simulator (`glm_heat_evict.cpp`); for DeepSeek a watchdog logging fix (#1318); Inkling 2 Small multi-GPU splitting on AMD, Qwen4 and MiniMax work for models not served here. No setting renamed.
+
+| Engine | From → to | Check | Result |
+|---|---|---|---|
+| Maya (GLM, DeepSeek) | `f509cbac0669` (v1.2.11) → `c3aeeefda94f` (v1.2.12) | Isolated build in a fresh stage (`2026-12-11T-maya-c`), 3 minutes for the drives to settle, parity tests on each card, provisional install, one strict DSH read-tool check per route (validation test only), owned unload | **Promoted.** Parity 17 of 18 per card as before (`hip_prefill_fused_parity`, not blocking). DeepSeek load 63 s, first token 86.8 s, 6.8 tok/s (7.6 on 1.2.11; 6.82 by the engine count), follow-up first token 5.0 s. GLM load 98 s, first token 35.4 s, 12.5 tok/s (12.8), follow-up first token 4.3 s; SSD wait 81 ms per token (78), same reads per token and cache hits. Both called the read tool, followed up and unloaded; lock released by the stage, no hold, no swap. |
+
+The first build attempt stopped after two minutes: GCC 14.4 (the conda toolchain) crashed with a segmentation fault while compiling the new `src/core/glm_heat_evict.cpp` ("internal compiler error ... during RTL pass: dse1"). The same command compiled the file on two immediate retries, so it was a one-off, not a compiler bug tied to this file; the build was continued in the same stage (which had not run a guarded stage yet). With the wrong sha256 read on December 8 this is the second isolated fault under load on this machine, which has no ECC memory.
+
+DeepSeek at 6.8 tok/s is 10% under the morning run, a warning under the policy; the route has moved between 6.8 and 8.1 on the last five checks with the same engine code path. Decode is the harness figure: answer tokens ÷ (elapsed − first token), first request. Rollback: `manual_update.py rollback maya --tag 2026-12-11T-maya-c`.
+
 ## 2026-12-11 (daily) — Maya 1.2.11 promoted for GLM and DeepSeek
 
 The server was off on December 10 (clean shutdown at 13:34) and back in the evening; this run covers both days. All six sealed routes passed admission, no lock. Every engine was checked (`manual_update.py check`). **Strata** v0.2.29: current. **vLLM** (dev229) and **SGLang** (`f84475ccf593`): current. **Strata DeepSeek**: frozen. **llama.cpp**: b13186 exists; installed is b12910, not installed (no route). **`qwen4-35b-strata`**: pinned, left alone.
