@@ -4,6 +4,17 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## Maya 1.2.14 on December 12, 2026
+
+Promoted `7feea0abca26` from `b77079680433` after an isolated build and guarded validation. The release changes RDNA3 GLM attention and expert kernels. The upstream mixed-GPU figures use different hardware. Both local routes retained their settings. Each GPU passed 17 of 18 parity checks. The same nonblocking `hip_prefill_fused_parity` failure occurred on 1.2.13. The guard recorded no spill or faults and released the lock with no remaining GPU clients. Both pinned binaries matched the tested builds by SHA-256.
+
+| Route | Load s | Prompt tokens | First token s | Prompt tok/s | Answer tokens | Decode tok/s | Follow-up first token s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| DeepSeek | 116.0 | 6671 | 81.0 | 82 | 105 | 10.2 | 4.5 |
+| GLM | 113.4 | 6318 | 45.0 | 140 | 55 | 13.1 | 4.5 |
+
+Each route passed one strict DSH read-tool round trip and owned unload. Rates use first-request tokens divided by time to first token for prompt and by remaining time for decode. Quality scores are unchanged. Rollback to 1.2.13 with `manual_update.py rollback maya --tag 2026-12-12T-maya-b`.
+
 ## 2026-12-12 — Maya 1.2.13 promoted for GLM and DeepSeek (first install from the reduced build)
 
 Up 20 hours, no lock, hub idle, all six sealed routes passed admission; desktop apps held 426 MB on the first card, inside the Maya routes' headroom. Upstream (`manual_update.py check`): Maya had moved. **Strata** v0.2.29, **vLLM** and **SGLang**: current. **llama.cpp**: b13209 exists, installed is b12910, not installed (no route). **`qwen4-35b-strata`**: pinned, left alone.

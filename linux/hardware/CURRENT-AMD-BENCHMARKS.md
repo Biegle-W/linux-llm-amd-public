@@ -1,4 +1,4 @@
-# Current AMD results — December 9, 2026
+# Current AMD results — December 12, 2026
 
 Nine routes are enabled (routes retired since November 9 are marked below; `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, completed across all nine enabled routes on December 2–9 ([results JSON](results/tooluse-short-shared-2026-12.json)). **Last engine update:** December 9, Maya 1.2.9 (GLM 13.2 tok/s, DeepSeek 7.4 tok/s; [ledger](DAILY-UPDATES.md)); December 8, Strata 0.2.29 (Flash-Next 180.3 tok/s, Inkling 146.5, Hy4-Flash 69.3). Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
 
@@ -11,8 +11,8 @@ Nine routes are enabled (routes retired since November 9 are marked below; `koli
 | `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` (Dec 8) | passed | 69.3 | 602 | 32.0 | — | — | — | — | 54.2 |
 | `qwen4-35b-strata` (added Dec 4) | Strata 0.2.28 + PR #7797 DFlash2 (pinned) | passed | 192.9 | 1,495 | 79–84 | — | — | — | — | 54.9 |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek `13eedf552417` (frozen) | passed | 5.7 (10.7–12.2†) | 135 | 59.0 | 54 | 62 | 166¶ | 3 | 70.3 |
-| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.13 (Dec 12) | passed | 12.2 (9.5–17.1†) | 86 | 58.0 | 54 | 63 | 168 | 2 | 63.5 |
-| `glm-5.3-flash-maya` | Maya 1.2.13 (Dec 12) | passed‡ | 12.7 (17.8–22.1†) | 169 | 95.0 | 53 | 62 | 136 | 9 | 53.6 |
+| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.14 (Dec 12) | passed | 10.2 (9.5–17.1†) | 82 | 116.0 | 54 | 63 | 168 | 2 | 63.5 |
+| `glm-5.3-flash-maya` | Maya 1.2.14 (Dec 12) | passed‡ | 13.1 (17.8–22.1†) | 140 | 113.4 | 53 | 62 | 136 | 9 | 53.6 |
 | `empero-qwen3.8-35b-a3b` (retired Nov 23) | llama.cpp | passed | 173.3 | 2,893 | 47.7 | 53 | 62 | 151 | 6 | — |
 | `inkling-2-mini-q8` (retired Nov 23) | llama.cpp (RDNA3 branch) | passed | 43.0 | 1,508 | 48.7 | — | — | 149# | 7 | — |
 | `nemotron-3.5-bolt-vllm` (retired Nov 23) | vLLM | passed | 40.1 | 1,963 | 219.4 | 52 | 61 | 143 | 8 | — |
