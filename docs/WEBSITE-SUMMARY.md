@@ -124,6 +124,11 @@ The AMD quick quality test for new models (run once per new model or new weights
 
 Other engines: none of these models runs on a second engine here.
 
+### Long-context retrieval (December 12)
+
+All nine routes found all three codes. Inkling repeated one answer, giving 18 exact replies in 19 requests. Flash-Next completed the longest ledger in 32.10 seconds, Radiance IQ4R in 35.72 and Qwen4 Strata in 52.46.
+[Input sizes, timing and limits](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md)
+
 ## 6. Trials (not router entries)
 
 - **Qwen4-35B-A3B long context** (patched Radiance 2.9.0, TP2, 131,072 context, BF16 KV, DFlash2, 2026-12-12): both variants retrieved three codes at 32K, 64K and 130,579 uncached tokens. Longest request took 35.72 s on IQ4R-V4 with P2P and 52.28 s on IQ8R without P2P. [Report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/RADIANCE-LONG-CONTEXT-2026-12-12.md) **Trial, not for the website.**

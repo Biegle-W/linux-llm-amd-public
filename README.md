@@ -54,6 +54,8 @@ Every enabled route has passed a tool round trip through the hub. The latest che
 - Strata DeepSeek and Qwen4-35B: strict tool check, December 7, after the weight move ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)).
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
 
+[Long-context retrieval](linux/hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) covered all nine routes. Flash-Next completed the longest ledger in 32.10 seconds. All seven configurations that fit it returned the exact answer, including both Radiance trials.
+
 ### Trials (not hub routes)
 
 New models tried on side servers. Adding one to the hub is the owner's decision.
@@ -115,6 +117,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
+- **Dec 12:** [Long-context retrieval](linux/hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) returned 18 exact answers in 19 hub requests. Inkling repeated the codes on the middle prompt.
 - **Dec 12:** [Radiance long-context trial](linux/hardware/RADIANCE-LONG-CONTEXT-2026-12-12.md) passed at 32K, 64K and near 131K with both Qwen4 weight formats.
 - **Dec 12:** [Radiance trial](linux/hardware/RADIANCE-COMPAT-2026-12-12.md) passed the read-tool check on one and two cards with IQ4R-V4. IQ8R passed after the [loader workaround](linux/hardware/RADIANCE-IQ8R-FIX-2026-12-12.md). The hold is cleared.
 - **Dec 12:** Restored the LAN listener. [Gateway checks and client status](linux/network/LAN-GATEWAY-2026-12-12.md).

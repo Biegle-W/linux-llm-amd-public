@@ -213,6 +213,9 @@ def render():
           '| Model and quant | Route | Agent core /12 | Agent extra /8 | Tool calls /16 | General /10 | Date | Note |', '|---|---|---:|---:|---:|---:|---|---|']
     L += [f'| {q[0]} | `{q[1]}` | {q[2]} | {q[3]} | {q[4]} | {q[5]} | {q[6]} | {q[7]} |' for q in QUICK]
     L += ['', 'Other engines: none of these models runs on a second engine here.', '']
+    L += ['### Long-context retrieval (December 12)', '',
+          'All nine routes found all three codes. Inkling repeated one answer, giving 18 exact replies in 19 requests. Flash-Next completed the longest ledger in 32.10 seconds, Radiance IQ4R in 35.72 and Qwen4 Strata in 52.46.',
+          f'[Input sizes, timing and limits]({GH}hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md)', '']
     L += ['## 6. Trials (not router entries)', '']
     L += [f'- **{t[0]}** ({t[1]}, {t[2]}): {t[3]}. [Report]({GH}{t[4]}) **Trial, not for the website.**' for t in TRIALS]
     L += ['', '## 7. Hardware', ''] + [f'- {h}' for h in HARDWARE] + ['']
