@@ -183,6 +183,24 @@
       ],
       "note": "Second engine for Hy4-Flash, which both servers serve on Strata. Runs only on NVIDIA; kept as it is.",
       "api_name": "hy4-flash-maya"
+    },
+    {
+      "model": "Qwen4-35B-A3B (Radiance IQ4R-V4)",
+      "server": "amd",
+      "routes": [
+        "qwen4-35b-radiance-iq4r"
+      ],
+      "note": "AMD-only TP2 route with DFlash2. The shared Qwen4 Strata route remains available on both servers.",
+      "api_name": "qwen4-35b-radiance-iq4r"
+    },
+    {
+      "model": "Qwen4-35B-A3B (Radiance IQ8R)",
+      "server": "amd",
+      "routes": [
+        "qwen4-35b-radiance-iq8r"
+      ],
+      "note": "AMD-only TP2 route with DFlash2. The shared Qwen4 Strata route remains available on both servers.",
+      "api_name": "qwen4-35b-radiance-iq8r"
     }
   ]
 }

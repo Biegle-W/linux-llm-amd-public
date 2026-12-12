@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 from amd_device import graphics_devices
 
 ROOT = Path(__file__).resolve().parent.parent
-KINDS = {'llama', 'sglang', 'vllm', 'strata', 'hyperqwen', 'maya'}
+KINDS = {'llama', 'sglang', 'vllm', 'strata', 'hyperqwen', 'maya', 'radiance'}
 
 
 def python_entrypoint(args):
@@ -189,6 +189,7 @@ def is_inference(p, root=ROOT):
                  'strata/engine/strata', 'strata/build-hip/strata',
                  'strata-dsv41/upstream/build-hip/strata-dsv41',
                  'maya/upstream/build-hip/maya', 'maya/upstream/build-hip/maya-ds4')}
+    binaries.add(str(root / 'runtimes/radiance-2.9.0-pack/bin/radiance'))
     binaries.update(qualified_llama_binaries(root))
     native_binaries, native_configs = qualified_native_entries(root)
     binaries.update(native_binaries)

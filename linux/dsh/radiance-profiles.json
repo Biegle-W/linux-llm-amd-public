@@ -1,0 +1,22 @@
+{
+  "qwen4-35b-radiance-iq4r": {
+    "name": "Qwen4 35B A3B Radiance IQ4R-V4 TP2",
+    "context": 131072,
+    "enabled": true,
+    "family": "qwen4",
+    "weights": "qwen4-35b-a3b-iq4r-v4-df2.rad",
+    "size": 42790420480,
+    "mtime_ns": 1797093969810000000,
+    "p2p": "on"
+  },
+  "qwen4-35b-radiance-iq8r": {
+    "name": "Qwen4 35B A3B Radiance IQ8R TP2",
+    "context": 131072,
+    "enabled": true,
+    "family": "qwen4",
+    "weights": "qwen4-35b-a3b-iq8r-df2.rad",
+    "size": 58201735168,
+    "mtime_ns": 1797094878570000000,
+    "p2p": "off"
+  }
+}

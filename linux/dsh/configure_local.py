@@ -40,7 +40,7 @@ def model_entries():
     ids = set()
     for backend, filename in [('llama', 'models.json'), ('sglang', 'sglang-profiles.json'),
                               ('vllm', 'vllm-profiles.json'), ('strata', 'strata-profiles.json'),
-                              ('maya', 'maya-profiles.json')]:
+                              ('maya', 'maya-profiles.json'), ('radiance', 'radiance-profiles.json')]:
         path = ROOT / filename
         if not path.exists():
             continue
@@ -55,7 +55,7 @@ def model_entries():
             model = {'id': row['id'], 'name': NAMES.get(row['id'], row['name']),
                      'contextWindow': row['context'], 'maxTokens': min(4096, row['context']),
                      'input': ['text'], 'reasoningEfforts': False}
-            if backend in ('strata', 'maya'):
+            if backend in ('strata', 'maya', 'radiance'):
                 model['compat'] = {'supportsStore': False, 'supportsReasoningEffort': False,
                                    'supportsStrictMode': False, 'thinkingFormat': 'chat-template',
                                    'chatTemplateKwargs': {'enable_thinking': False}}

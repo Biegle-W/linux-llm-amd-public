@@ -8,6 +8,7 @@ BACKENDS = {
     'sglang': ('sglang-profiles.json', 30000, 'SGLang'),
     'vllm': ('vllm-profiles.json', 30010, 'vLLM'),
     'strata': ('strata-profiles.json', 30020, 'Strata'),
+    'radiance': ('radiance-profiles.json', 30040, 'Radiance'),
     'maya': ('maya-profiles.json', 30030, 'Maya'),
 }
 

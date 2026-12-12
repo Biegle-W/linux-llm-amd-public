@@ -18,7 +18,7 @@ class ConfigureLocalTests(unittest.TestCase):
         self.root = Path(self.directory.name)
         self.module.ROOT = self.root
         for name in ('models.json', 'sglang-profiles.json', 'vllm-profiles.json',
-                     'strata-profiles.json', 'maya-profiles.json'):
+                     'strata-profiles.json', 'maya-profiles.json', 'radiance-profiles.json'):
             shutil.copy2(source / name, self.root / name)
         self.home = self.root / 'data'
         self.home.mkdir()
@@ -55,14 +55,14 @@ class ConfigureLocalTests(unittest.TestCase):
         return result
 
     def test_existing_selection_migrates_to_single_server(self):
-        result = self.refresh({'provider': 'llama-local', 'model': 'empero-qwen3.8-35b-a3b'})
+        result = self.refresh({'provider': 'llama-local', 'model': 'inkling-2-mini-q8'})
         self.assertEqual(result['agent-default-model'],
-                         {'provider': 'amd-server', 'model': 'empero-qwen3.8-35b-a3b'})
+                         {'provider': 'amd-server', 'model': 'inkling-2-mini-sq-20-strata-2gpu'})
         provider = result['llm-pi-ai']['providers']['amd-server']
         self.assertEqual(provider['displayName'], 'AMD server')
         self.assertEqual(provider['baseURL'], 'http://127.0.0.1:30100/v1')
-        self.assertEqual(len(provider['models']), 9)
-        self.assertEqual(len({m['id'] for m in provider['models']}), 9)
+        self.assertEqual(len(provider['models']), 11)
+        self.assertEqual(len({m['id'] for m in provider['models']}), 11)
 
     def test_external_selection_is_preserved(self):
         selection = {'provider': 'external-test', 'model': 'keep'}
@@ -71,6 +71,10 @@ class ConfigureLocalTests(unittest.TestCase):
     def test_model_compat_and_context_are_preserved(self):
         result = self.refresh({'provider': 'maya-local', 'model': 'glm-5.3-flash-maya'})
         models = {m['id']: m for m in result['llm-pi-ai']['providers']['amd-server']['models']}
+        for q in (4, 8):
+            row = models[f'qwen4-35b-radiance-iq{q}r']
+            self.assertEqual(row['contextWindow'], 131072)
+            self.assertEqual(row['compat']['chatTemplateKwargs'], {'enable_thinking': False})
         self.assertEqual(models['glm-5.3-flash-maya']['compat']['chatTemplateKwargs'],
                          {'enable_thinking': False})
         self.assertNotIn('compat', models['qwen3.8-27b-vllm'])
@@ -84,12 +88,18 @@ class ConfigureLocalTests(unittest.TestCase):
         self.assertNotIn('ornith-1.5-122b', ids)
         self.assertNotIn('nemotron-3.5-super-iq3', ids)
         self.assertNotIn('deepseek-v4.1-flash-1017-maya', ids)
-        self.assertEqual(result['agent-default-model']['model'], 'empero-qwen3.8-35b-a3b')
+        self.assertEqual(result['agent-default-model']['model'], 'qwen3.8-27b-sglang-dflash2')
 
     def test_retired_ids_migrate_without_reenabling_models(self):
-        result = self.refresh({'provider': 'llama-local', 'model': 'nemotron-3.5-bolt'})
+        result = self.refresh({'provider': 'llama-local', 'model': 'qwen3.8-27b-q4'})
         self.assertEqual(result['agent-default-model'],
-                         {'provider': 'amd-server', 'model': 'nemotron-3.5-bolt-vllm'})
+                         {'provider': 'amd-server', 'model': 'qwen3.8-27b-vllm'})
+        # Retired by owner Nov 23: neither stays listed, and a client still set to one moves to the fallback.
+        for gone in ('empero-qwen3.8-35b-a3b', 'nemotron-3.5-bolt-vllm', 'nemotron-3.5-bolt'):
+            result = self.refresh({'provider': 'amd-server', 'model': gone})
+            ids = {m['id'] for m in result['llm-pi-ai']['providers']['amd-server']['models']}
+            self.assertNotIn('empero-qwen3.8-35b-a3b', ids); self.assertNotIn('nemotron-3.5-bolt-vllm', ids)
+            self.assertEqual(result['agent-default-model'], {'provider': 'amd-server', 'model': 'qwen3.8-27b-sglang-dflash2'})
 
     def test_web_profile_migration_preserves_other_plugins(self):
         self.refresh({'provider': 'llama-local', 'model': 'sage-a1.5'}, profile='web')

@@ -36,6 +36,8 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
      'Strata DeepSeek `13eedf552417` (frozen)', 32768, '233 GB, second NVMe SSD (shared with the Maya route)', 'Partly in system memory (streamed from SSD, RAM store off)'),
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF',
      'Maya 1.2.14 (`7feea0abca26`)', 32768, '96.5 GB, second NVMe SSD', 'Partly in system memory (40 GB RAM tier, streamed from SSD)'),
+    ('qwen4-35b-radiance-iq4r', 'Qwen4-35B-A3B IQ4R-V4 DFlash2', 'Radiance 2.9.0 acd90986892f + CPU shard packing', 131072, '42.8 GB, second NVMe SSD', 'TP2, BF16 KV, disk n-grams, P2P on'),
+    ('qwen4-35b-radiance-iq8r', 'Qwen4-35B-A3B IQ8R DFlash2', 'Radiance 2.9.0 acd90986892f + CPU shard packing', 131072, '58.2 GB, second NVMe SSD', 'TP2, BF16 KV, disk n-grams, P2P off'),
     ('qwen4-35b-strata', 'Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata)',
      'Strata 0.2.28 source build `f60fcb3` + pull request #7797 (HIP gfx1100, DFlash2 drafter, pinned for this route)', 131072, '52 GB, SATA SSD', 'One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM'),
 ]
@@ -54,6 +56,7 @@ SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer
     'glm-5.3-flash-maya': (140, 45.0, 13.1, 6318, 55, '2026-12-12', 'hardware/DAILY-UPDATES.md'),
     'qwen4-35b-strata': (1495, 4.5, 192.9, 6595, 76, '2026-12-07', 'hardware/WEIGHTS-MOVE-2026-12-07.md'),
 }
+CLIENT_ONLY = {'qwen4-35b-radiance-iq4r', 'qwen4-35b-radiance-iq8r'}
 SPEED_NOTES = [
     'DeepSeek on Strata and Qwen4-35B: checked on December 7 after their weights moved off the system SSD (GLM, DeepSeek and Flash-Next to the second NVMe, Qwen4 to the SATA SSD); Qwen4 runs the DFlash2 drafter and reports the engine decode count. DeepSeek on Strata is frozen on `13eedf552417` with its RAM store off.',
     'Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.29 was installed on December 8 (one check each on the new engine; Inkling decode is the count the engine reports). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.',
@@ -94,12 +97,19 @@ TOOLUSE = [  # route, model and quant, engine at the run, score, single/40, epis
     ('hy4-flash-sq-64-strata', 'Hy4-Flash SQ-64', 'Strata 0.2.29 `strata-hy4` (Dec 9)', 54.2, 30, 3, 54.2, 'core complete; 1 of 6 extra episodes cut by the 56-min budget'),
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS', 'Maya 1.2.9 (Dec 9)', 53.6, 34, 2, 52.5, 'complete (15/15 episodes)'),
 ]
-BROAD = [  # rank, route, correct/45, format-tolerant/45, group, core/30, items answered (Nov 25-26 and Qwen4 Dec 4, scored together: hardware/results/rank-test-2026-12-04)
-    (1, 'qwen3.8-flash-next-iq3_xxs', 37, 37, 'A B', 24, 137), (2, 'qwen3.8-27b-sglang-dflash2', 36, 36, 'A C', 26, 134),
-    (3, 'deepseek-v4.1-flash-1017-maya-unsloth-q1', 35, 35, 'A B C D', 24, 51),
-    (4, 'qwen3.8-27b-vllm', 34, 34, 'A B C D', 25, 123), (5, 'deepseek-v4.1-flash-1017-strata-unsloth-q1', 33, 34, 'A B C D', 23, 50),
-    (6, 'qwen4-35b-strata', 31, 31, 'A B C D', 23, 144), (7, 'hy4-flash-sq-64-strata', 28, 29, 'A B C D', 18, 144),
-    (8, 'inkling-2-mini-sq-20-strata-2gpu', 23, 27, 'C D', 16, 144), (9, 'glm-5.3-flash-maya', 22, 22, 'B D', 16, 111),
+TOOLUSE_PENDING = {'qwen4-35b-radiance-iq4r', 'qwen4-35b-radiance-iq8r'}
+BROAD = [  # rank, route, correct/45, core/30, coverage from the December 12 active cohort
+    (1, 'qwen3.8-flash-next-iq3_xxs', 37, 24, 137),
+    (2, 'qwen3.8-27b-sglang-dflash2', 36, 26, 134),
+    (3, 'deepseek-v4.1-flash-1017-maya-unsloth-q1', 35, 24, 51),
+    (4, 'qwen3.8-27b-vllm', 34, 25, 123),
+    (5, 'deepseek-v4.1-flash-1017-strata-unsloth-q1', 33, 23, 50),
+    (6, 'qwen4-35b-radiance-iq4r', 32, 21, 144),
+    (6, 'qwen4-35b-radiance-iq8r', 32, 21, 144),
+    (8, 'qwen4-35b-strata', 31, 23, 144),
+    (9, 'hy4-flash-sq-64-strata', 28, 18, 144),
+    (10, 'inkling-2-mini-sq-20-strata-2gpu', 23, 16, 144),
+    (11, 'glm-5.3-flash-maya', 22, 16, 111),
 ]
 RANKING_216 = [  # model, best route, correct/216, score, 95% interval, code/20, instr/32, knowledge/60, math/40, reasoning/32, tools/32, other engines
     ('Qwen3.8-Flash-Next IQ3_XXS', 'qwen3.8-flash-next-iq3_xxs', 169, '78.2%', '72.3-83.2%', 12, 30, 48, 33, 23, 23,
@@ -122,10 +132,6 @@ QUICK = [  # model, route, agent core/12, agent extra/8, tool calls/16, general/
 
 # 6. Trials (not router entries) ---------------------------------------------------------------------------
 TRIALS = [
-    ('Qwen4-35B-A3B long context', 'patched Radiance 2.9.0, TP2, 131,072 context, BF16 KV, DFlash2', '2026-12-12',
-     'both variants retrieved three codes at 32K, 64K and 130,579 uncached tokens. Longest request took 35.72 s on IQ4R-V4 with P2P and 52.28 s on IQ8R without P2P', 'hardware/RADIANCE-LONG-CONTEXT-2026-12-12.md'),
-    ('Qwen4-35B-A3B on Radiance 2.9.0', 'isolated, 16K, BF16 KV, DFlash2, disk n-gram table', '2026-12-12',
-     'IQ4R-V4 passed strict read-tool validation on one and two cards. IQ8R passed on TP2 with CPU-packed uploads and P2P off after owner release', 'hardware/RADIANCE-IQ8R-FIX-2026-12-12.md'),
     ('Qwen4-35B-A3B on llama.cpp b12981', 'staged llama.cpp build (not installed), one card, built-in MTP depth 2', '2026-12-04',
      'matches Strata on the same cases (code 133 against 130 t/s; faster on a 7K prompt, slower on 42.6K); SGLang needs other weights and a gfx1100 port', 'hardware/QWEN4-OTHER-ENGINES-2026-12-04.md'),
     ('vLLM 0.34.0 + ROCm 10.0', 'isolated environment (ROCm 10.0 SDK as pip wheels), both cards, Qwen3.8-27B and Ripple', '2026-11-30',
@@ -172,13 +178,17 @@ def render():
           '### Shared client validation (dsh-client-v1)', '',
           '| API ID | Prompt / answer | Prompt / TTFT (tok/s) | First token (s) | Client decode (tok/s) | Cached tokens | Date |',
           '|---|---:|---:|---:|---:|---|---|',
+          '| qwen4-35b-radiance-iq4r | 5,734 / 56 | 1,283.1 | 4.47 | 303.4 | 0 | 2026-12-12 |',
+          '| qwen4-35b-radiance-iq8r | 5,731 / 39 | 732.1 | 7.83 | 172.5 | 0 | 2026-12-12 |',
           '| qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |', '',
-          'Single strict DSH run, load excluded. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.', '',
+          'One strict DSH run per entry, load excluded. Radiance had zero cached tokens, so prompt rate equals effective prefill. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.', '',
           '### Historical speed records', '',
           'One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K prompt tokens and 25 tool definitions. '
           'Historical rows use earlier client timing estimates. For new comparisons use dsh-client-v1 effective prefill, client first token and client decode. Report cache state, prompt and answer counts, build, context and storage. Report the first valid run and label any repeat separately.', '',
           '| Route | Prefill t/s | Time to first token | Decode t/s | Prompt / answer tokens | Date | Evidence |', '|---|---:|---:|---:|---:|---|---|']
     for r in ROUTES:
+        if r[0] in CLIENT_ONLY:
+            continue
         p, t, d, pt, at, date, ev = SPEED[r[0]]
         L.append(f'| `{public.get(r[0],r[0])}` | {fmt(p)} | {t:.2f} s | {"n/a" if d is None else f"{d:.1f}"} | {fmt(pt)} / {at} | {date} | [{Path(ev).name}]({GH}{ev}) |')
     L += [''] + [f'- {n}' for n in SPEED_NOTES] + ['']
@@ -186,16 +196,16 @@ def render():
     L += [f'| {r[0] if "," in r[0] or " " in r[0] else "`" + r[0] + "`"} | {r[1]} | {r[2]} |' for r in RETIRED]
     L += ['', '## 4. Quality ranking', '',
           '**Standard (owner, November 26): the broad ranking test.** A broad mix (knowledge, math, code, instructions, reasoning, tool calls) in 15 minutes for smaller models and 30 for large ones. '
-          'Every route answers the same 30-item core from the public suite, then up to 144 items while the next one fits. Ranked on the first 45 items, which every route reached (ten routes on November 25-26, Qwen4-35B-A3B on December 4, scored together); shared with the NVIDIA server since December 4. '
+          'Every route answers the same 30-item core from the public suite, then up to 144 items while the next one fits. Ranked on the first 45 items, which every route reached (nine earlier active runs and two Radiance runs on December 12); shared with the NVIDIA server since December 4. '
           'Temperature 0, thinking off, through the hub.', '',
           '| Rank | Route | Correct /45 | Core /30 | Items answered in budget |', '|---:|---|---:|---:|---:|']
-    L += [f'| {b[0]} | `{public.get(b[1],b[1])}` | {b[2]} | {b[5]} | {b[6]} |' for b in BROAD]
-    L += ['', 'Strict scores determine the ranking. Alternate grading and statistical groups are available in the original report.',
-          f'- Source: [report]({GH}hardware/RANK-TEST-2026-11-26.md), [Qwen4 report]({GH}hardware/QWEN4-QUALITY-2026-12-04.md), [results]({GH}hardware/results/rank-test-2026-12-04/ranking.md), [test code]({GH}benchmarks/shared/rank/README.md).', '',
+    L += [f'| {b[0]} | `{public.get(b[1],b[1])}` | {b[2]} | {b[3]} | {b[4]} |' for b in BROAD]
+    L += ['', 'Strict scores determine the ranking. Equal strict counts share rank. See the current report for paired comparisons.',
+          f'- Source: [report]({GH}hardware/RANK-TEST-2026-11-26.md), [Radiance validation and ranking]({GH}hardware/RADIANCE-PRODUCTION-2026-12-12.md), [Qwen4 report]({GH}hardware/QWEN4-QUALITY-2026-12-04.md), [results]({GH}hardware/results/radiance-production-2026-12-12/ranking.md), [test code]({GH}benchmarks/shared/rank/README.md).', '',
           '### Tool-calling ranking: short tool-use test (shared 55-item list, December 2-9)', '',
           'The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/tooluse-short-manifest.json`, seed 20261122): 40 single-turn tool-calling items '
           '(parallel calls, irrelevance, simple calls) and 9 core multi-turn episodes; score = 50 x single-turn correct / 40 + 50 x episodes passed / 9, out of 100. '
-          'Larger models (the large group) also run 6 extra episodes, shown as a 15-episode score. Completed across all 9 enabled routes on December 2-9 through the hub at temperature 0.6.', '',
+          'Larger models (the large group) also run 6 extra episodes, shown as a 15-episode score. Completed across the nine routes then enabled on December 2-9 through the hub at temperature 0.6.', '',
           '| Rank | Route | Model and quant | Engine at the run | Score /100 | Single-turn /40 | Episodes /9 | 15-episode score | Coverage |',
           '|---:|---|---|---|---:|---:|---:|---:|---|']
     prev, rank = None, 0
@@ -203,8 +213,10 @@ def render():
         rank = rank if r[3] == prev else i
         prev = r[3]
         L.append(f'| {rank} | `{r[0]}` | {r[1]} | {r[2]} | {r[3]:.1f} | {r[4]} | {r[5]} | {"—" if r[6] is None else f"{r[6]:.1f}"} | {r[7]} |')
+    for name in sorted(TOOLUSE_PENDING):
+        L.append(f'| — | `{name}` | Qwen4-35B-A3B | Radiance | — | — | — | — | Not run |')
     L += ['', '- One episode moves the score by 5.6 points and one single-turn item by 1.25; routes a few points apart are not separated (no significance test).',
-          '- Every enabled route completed all 40 single-turn items and all 9 core episodes with 0 timeouts.',
+          '- Each tested route completed all 40 single-turn items and all 9 core episodes with 0 timeouts.',
           f'- Source: [shared results JSON]({GH}hardware/results/tooluse-short-shared-2026-12.json), [earlier Nov 24 unshared report]({GH}hardware/TOOLUSE-SHORT-TEST-2026-11-24.md), [test code]({GH}hardware/quant-eval/tooluse/README.md).', '',
           '### Reference: old standard (216-item public suite)', '',
           'Not comparable with the rankings above or with the NVIDIA ranking: 216-item public suite (MMLU-Pro, MATH-500, AIME, BigCodeBench, IFEval, BFCL, MuSR), '
@@ -222,7 +234,7 @@ def render():
     L += [f'| {q[0]} | `{q[1]}` | {q[2]} | {q[3]} | {q[4]} | {q[5]} | {q[6]} | {q[7]} |' for q in QUICK]
     L += ['', 'Other engines: none of these models runs on a second engine here.', '']
     L += ['### Long-context retrieval (December 12)', '',
-          'All nine routes found all three codes. Inkling repeated one answer, giving 18 exact replies in 19 requests. Flash-Next completed the longest ledger in 32.10 seconds, Radiance IQ4R in 35.72 and Qwen4 Strata in 52.46.',
+          'All nine original routes found all three codes. Inkling repeated one answer, giving 18 exact replies in 19 requests. Flash-Next completed the longest ledger in 32.10 seconds, Radiance IQ4R in 35.72 and Qwen4 Strata in 52.46.',
           f'[Input sizes, timing and limits]({GH}hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md)', '']
     L += ['## 6. Trials (not router entries)', '']
     L += [f'- **{t[0]}** ({t[1]}, {t[2]}): {t[3]}. [Report]({GH}{t[4]}) **Trial, not for the website.**' for t in TRIALS]
@@ -236,8 +248,8 @@ def main():
     if live != mine:
         sys.exit(f'Route list differs from the live registry: missing {sorted(set(live) - set(mine))}, extra {sorted(set(mine) - set(live))}, '
                  f'context {[k for k in live if k in mine and live[k] != mine[k]]}')
-    assert set(SPEED) == set(mine)
-    assert {r[0] for r in TOOLUSE} == set(mine), 'every enabled route needs a short tool-use row'
+    assert set(SPEED).isdisjoint(CLIENT_ONLY) and set(SPEED) | CLIENT_ONLY == set(mine)
+    assert {r[0] for r in TOOLUSE} == set(mine) - TOOLUSE_PENDING, 'missing or extra short tool-use result'
     assert {b[1] for b in BROAD} == set(mine), 'every enabled route needs a broad ranking row'
     text = render()
     if '--check' in sys.argv:

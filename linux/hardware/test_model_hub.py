@@ -113,8 +113,9 @@ class HubTests(unittest.TestCase):
         self.assertIn('22.75 GiB', str(raised.exception))
         self.assertEqual((hub.switching, hub.inflight), (False, 0))
 
-    def test_maya_and_strata_keep_requested_model_and_guarded_child(self):
+    def test_native_launchers_keep_requested_model_and_guarded_child(self):
         for kind,model in [('maya','deepseek-v4.1-flash-1017-maya'),
+                           ('radiance','qwen4-35b-radiance-iq8r'),
                            ('strata','deepseek-v4.1-flash-1017-strata-xs')]:
             with self.subTest(kind=kind),patch.object(mh.subprocess,'Popen') as popen, \
                     patch.object(mh, 'open_log_window') as window, \

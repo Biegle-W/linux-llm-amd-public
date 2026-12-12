@@ -1,6 +1,6 @@
 # Current AMD results — December 12, 2026
 
-Nine routes are enabled (routes retired since November 9 are marked below; `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, completed across all nine enabled routes on December 2–9 ([results JSON](results/tooluse-short-shared-2026-12.json)). **Last engine update:** December 9, Maya 1.2.9 (GLM 13.2 tok/s, DeepSeek 7.4 tok/s; [ledger](DAILY-UPDATES.md)); December 8, Strata 0.2.29 (Flash-Next 180.3 tok/s, Inkling 146.5, Hy4-Flash 69.3). Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
+Eleven routes are enabled (routes retired since November 9 are marked below; `kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, completed across the nine routes then enabled on December 2–9 ([results JSON](results/tooluse-short-shared-2026-12.json)). **Latest additions** are the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). Maya reached 1.2.14 on December 12 ([ledger](DAILY-UPDATES.md)). Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
 
 | Route | Engine | Tool call | Decode tok/s | Prompt read tok/s | Load s | 54-item suite | 64-item suite | Public suite (216) | Old rank (216) | Shared tool-use /100 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -9,6 +9,8 @@ Nine routes are enabled (routes retired since November 9 are marked below; `koli
 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.29 (Dec 8) | passed | 180.3 | 1,581 | 114.0 | 51 | 62 | 169‖ | 1 | 66.5 |
 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.29 `strata-inkling` (DFlash 2) | passed | 146.5 | 2,202 | 35.0 | — | — | — | — | 64.7 |
 | `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` (Dec 8) | passed | 69.3 | 602 | 32.0 | — | — | — | — | 54.2 |
+| `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | passed | 303.4 | 1,283 | 39.1 | — | — | — | — | — |
+| `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 172.5 | 732 | 27.3 | — | — | — | — | — |
 | `qwen4-35b-strata` (added Dec 4) | Strata 0.2.28 + PR #7797 DFlash2 (pinned) | passed | 192.9 | 1,495 | 79–84 | — | — | — | — | 54.9 |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek `13eedf552417` (frozen) | passed | 5.7 (10.7–12.2†) | 135 | 59.0 | 54 | 62 | 166¶ | 3 | 70.3 |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.14 (Dec 12) | passed | 10.2 (9.5–17.1†) | 82 | 116.0 | 54 | 63 | 168 | 2 | 63.5 |
@@ -19,9 +21,11 @@ Nine routes are enabled (routes retired since November 9 are marked below; `koli
 | `ripple-65b-vllm` (retired Dec 5) | vLLM TP2 0.34.0 | passed | 28.0 | 764 | 117.6 | 53* | 63* | 134§ | 10 | — |
 | `kolibri-1.1-iq4_xs` (retired Dec 5) | llama.cpp (PR #32891) | passed | 80.3 | 2,466 | 82.8 | — | — | — | — | 44.3 |
 
+Radiance uses the [shared client clock](RADIANCE-PRODUCTION-2026-12-12.md) with 5.7K uncached prompt tokens. Client decode on short, buffered tool calls is sensitive to chunk timing.
+
 How to read it:
 - **Tool call:** one DSH read-tool round trip with about 6.4K prompt tokens and 25 tool definitions, under the guarded harness ([standard](AMD-ALL-MODELS-SHORT-TOOL-2026-11-07.md)).
-- **Decode** is measured on that short tool-call answer (54–171 tokens). **Prompt read** is that prompt divided by time to first token, from a cold start.
+- **Decode** is measured on that short tool-call answer (39–171 tokens). **Prompt read** is that prompt divided by time to first token, from a cold start.
 - **Suites:** the 54-item suite and the harder 64-item suite from the [quant comparison](QUANT-QUALITY-COMPARISON-2026-11-08.md), through the hub at temperature 0 with thinking off.
 - \* Ripple's scores are from the [November 10 rerun](FLINT-RIPPLE-BUDGET-RERUN-2026-11-10.md) with every answer budget raised to at least 4,096 tokens. It keeps reasoning with thinking off, so under the suites' 60-token short-answer limit it returned empty answers and scored 50 and 56 on November 9. Give this route about a thousand answer tokens.
 - **Old rank (216):** position by public-suite score, the ranking until November 24; see [Old quality ranking](#old-quality-ranking-216-item-public-suite) for which differences are real.
@@ -45,40 +49,37 @@ How to read it:
 
 [All nine routes and both Radiance trials](ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) found all three codes in each request. One Inkling answer included repeats. Flash-Next finished the longest ledger in 32.10 s, Radiance IQ4R in 35.72 s and Qwen4 Strata in 52.46 s.
 
-## Radiance side trial
+## Radiance in production
 
 [Long-context checks](RADIANCE-LONG-CONTEXT-2026-12-12.md) passed at 32,777, 65,567 and 130,579 input tokens on both TP2 configurations. At the longest prompt IQ4R-V4 took 35.72 s and IQ8R 52.28 s, with zero cached tokens.
 
-[Qwen4-35B-A3B on Radiance 2.9.0](RADIANCE-COMPAT-2026-12-12.md) passed strict read-tool validation with IQ4R-V4 on one card and TP2 at 16K. [IQ8R with CPU packing](RADIANCE-IQ8R-FIX-2026-12-12.md) passed at 16K with P2P off after the owner released the hold. Production route measurements are unchanged.
+[Qwen4-35B-A3B on Radiance 2.9.0](RADIANCE-COMPAT-2026-12-12.md) passed strict read-tool validation with IQ4R-V4 on one card and TP2 at 16K. [IQ8R with CPU packing](RADIANCE-IQ8R-FIX-2026-12-12.md) passed at 16K with P2P off after the owner released the hold. Both [production routes](RADIANCE-PRODUCTION-2026-12-12.md) passed at 131,072 tokens of configured capacity.
 
 ## Broad ranking test (November 26)
 
 Seven underlying models and nine shared API names match the NVIDIA server. Validation now uses the same strict two-step DSH task and client timing definitions. Both servers rank the first 45 frozen items and report core and coverage separately. Historical engine timings retain their original definitions.
 
-**The main quality ranking since November 26** (owner: "Yes, make it main"; it replaces the short tool-use test, which stays below as the tool-calling ranking). Owner request, November 25–26: a broad mix in 15 minutes for smaller models and 30 for large ones. The [rank tier](quant-eval/rank/README.md): a 30-item core from the public suite, then up to 144 items while the next one fits. All ten routes then enabled ran it on November 25–26 ([report](RANK-TEST-2026-11-26.md)); `qwen4-35b-strata` ran on December 4 ([report](QWEN4-QUALITY-2026-12-04.md)), and the eleven are scored together ([results](results/rank-test-2026-12-04/ranking.md)). Since December 4 the test is shared with the NVIDIA server ([`benchmarks/shared/rank`](../benchmarks/shared/rank/README.md)). Ranked on the first 45 items, which every route reached; a shared letter means not separated (exact McNemar, Holm over the 55 pairs, 5%).
+The [shared rank tier](../benchmarks/shared/rank/README.md) uses the same first 45 strict grades on all enabled routes. Ties share rank. The first 30 items form the core. Each route continues in fixed order up to 144 items within its 15- or 30-minute budget. Time excludes loading, warm-up and grading.
 
-| Rank | Route | Correct /45 | Format-tolerant /45 | Group | Core /30 | Items answered | Minutes |
-|---:|---|---:|---:|---|---:|---:|---:|
-| 1 | `qwen3.8-flash-next-iq3_xxs` | 37 | 37 | A B | 24 | 137 | 14.8 |
-| 2 | `qwen3.8-27b-sglang-dflash2` | 36 | 36 | A C | 26 | 134 | 14.8 |
-| 3 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | 35 | 35 | A B C D | 24 | 51 | 30.0 |
-| 4 | `kolibri-1.1-iq4_xs` (retired Dec 5) | 34 | 34 | A B C D | 23 | 144 | 13.0 |
-| 4 | `qwen3.8-27b-vllm` | 34 | 34 | A B C D | 25 | 123 | 15.0 |
-| 6 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | 33 | 34 | A B C D | 23 | 50 | 30.0 |
-| 7 | `qwen4-35b-strata` (December 4) | 31 | 31 | A B C D | 23 | 144 | 10.3 |
-| 8 | `ripple-65b-vllm` (retired Dec 5) | 29 | 29 | A B C D | 21 | 47 | 29.4 |
-| 9 | `hy4-flash-sq-64-strata` | 28 | 29 | A B C D | 18 | 144 | 16.4 |
-| 10 | `inkling-2-mini-sq-20-strata-2gpu` | 23 | 27 | C D | 16 | 144 | 13.9 |
-| 11 | `glm-5.3-flash-maya` | 22 | 22 | B D | 16 | 111 | 30.0 |
+| Rank | Route | Strict /45 | Core /30 | Items graded | Minutes |
+|---:|---|---:|---:|---:|---:|
+| 1 | `qwen3.8-flash-next-iq3_xxs` | 37 | 24 | 137 | 14.77 |
+| 2 | `qwen3.8-27b-sglang-dflash2` | 36 | 26 | 134 | 14.84 |
+| 3 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | 35 | 24 | 51 | 30.00 |
+| 4 | `qwen3.8-27b-vllm` | 34 | 25 | 123 | 14.97 |
+| 5 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | 33 | 23 | 50 | 30.00 |
+| 6 | `qwen4-35b-radiance-iq4r` | 32 | 21 | 144 | 6.99 |
+| 6 | `qwen4-35b-radiance-iq8r` | 32 | 21 | 144 | 11.91 |
+| 8 | `qwen4-35b-strata` | 31 | 23 | 144 | 10.27 |
+| 9 | `hy4-flash-sq-64-strata` | 28 | 18 | 144 | 16.43 |
+| 10 | `inkling-2-mini-sq-20-strata-2gpu` | 23 | 16 | 144 | 13.94 |
+| 11 | `glm-5.3-flash-maya` | 22 | 16 | 111 | 30.00 |
 
-- On 45 items the 95% interval is about ±12 points; most of the order is not resolved. On the 30-item core no pair is separated.
-- With eleven routes two pairs are separated at 45 items: Flash-Next above Inkling and SGLang above GLM (with ten, also SGLang above Inkling and DeepSeek on Maya above GLM).
-- At 105 items (eight routes): Flash-Next 89, SGLang 80, vLLM 77, Qwen4 73, Hy4-Flash 71, Kolibri 70, GLM 61, Inkling 60. Of the four routes that answered all 144: Qwen4 99, Kolibri 96 (101 format-tolerant), Hy4-Flash 91 (100), Inkling 73 (88).
-- Format-tolerant: the answers the frozen grader could not read, re-graded after removing bold marks and splitting run-together answer markers (Inkling on Strata). Official scores use the frozen grader. With it, Flash-Next and SGLang are no longer separated from Inkling at 45 items.
+The [current comparison](results/radiance-production-2026-12-12/ranking.md) scores the nine active historical runs alongside the two [December 12 Radiance runs](RADIANCE-PRODUCTION-2026-12-12.md). Only the Radiance runs are new. See the [November baseline](RANK-TEST-2026-11-26.md) and [December 4 comparison including retired routes](results/rank-test-2026-12-04/ranking.md) for the earlier cohorts. Use matching checkpoints for longer comparisons. A small difference on 45 items carries substantial uncertainty.
 
 ## Short tool-use ranking
 
-Tool-calling ranking beside the broad test above, run on the **shared 55-item BFCL v4 list** (`benchmarks/shared/tooluse-short-manifest.json`, seed `20261122`, identical to the NVIDIA server): 40 single-turn tool-call items (parallel calls 15, irrelevance 15, simple 10) and 9 core multi-turn episodes, through the hub at temperature 0.6. Score = 50 × single-turn correct / 40 + 50 × episodes passed / 9. Larger models also ran 6 extra episodes (15-episode score in brackets). Completed across all nine enabled routes on December 2–9 with 0 timeouts. [Shared results JSON](results/tooluse-short-shared-2026-12.json) · [earlier Nov 24 unshared report](TOOLUSE-SHORT-TEST-2026-11-24.md) · [test code](quant-eval/tooluse/README.md)
+Tool-calling ranking beside the broad test above, run on the **shared 55-item BFCL v4 list** (`benchmarks/shared/tooluse-short-manifest.json`, seed `20261122`, identical to the NVIDIA server): 40 single-turn tool-call items (parallel calls 15, irrelevance 15, simple 10) and 9 core multi-turn episodes, through the hub at temperature 0.6. Score = 50 × single-turn correct / 40 + 50 × episodes passed / 9. Larger models also ran 6 extra episodes (15-episode score in brackets). Completed across the nine routes then enabled on December 2–9 with 0 timeouts. [Shared results JSON](results/tooluse-short-shared-2026-12.json) · [earlier Nov 24 unshared report](TOOLUSE-SHORT-TEST-2026-11-24.md) · [test code](quant-eval/tooluse/README.md)
 
 | Rank | Route | Engine at the run | Score /100 | Single-turn /40 | Episodes /9 | Load s | Items min |
 |---:|---|---|---:|---:|---:|---:|---:|

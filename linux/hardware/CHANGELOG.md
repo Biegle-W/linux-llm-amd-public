@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 12, [Radiance in production](RADIANCE-PRODUCTION-2026-12-12.md).** Added Qwen4 IQ4R-V4 and IQ8R TP2 at 131,072 tokens, validated both through the hub and scored both in the main ranking.
+
 - **Dec 12.** Seven underlying models and nine shared API names match the NVIDIA server. Validation now uses the same strict two-step DSH task and client timing definitions. Both servers rank the first 45 frozen items and report core and coverage separately.
 
 - **Dec 12, [long-context retrieval across all routes](ALL-ROUTES-LONG-CONTEXT-2026-12-12.md).** 18/19 exact hub answers. Flash-Next finished the longest ledger in 32.10 s.

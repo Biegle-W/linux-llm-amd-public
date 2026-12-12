@@ -14,16 +14,22 @@ from native_frontend import start_frontend
 from gpu_telemetry import ThermalRecorder
 ROOT = Path(__file__).resolve().parent
 kind = sys.argv[1]
-names = {'llama': 'llama.cpp', 'sglang': 'SGLang', 'vllm': 'vLLM', 'strata': 'Strata', 'maya': 'Project Maya'}
+names = {'llama': 'llama.cpp', 'sglang': 'SGLang', 'vllm': 'vLLM', 'strata': 'Strata', 'maya': 'Project Maya', 'radiance': 'Radiance'}
 if kind not in names:
-    print('Choose llama, sglang, vllm, strata or maya. HyperQwen has been retired.', file=sys.stderr)
+    print('Choose llama, sglang, vllm, strata, maya or radiance. HyperQwen has been retired.', file=sys.stderr)
     raise SystemExit(1)
 ports = [(8080, 'llama.cpp'), (8081, 'llama.cpp'),
          (30000, 'SGLang'), (30001, 'SGLang'), (30010, 'vLLM'), (30011, 'vLLM'),
-         (30020, 'Strata'), (30021, 'Strata'), (30030, 'Maya'), (30031, 'Maya'), (30032, 'Maya')]
+         (30020, 'Strata'), (30021, 'Strata'), (30030, 'Maya'), (30031, 'Maya'), (30032, 'Maya'),
+         (30040, 'Radiance'), (30041, 'Radiance')]
 open_frontend = kind in ('strata', 'maya') and '--no-browser' not in sys.argv[2:]
-if kind in ('strata', 'maya'):
+if kind in ('strata', 'maya', 'radiance'):
     sys.argv = sys.argv[:2] + [arg for arg in sys.argv[2:] if arg != '--no-browser']
+if kind == 'radiance':
+    from radiance_runtime import profiles as rad_profiles, require_radiance
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--model', choices=list(rad_profiles()), required=True)
+    rad_model = parser.parse_args(sys.argv[2:]).model
 maya_model=None
 if kind == 'maya':
     # Invalid selections and --help must not hand over a working backend.
@@ -72,6 +78,9 @@ try:
     elif kind == 'maya':
         require_maya(maya_model,before_handover=True)
         worker_env.pop('CUDA_VISIBLE_DEVICES', None)
+    elif kind == 'radiance':
+        require_radiance(rad_model, before_handover=True)
+        worker_env.pop('CUDA_VISIBLE_DEVICES', None)
     elif kind != 'llama':
         require_current_cuda_pair()
     if kind == 'llama':
@@ -90,6 +99,9 @@ try:
         for model, profile in profiles.items():
             paths.append(ROOT / 'logs' / ('maya-' + model + '.log'))
             paths.append(Path(json.loads((ROOT / profile['config']).read_text())['log']))
+    elif kind == 'radiance':
+        cmd = [sys.executable, str(ROOT / 'strata-router.py'), '--radiance']
+        paths = [ROOT / 'logs/radiance-server.log', *[ROOT / 'logs' / ('radiance-' + m + '.log') for m in rad_profiles()]]
     else:
         # Keep low-RAM native allocations out of expensive huge-page compaction.
         worker_env['STRATA_NO_ARENA_THP'] = '1'
@@ -112,9 +124,11 @@ try:
             require_rocm_headroom(16)
         if kind == 'maya':
             require_maya(maya_model)
+        if kind == 'radiance':
+            require_radiance(rad_model)
         monitor = start_monitor(paths)
         print(f'{names[kind]} backend' + (' with native Chat/Monitor.' if kind in ('strata','maya') else ' only.') + ' Launch dsh separately if wanted. Ctrl+C stops this backend.', flush=True)
-        print(f'Loading the selected {names[kind]} model from its configured model volume now. Cold loads may take a few minutes.' if kind in ('strata', 'maya')
+        print(f'Loading the selected {names[kind]} model from its configured model volume now. Cold loads may take a few minutes.' if kind in ('strata', 'maya', 'radiance')
               else 'Models load when requested by DSH or another API client.', flush=True)
         log = paths[0].open('a')
         thermal = ThermalRecorder(f'backend-{kind}').start()

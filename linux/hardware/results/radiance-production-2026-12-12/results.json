@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-12",
+  "headline": [
+    {
+      "rank": 1,
+      "route": "qwen3.8-flash-next-iq3_xxs",
+      "correct45": 37,
+      "core30": 24,
+      "coverage": 137,
+      "minutes": 14.77,
+      "total_correct": 108,
+      "groups": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "rank": 2,
+      "route": "qwen3.8-27b-sglang-dflash2",
+      "correct45": 36,
+      "core30": 26,
+      "coverage": 134,
+      "minutes": 14.84,
+      "total_correct": 95,
+      "groups": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "rank": 3,
+      "route": "deepseek-v4.1-flash-1017-maya-unsloth-q1",
+      "correct45": 35,
+      "core30": 24,
+      "coverage": 51,
+      "minutes": 30.0,
+      "total_correct": 40,
+      "groups": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "rank": 4,
+      "route": "qwen3.8-27b-vllm",
+      "correct45": 34,
+      "core30": 25,
+      "coverage": 123,
+      "minutes": 14.97,
+      "total_correct": 88,
+      "groups": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "rank": 5,
+      "route": "deepseek-v4.1-flash-1017-strata-unsloth-q1",
+      "correct45": 33,
+      "core30": 23,
+      "coverage": 50,
+      "minutes": 30.0,
+      "total_correct": 37,
+      "groups": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "rank": 6,
+      "route": "qwen4-35b-radiance-iq4r",
+      "correct45": 32,
+      "core30": 21,
+      "coverage": 144,
+      "minutes": 6.99,
+      "total_correct": 100,
+      "groups": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "rank": 6,
+      "route": "qwen4-35b-radiance-iq8r",
+      "correct45": 32,
+      "core30": 21,
+      "coverage": 144,
+      "minutes": 11.91,
+      "total_correct": 100,
+      "groups": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "rank": 8,
+      "route": "qwen4-35b-strata",
+      "correct45": 31,
+      "core30": 23,
+      "coverage": 144,
+      "minutes": 10.27,
+      "total_correct": 99,
+      "groups": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "rank": 9,
+      "route": "hy4-flash-sq-64-strata",
+      "correct45": 28,
+      "core30": 18,
+      "coverage": 144,
+      "minutes": 16.43,
+      "total_correct": 91,
+      "groups": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "rank": 10,
+      "route": "inkling-2-mini-sq-20-strata-2gpu",
+      "correct45": 23,
+      "core30": 16,
+      "coverage": 144,
+      "minutes": 13.94,
+      "total_correct": 73,
+      "groups": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "rank": 11,
+      "route": "glm-5.3-flash-maya",
+      "correct45": 22,
+      "core30": 16,
+      "coverage": 111,
+      "minutes": 30.0,
+      "total_correct": 65,
+      "groups": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "rank_items_sha256": "caf36d87640be51379923af7e6134801cc91f8681f49e0eb2ed431707aee5cd3",
+  "validation": {
+    "qwen4-35b-radiance-iq4r": {
+      "load_s": 39.063038517997484,
+      "timing": {
+        "protocol": "dsh-client-v1",
+        "prompt_tokens": 5734,
+        "output_tokens": 56,
+        "cached_tokens": 0,
+        "ttft_s": 4.468937119003385,
+        "prompt_tokens_per_ttft": 1283.0791410371726,
+        "effective_prefill_tps": 1283.0791410371726,
+        "client_decode_tps": 303.37162369974203,
+        "meaningful_chunks": 9,
+        "loading_excluded": true
+      },
+      "tool": {
+        "exit_code": 0,
+        "tool_calls": 1,
+        "tool_names": [
+          "read"
+        ],
+        "tool_result_statuses": [
+          "completed"
+        ],
+        "model_steps": 2,
+        "generated_tokens": 92,
+        "initial_input_tokens": 5734,
+        "usage_per_step": [
+          {
+            "inputTokens": 5734,
+            "outputTokens": 56,
+            "totalTokens": 5790
+          },
+          {
+            "inputTokens": 3840,
+            "outputTokens": 36,
+            "totalTokens": 5924,
+            "cacheReadTokens": 2048
+          }
+        ],
+        "final_marker_correct": true,
+        "tool_call_result_ids_match": true
+      },
+      "owned_unload": true
+    },
+    "qwen4-35b-radiance-iq8r": {
+      "load_s": 27.325738284998806,
+      "timing": {
+        "protocol": "dsh-client-v1",
+        "prompt_tokens": 5731,
+        "output_tokens": 39,
+        "cached_tokens": 0,
+        "ttft_s": 7.82798573099717,
+        "prompt_tokens_per_ttft": 732.1168173961343,
+        "effective_prefill_tps": 732.1168173961343,
+        "client_decode_tps": 172.47068182334272,
+        "meaningful_chunks": 6,
+        "loading_excluded": true
+      },
+      "tool": {
+        "exit_code": 0,
+        "tool_calls": 1,
+        "tool_names": [
+          "read"
+        ],
+        "tool_result_statuses": [
+          "completed"
+        ],
+        "model_steps": 2,
+        "generated_tokens": 73,
+        "initial_input_tokens": 5731,
+        "usage_per_step": [
+          {
+            "inputTokens": 5731,
+            "outputTokens": 39,
+            "totalTokens": 5770
+          },
+          {
+            "inputTokens": 3817,
+            "outputTokens": 34,
+            "totalTokens": 5899,
+            "cacheReadTokens": 2048
+          }
+        ],
+        "final_marker_correct": true,
+        "tool_call_result_ids_match": true
+      },
+      "owned_unload": true
+    }
+  },
+  "speed_estimates": {
+    "qwen4-35b-radiance-iq4r": {
+      "class": "large",
+      "budget_min": 30,
+      "decode_tok_s": 303.37,
+      "prefill_tok_s": 1283.08,
+      "overhead_s": 0.2,
+      "verbosity": 1.0
+    },
+    "qwen4-35b-radiance-iq8r": {
+      "class": "large",
+      "budget_min": 30,
+      "decode_tok_s": 172.47,
+      "prefill_tok_s": 732.12,
+      "overhead_s": 0.2,
+      "verbosity": 1.0
+    }
+  },
+  "runs": {
+    "qwen4-35b-radiance-iq4r": {
+      "class": "large",
+      "budget_s": 1800,
+      "ready_utc": "2026-12-12T18:47:04+00:00",
+      "counts": {
+        "ok": 142,
+        "capped": 2,
+        "error": 0,
+        "not_run": 0,
+        "attempted": 144
+      },
+      "elapsed_s": 419.269,
+      "stop_reason": "complete",
+      "answered_prefix": 144,
+      "items_sha256": "9c7929bf318384bfbdca675e381662c1706e0fca5e06ed36265c36008c6117de",
+      "samples": 459,
+      "peak_temperatures_c": [
+        {
+          "mem": 60.0,
+          "edge": 40.0,
+          "junction": 76.0
+        },
+        {
+          "mem": 56.0,
+          "edge": 49.0,
+          "junction": 64.0
+        }
+      ]
+    },
+    "qwen4-35b-radiance-iq8r": {
+      "class": "large",
+      "budget_s": 1800,
+      "ready_utc": "2026-12-12T18:54:37+00:00",
+      "counts": {
+        "ok": 143,
+        "capped": 1,
+        "error": 0,
+        "not_run": 0,
+        "attempted": 144
+      },
+      "elapsed_s": 714.738,
+      "stop_reason": "complete",
+      "answered_prefix": 144,
+      "items_sha256": "9c7929bf318384bfbdca675e381662c1706e0fca5e06ed36265c36008c6117de",
+      "samples": 744,
+      "peak_temperatures_c": [
+        {
+          "mem": 58.0,
+          "edge": 38.0,
+          "junction": 65.0
+        },
+        {
+          "mem": 54.0,
+          "edge": 48.0,
+          "junction": 60.0
+        }
+      ]
+    }
+  },
+  "gateway": {
+    "loopback": {
+      "unauthenticated_401": true,
+      "wrong_key_401": true,
+      "catalog_count": 11,
+      "q2_rejected": true,
+      "health_ok": true,
+      "available_models": []
+    },
+    "lan": {
+      "unauthenticated_401": true,
+      "wrong_key_401": true,
+      "catalog_count": 11,
+      "q2_rejected": true,
+      "health_ok": true,
+      "available_models": []
+    },
+    "tailscale": {
+      "unauthenticated_401": true,
+      "wrong_key_401": true,
+      "catalog_count": 11,
+      "q2_rejected": true,
+      "health_ok": true,
+      "available_models": []
+    }
+  }
+}

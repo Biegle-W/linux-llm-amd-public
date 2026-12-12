@@ -171,8 +171,9 @@ class IdleTests(unittest.TestCase):
 class NativeStatus(unittest.TestCase):
     def test_framework_queues_and_missing_metrics(self):
         for kind, prefix, a, b in [('vllm', 'vllm', 'num_requests_running', 'num_requests_waiting'),
+                                  ('radiance', 'vllm', 'num_requests_running', 'num_requests_waiting'),
                                   ('sglang', 'sglang', 'num_running_reqs', 'num_queue_reqs')]:
-            with self.subTest(kind=kind), patch.object(idle, 'read_json', return_value={'active_model': 'model'}):
+            with self.subTest(kind=kind), patch.object(idle, 'read_json', return_value={'active_model': 'model', 'busy': False}):
                 for busy in (0, 1):
                     body = f'{prefix}:{a}{{model="test"}} {busy}\n{prefix}:{b} 0\n'
                     with patch.object(idle.OPENER, 'open', return_value=io.BytesIO(body.encode())):

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'hardware/generated'
 HOME = Path.home()
 MEDIA = Path('/run/media') / HOME.name
-WEIGHT_EXT = {'.gguf', '.safetensors', '.bin', '.pt', '.pth', '.ckpt', '.onnx', '.strata'}
+WEIGHT_EXT = {'.gguf', '.safetensors', '.bin', '.pt', '.pth', '.ckpt', '.onnx', '.strata', '.rad'}
 ARCHIVE_SUFFIXES = ('.tar', '.tar.zst', '.tar.gz', '.tgz', '.zip', '.7z', '.tar.xz')
 MIN_BYTES = 100 * 1024**2
 ARCHIVE_MIN = 1024**3
@@ -207,6 +207,9 @@ def references():
                 if c is not None:
                     objs.append(c)
             found = {s for o in objs for s in strings(o)} - cont
+            if backend == 'radiance':
+                from shared_storage import NEW_STREAM_MODELS
+                found.add(str(NEW_STREAM_MODELS / 'Radiance-Qwen4' / row['weights']))
             frontier = set(found)
             visited = set()
             for _ in range(4):

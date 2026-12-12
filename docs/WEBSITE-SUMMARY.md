@@ -14,6 +14,8 @@ Machine-readable summary for biegle.ca (read every 6 hours). AMD server only (tw
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF | Maya 1.2.14 (`7feea0abca26`) | 32,768 | 233 GB, second NVMe SSD (shared with the Strata route) | Partly in system memory (RAM expert tier, streamed from SSD) |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF | Strata DeepSeek `13eedf552417` (frozen) | 32,768 | 233 GB, second NVMe SSD (shared with the Maya route) | Partly in system memory (streamed from SSD, RAM store off) |
 | `glm-5.3-flash-maya` | GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF | Maya 1.2.14 (`7feea0abca26`) | 32,768 | 96.5 GB, second NVMe SSD | Partly in system memory (40 GB RAM tier, streamed from SSD) |
+| `qwen4-35b-radiance-iq4r` | Qwen4-35B-A3B IQ4R-V4 DFlash2 | Radiance 2.9.0 acd90986892f + CPU shard packing | 131,072 | 42.8 GB, second NVMe SSD | TP2, BF16 KV, disk n-grams, P2P on |
+| `qwen4-35b-radiance-iq8r` | Qwen4-35B-A3B IQ8R DFlash2 | Radiance 2.9.0 acd90986892f + CPU shard packing | 131,072 | 58.2 GB, second NVMe SSD | TP2, BF16 KV, disk n-grams, P2P off |
 | `qwen4-35b-strata` | Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata) | Strata 0.2.28 source build `f60fcb3` + pull request #7797 (HIP gfx1100, DFlash2 drafter, pinned for this route) | 131,072 | 52 GB, SATA SSD | One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM |
 
 One model is loaded at a time through one OpenAI-compatible API; an idle model unloads after 600 s.
@@ -24,9 +26,11 @@ One model is loaded at a time through one OpenAI-compatible API; an idle model u
 
 | API ID | Prompt / answer | Prompt / TTFT (tok/s) | First token (s) | Client decode (tok/s) | Cached tokens | Date |
 |---|---:|---:|---:|---:|---|---|
+| qwen4-35b-radiance-iq4r | 5,734 / 56 | 1,283.1 | 4.47 | 303.4 | 0 | 2026-12-12 |
+| qwen4-35b-radiance-iq8r | 5,731 / 39 | 732.1 | 7.83 | 172.5 | 0 | 2026-12-12 |
 | qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |
 
-Single strict DSH run, load excluded. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.
+One strict DSH run per entry, load excluded. Radiance had zero cached tokens, so prompt rate equals effective prefill. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.
 
 ### Historical speed records
 
@@ -70,7 +74,7 @@ One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K p
 
 ## 4. Quality ranking
 
-**Standard (owner, November 26): the broad ranking test.** A broad mix (knowledge, math, code, instructions, reasoning, tool calls) in 15 minutes for smaller models and 30 for large ones. Every route answers the same 30-item core from the public suite, then up to 144 items while the next one fits. Ranked on the first 45 items, which every route reached (ten routes on November 25-26, Qwen4-35B-A3B on December 4, scored together); shared with the NVIDIA server since December 4. Temperature 0, thinking off, through the hub.
+**Standard (owner, November 26): the broad ranking test.** A broad mix (knowledge, math, code, instructions, reasoning, tool calls) in 15 minutes for smaller models and 30 for large ones. Every route answers the same 30-item core from the public suite, then up to 144 items while the next one fits. Ranked on the first 45 items, which every route reached (nine earlier active runs and two Radiance runs on December 12); shared with the NVIDIA server since December 4. Temperature 0, thinking off, through the hub.
 
 | Rank | Route | Correct /45 | Core /30 | Items answered in budget |
 |---:|---|---:|---:|---:|
@@ -79,17 +83,19 @@ One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K p
 | 3 | `deepseek-v4.1-flash-maya` | 35 | 24 | 51 |
 | 4 | `qwen3.8-27b-vllm` | 34 | 25 | 123 |
 | 5 | `deepseek-v4.1-flash-strata` | 33 | 23 | 50 |
-| 6 | `qwen4-35b-strata` | 31 | 23 | 144 |
-| 7 | `hy4-flash-strata` | 28 | 18 | 144 |
-| 8 | `inkling-2-mini-strata` | 23 | 16 | 144 |
-| 9 | `glm-5.3-flash-maya` | 22 | 16 | 111 |
+| 6 | `qwen4-35b-radiance-iq4r` | 32 | 21 | 144 |
+| 6 | `qwen4-35b-radiance-iq8r` | 32 | 21 | 144 |
+| 8 | `qwen4-35b-strata` | 31 | 23 | 144 |
+| 9 | `hy4-flash-strata` | 28 | 18 | 144 |
+| 10 | `inkling-2-mini-strata` | 23 | 16 | 144 |
+| 11 | `glm-5.3-flash-maya` | 22 | 16 | 111 |
 
-Strict scores determine the ranking. Alternate grading and statistical groups are available in the original report.
-- Source: [report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/RANK-TEST-2026-11-26.md), [Qwen4 report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/QWEN4-QUALITY-2026-12-04.md), [results](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/rank-test-2026-12-04/ranking.md), [test code](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/benchmarks/shared/rank/README.md).
+Strict scores determine the ranking. Equal strict counts share rank. See the current report for paired comparisons.
+- Source: [report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/RANK-TEST-2026-11-26.md), [Radiance validation and ranking](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/RADIANCE-PRODUCTION-2026-12-12.md), [Qwen4 report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/QWEN4-QUALITY-2026-12-04.md), [results](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/radiance-production-2026-12-12/ranking.md), [test code](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/benchmarks/shared/rank/README.md).
 
 ### Tool-calling ranking: short tool-use test (shared 55-item list, December 2-9)
 
-The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/tooluse-short-manifest.json`, seed 20261122): 40 single-turn tool-calling items (parallel calls, irrelevance, simple calls) and 9 core multi-turn episodes; score = 50 x single-turn correct / 40 + 50 x episodes passed / 9, out of 100. Larger models (the large group) also run 6 extra episodes, shown as a 15-episode score. Completed across all 9 enabled routes on December 2-9 through the hub at temperature 0.6.
+The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/tooluse-short-manifest.json`, seed 20261122): 40 single-turn tool-calling items (parallel calls, irrelevance, simple calls) and 9 core multi-turn episodes; score = 50 x single-turn correct / 40 + 50 x episodes passed / 9, out of 100. Larger models (the large group) also run 6 extra episodes, shown as a 15-episode score. Completed across the nine routes then enabled on December 2-9 through the hub at temperature 0.6.
 
 | Rank | Route | Model and quant | Engine at the run | Score /100 | Single-turn /40 | Episodes /9 | 15-episode score | Coverage |
 |---:|---|---|---|---:|---:|---:|---:|---|
@@ -102,9 +108,11 @@ The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/t
 | 7 | `qwen4-35b-strata` | Qwen4-35B-A3B UD-IQ4_XS | Strata PR #7774 `ac85058` (Dec 4) | 54.9 | 35 | 2 | 63.8 | complete (15/15 episodes) |
 | 8 | `hy4-flash-sq-64-strata` | Hy4-Flash SQ-64 | Strata 0.2.29 `strata-hy4` (Dec 9) | 54.2 | 30 | 3 | 54.2 | core complete; 1 of 6 extra episodes cut by the 56-min budget |
 | 9 | `glm-5.3-flash-maya` | GLM-5.3-Flash Maya-S v2 IQ2_XXS | Maya 1.2.9 (Dec 9) | 53.6 | 34 | 2 | 52.5 | complete (15/15 episodes) |
+| — | `qwen4-35b-radiance-iq4r` | Qwen4-35B-A3B | Radiance | — | — | — | — | Not run |
+| — | `qwen4-35b-radiance-iq8r` | Qwen4-35B-A3B | Radiance | — | — | — | — | Not run |
 
 - One episode moves the score by 5.6 points and one single-turn item by 1.25; routes a few points apart are not separated (no significance test).
-- Every enabled route completed all 40 single-turn items and all 9 core episodes with 0 timeouts.
+- Each tested route completed all 40 single-turn items and all 9 core episodes with 0 timeouts.
 - Source: [shared results JSON](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/tooluse-short-shared-2026-12.json), [earlier Nov 24 unshared report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/TOOLUSE-SHORT-TEST-2026-11-24.md), [test code](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/quant-eval/tooluse/README.md).
 
 ### Reference: old standard (216-item public suite)
@@ -136,13 +144,11 @@ Other engines: none of these models runs on a second engine here.
 
 ### Long-context retrieval (December 12)
 
-All nine routes found all three codes. Inkling repeated one answer, giving 18 exact replies in 19 requests. Flash-Next completed the longest ledger in 32.10 seconds, Radiance IQ4R in 35.72 and Qwen4 Strata in 52.46.
+All nine original routes found all three codes. Inkling repeated one answer, giving 18 exact replies in 19 requests. Flash-Next completed the longest ledger in 32.10 seconds, Radiance IQ4R in 35.72 and Qwen4 Strata in 52.46.
 [Input sizes, timing and limits](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md)
 
 ## 6. Trials (not router entries)
 
-- **Qwen4-35B-A3B long context** (patched Radiance 2.9.0, TP2, 131,072 context, BF16 KV, DFlash2, 2026-12-12): both variants retrieved three codes at 32K, 64K and 130,579 uncached tokens. Longest request took 35.72 s on IQ4R-V4 with P2P and 52.28 s on IQ8R without P2P. [Report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/RADIANCE-LONG-CONTEXT-2026-12-12.md) **Trial, not for the website.**
-- **Qwen4-35B-A3B on Radiance 2.9.0** (isolated, 16K, BF16 KV, DFlash2, disk n-gram table, 2026-12-12): IQ4R-V4 passed strict read-tool validation on one and two cards. IQ8R passed on TP2 with CPU-packed uploads and P2P off after owner release. [Report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/RADIANCE-IQ8R-FIX-2026-12-12.md) **Trial, not for the website.**
 - **Qwen4-35B-A3B on llama.cpp b12981** (staged llama.cpp build (not installed), one card, built-in MTP depth 2, 2026-12-04): matches Strata on the same cases (code 133 against 130 t/s; faster on a 7K prompt, slower on 42.6K); SGLang needs other weights and a gfx1100 port. [Report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/QWEN4-OTHER-ENGINES-2026-12-04.md) **Trial, not for the website.**
 - **vLLM 0.34.0 + ROCm 10.0** (isolated environment (ROCm 10.0 SDK as pip wheels), both cards, Qwen3.8-27B and Ripple, 2026-11-30): both pass the strict check; Ripple read a 30K prompt at 845 against 616 t/s and moved to 0.34 (route retired December 5); Qwen decoded 30K answers about 10% slower and stays on dev229. [Report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/VLLM-034-RIPPLE-2026-11-30.md) **Trial, not for the website.**
 - **Hy4-Flash Maya-M, tensor parallel** (Maya 1.1.78 side copy, both cards, `--tp 2` with experts partly in RAM, 32,768 context, 2026-11-25): decode 7-22 t/s and a 10.9K prompt in 37-65 s, no faster than the layer split; the Strata route is far ahead (41-45 t/s). [Report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/HY4-FLASH-RETRY-2026-11-24.md) **Trial, not for the website.**

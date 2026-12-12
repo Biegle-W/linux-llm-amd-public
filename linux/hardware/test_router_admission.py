@@ -101,10 +101,10 @@ class DriverTests(unittest.TestCase):
         self.assertFalse(self.h.switching)
         self.assertIsNone(self.h.loading)
 
-    def test_strata_and_maya_refuse_legacy_completions(self):
+    def test_native_engines_refuse_legacy_completions(self):
         catalog = self.d.catalog()
         for route, entry in catalog.items():
-            native = entry['backend'] in ('strata', 'maya')
+            native = entry['backend'] in ('strata', 'maya', 'radiance')
             self.assertEqual('/v1/completions' in entry['endpoints'], not native, route)
 
     def test_explicit_unload_respects_reservation_busy_engine_and_launch_lock(self):

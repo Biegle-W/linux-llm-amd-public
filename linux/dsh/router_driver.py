@@ -1,6 +1,6 @@
 """AMD driver for the shared model hub (router/shared/shared_hub.py).
 
-Everything here is specific to this server: the five backend routers and their ports, the
+Everything here is specific to this server: the backend routers and their ports, the
 guarded launcher (dsh/start-backend-terminal), launcher ownership and handover
 (backend_switch), the GPU reservation file, and the inference-aware idle watcher
 (inference_idle). The launchers keep every memory, VRAM, swap, thermal and storage guard;
@@ -110,7 +110,7 @@ class Driver:
         rows = model_catalog.catalog(ROOT)
         return {route: {'name': row['name'], 'context': row['context_length'], 'backend': row['backend'],
                         'engine': BACKENDS[row['backend']][2], 'owned_by': row['owned_by'],
-                        'endpoints': CHAT_AND_RESPONSES if row['backend'] in ('strata', 'maya') else ALL_ENDPOINTS}
+                        'endpoints': CHAT_AND_RESPONSES if row['backend'] in ('strata', 'maya', 'radiance') else ALL_ENDPOINTS}
                 for route, row in rows.items()}
 
     def aliases(self):
@@ -153,7 +153,7 @@ class Driver:
 
     def _launch(self, kind, model):
         args = [str(LAUNCHER), kind]
-        if kind in ('strata', 'maya'):
+        if kind in ('strata', 'maya', 'radiance'):
             args += ['--no-browser', '--model', model]
         print(f'Starting {BACKENDS[kind][2]} for {model}.', flush=True)
         if os.environ.get('LOCAL_LLM_GUI_LOGS') == '1':
@@ -171,7 +171,7 @@ class Driver:
             raise HubError(404, 'Unknown or retired model. Use GET /v1/models.', 'model_not_found')
         if self.serving(kind, route):
             self.detected = kind
-            if self.serving is serving and kind in ('strata', 'maya'):
+            if self.serving is serving and kind in ('strata', 'maya', 'radiance'):
                 health = backend_health(kind, timeout=2)
                 if isinstance(health, dict) and health.get('active_model') != route:
                     req = urllib.request.Request(

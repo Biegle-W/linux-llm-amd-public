@@ -2,7 +2,7 @@
 
 Sanitized public reference for a separately maintained private operational repository. The Linux tree is in [`linux/`](linux/). Example paths use `/opt/local-llm`, `/mnt/shared` and `/mnt/shared-nvme`; configure them locally.
 
-Nine qualified routes are configured through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. Updated December 12, 2026.
+Eleven qualified routes are configured through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. Updated December 12, 2026.
 
 ## Project overview
 
@@ -19,6 +19,7 @@ Nine qualified routes are configured through one OpenAI-compatible API on TCP 10
 | vLLM (ROCm) | `0.33.0rc1.dev229+g3966924d5.rocm72` | Weights fully in VRAM, two-card tensor parallel: `qwen3.8-27b-vllm` |
 | SGLang (gfx1100 build) | `f84475ccf593` | Weights fully in VRAM, two-card tensor parallel, with a DFlash2 draft model: `qwen3.8-27b-sglang-dflash2` |
 | Strata | upstream `v0.2.29` (`3f72fa282604`; `strata` 0.1.77, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 8) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
+| Radiance | 2.9.0 `acd90986892f` with local CPU shard packing | Qwen4 IQ4R-V4 and IQ8R, both TP2 with BF16 KV and DFlash2 |
 | Strata Qwen4 (pinned) | `f60fcb314` + PR #7797 `9ebb780e2` (FP8 K/V off, DFlash2 drafter, December 7) | `qwen4-35b-strata` (one card, experts in VRAM, 10.7 GiB PLE table mlocked in RAM) |
 | Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
 | Maya | `7feea0abca26` (v1.2.14, December 12) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
@@ -27,7 +28,7 @@ Nine qualified routes are configured through one OpenAI-compatible API on TCP 10
 
 ### Enabled models
 
-Speed figures come from the latest standard short tool-call check on each route's current engine: one DSH read-tool round trip with about 6.2–7.9K prompt tokens and 25 tool definitions from a cold start. **Main quality ranking** since November 26 is the broad [rank tier](linux/hardware/CURRENT-AMD-BENCHMARKS.md#broad-ranking-test-november-26) (correct out of 45 shared items). **Tool-use** is the shared 55-item short tool-use score out of 100 (completed across all nine enabled routes on December 2–9; [results JSON](linux/hardware/results/tooluse-short-shared-2026-12.json)). All figures are short checks, not sustained or full-context benchmarks. Source: [current results](linux/hardware/CURRENT-AMD-BENCHMARKS.md).
+Speed figures come from the latest standard short tool-call check on each route's current engine: one DSH read-tool round trip with about 5.7–7.9K prompt tokens and 25 tool definitions from a cold start. **Main quality ranking** since November 26 is the broad [rank tier](linux/hardware/CURRENT-AMD-BENCHMARKS.md#broad-ranking-test-november-26) (correct out of 45 shared items). **Tool-use** is the shared 55-item short tool-use score out of 100 (completed across the nine routes then enabled on December 2–9; [results JSON](linux/hardware/results/tooluse-short-shared-2026-12.json)). All figures are short checks, not sustained or full-context benchmarks. Source: [current results](linux/hardware/CURRENT-AMD-BENCHMARKS.md).
 
 | Hub name | Engine | Weights / quant | Context | Placement | Decode tok/s | Prompt read tok/s | Quality: broad /45 · tool-use /100 |
 |---|---|---|---:|---|---:|---:|---|
@@ -36,6 +37,8 @@ Speed figures come from the latest standard short tool-call check on each route'
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.14 | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S | 32,768 | SSD streaming (shared NVMe), `64gb-q1-v1` RAM tier | 10.2 | 82 | 35/45 · 63.5 |
 | `qwen3.8-27b-vllm` | vLLM TP2 | Qwen3.8-27B AutoRound W4A16 | 163,840 | VRAM, both cards | 153.1 | 1,766 | 34/45 · 66.5 |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | same UD-IQ1_S weights | 32,768 | SSD streaming (shared NVMe), RAM store off | 5.7 (10.7–12.2⁴) | 135 | 33/45 · 70.3 |
+| `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ4R-V4 + DFlash2 | 131,072 | Both cards, disk n-grams, P2P on | 303.4 | 1,283 | 32/45 · — |
+| `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ8R + DFlash2 | 131,072 | Both cards, disk n-grams, P2P off | 172.5 | 732 | 32/45 · — |
 | `qwen4-35b-strata` | Strata 0.2.28 + PR #7797 DFlash2 (pinned) | Qwen4-35B-A3B UD-IQ4_XS (trunk-40 pack) | 131,072 | Card 0 VRAM + 10.7 GiB PLE table mlocked in RAM | 192.9 | 1,495 | 31/45 · 54.9 |
 | `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | 32,768 | Both cards EP (~34 GB VRAM, 22 GB RAM, ~36 GiB RAM free) | 69.3 | 602 | 28/45 · 54.2 |
 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.29 `strata-inkling` (DFlash 2) | Inkling 2 Mini SQ-20 `.strata` + vision | 262,144 | VRAM, both cards EP (~9.6 GB on display card) | 146.5 | 2,202 | 23/45 · 64.7 |
@@ -48,24 +51,23 @@ Speed figures come from the latest standard short tool-call check on each route'
 5. Strict tool check through the hub on November 25, when the route was added: a 69-token answer to a 6,239-token prompt from a cold start, load 35 s, at least 2.4 GiB free on each card. The follow-up turn reused the prompt cache (first token 0.8 s).
 6. Source: [Hy4-Flash retry report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md). Measured on a side server on November 24 with the same engine and settings, before the route was added.
 
+Radiance speeds use the shared client clock on short streamed calls with zero cached tokens. Earlier engine figures use different timing methods. A dash means the separate tool-use ranking has yet to run.
+
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
+- Both Radiance routes passed the [December 12 validation and main ranking](linux/hardware/RADIANCE-PRODUCTION-2026-12-12.md).
 - Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 8, on Strata 0.2.29 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Both Maya routes: strict tool check, December 12, on Maya 1.2.14 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Strata DeepSeek and Qwen4-35B: strict tool check, December 7, after the weight move ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)).
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
 
-[Long-context retrieval](linux/hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) covered all nine routes. Flash-Next completed the longest ledger in 32.10 seconds. All seven configurations that fit it returned the exact answer, including both Radiance trials.
+[Long-context retrieval](linux/hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) covered the nine original routes and both Radiance configurations. Flash-Next completed the longest ledger in 32.10 seconds. All seven configurations that fit it returned the exact answer, including both Radiance configurations.
 
 ### Trials (not hub routes)
 
 New models tried on side servers. Adding one to the hub is the owner's decision.
 
-The [Radiance long-context trial](linux/hardware/RADIANCE-LONG-CONTEXT-2026-12-12.md) used 130,579 uncached prompt tokens. Both variants retrieved all three codes. IQ4R-V4 took 35.72 seconds and IQ8R took 52.28 seconds. The 16K figures below are separate short checks.
-
 | Model | Date | Engine | Placement | Decode tok/s | Prompt read tok/s | Quick quality test |
 |---|---|---|---|---:|---:|---|
-| Qwen4-35B-A3B IQ8R + DFlash2 | Dec 12 | [Radiance 2.9.0 with CPU packing](linux/hardware/RADIANCE-IQ8R-FIX-2026-12-12.md) | TP2, P2P off, 16K, disk n-gram table | 169.2 (harness), 138.8 (engine) | 883 | Strict validation passed. Quality untested. |
-| Qwen4-35B-A3B IQ4R-V4 + DFlash2 | Dec 12 | Radiance 2.9.0 | Card 1 / TP2, 16K, disk n-gram table | 251.3 / 312.2 (harness) | 1,151 / 1,591 | Validation only. Both passed. See [engine timings and IQ8R fault](linux/hardware/RADIANCE-COMPAT-2026-12-12.md). |
 | **Hy4-Flash SQ-64** | **Nov 24** | **Strata 0.2.21.1 side server (`strata-hy4` 0.1.67)** | **both cards, expert parallel, 34 GB of experts in VRAM and 22 GB in RAM, 32,768 context; about 36 GiB of RAM left** | **41–45** | **833 (10.9K-token agent prompt)** | **short tool-use test 72.1** (31/40, episodes 6/9); became the hub route `hy4-flash-sq-64-strata` on November 25 ([report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md)) |
 | Hy4-Flash Maya-M | Nov 25 | Maya 1.1.78 side copy, tensor parallel (`--tp 2`, experts partly in RAM) | both cards, 35–45% of experts on the cards | 7–22 | 167–292 | not run (no faster than the layer split; [report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md#maya-m-tensor-parallel-november-25)) |
 | Hy4-Flash Maya-M | Nov 24 | Maya 1.1.78 side copy | both cards, layer split (tensor parallel does not fit) | 16–22 | 280–301 | not run (slower than Strata on every request) |
@@ -96,7 +98,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - **Validation** runs after an engine, route or weights change. One strict DSH read, matching result, exact second-step answer and owned unload per affected route. The first request supplies client timings with model load excluded.
 - **Main quality ranking** uses the [shared rank tier](linux/benchmarks/shared/rank/README.md) on request. Rank strict correct answers out of the first 45, report the 30-item core and coverage out of 144. The budget after warm-up is 15 or 30 minutes according to route class.
 - **Other quality checks** including quick blocks and gBench run only on request.
-- **Tool-use ranking: the [short tool-use test](linux/hardware/quant-eval/tooluse/README.md)** (the main quality ranking from November 24 to 26, kept as the tool-calling ranking; the NVIDIA server's method with seed 20261122, and since November 26 the NVIDIA server's own 55 items, shared in [`benchmarks/shared/`](linux/benchmarks/shared/README.md); the scores here are still on the items drawn on November 24). 40 single-turn tool-call items and 9 multi-turn episodes through the hub, 49 items for models in VRAM and 55 for the larger ones; score = 50 x single-turn / 40 + 50 x episodes / 9. All nine routes then enabled ran it on November 24, and Hy4-Flash ran it on its side server the same day before it became the tenth route (Qwen3.8-27B SGLang 74.6 first, GLM and Hy4-Flash 72.1, Kolibri 45.6 last; [report](linux/hardware/TOOLUSE-SHORT-TEST-2026-11-24.md)).
+- **Tool-use ranking** uses the [separate short tool-use test](linux/hardware/quant-eval/tooluse/README.md). The [December results](linux/hardware/results/tooluse-short-shared-2026-12.json) cover the nine routes enabled before Radiance.
 - **Existing routes are not rerun.** The 216-item public suite runs only when the owner asks.
 - **Same benchmarks as the NVIDIA server** (owner, November 26): [`benchmarks/shared/`](linux/benchmarks/shared/README.md) holds the shared model set, the tool-use items, the two test types (the validation test, minutes, on every change; the quality rankings, only when the owner asks) and, since December 4, the rank tier itself (owner: both servers have the same quality tests; the rank tier is the main ranking on both, the short tool-use test the tool-calling ranking) and the speed report fields; `python3 benchmarks/shared/check_shared.py --server amd` checks the server against them.
 - **Engine update: strict tool check.** Each update is built in isolation and installed provisionally. Then every enabled route on that engine gets one strict two-step DSH read-tool round trip through the hub and an owned unload, followed by review and promotion, with rollback on failure. Since December 4 that is the whole check (owner): the six gBench template and tool cases (`run_golden.py --engine-check`, shared with NVIDIA) are a quality test and run only when the owner asks. A minor slowdown is never a reason to reject an update (sources: [engine update ledger](linux/hardware/DAILY-UPDATES.md), [method](linux/hardware/daily-update/README.md)).
@@ -114,6 +116,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
+- **Dec 12.** Added [Radiance TP2](linux/hardware/RADIANCE-PRODUCTION-2026-12-12.md) at 131,072 tokens. Both passed validation. Main ranking results were IQ4R-V4 32/45 and IQ8R 32/45.
 - **Dec 12.** Seven underlying models and nine shared API names match the NVIDIA server. Validation now uses the same strict two-step DSH task and client timing definitions. Both servers rank the first 45 frozen items and report core and coverage separately.
 
 - **Dec 12:** [Long-context retrieval](linux/hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) returned 18 exact answers in 19 hub requests. Inkling repeated the codes on the middle prompt.
@@ -123,7 +126,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - **Dec 12:** Maya 1.2.14 passed strict tool validation on both routes. DeepSeek 10.2 tok/s, GLM 13.1 tok/s ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 11 (second run):** Maya 1.2.12 (GLM, DeepSeek) promoted after parity and the strict tool check: GLM 12.5 tok/s (12.8 on 1.2.11), DeepSeek 6.8 tok/s (7.6), a warning ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 11:** daily engine update (the server was off on December 10). Maya 1.2.11 (GLM, DeepSeek) promoted after parity and the strict tool check: DeepSeek 7.6 tok/s (7.4 on 1.2.9), GLM 12.8 tok/s (13.2). Strata 0.2.29, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
-- **Dec 9:** completed the shared 55-item short tool-use ranking across all nine enabled routes (Qwen3.8-27B SGLang 77.1, DeepSeek on Strata 70.3, Qwen3.8-27B vLLM 66.5, Flash-Next 66.5, Inkling 64.7, DeepSeek on Maya 63.5, Qwen4-35B 54.9, Hy4-Flash 54.2, GLM 53.6; [results](linux/hardware/results/tooluse-short-shared-2026-12.json)), hardened guards/hub/routers/ComfyUI locking/weights tracker, added `manual_update.py`, pruned ~21 GB of superseded builds, and synced `local-llm-public` ([changelog](linux/hardware/CHANGELOG.md)).
+- **Dec 9:** completed the shared 55-item short tool-use ranking across the nine routes then enabled (Qwen3.8-27B SGLang 77.1, DeepSeek on Strata 70.3, Qwen3.8-27B vLLM 66.5, Flash-Next 66.5, Inkling 64.7, DeepSeek on Maya 63.5, Qwen4-35B 54.9, Hy4-Flash 54.2, GLM 53.6; [results](linux/hardware/results/tooluse-short-shared-2026-12.json)), hardened guards/hub/routers/ComfyUI locking/weights tracker, added `manual_update.py`, pruned ~21 GB of superseded builds, and synced `local-llm-public` ([changelog](linux/hardware/CHANGELOG.md)).
 
 - **Dec 9:** daily engine update. Maya 1.2.9 (GLM, DeepSeek) promoted after parity and the strict tool check: GLM 13.2 tok/s (13.4 on 1.2.8), DeepSeek 7.4 tok/s (6.8). Strata 0.2.29, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 8:** Maya 1.2.8 (GLM, DeepSeek) promoted after parity and the strict tool check: GLM 13.4 tok/s (13.5 on 1.2.5), SSD wait 75 ms per token (73); DeepSeek 6.8 tok/s (8.1), a warning ([ledger](linux/hardware/DAILY-UPDATES.md)).

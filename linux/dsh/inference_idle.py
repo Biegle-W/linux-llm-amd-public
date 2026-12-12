@@ -16,7 +16,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 TIMEOUT = 600
 PORTS = {'llama': (8080, 8081), 'sglang': (30000, 30001),
-         'vllm': (30010, 30011), 'strata': (30020, 30021), 'maya': (30030, 30032)}
+         'vllm': (30010, 30011), 'strata': (30020, 30021), 'maya': (30030, 30032), 'radiance': (30040, 30041)}
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 INFERENCE_POSTS = {'/v1/chat/completions', '/v1/completions', '/v1/messages',
                    '/v1/responses', '/completion', '/completions', '/chat/completions',
@@ -98,10 +98,15 @@ def engine_busy(kind):
     """Read native queue/slot state without loading a model. Unknown => exception."""
     public, native = PORTS[kind]
     managed = read_json(public, '/health')
-    if kind in ('vllm', 'sglang'):
+    if kind == 'radiance':
+        if type(managed.get('busy')) is not bool:
+            raise ValueError('Radiance request state unavailable')
+        if managed['busy']:
+            return True
+    if kind in ('vllm', 'sglang', 'radiance'):
         if not managed.get('active_model'):
             return False
-        names = (('vllm:num_requests_running', 'vllm:num_requests_waiting') if kind == 'vllm'
+        names = (('vllm:num_requests_running', 'vllm:num_requests_waiting') if kind in ('vllm', 'radiance')
                  else ('sglang:num_running_reqs', 'sglang:num_queue_reqs'))
         found = {name: [] for name in names}
         with OPENER.open(f'http://127.0.0.1:{native}/metrics', timeout=3) as response:
