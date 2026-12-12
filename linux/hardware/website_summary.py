@@ -122,6 +122,8 @@ QUICK = [  # model, route, agent core/12, agent extra/8, tool calls/16, general/
 
 # 6. Trials (not router entries) ---------------------------------------------------------------------------
 TRIALS = [
+    ('Qwen4-35B-A3B long context', 'patched Radiance 2.9.0, TP2, 131,072 context, BF16 KV, DFlash2', '2026-12-12',
+     'both variants retrieved three codes at 32K, 64K and 130,579 uncached tokens. Longest request took 35.72 s on IQ4R-V4 with P2P and 52.28 s on IQ8R without P2P', 'hardware/RADIANCE-LONG-CONTEXT-2026-12-12.md'),
     ('Qwen4-35B-A3B on Radiance 2.9.0', 'isolated, 16K, BF16 KV, DFlash2, disk n-gram table', '2026-12-12',
      'IQ4R-V4 passed strict read-tool validation on one and two cards. IQ8R passed on TP2 with CPU-packed uploads and P2P off after owner release', 'hardware/RADIANCE-IQ8R-FIX-2026-12-12.md'),
     ('Qwen4-35B-A3B on llama.cpp b12981', 'staged llama.cpp build (not installed), one card, built-in MTP depth 2', '2026-12-04',

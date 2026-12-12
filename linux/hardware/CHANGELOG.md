@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 12, [Radiance at 131K](RADIANCE-LONG-CONTEXT-2026-12-12.md).** IQ4R-V4 and IQ8R retrieved all three codes at each of three prompt lengths with no spill or faults.
+
 - **Dec 12, [Radiance IQ8R workaround](RADIANCE-IQ8R-FIX-2026-12-12.md).** CPU-packed uploads passed strict TP2 validation with P2P off after owner release. Clean unload and no new hold.
 
 - **Dec 12, [Radiance compatibility](RADIANCE-COMPAT-2026-12-12.md).** IQ4R-V4 passed on one and two cards. IQ8R faulted on card 1 with P2P off. The guard placed a hold, subsequently released by the owner.

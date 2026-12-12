@@ -58,6 +58,8 @@ Every enabled route has passed a tool round trip through the hub. The latest che
 
 New models tried on side servers. Adding one to the hub is the owner's decision.
 
+The [Radiance long-context trial](linux/hardware/RADIANCE-LONG-CONTEXT-2026-12-12.md) used 130,579 uncached prompt tokens. Both variants retrieved all three codes. IQ4R-V4 took 35.72 seconds and IQ8R took 52.28 seconds. The 16K figures below are separate short checks.
+
 | Model | Date | Engine | Placement | Decode tok/s | Prompt read tok/s | Quick quality test |
 |---|---|---|---|---:|---:|---|
 | Qwen4-35B-A3B IQ8R + DFlash2 | Dec 12 | [Radiance 2.9.0 with CPU packing](linux/hardware/RADIANCE-IQ8R-FIX-2026-12-12.md) | TP2, P2P off, 16K, disk n-gram table | 169.2 (harness), 138.8 (engine) | 883 | Strict validation passed. Quality untested. |
@@ -113,6 +115,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
+- **Dec 12:** [Radiance long-context trial](linux/hardware/RADIANCE-LONG-CONTEXT-2026-12-12.md) passed at 32K, 64K and near 131K with both Qwen4 weight formats.
 - **Dec 12:** [Radiance trial](linux/hardware/RADIANCE-COMPAT-2026-12-12.md) passed the read-tool check on one and two cards with IQ4R-V4. IQ8R passed after the [loader workaround](linux/hardware/RADIANCE-IQ8R-FIX-2026-12-12.md). The hold is cleared.
 - **Dec 12:** Restored the LAN listener. [Gateway checks and client status](linux/network/LAN-GATEWAY-2026-12-12.md).
 - **Dec 12:** Maya 1.2.14 passed strict tool validation on both routes. DeepSeek 10.2 tok/s, GLM 13.1 tok/s ([ledger](linux/hardware/DAILY-UPDATES.md)).

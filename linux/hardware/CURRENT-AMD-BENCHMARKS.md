@@ -43,6 +43,8 @@ How to read it:
 
 ## Radiance side trial
 
+[Long-context checks](RADIANCE-LONG-CONTEXT-2026-12-12.md) passed at 32,777, 65,567 and 130,579 input tokens on both TP2 configurations. At the longest prompt IQ4R-V4 took 35.72 s and IQ8R 52.28 s, with zero cached tokens.
+
 [Qwen4-35B-A3B on Radiance 2.9.0](RADIANCE-COMPAT-2026-12-12.md) passed strict read-tool validation with IQ4R-V4 on one card and TP2 at 16K. [IQ8R with CPU packing](RADIANCE-IQ8R-FIX-2026-12-12.md) passed at 16K with P2P off after the owner released the hold. Production route measurements are unchanged.
 
 ## Broad ranking test (November 26)
