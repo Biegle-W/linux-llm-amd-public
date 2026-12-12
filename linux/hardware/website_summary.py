@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT.parent / 'local-llm-public' / 'docs' / 'WEBSITE-SUMMARY.md'
-UPDATED = '2026-12-09'
+UPDATED = '2026-12-12'
 GH = 'https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/'
 
 # 1. Enabled routes ---------------------------------------------------------------------------------------
@@ -166,23 +166,31 @@ def render():
     for r in ROUTES:
         L.append(f'| `{r[0]}` | {r[1]} | {r[2]} | {fmt(r[3])} | {r[4]} | {r[5]} |')
     L += ['', 'One model is loaded at a time through one OpenAI-compatible API; an idle model unloads after 600 s.', '']
+    from model_catalog import api_names
+    public = {v:k for k,v in api_names(ROOT).items()}
     L += ['## 2. Speed (standard short tool-call check)', '',
+          '### Shared client validation (dsh-client-v1)', '',
+          '| API ID | Prompt / answer | Prompt / TTFT (tok/s) | First token (s) | Client decode (tok/s) | Cached tokens | Date |',
+          '|---|---:|---:|---:|---:|---|---|',
+          '| qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |', '',
+          'Single strict DSH run, load excluded. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.', '',
+          '### Historical speed records', '',
           'One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K prompt tokens and 25 tool definitions. '
-          'For each route, the run with the fastest decode since its current engine was installed.', '',
+          'Historical rows use earlier client timing estimates. For new comparisons use dsh-client-v1 effective prefill, client first token and client decode. Report cache state, prompt and answer counts, build, context and storage. Report the first valid run and label any repeat separately.', '',
           '| Route | Prefill t/s | Time to first token | Decode t/s | Prompt / answer tokens | Date | Evidence |', '|---|---:|---:|---:|---:|---|---|']
     for r in ROUTES:
         p, t, d, pt, at, date, ev = SPEED[r[0]]
-        L.append(f'| `{r[0]}` | {fmt(p)} | {t:.2f} s | {"n/a" if d is None else f"{d:.1f}"} | {fmt(pt)} / {at} | {date} | [{Path(ev).name}]({GH}{ev}) |')
+        L.append(f'| `{public.get(r[0],r[0])}` | {fmt(p)} | {t:.2f} s | {"n/a" if d is None else f"{d:.1f}"} | {fmt(pt)} / {at} | {date} | [{Path(ev).name}]({GH}{ev}) |')
     L += [''] + [f'- {n}' for n in SPEED_NOTES] + ['']
     L += ['## 3. Retired or removed routes', '', '| Route | Date | What happened |', '|---|---|---|']
     L += [f'| {r[0] if "," in r[0] or " " in r[0] else "`" + r[0] + "`"} | {r[1]} | {r[2]} |' for r in RETIRED]
     L += ['', '## 4. Quality ranking', '',
           '**Standard (owner, November 26): the broad ranking test.** A broad mix (knowledge, math, code, instructions, reasoning, tool calls) in 15 minutes for smaller models and 30 for large ones. '
-          'Every route answers the same 30-item core from the public suite, then up to 144 items while the next one fits. Ranked on the first 45 items, which every route reached (ten routes on November 25-26, Qwen4-35B-A3B on December 4, scored together); shared with the NVIDIA server since December 4; '
-          'routes sharing a letter are not separated (exact McNemar, Holm). Temperature 0, thinking off, through the hub.', '',
-          '| Rank | Route | Correct /45 | Format-tolerant /45 | Group | Core /30 | Items answered in budget |', '|---:|---|---:|---:|---|---:|---:|']
-    L += [f'| {b[0]} | `{b[1]}` | {b[2]} | {b[3]} | {b[4]} | {b[5]} | {b[6]} |' for b in BROAD]
-    L += ['', '- About ±12 points of uncertainty at 45 items; group letters are from the 11-route Holm family (55 pairs, including retired Kolibri and Ripple) where two pairs are separated (Flash-Next above Inkling, SGLang above GLM). Format-tolerant re-grades answers the frozen grader could not read (bold final lines, run-together answer markers); with it, Flash-Next and SGLang are no longer separated from Inkling.',
+          'Every route answers the same 30-item core from the public suite, then up to 144 items while the next one fits. Ranked on the first 45 items, which every route reached (ten routes on November 25-26, Qwen4-35B-A3B on December 4, scored together); shared with the NVIDIA server since December 4. '
+          'Temperature 0, thinking off, through the hub.', '',
+          '| Rank | Route | Correct /45 | Core /30 | Items answered in budget |', '|---:|---|---:|---:|---:|']
+    L += [f'| {b[0]} | `{public.get(b[1],b[1])}` | {b[2]} | {b[5]} | {b[6]} |' for b in BROAD]
+    L += ['', 'Strict scores determine the ranking. Alternate grading and statistical groups are available in the original report.',
           f'- Source: [report]({GH}hardware/RANK-TEST-2026-11-26.md), [Qwen4 report]({GH}hardware/QWEN4-QUALITY-2026-12-04.md), [results]({GH}hardware/results/rank-test-2026-12-04/ranking.md), [test code]({GH}benchmarks/shared/rank/README.md).', '',
           '### Tool-calling ranking: short tool-use test (shared 55-item list, December 2-9)', '',
           'The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/tooluse-short-manifest.json`, seed 20261122): 40 single-turn tool-calling items '

@@ -18,6 +18,8 @@ sed -n 1,40p hardware/generated/WEIGHTS-TRACKER.md   # drives, use %, idle weigh
 uname -r   # expect 7.0.14-42-vmpt1
 ```
 
+Seven underlying models and nine shared API names match the NVIDIA server. Validation now uses the same strict two-step DSH task and client timing definitions. Both servers rank the first 45 frozen items and report core and coverage separately.
+
 ## Enabled routes
 
 | API model ID | Engine | Weights | Mode | Context | Key settings |

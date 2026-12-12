@@ -53,6 +53,8 @@ How to read it:
 
 ## Broad ranking test (November 26)
 
+Seven underlying models and nine shared API names match the NVIDIA server. Validation now uses the same strict two-step DSH task and client timing definitions. Both servers rank the first 45 frozen items and report core and coverage separately. Historical engine timings retain their original definitions.
+
 **The main quality ranking since November 26** (owner: "Yes, make it main"; it replaces the short tool-use test, which stays below as the tool-calling ranking). Owner request, November 25–26: a broad mix in 15 minutes for smaller models and 30 for large ones. The [rank tier](quant-eval/rank/README.md): a 30-item core from the public suite, then up to 144 items while the next one fits. All ten routes then enabled ran it on November 25–26 ([report](RANK-TEST-2026-11-26.md)); `qwen4-35b-strata` ran on December 4 ([report](QWEN4-QUALITY-2026-12-04.md)), and the eleven are scored together ([results](results/rank-test-2026-12-04/ranking.md)). Since December 4 the test is shared with the NVIDIA server ([`benchmarks/shared/rank`](../benchmarks/shared/rank/README.md)). Ranked on the first 45 items, which every route reached; a shared letter means not separated (exact McNemar, Holm over the 55 pairs, 5%).
 
 | Rank | Route | Correct /45 | Format-tolerant /45 | Group | Core /30 | Items answered | Minutes |
