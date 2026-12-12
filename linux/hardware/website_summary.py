@@ -3,7 +3,7 @@
 
 Run after every change to the routes or the results, and commit its output in the same public commit:
 
-    python3 hardware/website_summary.py            # writes ../local-llm-public/docs/WEBSITE-SUMMARY.md
+    python3 hardware/website_summary.py            # writes docs/WEBSITE-SUMMARY.md in the public checkout
     python3 hardware/website_summary.py --check    # exits 1 if the file is out of date or a route is missing
 
 The data below is kept by hand from the dated reports. The script refuses to write if the enabled routes
@@ -14,7 +14,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT.parent / 'local-llm-public' / 'docs' / 'WEBSITE-SUMMARY.md'
+# The public checkout contains this script under linux/hardware/.
+PUBLIC = ROOT.parent if ROOT.name == 'linux' and (ROOT.parent / 'VALIDATION.md').is_file() else ROOT.parent / 'local-llm-public'
+OUT = PUBLIC / 'docs' / 'WEBSITE-SUMMARY.md'
 UPDATED = '2026-12-12'
 GH = 'https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/'
 
@@ -229,7 +231,7 @@ def render():
           '- Not on the old standard: `inkling-2-mini-sq-20-strata-2gpu`, `hy4-flash-sq-64-strata` and `qwen4-35b-strata` (no 216-item run).',
           f'- Source: [current results]({GH}hardware/CURRENT-AMD-BENCHMARKS.md#old-quality-ranking-216-item-public-suite).', '']
     L += ['## 5. Short quality test', '',
-          'The AMD quick quality test for new models (run once per new model or new weights since November 22). It is neither ranking test and is too small to rank models.', '',
+          'The AMD quick quality test runs only on request, including for new models and weights. Its sample is too small to rank models.', '',
           '| Model and quant | Route | Agent core /12 | Agent extra /8 | Tool calls /16 | General /10 | Date | Note |', '|---|---|---:|---:|---:|---:|---|---|']
     L += [f'| {q[0]} | `{q[1]}` | {q[2]} | {q[3]} | {q[4]} | {q[5]} | {q[6]} | {q[7]} |' for q in QUICK]
     L += ['', 'Other engines: none of these models runs on a second engine here.', '']

@@ -31,8 +31,8 @@
   "runtime_selection": {
     "status": "passed-six-normal-workflows",
     "source_commit": "03d670becbc2b198c19a150d436eeea2b853e2a0",
-    "source_path": "<local path>,
-    "dependency_overlay": "<local path>,
+    "source_path": "<local path>",
+    "dependency_overlay": "<local path>",
     "qualified_device_order": "0,1",
     "files": {
       "main.py": "d5f1d810946f0d26c8187c12f9cac273c4689d06466076aea360cfe405e088a2",

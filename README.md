@@ -116,6 +116,8 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
+- **Dec 12.** [Repository audit](linux/hardware/REPO-AUDIT-2026-12-12.md) corrected runtime paths, restored public JSON parsing and fixed the offline admission test. Production routes and scores are unchanged.
+
 - **Dec 12.** Added [Radiance TP2](linux/hardware/RADIANCE-PRODUCTION-2026-12-12.md) at 131,072 tokens. Both passed validation. Main ranking results were IQ4R-V4 32/45 and IQ8R 32/45.
 - **Dec 12.** Seven underlying models and nine shared API names match the NVIDIA server. Validation now uses the same strict two-step DSH task and client timing definitions. Both servers rank the first 45 frozen items and report core and coverage separately.
 
@@ -198,12 +200,11 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - Deleting weights or data is the owner's call, with one standing exception (owner, November 23). When a new model does not fit, the retired weights listed in the handoff may be deleted without asking again. Delete only as much as the new model needs, and report the deletion. Never delete the Inkling SQ-20 `.strata` files, which `inkling-2-mini-sq-20-strata-2gpu` uses. Weights of enabled routes still need the owner's OK. After a deletion, drop the route's entries.
 
 **Storage (90% limit)**
-- No drive may go above 90% used. Before any download or copy, run `python3 dsh/shared_storage.py --place static|streaming --size-gb N`. It refuses when the drive would pass 90%. For `streaming` it creates the target folder; for `static` the folder must already exist.
+- Keep each drive below 90% used. Before downloading or copying weights, run `python3 dsh/shared_storage.py --place static --size-gb N` or replace `static` with `streaming`. The check refuses projected usage of 90% or higher. For `streaming` it creates the target folder; for `static` the folder must already exist.
   - `static` goes to the shared SATA drive's `vLLM-Models`.
   - `streaming` goes to the shared NVMe drive's `LLM-Models`.
-- Streaming packs, tokenizers and profiles stay in `models/streaming/` on the system drive; since December 7 (owner) the large weight files of GLM, DeepSeek and Flash-Next are symlinks from there to `/mnt/shared-nvme/LLM-Models`, and those of Qwen4-35B to `/mnt/shared/GGUF-Models` ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)). Never move validated assets as housekeeping.
+- Streaming packs, tokenizers and profiles stay in `models/streaming/` on the system drive; since December 7 (owner) the large weight files of GLM, DeepSeek and Flash-Next are linked from there to `/mnt/shared-nvme/LLM-Models`. Both Radiance containers live on the shared NVMe, and Qwen4 Strata weights link to `/mnt/shared/GGUF-Models` ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)). Never move validated assets as housekeeping.
 - The check is advisory: downloaders do not call it themselves.
-- Usage on December 9: shared SATA drive (`/mnt/shared`) 25% (751 GB free), shared NVMe drive (`/mnt/shared-nvme`) 56% (441 GB free), system drive 29% (595 GB free).
 
 **Writing**
 - Use English for all communication and GitHub content.

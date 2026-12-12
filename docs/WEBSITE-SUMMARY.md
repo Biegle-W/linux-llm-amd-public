@@ -133,7 +133,7 @@ Not comparable with the rankings above or with the NVIDIA ranking: 216-item publ
 
 ## 5. Short quality test
 
-The AMD quick quality test for new models (run once per new model or new weights since November 22). It is neither ranking test and is too small to rank models.
+The AMD quick quality test runs only on request, including for new models and weights. Its sample is too small to rank models.
 
 | Model and quant | Route | Agent core /12 | Agent extra /8 | Tool calls /16 | General /10 | Date | Note |
 |---|---|---:|---:|---:|---:|---|---|

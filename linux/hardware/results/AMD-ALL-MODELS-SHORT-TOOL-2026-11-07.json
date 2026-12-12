@@ -1,7 +1,7 @@
 {
   "date": "2026-11-07",
   "boot_id": "d81d1623-0003-4909-83d3-4988534975ab",
-  "campaign": "<local path>,
+  "campaign": "<local path>",
   "layout": "hardware/AMD-WORKING-SETUP-2026-11-07.md",
   "peers": "passed x2 (capability, local, integrity-ipc, rccl P2P/IPC)",
   "routes_passed": 14,

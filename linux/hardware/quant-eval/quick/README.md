@@ -1,6 +1,6 @@
 # Quick quality test
 
-The routine quality test for **new models and new weights only** (owner rule, November 22, 2026: existing routes are not rerun). Plan and reasoning: [QUICK-QUALITY-PLAN-2026-11-22.md](../../QUICK-QUALITY-PLAN-2026-11-22.md).
+Run this quality test only when the owner requests it. After a model, weight, route or engine change, the routine check is one [strict DSH validation](../../../benchmarks/shared/README.md#tests) and owned unload per affected route. This quick suite is separate from the main ranking. Plan and reasoning: [QUICK-QUALITY-PLAN-2026-11-22.md](../../QUICK-QUALITY-PLAN-2026-11-22.md).
 
 | Block | What | Run with |
 |---|---|---|

@@ -27,8 +27,9 @@ class SelectedAdmission(unittest.TestCase):
   module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
   proc=Mock();proc.poll.return_value=None
   module.worker=proc;module.active='qwen3.8-flash-next-iq3_xxs';module.swap_guard=Mock();module.stop_worker=Mock()
-  target='deepseek-v4.1-flash-1017-strata-xs'
-  with patch('hardware_guard.require_strata',side_effect=RuntimeError('fixture RAM gate')) as require:
+  target='deepseek-v4.1-flash-1017-strata-unsloth-q1'
+  self.assertIn(target,module.PROFILES)
+  with patch.object(module,'admit',side_effect=RuntimeError('fixture RAM gate')) as require:
    with self.assertRaisesRegex(RuntimeError,'fixture RAM gate'):module.ensure_worker.__wrapped__(target)
   require.assert_called_once_with(before_handover=True,model=target)
   module.stop_worker.assert_not_called();self.assertIs(module.worker,proc)
