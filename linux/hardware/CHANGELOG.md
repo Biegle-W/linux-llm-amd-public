@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 12, [Radiance compatibility](RADIANCE-COMPAT-2026-12-12.md).** IQ4R-V4 passed on one and two cards. IQ8R faulted on card 1 with P2P off. GPU work remains on hold.
+
 - **Dec 12, LAN gateway.** Restored the Wi-Fi listener and verified all three bindings on the server. [Client verification limits](../network/LAN-GATEWAY-2026-12-12.md).
 
 - **Dec 12, Maya 1.2.14.** Both routes passed strict validation and unloaded. [Build and measurements](DAILY-UPDATES.md#maya-1214-on-december-12-2026).

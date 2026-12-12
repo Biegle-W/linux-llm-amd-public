@@ -2,7 +2,7 @@
 
 Sanitized public reference for a separately maintained private operational repository. The Linux tree is in [`linux/`](linux/). Example paths use `/opt/local-llm`, `/mnt/shared` and `/mnt/shared-nvme`; configure them locally.
 
-Nine qualified routes are served through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. State on this page: December 9, 2026.
+**GPU work is on hold** after the IQ8R fault in the [Radiance trial](linux/hardware/RADIANCE-COMPAT-2026-12-12.md). Owner release is required. Nine qualified routes are configured through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. Updated December 12, 2026.
 
 ## Project overview
 
@@ -60,6 +60,7 @@ New models tried on side servers. Adding one to the hub is the owner's decision.
 
 | Model | Date | Engine | Placement | Decode tok/s | Prompt read tok/s | Quick quality test |
 |---|---|---|---|---:|---:|---|
+| Qwen4-35B-A3B IQ4R-V4 + DFlash2 | Dec 12 | Radiance 2.9.0 | Card 1 / TP2, 16K, disk n-gram table | 251.3 / 312.2 (harness) | 1,151 / 1,591 | Validation only. Both passed. See [engine timings and IQ8R fault](linux/hardware/RADIANCE-COMPAT-2026-12-12.md). |
 | **Hy4-Flash SQ-64** | **Nov 24** | **Strata 0.2.21.1 side server (`strata-hy4` 0.1.67)** | **both cards, expert parallel, 34 GB of experts in VRAM and 22 GB in RAM, 32,768 context; about 36 GiB of RAM left** | **41–45** | **833 (10.9K-token agent prompt)** | **short tool-use test 72.1** (31/40, episodes 6/9); became the hub route `hy4-flash-sq-64-strata` on November 25 ([report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md)) |
 | Hy4-Flash Maya-M | Nov 25 | Maya 1.1.78 side copy, tensor parallel (`--tp 2`, experts partly in RAM) | both cards, 35–45% of experts on the cards | 7–22 | 167–292 | not run (no faster than the layer split; [report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md#maya-m-tensor-parallel-november-25)) |
 | Hy4-Flash Maya-M | Nov 24 | Maya 1.1.78 side copy | both cards, layer split (tensor parallel does not fit) | 16–22 | 280–301 | not run (slower than Strata on every request) |
@@ -111,6 +112,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
+- **Dec 12:** [Radiance trial](linux/hardware/RADIANCE-COMPAT-2026-12-12.md) passed the read-tool check on one and two cards with IQ4R-V4. IQ8R faulted during loading with P2P disabled.
 - **Dec 12:** Restored the LAN listener. [Gateway checks and client status](linux/network/LAN-GATEWAY-2026-12-12.md).
 - **Dec 12:** Maya 1.2.14 passed strict tool validation on both routes. DeepSeek 10.2 tok/s, GLM 13.1 tok/s ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 11 (second run):** Maya 1.2.12 (GLM, DeepSeek) promoted after parity and the strict tool check: GLM 12.5 tok/s (12.8 on 1.2.11), DeepSeek 6.8 tok/s (7.6), a warning ([ledger](linux/hardware/DAILY-UPDATES.md)).
