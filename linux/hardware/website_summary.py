@@ -238,7 +238,9 @@ def render():
     L += [f'| {q[0]} | `{q[1]}` | {q[2]} | {q[3]} | {q[4]} | {q[5]} | {q[6]} | {q[7]} |' for q in QUICK]
     L += ['', 'Other engines: none of these models runs on a second engine here.', '']
     L += ['### Long-context retrieval (December 12)', '',
-          'All nine original routes found all three codes. Inkling repeated one answer, giving 18 exact replies in 19 requests. Flash-Next completed the longest ledger in 32.10 seconds, Radiance IQ4R in 35.72 and Qwen4 Strata in 52.46.',
+          'Qwen4 comparison, 12 exact replies. The isolated Strata-rdna3 TP2 trial finished 32K, 64K and 128K in 4.55, 8.73 and 19.56 s. At 128K Radiance IQ4R took 37.24 s, production Strata 52.35 s and IQ8R 52.40 s.',
+          f'[Qwen4 comparison]({GH}hardware/QWEN4-FOUR-2026-12-12.md)', '',
+          'Earlier run — All nine original routes found all three codes. Inkling repeated one answer, giving 18 exact replies in 19 requests. Flash-Next completed the longest ledger in 32.10 seconds, Radiance IQ4R in 35.72 and Qwen4 Strata in 52.46.',
           f'[Input sizes, timing and limits]({GH}hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md)', '']
     L += ['## 6. Trials (not router entries)', '']
     L += [f'- **{t[0]}** ({t[1]}, {t[2]}): {t[3]}. [Report]({GH}{t[4]}) **Trial, not for the website.**' for t in TRIALS]

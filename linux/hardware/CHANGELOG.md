@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 12, [Qwen4 four-way comparison](QWEN4-FOUR-2026-12-12.md).** Strata-rdna3 TP2 led at all three lengths. All four configurations returned exact answers with zero cached input.
+
 - **Dec 12, [Qwen4 Strata-rdna3 TP2](STRATA-RDNA3-TP2-2026-12-12.md).** Enabled Q4_K down projections in a side build and passed strict DSH validation on both cards with existing IQ4_XS weights.
 
 - **Dec 12, [custom engine review](CUSTOM-ENGINES-2026-12-12.md).** Checked the Strata-rdna3 TP fix, weight reuse and the retired Radiance port. Research only.

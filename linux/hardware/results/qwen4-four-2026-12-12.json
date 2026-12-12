@@ -1,0 +1,272 @@
+{
+  "Radiance IQ4R-V4": {
+    "ready_s": 39.103,
+    "owned_cleanup": true,
+    "cases": [
+      {
+        "rows": 906,
+        "sha256": "a52d08b8bc59d26bab2606cb151499ba6fcaaa2b10f7f7e0b447985429ab62fe",
+        "prompt": 32777,
+        "output": 30,
+        "cached": 0,
+        "elapsed_s": 14.2,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 32777,
+          "predicted_n": 30,
+          "prompt_per_second": 2351.0686817768606,
+          "predicted_per_second": 128.30305088595006,
+          "prompt_ms": 13941.319645,
+          "predicted_ms": 226.02736099999998,
+          "ttft_ms": 13944.708251,
+          "cache_n": 0
+        }
+      },
+      {
+        "rows": 1814,
+        "sha256": "f1249024d3314b4ee5d8bdb4163ceb4ad8c4ffa8b70492f1b770dbb33ee1c397",
+        "prompt": 65567,
+        "output": 22,
+        "cached": 0,
+        "elapsed_s": 20.369,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 65567,
+          "predicted_n": 22,
+          "prompt_per_second": 3259.6066700287242,
+          "predicted_per_second": 97.81225153504802,
+          "prompt_ms": 20115.00363,
+          "predicted_ms": 214.69703099999998,
+          "ttft_ms": 20120.559854,
+          "cache_n": 0
+        }
+      },
+      {
+        "rows": 3608,
+        "sha256": "30f39bfb9461e662c29553aa603032189598785579122d196daad6a1cafb0e49",
+        "prompt": 130579,
+        "output": 29,
+        "cached": 0,
+        "elapsed_s": 37.244,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 130579,
+          "predicted_n": 29,
+          "prompt_per_second": 3534.773852674199,
+          "predicted_per_second": 108.76451666408352,
+          "prompt_ms": 36941.260019,
+          "predicted_ms": 257.4369,
+          "ttft_ms": 36951.090207,
+          "cache_n": 0
+        }
+      }
+    ]
+  },
+  "Radiance IQ8R": {
+    "ready_s": 27.317,
+    "owned_cleanup": true,
+    "cases": [
+      {
+        "rows": 906,
+        "sha256": "a52d08b8bc59d26bab2606cb151499ba6fcaaa2b10f7f7e0b447985429ab62fe",
+        "prompt": 32777,
+        "output": 30,
+        "cached": 0,
+        "elapsed_s": 21.594,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 32777,
+          "predicted_n": 30,
+          "prompt_per_second": 1551.8337303711082,
+          "predicted_per_second": 65.81093793356146,
+          "prompt_ms": 21121.463826,
+          "predicted_ms": 440.656233,
+          "ttft_ms": 21124.81247,
+          "cache_n": 0
+        }
+      },
+      {
+        "rows": 1814,
+        "sha256": "f1249024d3314b4ee5d8bdb4163ceb4ad8c4ffa8b70492f1b770dbb33ee1c397",
+        "prompt": 65567,
+        "output": 22,
+        "cached": 0,
+        "elapsed_s": 28.952,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 65567,
+          "predicted_n": 22,
+          "prompt_per_second": 2303.3223470684156,
+          "predicted_per_second": 47.097462340286,
+          "prompt_ms": 28466.271811,
+          "predicted_ms": 445.883896,
+          "ttft_ms": 28471.786687,
+          "cache_n": 0
+        }
+      },
+      {
+        "rows": 3608,
+        "sha256": "30f39bfb9461e662c29553aa603032189598785579122d196daad6a1cafb0e49",
+        "prompt": 130579,
+        "output": 29,
+        "cached": 0,
+        "elapsed_s": 52.396,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 130579,
+          "predicted_n": 29,
+          "prompt_per_second": 2518.5519574204795,
+          "predicted_per_second": 55.820617209003075,
+          "prompt_ms": 51846.855736,
+          "predicted_ms": 501.60677899999996,
+          "ttft_ms": 51856.362881,
+          "cache_n": 0
+        }
+      }
+    ]
+  },
+  "Strata 1 GPU": {
+    "ready_s": 53.087,
+    "owned_cleanup": true,
+    "cases": [
+      {
+        "rows": 906,
+        "sha256": "a52d08b8bc59d26bab2606cb151499ba6fcaaa2b10f7f7e0b447985429ab62fe",
+        "prompt": 32777,
+        "output": 30,
+        "cached": 0,
+        "elapsed_s": 13.742,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 32777,
+          "predicted_n": 30,
+          "prompt_per_second": 2430.3,
+          "predicted_per_second": 147.3,
+          "prompt_ms": 13486.9,
+          "predicted_ms": 203.7,
+          "cache_n": 0
+        }
+      },
+      {
+        "rows": 1814,
+        "sha256": "f1249024d3314b4ee5d8bdb4163ceb4ad8c4ffa8b70492f1b770dbb33ee1c397",
+        "prompt": 65567,
+        "output": 22,
+        "cached": 0,
+        "elapsed_s": 26.641,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 65567,
+          "predicted_n": 22,
+          "prompt_per_second": 2483.8,
+          "predicted_per_second": 128.1,
+          "prompt_ms": 26398.0,
+          "predicted_ms": 171.8,
+          "cache_n": 0
+        }
+      },
+      {
+        "rows": 3608,
+        "sha256": "30f39bfb9461e662c29553aa603032189598785579122d196daad6a1cafb0e49",
+        "prompt": 130579,
+        "output": 29,
+        "cached": 0,
+        "elapsed_s": 52.348,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 130579,
+          "predicted_n": 29,
+          "prompt_per_second": 2509.8,
+          "predicted_per_second": 145.4,
+          "prompt_ms": 52027.6,
+          "predicted_ms": 199.5,
+          "cache_n": 0
+        }
+      }
+    ]
+  },
+  "Strata-rdna3 TP2": {
+    "ready_s": 19.182,
+    "owned_cleanup": true,
+    "cases": [
+      {
+        "rows": 906,
+        "sha256": "a52d08b8bc59d26bab2606cb151499ba6fcaaa2b10f7f7e0b447985429ab62fe",
+        "prompt": 32777,
+        "output": 30,
+        "cached": 0,
+        "elapsed_s": 4.551,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 32777,
+          "predicted_n": 30,
+          "prompt_per_second": 7485.6,
+          "predicted_per_second": 218.7,
+          "prompt_ms": 4378.7,
+          "predicted_ms": 137.2,
+          "cache_n": 0
+        }
+      },
+      {
+        "rows": 1814,
+        "sha256": "f1249024d3314b4ee5d8bdb4163ceb4ad8c4ffa8b70492f1b770dbb33ee1c397",
+        "prompt": 65567,
+        "output": 22,
+        "cached": 0,
+        "elapsed_s": 8.726,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 65567,
+          "predicted_n": 22,
+          "prompt_per_second": 7641.8,
+          "predicted_per_second": 299.7,
+          "prompt_ms": 8580.0,
+          "predicted_ms": 73.4,
+          "cache_n": 0
+        }
+      },
+      {
+        "rows": 3608,
+        "sha256": "30f39bfb9461e662c29553aa603032189598785579122d196daad6a1cafb0e49",
+        "prompt": 130579,
+        "output": 29,
+        "cached": 0,
+        "elapsed_s": 19.561,
+        "correct": 3,
+        "exact": true,
+        "finish": "stop",
+        "engine": {
+          "prompt_n": 130579,
+          "predicted_n": 29,
+          "prompt_per_second": 6768.9,
+          "predicted_per_second": 234.4,
+          "prompt_ms": 19290.9,
+          "predicted_ms": 123.7,
+          "cache_n": 0
+        }
+      }
+    ]
+  }
+}
