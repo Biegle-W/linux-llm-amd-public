@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 12, [custom engine review](CUSTOM-ENGINES-2026-12-12.md).** Checked the Strata-rdna3 TP fix, weight reuse and the retired Radiance port. Research only.
+
 - **Dec 12, [repository audit](REPO-AUDIT-2026-12-12.md).** Repaired public JSON, relative links and runtime references, corrected the Strata admission test and excluded Radiance weights from Git.
 
 - **Dec 12, [Radiance in production](RADIANCE-PRODUCTION-2026-12-12.md).** Added Qwen4 IQ4R-V4 and IQ8R TP2 at 131,072 tokens, validated both through the hub and scored both in the main ranking.

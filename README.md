@@ -116,6 +116,8 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
+- **Dec 12.** [Custom engine review](linux/hardware/CUSTOM-ENGINES-2026-12-12.md) identifies Strata-rdna3 for a possible two-card Qwen4 trial. Production builds and measured results are unchanged.
+
 - **Dec 12.** [Repository audit](linux/hardware/REPO-AUDIT-2026-12-12.md) corrected runtime paths, restored public JSON parsing and fixed the offline admission test. Production routes and scores are unchanged.
 
 - **Dec 12.** Added [Radiance TP2](linux/hardware/RADIANCE-PRODUCTION-2026-12-12.md) at 131,072 tokens. Both passed validation. Main ranking results were IQ4R-V4 32/45 and IQ8R 32/45.

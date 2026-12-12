@@ -1,5 +1,13 @@
 # Forum optimization sources — October 17, 2026
 
+## Custom engines December 12 2026
+
+[Source review and local applicability](CUSTOM-ENGINES-2026-12-12.md) for dual gfx1100. All three sites were publicly accessible.
+
+- [Ben Lee, December 9](https://lcz.me/topic/3742) tested Qwen4 UD-Q4_K_M DFlash2, 64K English and Python, on two XTX cards with 64 GB RAM and ROCm 7.2.3. The [December 12 exchange fix](https://github.com/nicejunjie/Strata-rdna3/commit/bb0781374ced7941796f1b3b0b4a9baff893a904) postdates that trial.
+- [胡世杨, December 7](https://lcz.me/topic/3654) and [koala, December 9](https://lcz.me/topic/3716) cover single-XTX Qwen4 IQ4R-V4 prompt processing at 52K and long context up to about 770K respectively. The [port maintainer retired the branch](https://github.com/syhu-cell/radiance/blob/78c8ac501963ef317e3eb56e52966bf95ca35bf7/README.md).
+- [Wendell, Level1Techs, October 6](https://forum.level1techs.com/t/ultimate-2x-r9700-guide-for-qwen-3-8-27b-mxfp4-200t-s-c-1-500t-s-at-c-8/257789) tested Qwen3.8-27B MXFP4 coding on dual R9700 at concurrency one and eight. [Digital Spaceport FAQ](https://digitalspaceport.com/local-ai-faq/) gives general capacity guidance. Neither establishes dual-XTX Qwen4 performance.
+
 ## October 27 — supplied SGLang, Strata and H3 links
 
 The [link audit](FORUM-LINK-AUDIT-2026-10-27.md) checks the user's exact sources
