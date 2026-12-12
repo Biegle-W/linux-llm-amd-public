@@ -11,9 +11,9 @@ Machine-readable summary for biegle.ca (read every 6 hours). AMD server only (tw
 | `inkling-2-mini-sq-20-strata-2gpu` | Inkling 2 Mini SQ-20 `.strata` + vision | Strata `v0.2.29` (`3f72fa282604`) `strata-inkling` | 262,144 | 19 GB, shared NVMe SSD | VRAM only (both cards, expert parallel) |
 | `hy4-flash-sq-64-strata` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | Strata `v0.2.29` (`3f72fa282604`) `strata-hy4` | 32,768 | 130 GB, shared NVMe SSD | Partly in system memory (experts split between both cards and RAM, nothing streamed from SSD) |
 | `qwen3.8-flash-next-iq3_xxs` | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS GGUF | Strata `v0.2.29` (`3f72fa282604`) | 262,144 | 78 GB (weights, pack and MTP head), second NVMe SSD | Partly in system memory (experts in RAM, streamed from SSD) |
-| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF | Maya 1.2.12 (`c3aeeefda94f`) | 32,768 | 233 GB, second NVMe SSD (shared with the Strata route) | Partly in system memory (RAM expert tier, streamed from SSD) |
+| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF | Maya 1.2.13 (`b77079680433`) | 32,768 | 233 GB, second NVMe SSD (shared with the Strata route) | Partly in system memory (RAM expert tier, streamed from SSD) |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF | Strata DeepSeek `13eedf552417` (frozen) | 32,768 | 233 GB, second NVMe SSD (shared with the Maya route) | Partly in system memory (streamed from SSD, RAM store off) |
-| `glm-5.3-flash-maya` | GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF | Maya 1.2.12 (`c3aeeefda94f`) | 32,768 | 96.5 GB, second NVMe SSD | Partly in system memory (40 GB RAM tier, streamed from SSD) |
+| `glm-5.3-flash-maya` | GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF | Maya 1.2.13 (`b77079680433`) | 32,768 | 96.5 GB, second NVMe SSD | Partly in system memory (40 GB RAM tier, streamed from SSD) |
 | `qwen4-35b-strata` | Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata) | Strata 0.2.28 source build `f60fcb3` + pull request #7797 (HIP gfx1100, DFlash2 drafter, pinned for this route) | 131,072 | 52 GB, SATA SSD | One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM |
 
 One model is loaded at a time through one OpenAI-compatible API; an idle model unloads after 600 s.
@@ -29,14 +29,14 @@ One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K p
 | `inkling-2-mini-sq-20-strata-2gpu` | 2,202 | 3.60 s | 146.5 | 7,927 / 121 | 2026-12-08 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `hy4-flash-sq-64-strata` | 602 | 10.60 s | 69.3 | 6,385 / 68 | 2026-12-08 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `qwen3.8-flash-next-iq3_xxs` | 1,581 | 4.10 s | 180.3 | 6,485 / 84 | 2026-12-08 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
-| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | 76 | 86.80 s | 6.8 | 6,448 / 106 | 2026-12-11 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
+| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | 86 | 77.60 s | 12.2 | 6,668 / 105 | 2026-12-12 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | 135 | 49.10 s | 5.7 | 6,338 / 113 | 2026-12-07 | [WEIGHTS-MOVE-2026-12-07.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/WEIGHTS-MOVE-2026-12-07.md) |
-| `glm-5.3-flash-maya` | 177 | 35.40 s | 12.5 | 6,104 / 55 | 2026-12-11 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
+| `glm-5.3-flash-maya` | 169 | 37.40 s | 12.7 | 6,315 / 54 | 2026-12-12 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `qwen4-35b-strata` | 1,495 | 4.50 s | 192.9 | 6,595 / 76 | 2026-12-07 | [WEIGHTS-MOVE-2026-12-07.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/WEIGHTS-MOVE-2026-12-07.md) |
 
 - DeepSeek on Strata and Qwen4-35B: checked on December 7 after their weights moved off the system SSD (GLM, DeepSeek and Flash-Next to the second NVMe, Qwen4 to the SATA SSD); Qwen4 runs the DFlash2 drafter and reports the engine decode count. DeepSeek on Strata is frozen on `13eedf552417` with its RAM store off.
 - Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.29 was installed on December 8 (one check each on the new engine; Inkling decode is the count the engine reports). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.
-- DeepSeek on Maya and GLM: checked after Maya 1.2.12 was installed on December 11 (one check each on the new engine).
+- DeepSeek on Maya and GLM: checked after Maya 1.2.13 was installed on December 12 (one check each on the new engine).
 - The Qwen3.8-27B routes: their engines have not changed since the November 9 check.
 - Decode here is a short burst (54-121 answer tokens), not a sustained rate.
 - Each evidence link is the page that records the check or the engine update it followed; the raw per-request timings stay in the private stage folders.

@@ -4,6 +4,20 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## 2026-12-12 — Maya 1.2.13 promoted for GLM and DeepSeek (first install from the reduced build)
+
+Up 20 hours, no lock, hub idle, all six sealed routes passed admission; desktop apps held 426 MB on the first card, inside the Maya routes' headroom. Upstream (`manual_update.py check`): Maya had moved. **Strata** v0.2.29, **vLLM** and **SGLang**: current. **llama.cpp**: b13209 exists, installed is b12910, not installed (no route). **`qwen4-35b-strata`**: pinned, left alone.
+
+Research (`c3aeeefda94f..b77079680433`; v1.2.13, a fixes release on top of 1.2.12): new AVX1 and IQ1 row kernels for CPUs without AVX2 (not this machine), GLM V100 kernel fixes (NVIDIA only), small changes in the CPU expert layout and `generate.cpp`. No setting renamed.
+
+| Engine | From → to | Check | Result |
+|---|---|---|---|
+| Maya (GLM, DeepSeek) | `c3aeeefda94f` (v1.2.12) → `b77079680433` (v1.2.13) | Reduced build in a fresh stage (`2026-12-12T-maya`: the two engines and the 18 parity programs, no Qwen4 engine, 8 jobs, 205 s), 3 minutes for the drives to settle, parity tests on each card, provisional install, one strict DSH read-tool check per route (validation test only), owned unload | **Promoted.** Parity 17 of 18 per card as before (`hip_prefill_fused_parity`, not blocking), so the reduced build runs the same tests as the full one. DeepSeek load 54 s, first token 77.6 s, 12.2 tok/s (6.8 on 1.2.12 yesterday), follow-up first token 4.7 s. GLM load 108 s, first token 37.4 s, 12.7 tok/s (12.5), follow-up first token 4.2 s. Both called the read tool, followed up and unloaded; lock released by the stage, no hold, no swap to disk beyond the usual 2 GB. |
+
+Installed files confirmed after promotion: `native_updates.finalize` copied the build to `runtimes/daily-update/2026-12-12T-maya/` and repointed both profiles there; `maya` (`fa0329cd2087…`) and `maya-ds4` (`11f841ed39c8…`) in the pinned folder have the same sha256 as in the stage and as the sealed profiles record; all six sealed routes pass admission. The checks ran from the stage folder before the copy; the pinned copy was verified by hash, not by a second load.
+
+DeepSeek at 12.2 tok/s is the best short check of this route since the weights moved; one run, so read it with the 6.8–9.3 range of the last week rather than as a new level. Decode is the harness figure: answer tokens ÷ (elapsed − first token), first request. Rollback: `manual_update.py rollback maya --tag 2026-12-12T-maya` (1.2.12 stays pinned in `runtimes/daily-update/2026-12-11T-maya-c/`).
+
 ## 2026-12-11 (scheduled run) — Maya 1.2.12 promoted for GLM and DeepSeek
 
 The server came back at 08:06 EST after a clean shutdown at 03:01. All six sealed routes passed admission, no lock, the first card free. Upstream (`manual_update.py check`): Maya had moved again. **Strata** v0.2.29, **vLLM** (dev229) and **SGLang** (`f84475ccf593`): current. **llama.cpp**: b13190 exists, installed is b12910, not installed (no route). **`qwen4-35b-strata`**: pinned, left alone.
