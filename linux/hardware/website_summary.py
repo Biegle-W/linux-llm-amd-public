@@ -123,7 +123,7 @@ QUICK = [  # model, route, agent core/12, agent extra/8, tool calls/16, general/
 # 6. Trials (not router entries) ---------------------------------------------------------------------------
 TRIALS = [
     ('Qwen4-35B-A3B on Radiance 2.9.0', 'isolated, 16K, BF16 KV, DFlash2, disk n-gram table', '2026-12-12',
-     'IQ4R-V4 passed strict read-tool validation on one and two cards. IQ8R faulted during TP2 upload with P2P off. GPU work is on hold', 'hardware/RADIANCE-COMPAT-2026-12-12.md'),
+     'IQ4R-V4 passed strict read-tool validation on one and two cards. IQ8R passed on TP2 with CPU-packed uploads and P2P off after owner release', 'hardware/RADIANCE-IQ8R-FIX-2026-12-12.md'),
     ('Qwen4-35B-A3B on llama.cpp b12981', 'staged llama.cpp build (not installed), one card, built-in MTP depth 2', '2026-12-04',
      'matches Strata on the same cases (code 133 against 130 t/s; faster on a 7K prompt, slower on 42.6K); SGLang needs other weights and a gfx1100 port', 'hardware/QWEN4-OTHER-ENGINES-2026-12-04.md'),
     ('vLLM 0.34.0 + ROCm 10.0', 'isolated environment (ROCm 10.0 SDK as pip wheels), both cards, Qwen3.8-27B and Ripple', '2026-11-30',

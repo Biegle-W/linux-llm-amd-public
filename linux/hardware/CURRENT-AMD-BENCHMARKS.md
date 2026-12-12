@@ -43,7 +43,7 @@ How to read it:
 
 ## Radiance side trial
 
-[Qwen4-35B-A3B on Radiance 2.9.0](RADIANCE-COMPAT-2026-12-12.md) passed strict read-tool validation with IQ4R-V4 on one card and TP2 at 16K. IQ8R failed during TP2 weight upload before inference. The fault hold remains in place. Production route measurements are unchanged.
+[Qwen4-35B-A3B on Radiance 2.9.0](RADIANCE-COMPAT-2026-12-12.md) passed strict read-tool validation with IQ4R-V4 on one card and TP2 at 16K. [IQ8R with CPU packing](RADIANCE-IQ8R-FIX-2026-12-12.md) passed at 16K with P2P off after the owner released the hold. Production route measurements are unchanged.
 
 ## Broad ranking test (November 26)
 

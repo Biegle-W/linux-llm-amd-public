@@ -1,0 +1,74 @@
+diff --git a/core/engine_load.cpp b/core/engine_load.cpp
+index abb252b8..4f0af362 100644
+--- a/core/engine_load.cpp
++++ b/core/engine_load.cpp
+@@ -4,6 +4,7 @@
+  * RAD_LOADER_INTERNALS_TEST to test the private transfer/fill helpers.
+  */
+ #include "engine_priv.h"
++#include "pack_shard.h"
+ #include "rad_internal.h"
+ #include "engine_hostmem.h"
+ #include "build/rad_build.h"
+@@ -1133,6 +1134,15 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
+     std::vector<RadEvent>  ev(kWin * nr, nullptr);
+     std::vector<char>      live(kWin * nr, 0), touched(nr, 0);
+     void*    buf[kWin] = {};
++    // Opt-in gfx1100 workaround. Scratch outlives the sweep's error cleanup.
++    const char* pack_env = std::getenv("RADIANCE_PACK_SHARDS");
++    const bool pack_shards = pack_env && std::strcmp(pack_env, "1") == 0 && !host_only && nr > 1;
++    std::vector<uint8_t> packed;
++    int64_t segment_bytes = 0;
++    if (pack_shards) {
++        packed.resize((size_t)window);
++        RAD_INFO("load: CPU packing strided shards for synchronous linear uploads");
++    }
+     pool->windows(kWin);
+     std::atomic<int64_t> read_bytes{0};
+     double   read_s = 0;     /* the part of the sweep's wall time some read was in flight */
+@@ -1201,6 +1211,17 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
+         auto many = [&](const LoadRun& q, uint8_t* dst, const uint8_t* src, int64_t n) -> int {
+             touched[(size_t)q.rank] = 1;
+             dev_page_source(dst, fid, foff_of(src), q.wb, n, q.sp);
++            if (pack_shards) {
++                const int64_t off = src - win_now;
++                if (off < 0 || off > segment_bytes ||
++                    !rad_pack_shard(packed.data(), window, src, segment_bytes - off, q.wb, q.sp, n)) {
++                    RAD_ERR("load: invalid strided shard at offset %lld", (long long)foff_of(src));
++                    return RAD_E_INVAL;
++                }
++                RadStream stream = st[(size_t)q.rank];
++                RAD_TRY(rad_memcpy_async(dst, packed.data(), n * q.wb, stream));
++                return rad_stream_sync(stream);  // scratch is shared across ranks
++            }
+             return rad_memcpy_2d_async(dst, q.wb, src, q.sp, q.wb, n, st[(size_t)q.rank]);
+         };
+         /* The host copies of the read being issued, handed to the pool together. */
+@@ -1461,6 +1482,7 @@ static int sweep_container(RadFile* file, std::vector<LoadRun>& runs,
+                 /* The segment's first byte: its blocks start at the window offset. */
+                 const uint8_t* at = rd.win + sg.woff + (sg.c0 - sg.c0 / kBlk * kBlk);
+                 win_now = at;
++                segment_bytes = sg.c1 - sg.c0;
+                 c0_now = sg.c0;
+                 for (size_t q = lo; q < sg.j && runs[q].foff < sg.c1; ++q)
+                     RAD_TRY(issue(runs[q], at, sg.c0, sg.c1, slot));
+diff --git a/core/pack_shard.h b/core/pack_shard.h
+new file mode 100644
+index 00000000..70bab94a
+--- /dev/null
++++ b/core/pack_shard.h
+@@ -0,0 +1,14 @@
++#pragma once
++#include <cstdint>
++#include <cstring>
++
++// Pack only complete rows. The caller sends split rows down the linear path.
++inline bool rad_pack_shard(uint8_t* out, int64_t capacity, const uint8_t* src,
++                           int64_t available, int64_t width, int64_t pitch, int64_t rows) {
++    if (width <= 0 || pitch < width || rows <= 0 || available < width ||
++        rows > capacity / width || rows - 1 > (available - width) / pitch)
++        return false;
++    for (int64_t i = 0; i < rows; ++i)
++        std::memcpy(out + i * width, src + i * pitch, (size_t)width);
++    return true;
++}

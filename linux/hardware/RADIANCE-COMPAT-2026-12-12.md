@@ -2,6 +2,8 @@
 
 December 12, 2026 · Isolated validation · No production route or runtime change
 
+The owner later released this hold. [Patched IQ8R validation](RADIANCE-IQ8R-FIX-2026-12-12.md) passed.
+
 ## What changed since the first attempt
 
 The original IQ8R trial used four sequences, 131,072 context, 8 MiB of locked memory and a RAM-backed 19.07 GiB n-gram table. INT8 KV with DFlash2 failed kernel selection. With BF16 KV, card 1 faulted during weight upload. The owner subsequently cleared the hold and the production Strata route passed its tool check.
