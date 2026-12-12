@@ -1,6 +1,6 @@
 # Current AMD results — December 12, 2026
 
-[Isolated Qwen4 TP2 validation](STRATA-RDNA3-TP2-2026-12-12.md) passed on patched Strata-rdna3 with existing UD-IQ4_XS weights. The production Strata row still describes the single-card build.
+[Qwen4 production](QWEN4-TP2-PRODUCTION-2026-12-12.md) uses both GPUs for Strata and both Radiance variants. All three passed strict DSH checks through the hub.
 
 Eleven routes are enabled ([repository checks](REPO-AUDIT-2026-12-12.md)). Routes retired since November 9 are marked below (`kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, completed across the nine routes then enabled on December 2–9 ([results JSON](results/tooluse-short-shared-2026-12.json)). **Latest additions** are the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). Maya reached 1.2.14 on December 12 ([ledger](DAILY-UPDATES.md)). Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
 
@@ -11,9 +11,9 @@ Eleven routes are enabled ([repository checks](REPO-AUDIT-2026-12-12.md)). Route
 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.29 (Dec 8) | passed | 180.3 | 1,581 | 114.0 | 51 | 62 | 169‖ | 1 | 66.5 |
 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.29 `strata-inkling` (DFlash 2) | passed | 146.5 | 2,202 | 35.0 | — | — | — | — | 64.7 |
 | `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` (Dec 8) | passed | 69.3 | 602 | 32.0 | — | — | — | — | 54.2 |
-| `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | passed | 303.4 | 1,283 | 39.1 | — | — | — | — | — |
-| `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 172.5 | 732 | 27.3 | — | — | — | — | — |
-| `qwen4-35b-strata` (added Dec 4) | Strata 0.2.28 + PR #7797 DFlash2 (pinned) | passed | 192.9 | 1,495 | 79–84 | — | — | — | — | 54.9 |
+| `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | passed | 300.9 | 1,338 | 39.1 | — | — | — | — | — |
+| `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 171.4 | 858 | 27.3 | — | — | — | — | — |
+| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | passed | 165.2 | 4,431 | 17.0 | — | — | — | — | — |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek `13eedf552417` (frozen) | passed | 5.7 (10.7–12.2†) | 135 | 59.0 | 54 | 62 | 166¶ | 3 | 70.3 |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.14 (Dec 12) | passed | 10.2 (9.5–17.1†) | 82 | 116.0 | 54 | 63 | 168 | 2 | 63.5 |
 | `glm-5.3-flash-maya` | Maya 1.2.14 (Dec 12) | passed‡ | 13.1 (17.8–22.1†) | 140 | 113.4 | 53 | 62 | 136 | 9 | 53.6 |
@@ -23,11 +23,11 @@ Eleven routes are enabled ([repository checks](REPO-AUDIT-2026-12-12.md)). Route
 | `ripple-65b-vllm` (retired Dec 5) | vLLM TP2 0.34.0 | passed | 28.0 | 764 | 117.6 | 53* | 63* | 134§ | 10 | — |
 | `kolibri-1.1-iq4_xs` (retired Dec 5) | llama.cpp (PR #32891) | passed | 80.3 | 2,466 | 82.8 | — | — | — | — | 44.3 |
 
-Radiance uses the [shared client clock](RADIANCE-PRODUCTION-2026-12-12.md) with 5.7K uncached prompt tokens. Client decode on short, buffered tool calls is sensitive to chunk timing.
+Qwen4 uses the [shared client clock](QWEN4-TP2-PRODUCTION-2026-12-12.md) with 5.7K uncached prompt tokens. Client decode on short, buffered tool calls is sensitive to chunk timing.
 
 How to read it:
 - **Tool call:** one DSH read-tool round trip with about 6.4K prompt tokens and 25 tool definitions, under the guarded harness ([standard](AMD-ALL-MODELS-SHORT-TOOL-2026-11-07.md)).
-- **Decode** is measured on that short tool-call answer (39–171 tokens). **Prompt read** is that prompt divided by time to first token, from a cold start.
+- **Decode** is measured on that short tool-call answer (37–171 tokens). **Prompt read** is that prompt divided by time to first token, from a cold start.
 - **Suites:** the 54-item suite and the harder 64-item suite from the [quant comparison](QUANT-QUALITY-COMPARISON-2026-11-08.md), through the hub at temperature 0 with thinking off.
 - \* Ripple's scores are from the [November 10 rerun](FLINT-RIPPLE-BUDGET-RERUN-2026-11-10.md) with every answer budget raised to at least 4,096 tokens. It keeps reasoning with thinking off, so under the suites' 60-token short-answer limit it returned empty answers and scored 50 and 56 on November 9. Give this route about a thousand answer tokens.
 - **Old rank (216):** position by public-suite score, the ranking until November 24; see [Old quality ranking](#old-quality-ranking-216-item-public-suite) for which differences are real.
@@ -49,7 +49,7 @@ How to read it:
 
 ## Long-context retrieval
 
-[Qwen4 comparison](QWEN4-FOUR-2026-12-12.md) on matched prompts gave 12 exact answers. At 130,579 tokens the isolated Strata-rdna3 TP2 took 19.56 s, Radiance IQ4R 37.24 s, production Strata 52.35 s and Radiance IQ8R 52.40 s.
+[Qwen4 comparison](QWEN4-FOUR-2026-12-12.md) on matched prompts gave 12 exact answers. At 130,579 tokens the isolated Strata-rdna3 TP2 took 19.56 s, Radiance IQ4R 37.24 s, previous single-card Strata 52.35 s and Radiance IQ8R 52.40 s.
 
 Earlier run — [All nine routes and both Radiance trials](ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) found all three codes in each request. One Inkling answer included repeats. Flash-Next finished the longest ledger in 32.10 s, Radiance IQ4R in 35.72 s and Qwen4 Strata in 52.46 s.
 
@@ -61,7 +61,7 @@ Earlier run — [All nine routes and both Radiance trials](ALL-ROUTES-LONG-CONTE
 
 ## Broad ranking test (November 26)
 
-[Qwen4 TP2 trial](QWEN4-TP2-QUALITY-2026-12-12.md) tied one-card Strata at 31/45, with 21/30 core and 95/144 overall. At the 128K tier, sustained generation reached 261.7 tok/s for prose and 437.8 tok/s for Python. The active ranking below excludes isolated candidates.
+[Strata TP2](QWEN4-TP2-QUALITY-2026-12-12.md) tied one-card Strata at 31/45, with 21/30 core and 95/144 overall. At the 128K tier, sustained generation reached 261.7 tok/s for prose and 437.8 tok/s for Python.
 
 Seven underlying models and nine shared API names match the NVIDIA server. Validation now uses the same strict two-step DSH task and client timing definitions. Both servers rank the first 45 frozen items and report core and coverage separately. Historical engine timings retain their original definitions.
 
@@ -76,12 +76,12 @@ The [shared rank tier](../benchmarks/shared/rank/README.md) uses the same first 
 | 5 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | 33 | 23 | 50 | 30.00 |
 | 6 | `qwen4-35b-radiance-iq4r` | 32 | 21 | 144 | 6.99 |
 | 6 | `qwen4-35b-radiance-iq8r` | 32 | 21 | 144 | 11.91 |
-| 8 | `qwen4-35b-strata` | 31 | 23 | 144 | 10.27 |
+| 8 | `qwen4-35b-strata` | 31 | 21 | 144 | 3.40 |
 | 9 | `hy4-flash-sq-64-strata` | 28 | 18 | 144 | 16.43 |
 | 10 | `inkling-2-mini-sq-20-strata-2gpu` | 23 | 16 | 144 | 13.94 |
 | 11 | `glm-5.3-flash-maya` | 22 | 16 | 111 | 30.00 |
 
-The [current comparison](results/radiance-production-2026-12-12/ranking.md) scores the nine active historical runs alongside the two [December 12 Radiance runs](RADIANCE-PRODUCTION-2026-12-12.md). Only the Radiance runs are new. See the [November baseline](RANK-TEST-2026-11-26.md) and [December 4 comparison including retired routes](results/rank-test-2026-12-04/ranking.md) for the earlier cohorts. Use matching checkpoints for longer comparisons. A small difference on 45 items carries substantial uncertainty.
+The [active comparison](results/qwen4-tp2-active-ranking-2026-12-12.md) uses the Strata TP2 trial grades for the existing Strata ID. The archived single-card run is excluded.
 
 ## Short tool-use ranking
 

@@ -31,7 +31,7 @@ Seven underlying models and nine shared API names match the NVIDIA server. Valid
 | `hy4-flash-sq-64-strata` | Strata `v0.2.29` `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + Vision (`/mnt/shared-nvme`) | VRAM + RAM (both cards: ~34 GB VRAM, 22 GB RAM, ~36 GiB RAM free) | 32,768 | sealed package in `runtimes/strata-0229-2026-12-08/`, config `dsh/strata-hy4-flash-sq64-2gpu-profile.json`, `--vram-experts-gb 32.0 --ram-experts-gb 24.5`, `HY4_DEC_PCIE_SHARE=0`, `HY4_HIP_PEERS=1`, vision on |
 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 patched | Qwen4-35B-A3B IQ4R-V4 | TP2, P2P on | 131,072 | DFlash2, BF16 KV, disk n-grams |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 patched | Qwen4-35B-A3B IQ8R | TP2, P2P off | 131,072 | DFlash2, BF16 KV, disk n-grams |
-| `qwen4-35b-strata` | Strata source build (`f60fcb314` + PR #7797 `9ebb780e2`, FP8 K/V off, pinned) | Qwen4-35B-A3B UD-IQ4_XS (`/mnt/shared`, trunk-40 pack) | VRAM (card 0 only: 24.3/25.8 GB; 10.7 GiB PLE table mlocked in RAM) | 131,072 | sealed package in `runtimes/strata-0228-qwen4-dflash2-2026-12-07/Strata/` (Dec 5 build kept for rollback), config `dsh/strata-qwen4-35b-a3b-1card-profile.json`, DFlash2 Q8 pack + `block-input` tap, `--kv int8`, `--ple-io ram` (`LimitMEMLOCK=12G`) ([report](../hardware/QWEN4-STRATA-DFLASH2-2026-12-07.md)) |
+| `qwen4-35b-strata` | Strata-rdna3 `1789baa` + Q4_K down patch | UD-IQ4_XS on shared SATA | TP2, PLE locked in RAM | 131,072 | DFlash2, INT8 KV, 5,120 experts per GPU |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek (`13eedf552417`, frozen) | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S (`/mnt/shared-nvme`) | SSD streaming (both cards) | 32,768 | expert profile, RAM store off (`--ssd-cache 0`), reserve 2048 MiB, 14 threads |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.14 (`7feea0abca26`) | same DeepSeek UD-IQ1_S (`/mnt/shared-nvme`) | SSD streaming (both cards) | 32,768 | expert profile, `64gb-q1-v1` tier, reserve 2048 MiB, 20 threads |
 | `glm-5.3-flash-maya` | Maya 1.2.14 (`7feea0abca26`) | GLM-5.3-Flash Maya-S v2 IQ2_XXS (`/mnt/shared-nvme`) | SSD streaming (both cards) | 32,768 | `MAYA_GLM_RAM_GB=40`, expert profile, reserves 2048/2048 MiB |
@@ -75,7 +75,7 @@ Seven underlying models and nine shared API names match the NVIDIA server. Valid
 | SGLang | `f84475ccf593` (`qwen3.8-27b-sglang-dflash2`) |
 | Strata (Flash-Next, Inkling, Hy4-Flash) | upstream `v0.2.29` (`3f72fa282604`; `strata` 0.1.77, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67) in `runtimes/strata-0229-2026-12-08/` (rollback: `strata-0228-2026-12-05/` + `<private tune folder>/promote-0229-before`) |
 | Radiance (pinned) | 2.9.0 `acd90986892f` with [CPU shard packing](../hardware/RADIANCE-PRODUCTION-2026-12-12.md), `runtimes/radiance-2.9.0-pack/`, `RADIANCE_PACK_SHARDS=1`. Verify both routes before replacing this manual pin. |
-| Strata Qwen4 (pinned) | `f60fcb314` + PR #7797 `9ebb780e2` (FP8 K/V off, DFlash2) in `runtimes/strata-0228-qwen4-dflash2-2026-12-07/Strata/` (rollback: `strata-qwen4-ac85058-rdnagr-2026-12-05/`) |
+| Strata Qwen4 (pinned) | `1789baa` + Q4_K down patch in `runtimes/strata-rdna3-1789baa-q4-down-20261212/` with `dsh/strata-qwen4-35b-a3b-tp2-profile.json` |
 | Maya | `7feea0abca26` (v1.2.14, Dec 12) in `runtimes/daily-update/2026-12-12T-maya-b/` (rollback: `2026-12-12T-maya/`, v1.2.13) |
 | Strata DeepSeek | `13eedf552417` (frozen: upstream removed this engine) in `runtimes/daily-update/2026-11-12T-manual/strata-dsv41/src` |
 | Graphics | ComfyUI 0.45.5; see `graphics/runtime-versions.json` |
@@ -94,7 +94,7 @@ Keep all of `runtimes/`. The paths below in `hardware/generated/` are rollback m
 - Strata DeepSeek: `runtimes/daily-update/2026-11-12T-manual/strata-dsv41/src` (`build-hip/strata-dsv41`).
 - Maya 1.2.14 (live) & 1.2.13 (rollback): `runtimes/daily-update/2026-12-12T-maya-b/maya/source` and `runtimes/daily-update/2026-12-12T-maya/maya/source` (pinned copies of the stage folders of the same names under `hardware/generated/daily-update/`)
 - Strata 0.2.29 (live) & 0.2.28 (rollback): `runtimes/strata-0229-2026-12-08/` and `hardware/generated/strata-0228-2026-12-05/` (plus `runtimes/strata-0220-2026-11-23/` for disabled 1-card Inkling seal).
-- Strata Qwen4 (live & rollback): `runtimes/strata-0228-qwen4-dflash2-2026-12-07/` and `hardware/generated/strata-qwen4-ac85058-rdnagr-2026-12-05/`.
+- Strata Qwen4 live and rollback builds are `runtimes/strata-rdna3-1789baa-q4-down-20261212/` and `runtimes/strata-0228-qwen4-dflash2-2026-12-07/`.
 - llama.cpp b12910 (installed) & b12858 (rollback): `runtimes/daily-update/2026-12-01T-llama-b12910/llama/llama.cpp/` and `hardware/generated/daily-update/2026-11-30T-llama-b12858/`.
 - ComfyUI source: `/opt/local-llm/qualified-sources/comfyui` (`.venv` links to `runtime/comfyui/.venv`).
 
@@ -112,11 +112,11 @@ Use the existing private bearer key and access policy. Keep credentials out of h
 
 ## Open items
 
-**Qwen4 side trial.** [Strata-rdna3 TP2](../hardware/STRATA-RDNA3-TP2-2026-12-12.md) passed one strict DSH read using existing IQ4_XS files after adding Q4_K down support. Production Strata stays on GPU 0. The [matched retrieval test](../hardware/QWEN4-FOUR-2026-12-12.md) passed at 32K, 64K and 128K in 4.55, 8.73 and 19.56 s. [Quality and sustained generation](../hardware/QWEN4-TP2-QUALITY-2026-12-12.md) scored 31/45 and 95/144, with all six 4,096-token streams completed. Keep current pins and the Radiance packing fix. See the [source log](../hardware/FORUM-OPTIMIZATION-SOURCES.md#custom-engines-december-12-2026).
+**Qwen4 production.** [Strata TP2 and both Radiance variants](../hardware/QWEN4-TP2-PRODUCTION-2026-12-12.md) passed strict hub validation. Keep the manual Strata pin and Radiance CPU packing fix. See [quality and generation](../hardware/QWEN4-TP2-QUALITY-2026-12-12.md) and the [source log](../hardware/FORUM-OPTIMIZATION-SOURCES.md#custom-engines-december-12-2026).
 
 1. **Daily engine updates (manual).** Run `python3 hardware/daily-update/manual_update.py check` each session; build and validate updated engines with strict tool checks only (`qwen4-35b-strata` stays pinned; `Strata DeepSeek` is frozen; `llama.cpp` has no active route).
 2. **DeepSeek NaN on Strata:** resolved with `--ssd-cache 0` since November 12; keep RAM store off unless re-tested on a full long run.
-3. **Sustained performance:** [long-context retrieval](../hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) covered the nine original routes and both Radiance configurations with short answers. Sustained generation on production routes remains open.
+3. **Sustained performance:** [long-context retrieval](../hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) covered the nine original routes and both Radiance configurations with short answers. Qwen4 Strata TP2 completed six 4,096-token streams before promotion. Other routes remain open.
 4. **LAN client verification:** The gateway matches the Wi-Fi lease and passes authenticated checks on the server. The Mac reported “No route to host” over Wi-Fi. Check client LAN access before relying on this path. The address is still assigned by DHCP.
 5. **Stale metadata inside sealed profiles** (e.g. `"8GiB requested reserve"` notes): leave untouched until next re-seal.
 6. **Offline checks.** Run `python3 -B -m unittest discover -s hardware` and `python3 -B -m unittest discover -s dsh` in the operational checkout. See the [repository audit](../hardware/REPO-AUDIT-2026-12-12.md) for scope and results.

@@ -189,16 +189,28 @@ def qwen4_weight_assets(cfg):
 
 
 def check_qwen4_config(cfg, total, available, *, check_available=True):
-    """One session on ROCm 0 in identity card order, one drafter: the MTP layer (accepted on HIP since the rdna_gr fix,
-    December 5) or the DFlash2 pack the run config names (December 7; the control writes its flags), one value per flag. The host-wide free-RAM floor applies like every other model."""
+    """One sealed HIP session on card 0 or the qualified two-card Qwen4 layout."""
     args = cfg['args']
-    if (cfg.get('arch') or cfg.get('backend') != 'hip' or cfg.get('gpu') != [0]
-            or cfg.get('parallel') != 1 or 'layer_split' in cfg
+    tp = cfg.get('gpu') == [0, 1]
+    if (cfg.get('arch') or cfg.get('backend') != 'hip' or cfg.get('parallel') != 1
             or any(a.split('=')[0] in ('--parallel', '--gpu', '--gpus', '--layer-split', '--ep-split') for a in args)):
-        raise RuntimeError('Strata Qwen4 requires its one-card HIP profile with one session.')
+        raise RuntimeError('Strata Qwen4 requires one HIP session with managed GPU placement.')
+    tp_flags = [a for a in args if a.split('=')[0] in ('--tensor-parallel', '--kv-grow')]
+    if tp:
+        required = {'--tensor-parallel': '2', '--max-context': '131072', '--kv': 'int8',
+                    '--prefill': '4096', '--ple-io': 'ram', '--vram-reserve-mib': '2048'}
+        if (cfg.get('layer_split') != '20' or cfg.get('split_skip_if_fits') is not False
+                or cfg.get('drafting') != 'dflash2' or cfg.get('env', {}).get('GPU_MAX_HW_QUEUES') != '8'
+                or cfg.get('user_args') != ['--spec', '6', '--draft-conf', '0.5']
+                or tp_flags != ['--tensor-parallel', '--kv-grow']
+                or any(args.count(k) != 1 or args[args.index(k)+1:args.index(k)+2] != [v]
+                       or any(a.startswith(k + '=') for a in args) for k, v in required.items())):
+            raise RuntimeError('Strata Qwen4 TP2 requires the qualified split, KV, reserve and DFlash2 settings.')
+    elif cfg.get('gpu') != [0] or 'layer_split' in cfg or tp_flags:
+        raise RuntimeError('Strata Qwen4 requires card 0 or the qualified TP2 profile.')
     flags = ('--pack', '--native', '--ple-gguf', '--expert-profile', '--max-context', '--vram-reserve-mib')
     if cfg.get('drafting') == 'dflash2':
-        if (cfg.get('draft_tap') != 'block-input' or not cfg.get('draft_model') or cfg.get('user_args')
+        if (cfg.get('draft_tap') != 'block-input' or not cfg.get('draft_model') or (not tp and cfg.get('user_args'))
                 or any(a.split('=')[0].startswith(('--mtp', '--spec', '--draft')) for a in args)):
             raise RuntimeError('Strata Qwen4 with DFlash2 names its pack and the block-input tap in the run config and carries no draft flags.')
     else:
@@ -213,7 +225,7 @@ def check_qwen4_config(cfg, total, available, *, check_available=True):
         raise RuntimeError('Strata per-card reserve is below the active resource policy.')
     env = cfg.get('env', {})
     if env.get('ROCR_VISIBLE_DEVICES') != '0,1' or env.get('HIP_VISIBLE_DEVICES') != '0,1':
-        raise RuntimeError('Strata Qwen4 must keep the identity card order so it runs on ROCm 0, as qualified.')
+        raise RuntimeError('Strata Qwen4 must keep the qualified identity card order.')
     if 'worker_swap_max_bytes' not in cfg or cfg['worker_swap_max_bytes'] is not None:
         raise RuntimeError('Strata uses phase-aware swap without a fixed resident-byte cap.')
     scope_limits(cfg)

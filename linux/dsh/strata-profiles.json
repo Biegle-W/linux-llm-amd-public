@@ -74,18 +74,18 @@
     }
   },
   "qwen4-35b-strata": {
-    "name": "Qwen4-35B-A3B UD-IQ4_XS Strata 0.2.28 + PR #7797 (128K, one AMD card, DFlash2 drafter)",
+    "name": "Qwen4-35B-A3B UD-IQ4_XS Strata-rdna3 TP2 (128K, DFlash2)",
     "context": 131072,
-    "config": "strata-qwen4-35b-a3b-1card-profile.json",
+    "config": "strata-qwen4-35b-a3b-tp2-profile.json",
     "family": "qwen4",
     "enabled": true,
     "qualified_qwen_package": true,
-    "manual_runtime_pin": "9ebb780e29a35106be4387cdaf075de3d1f33445",
+    "manual_runtime_pin": "1789baa73c1d6b7ed44a33dec9100a8548fd95cb",
     "qualification": {
       "status": "passed",
-      "date": "2026-12-04",
-      "evidence": "hardware/QWEN4-35B-STRATA-2026-12-04.md",
-      "scope": "Side-server MTP vs no-MTP comparison (three short tool-call runs each) and one strict tool round trip through the hub; sustained and full-context use unqualified"
+      "date": "2026-12-12",
+      "evidence": "hardware/STRATA-RDNA3-TP2-2026-12-12.md",
+      "scope": "Strict DSH read, matched long-context retrieval, rank tier and sustained generation on AMD."
     }
   }
 }

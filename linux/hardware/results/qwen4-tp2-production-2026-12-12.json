@@ -1,0 +1,53 @@
+{
+  "qwen4-35b-strata": {
+    "load_s": 17.019,
+    "client": {
+      "protocol": "dsh-client-v1",
+      "prompt_tokens": 5722,
+      "output_tokens": 37,
+      "cached_tokens": 0,
+      "ttft_s": 1.2914381110022077,
+      "prompt_tokens_per_ttft": 4430.719483382366,
+      "effective_prefill_tps": 4430.719483382366,
+      "client_decode_tps": 165.168293546287,
+      "meaningful_chunks": 19,
+      "loading_excluded": true
+    },
+    "read_passed": true,
+    "unloaded": true
+  },
+  "qwen4-35b-radiance-iq4r": {
+    "load_s": 39.1,
+    "client": {
+      "protocol": "dsh-client-v1",
+      "prompt_tokens": 5728,
+      "output_tokens": 38,
+      "cached_tokens": 0,
+      "ttft_s": 4.280568672998925,
+      "prompt_tokens_per_ttft": 1338.1399616670603,
+      "effective_prefill_tps": 1338.1399616670603,
+      "client_decode_tps": 300.8854481244032,
+      "meaningful_chunks": 6,
+      "loading_excluded": true
+    },
+    "read_passed": true,
+    "unloaded": true
+  },
+  "qwen4-35b-radiance-iq8r": {
+    "load_s": 27.321,
+    "client": {
+      "protocol": "dsh-client-v1",
+      "prompt_tokens": 5728,
+      "output_tokens": 38,
+      "cached_tokens": 0,
+      "ttft_s": 6.675298185000429,
+      "prompt_tokens_per_ttft": 858.0890083488655,
+      "effective_prefill_tps": 858.0890083488655,
+      "client_decode_tps": 171.42304618319562,
+      "meaningful_chunks": 6,
+      "loading_excluded": true
+    },
+    "read_passed": true,
+    "unloaded": true
+  }
+}

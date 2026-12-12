@@ -1,5 +1,5 @@
 {
-  "exe": "/opt/local-llm/qualified-packages/strata-qwen-de3a2c6c659c/engine/strata",
+  "exe": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003/engine/strata",
   "args": [
     "--pack",
     "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/pack-trunk40",
@@ -22,9 +22,12 @@
     "--kv",
     "int8",
     "--vram-reserve-mib",
-    "512"
+    "2048",
+    "--tensor-parallel",
+    "2",
+    "--kv-grow"
   ],
-  "cwd": "/opt/local-llm/qualified-packages/strata-qwen-de3a2c6c659c/control",
+  "cwd": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003/control",
   "tokenizer": "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/pack-trunk40/tokenizer",
   "lib_dirs": [
     "/opt/local-llm/llm-tools/rocm-sdk/opt/rocm-7.2.3/lib",
@@ -34,7 +37,8 @@
   ],
   "backend": "hip",
   "gpu": [
-    0
+    0,
+    1
   ],
   "gpus_asked": true,
   "open_browser": false,
@@ -47,7 +51,8 @@
     "ROCR_VISIBLE_DEVICES": "0,1",
     "HIP_VISIBLE_DEVICES": "0,1",
     "STRATA_GDN_CHUNKED": "1",
-    "STRATA_SPEC_CUM": "0.5"
+    "STRATA_SPEC_CUM": "0.5",
+    "GPU_MAX_HW_QUEUES": "8"
   },
   "model_name": "qwen4-35b-strata",
   "log": "/opt/local-llm/dsh/logs/strata-qwen4-35b-strata.log",
@@ -63,21 +68,22 @@
   "drafting": "dflash2",
   "validation_status": "Sanitized source-host reference; independently qualify and seal before use.",
   "engine_upstream": {
-    "repository": "https://github.com/Niko1221/Strata",
-    "pull_request": 7797,
+    "repository": "https://github.com/nicejunjie/Strata-rdna3",
+    "commit": "1789baa73c1d6b7ed44a33dec9100a8548fd95cb",
     "branch": "main",
-    "commit": "f60fcb314 (main with v0.2.28 e654c31512de merged) + 9ebb780e29a35106be4387cdaf075de3d1f33445",
-    "built": "2026-12-07",
-    "build": "HIP gfx1100, STRATA_GEOMETRY=q4_lite, STRATA_NATIVE_EXPERTS=ON, ROCm 7.2.3 private SDK (hardware/generated/strata-0228-qwen4-dflash2-2026-12-07/Strata/build-gfx1100.sh); main f60fcb3 + cherry-pick of PR #7797 9ebb780e2 (Qwen4 DFlash2 shapes) + STRATA_KV_FP8 off (issue #8089)",
-    "pinned": "Manual pin: Strata main f60fcb3 + PR #7797 + noFP8 with the DFlash2 drafter, on the owner's word (December 7: \"switch both\"); engine updates leave it alone (hardware/daily-update/README.md)",
-    "pins": "dsh/qwen4-35b-strata-runtime.json",
-    "note": "One card (ROCm 0), n-gram table in RAM and mlocked (--ple-io ram, LimitMEMLOCK=12G), int8 KV, 128K context, DFlash2 drafter (RadixArk/Qwen4-35B-A3B-Dflash2, Q8 pack, block-input tap; the control writes --spec 6 --draft-conf 0.5 and its bundled draft vocabulary; about 0.9 GiB VRAM; all 10,240 experts in VRAM).",
-    "previous": {
-      "commit": "ac85058cad203cbd5aa2ea726fe2156a162eb0ef + rdna_gr fix 34c5ec664",
-      "directory": "hardware/generated/strata-qwen4-ac85058-rdnagr-2026-12-05",
-      "drafting": "--mtp mtp/rt --spec 4 --spec-min-p 0.5"
-    }
+    "built": "2026-12-12",
+    "patch": "hardware/patches/strata-rdna3-1789baa-q4-down.patch",
+    "build": "HIP gfx1100, ROCm 7.2.3, q4_lite, native experts, PREFILL_MMQ and MMQ_KQUANTS",
+    "pinned": "Pinned Strata-rdna3 1789baa with Q4_K down support and DFlash2 on two RX 7900 XTX GPUs.",
+    "pins": "dsh/qwen4-35b-strata-runtime.json"
   },
   "draft_model": "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/dflash2/dflash2-qwen4-q8.pack",
-  "draft_tap": "block-input"
+  "draft_tap": "block-input",
+  "layer_split": "20",
+  "user_args": [
+    "--spec",
+    "6",
+    "--draft-conf",
+    "0.5"
+  ]
 }

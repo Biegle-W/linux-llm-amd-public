@@ -41,7 +41,7 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
     ('qwen4-35b-radiance-iq4r', 'Qwen4-35B-A3B IQ4R-V4 DFlash2', 'Radiance 2.9.0 acd90986892f + CPU shard packing', 131072, '42.8 GB, second NVMe SSD', 'TP2, BF16 KV, disk n-grams, P2P on'),
     ('qwen4-35b-radiance-iq8r', 'Qwen4-35B-A3B IQ8R DFlash2', 'Radiance 2.9.0 acd90986892f + CPU shard packing', 131072, '58.2 GB, second NVMe SSD', 'TP2, BF16 KV, disk n-grams, P2P off'),
     ('qwen4-35b-strata', 'Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata)',
-     'Strata 0.2.28 source build `f60fcb3` + pull request #7797 (HIP gfx1100, DFlash2 drafter, pinned for this route)', 131072, '52 GB, SATA SSD', 'One card; every expert in VRAM, the 10.7 GiB n-gram table locked in RAM'),
+     'Strata-rdna3 1789baa with Q4_K down patch, DFlash2, pinned', 131072, '52 GB, SATA SSD', 'TP2, 5,120 experts per GPU, INT8 KV and locked RAM n-grams'),
 ]
 
 # 2. Speed rows: the standard short tool-call check (one DSH read-tool round trip, about 6.2-7.6K prompt tokens,
@@ -56,11 +56,10 @@ SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer
     'deepseek-v4.1-flash-1017-maya-unsloth-q1': (82, 81.0, 10.2, 6671, 105, '2026-12-12', 'hardware/DAILY-UPDATES.md'),
     'deepseek-v4.1-flash-1017-strata-unsloth-q1': (135, 49.1, 5.7, 6338, 113, '2026-12-07', 'hardware/WEIGHTS-MOVE-2026-12-07.md'),
     'glm-5.3-flash-maya': (140, 45.0, 13.1, 6318, 55, '2026-12-12', 'hardware/DAILY-UPDATES.md'),
-    'qwen4-35b-strata': (1495, 4.5, 192.9, 6595, 76, '2026-12-07', 'hardware/WEIGHTS-MOVE-2026-12-07.md'),
 }
-CLIENT_ONLY = {'qwen4-35b-radiance-iq4r', 'qwen4-35b-radiance-iq8r'}
+CLIENT_ONLY = {'qwen4-35b-radiance-iq4r', 'qwen4-35b-radiance-iq8r', 'qwen4-35b-strata'}
 SPEED_NOTES = [
-    'DeepSeek on Strata and Qwen4-35B: checked on December 7 after their weights moved off the system SSD (GLM, DeepSeek and Flash-Next to the second NVMe, Qwen4 to the SATA SSD); Qwen4 runs the DFlash2 drafter and reports the engine decode count. DeepSeek on Strata is frozen on `13eedf552417` with its RAM store off.',
+    'Qwen4 Strata TP2 and both Radiance routes passed strict DSH checks on December 12. DeepSeek on Strata remains frozen at 13eedf552417 with RAM store off.',
     'Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.29 was installed on December 8 (one check each on the new engine; Inkling decode is the count the engine reports). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.',
     'DeepSeek on Maya and GLM: checked after Maya 1.2.14 was installed on December 12 (one check each on the new engine).',
     'The Qwen3.8-27B routes: their engines have not changed since the November 9 check.',
@@ -95,7 +94,7 @@ TOOLUSE = [  # route, model and quant, engine at the run, score, single/40, epis
     ('qwen3.8-flash-next-iq3_xxs', 'Qwen3.8-Flash-Next IQ3_XXS', 'Strata 0.2.29 (Dec 9)', 66.5, 31, 5, 62.1, 'complete (15/15 episodes)'),
     ('inkling-2-mini-sq-20-strata-2gpu', 'Inkling 2 Mini SQ-20', 'Strata 0.2.23 `strata-inkling` DFlash 2 (Dec 4)', 64.7, 34, 4, None, 'complete'),
     ('deepseek-v4.1-flash-1017-maya-unsloth-q1', 'DeepSeek-V4.1-Flash-1017 UD-IQ1_S', 'Maya 1.2.9 (Dec 9)', 63.5, 33, 4, 57.9, 'complete (15/15 episodes)'),
-    ('qwen4-35b-strata', 'Qwen4-35B-A3B UD-IQ4_XS', 'Strata PR #7774 `ac85058` (Dec 4)', 54.9, 35, 2, 63.8, 'complete (15/15 episodes)'),
+    ('qwen4-35b-strata', 'Qwen4-35B-A3B UD-IQ4_XS', 'Archived one-card Strata PR #7774 (Dec 4)', 54.9, 35, 2, 63.8, 'complete (15/15 episodes)'),
     ('hy4-flash-sq-64-strata', 'Hy4-Flash SQ-64', 'Strata 0.2.29 `strata-hy4` (Dec 9)', 54.2, 30, 3, 54.2, 'core complete; 1 of 6 extra episodes cut by the 56-min budget'),
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS', 'Maya 1.2.9 (Dec 9)', 53.6, 34, 2, 52.5, 'complete (15/15 episodes)'),
 ]
@@ -108,7 +107,7 @@ BROAD = [  # rank, route, correct/45, core/30, coverage from the December 12 act
     (5, 'deepseek-v4.1-flash-1017-strata-unsloth-q1', 33, 23, 50),
     (6, 'qwen4-35b-radiance-iq4r', 32, 21, 144),
     (6, 'qwen4-35b-radiance-iq8r', 32, 21, 144),
-    (8, 'qwen4-35b-strata', 31, 23, 144),
+    (8, 'qwen4-35b-strata', 31, 21, 144),
     (9, 'hy4-flash-sq-64-strata', 28, 18, 144),
     (10, 'inkling-2-mini-sq-20-strata-2gpu', 23, 16, 144),
     (11, 'glm-5.3-flash-maya', 22, 16, 111),
@@ -134,8 +133,6 @@ QUICK = [  # model, route, agent core/12, agent extra/8, tool calls/16, general/
 
 # 6. Trials (not router entries) ---------------------------------------------------------------------------
 TRIALS = [
-    ('Qwen4-35B-A3B UD-IQ4_XS', 'Strata-rdna3 1789baa with Q4_K down patch, two RX 7900 XTX cards', '2026-12-12',
-     '31/45 strict, 21/30 core, 95/144 overall. Six 4,096-token streams completed. At the 128K tier, sustained generation reached 261.7 tok/s for prose and 437.8 tok/s for Python. Production Strata remains on GPU 0', 'hardware/QWEN4-TP2-QUALITY-2026-12-12.md'),
     ('Qwen4-35B-A3B on llama.cpp b12981', 'staged llama.cpp build (not installed), one card, built-in MTP depth 2', '2026-12-04',
      'matches Strata on the same cases (code 133 against 130 t/s; faster on a 7K prompt, slower on 42.6K); SGLang needs other weights and a gfx1100 port', 'hardware/QWEN4-OTHER-ENGINES-2026-12-04.md'),
     ('vLLM 0.34.0 + ROCm 10.0', 'isolated environment (ROCm 10.0 SDK as pip wheels), both cards, Qwen3.8-27B and Ripple', '2026-11-30',
@@ -182,10 +179,11 @@ def render():
           '### Shared client validation (dsh-client-v1)', '',
           '| API ID | Prompt / answer | Prompt / TTFT (tok/s) | First token (s) | Client decode (tok/s) | Cached tokens | Date |',
           '|---|---:|---:|---:|---:|---|---|',
-          '| qwen4-35b-radiance-iq4r | 5,734 / 56 | 1,283.1 | 4.47 | 303.4 | 0 | 2026-12-12 |',
-          '| qwen4-35b-radiance-iq8r | 5,731 / 39 | 732.1 | 7.83 | 172.5 | 0 | 2026-12-12 |',
+          '| qwen4-35b-strata | 5,722 / 37 | 4,430.7 | 1.29 | 165.2 | 0 | 2026-12-12 |',
+          '| qwen4-35b-radiance-iq4r | 5,728 / 38 | 1,338.1 | 4.28 | 300.9 | 0 | 2026-12-12 |',
+          '| qwen4-35b-radiance-iq8r | 5,728 / 38 | 858.1 | 6.68 | 171.4 | 0 | 2026-12-12 |',
           '| qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |', '',
-          'One strict DSH run per entry, load excluded. Radiance had zero cached tokens, so prompt rate equals effective prefill. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.', '',
+          'One strict DSH run per entry, load excluded. All three Qwen4 routes had zero cached tokens, so prompt rate equals effective prefill. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.', '',
           '### Historical speed records', '',
           'One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K prompt tokens and 25 tool definitions. '
           'Historical rows use earlier client timing estimates. For new comparisons use dsh-client-v1 effective prefill, client first token and client decode. Report cache state, prompt and answer counts, build, context and storage. Report the first valid run and label any repeat separately.', '',
@@ -200,12 +198,12 @@ def render():
     L += [f'| {r[0] if "," in r[0] or " " in r[0] else "`" + r[0] + "`"} | {r[1]} | {r[2]} |' for r in RETIRED]
     L += ['', '## 4. Quality ranking', '',
           '**Standard (owner, November 26): the broad ranking test.** A broad mix (knowledge, math, code, instructions, reasoning, tool calls) in 15 minutes for smaller models and 30 for large ones. '
-          'Every route answers the same 30-item core from the public suite, then up to 144 items while the next one fits. Ranked on the first 45 items, which every route reached (nine earlier active runs and two Radiance runs on December 12); shared with the NVIDIA server since December 4. '
-          'Temperature 0, thinking off, through the hub.', '',
+          'Each route answers a 30-item core and up to 144 items. All reached the 45-item ranking checkpoint. The promoted Strata TP2 entry uses the pre-promotion run on this build. '
+          'Temperature zero, thinking off.', '',
           '| Rank | Route | Correct /45 | Core /30 | Items answered in budget |', '|---:|---|---:|---:|---:|']
     L += [f'| {b[0]} | `{public.get(b[1],b[1])}` | {b[2]} | {b[3]} | {b[4]} |' for b in BROAD]
     L += ['', 'Strict scores determine the ranking. Equal strict counts share rank. See the current report for paired comparisons.',
-          f'- Source: [report]({GH}hardware/RANK-TEST-2026-11-26.md), [Radiance validation and ranking]({GH}hardware/RADIANCE-PRODUCTION-2026-12-12.md), [Qwen4 report]({GH}hardware/QWEN4-QUALITY-2026-12-04.md), [results]({GH}hardware/results/radiance-production-2026-12-12/ranking.md), [test code]({GH}benchmarks/shared/rank/README.md).', '',
+          f'- [Qwen4 production]({GH}hardware/QWEN4-TP2-PRODUCTION-2026-12-12.md) and [active ranking]({GH}hardware/results/qwen4-tp2-active-ranking-2026-12-12.md).', '',
           '### Tool-calling ranking: short tool-use test (shared 55-item list, December 2-9)', '',
           'The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/tooluse-short-manifest.json`, seed 20261122): 40 single-turn tool-calling items '
           '(parallel calls, irrelevance, simple calls) and 9 core multi-turn episodes; score = 50 x single-turn correct / 40 + 50 x episodes passed / 9, out of 100. '
@@ -236,9 +234,9 @@ def render():
           'The AMD quick quality test runs only on request, including for new models and weights. Its sample is too small to rank models.', '',
           '| Model and quant | Route | Agent core /12 | Agent extra /8 | Tool calls /16 | General /10 | Date | Note |', '|---|---|---:|---:|---:|---:|---|---|']
     L += [f'| {q[0]} | `{q[1]}` | {q[2]} | {q[3]} | {q[4]} | {q[5]} | {q[6]} | {q[7]} |' for q in QUICK]
-    L += ['', 'Other engines: none of these models runs on a second engine here.', '']
+    L += ['', f'[Strata TP2 sustained generation]({GH}hardware/QWEN4-TP2-QUALITY-2026-12-12.md) reached 261.7 tok/s for prose and 437.8 tok/s for Python at the 128K tier.', '']
     L += ['### Long-context retrieval (December 12)', '',
-          'Qwen4 comparison, 12 exact replies. The isolated Strata-rdna3 TP2 trial finished 32K, 64K and 128K in 4.55, 8.73 and 19.56 s. At 128K Radiance IQ4R took 37.24 s, production Strata 52.35 s and IQ8R 52.40 s.',
+          'Qwen4 comparison, 12 exact replies. The isolated Strata-rdna3 TP2 trial finished 32K, 64K and 128K in 4.55, 8.73 and 19.56 s. At 128K Radiance IQ4R took 37.24 s, previous single-card Strata 52.35 s and IQ8R 52.40 s.',
           f'[Qwen4 comparison]({GH}hardware/QWEN4-FOUR-2026-12-12.md)', '',
           'Earlier run — All nine original routes found all three codes. Inkling repeated one answer, giving 18 exact replies in 19 requests. Flash-Next completed the longest ledger in 32.10 seconds, Radiance IQ4R in 35.72 and Qwen4 Strata in 52.46.',
           f'[Input sizes, timing and limits]({GH}hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md)', '']

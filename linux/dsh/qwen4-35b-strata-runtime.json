@@ -114,20 +114,20 @@
       "role": "DFlash2 drafter, Q8 pack made with terminal/tools/dflash2_pack.py from RadixArk/Qwen4-35B-A3B-Dflash2 model.safetensors (sha256 50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d, matches the publisher LFS id); used by this route since December 7"
     }
   ],
-  "engine_source": "https://github.com/Niko1221/Strata main f60fcb314 (v0.2.28 e654c31512de merged) + cherry-pick of pull request 7797 (9ebb780e29a35106be4387cdaf075de3d1f33445, Qwen4 DFlash2 shapes) + STRATA_KV_FP8 off (issue #8089)",
-  "engine_commit": "f60fcb314 + 9ebb780e29a35106be4387cdaf075de3d1f33445",
-  "engine_version": "0.1.75.0",
-  "engine_build": "HIP gfx1100 (ROCm 7.2.3 private SDK), STRATA_NATIVE_EXPERTS=ON, STRATA_GEOMETRY=q4_lite, GNU 14.4; built 2026-12-07 (Strata/build-gfx1100.sh in the stage folder)",
-  "engine_directory": "hardware/generated/strata-0228-qwen4-dflash2-2026-12-07/Strata",
+  "engine_source": "https://github.com/nicejunjie/Strata-rdna3",
+  "engine_commit": "1789baa73c1d6b7ed44a33dec9100a8548fd95cb",
+  "engine_version": "0.1.49.1",
+  "engine_build": "HIP gfx1100, ROCm 7.2.3, q4_lite, native experts, PREFILL_MMQ and MMQ_KQUANTS",
+  "engine_directory": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003",
   "engine_files_sha256": {
-    "build-q4lite-gfx1100/strata": "de3a2c6c659cf649c2bd9988170fa39265dc305f425d7867f725725c346be01e",
-    "terminal/strata.py": "ec581fdc88a215ca1cdab3f5b0aed32bbff52bf915ac71e5932314ae45fbc7b0",
-    "terminal/serve/server.py": "38cc968d15d7cae6b3dc0b4037299a9eb9c3a4b42a1b9cd199760dcf2222b807",
-    "terminal/data/draft_vocab.bin": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
+    "engine/strata": "cdd4993f700397337c7fd03792aeb3a4da061b1a9ca2ab5af83b0653a4113b7e",
+    "control/strata.py": "8c7a97a9a0cc4a323f2662122ce4aec50fd55813fef16a108f52d6a4f0ae0b57",
+    "control/serve/server.py": "4502f66f6923c0896bf97073cb6650e2a2b88740e46f95008b2ecca0e702acde",
+    "control/data/draft_vocab.bin": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
   },
-  "control_note": "The build's own control (terminal/serve/server.py, unpatched) serves the route through dsh/strata_qwen_backend.py, which installs the managed guard at start; every *.py under terminal/ is sealed. Rollback: the December 5 build stays in hardware/generated/strata-qwen4-ac85058-rdnagr-2026-12-05; pre-images in hardware/generated/strata-0228-qwen4-dflash2-2026-12-07/pre-images.",
-  "update_pin": "Manual pin (owner, December 7: \"switch both\"): Strata main f60fcb3 + PR #7797 + noFP8 with the DFlash2 drafter; engine updates leave it alone and it moves only on the owner's word (hardware/daily-update/README.md).",
-  "drafting": "DFlash2 drafter (December 7): dflash2/dflash2-qwen4-q8.pack, block-input tap, named in the run config; the control writes --draft dflash2 --draft-fallback none --spec 6 --draft-conf 0.5 and its bundled draft vocabulary. Side test: chat 151 against 121 tok/s, agent 292 against 194 (hardware/generated/strata-0228-qwen4-dflash2-2026-12-07/REPORT.md). The MTP drafter mtp/rt is kept on disk for rollback.",
+  "control_note": "Pinned fork control with the managed UI guard.",
+  "update_pin": "Pinned Strata-rdna3 1789baa with Q4_K down support and DFlash2 on two RX 7900 XTX GPUs.",
+  "drafting": "DFlash2 Q8 pack, block-input tap, spec 6, draft confidence 0.5",
   "tokenizer_directory": "models/streaming/Strata/qwen4-35b-a3b/pack-trunk40/tokenizer",
   "tokenizer_files_sha256": {
     "chat_template.jinja": "50383841da44f207c2963a785171af043576cd160e905140878537cf72dd4e78",
@@ -137,14 +137,17 @@
     "vocab.json": "4ba64f0332abcfb0b600b7df1537d1e836e68009d5fb7cdb77339738dc6365c4"
   },
   "previous_engine": {
-    "engine_source": "https://github.com/saatvik-viniak/Strata pull request 7774 (ac85058) + cherry-pick of 34c5ec664257c44cd53a2c0696e86966d82c1328 from https://github.com/Niko1221/Strata (rdna_gr geometry fix)",
-    "engine_commit": "ac85058cad203cbd5aa2ea726fe2156a162eb0ef + 34c5ec664257c44cd53a2c0696e86966d82c1328",
-    "engine_version": "0.1.73",
-    "engine_directory": "hardware/generated/strata-qwen4-ac85058-rdnagr-2026-12-05/Strata",
+    "engine_source": "https://github.com/Niko1221/Strata main f60fcb314 (v0.2.28 e654c31512de merged) + cherry-pick of pull request 7797 (9ebb780e29a35106be4387cdaf075de3d1f33445, Qwen4 DFlash2 shapes) + STRATA_KV_FP8 off (issue #8089)",
+    "engine_commit": "f60fcb314 + 9ebb780e29a35106be4387cdaf075de3d1f33445",
+    "engine_version": "0.1.75.0",
+    "engine_build": "HIP gfx1100 (ROCm 7.2.3 private SDK), STRATA_NATIVE_EXPERTS=ON, STRATA_GEOMETRY=q4_lite, GNU 14.4; built 2026-12-07 (Strata/build-gfx1100.sh in the stage folder)",
+    "engine_directory": "runtimes/strata-0228-qwen4-dflash2-2026-12-07/Strata",
     "engine_files_sha256": {
-      "build-q4lite-gfx1100/strata": "8ee39246c922f473f3ce80756b2e81fbe30bb35922838a7c74dd65947a6377be",
+      "build-q4lite-gfx1100/strata": "de3a2c6c659cf649c2bd9988170fa39265dc305f425d7867f725725c346be01e",
       "terminal/strata.py": "ec581fdc88a215ca1cdab3f5b0aed32bbff52bf915ac71e5932314ae45fbc7b0",
-      "terminal/serve/server.py": "0a7b7545a460b70b23def8a0d50bfb10fda47b4c7251f125718ba88eb2742fb0"
+      "terminal/serve/server.py": "38cc968d15d7cae6b3dc0b4037299a9eb9c3a4b42a1b9cd199760dcf2222b807",
+      "terminal/data/draft_vocab.bin": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
     }
-  }
+  },
+  "patch_sha256": "2311fa073e6cab347360b664c8c087490b12698796b84f1ca8ab00421c74792c"
 }
