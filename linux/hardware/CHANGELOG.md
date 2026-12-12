@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 12, [Strata-rdna3 TP2 quality and sustained generation](QWEN4-TP2-QUALITY-2026-12-12.md).** The isolated Qwen4 candidate scored 31/45 and 95/144. Six streams produced 24,576 tokens in total.
+
 - **Dec 12, [Qwen4 four-way comparison](QWEN4-FOUR-2026-12-12.md).** Strata-rdna3 TP2 led at all three lengths. All four configurations returned exact answers with zero cached input.
 
 - **Dec 12, [Qwen4 Strata-rdna3 TP2](STRATA-RDNA3-TP2-2026-12-12.md).** Enabled Q4_K down projections in a side build and passed strict DSH validation on both cards with existing IQ4_XS weights.

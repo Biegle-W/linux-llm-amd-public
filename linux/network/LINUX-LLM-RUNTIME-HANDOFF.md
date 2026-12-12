@@ -112,11 +112,11 @@ Use the existing private bearer key and access policy. Keep credentials out of h
 
 ## Open items
 
-**Qwen4 side trial.** [Strata-rdna3 TP2](../hardware/STRATA-RDNA3-TP2-2026-12-12.md) passed one strict DSH read using existing IQ4_XS files after adding Q4_K down support. Production Strata stays on GPU 0. The [matched retrieval test](../hardware/QWEN4-FOUR-2026-12-12.md) passed at 32K, 64K and 128K in 4.55, 8.73 and 19.56 s. Sustained generation and broader quality remain untested on this build. Keep current pins and the Radiance packing fix. See the [source log](../hardware/FORUM-OPTIMIZATION-SOURCES.md#custom-engines-december-12-2026).
+**Qwen4 side trial.** [Strata-rdna3 TP2](../hardware/STRATA-RDNA3-TP2-2026-12-12.md) passed one strict DSH read using existing IQ4_XS files after adding Q4_K down support. Production Strata stays on GPU 0. The [matched retrieval test](../hardware/QWEN4-FOUR-2026-12-12.md) passed at 32K, 64K and 128K in 4.55, 8.73 and 19.56 s. [Quality and sustained generation](../hardware/QWEN4-TP2-QUALITY-2026-12-12.md) scored 31/45 and 95/144, with all six 4,096-token streams completed. Keep current pins and the Radiance packing fix. See the [source log](../hardware/FORUM-OPTIMIZATION-SOURCES.md#custom-engines-december-12-2026).
 
 1. **Daily engine updates (manual).** Run `python3 hardware/daily-update/manual_update.py check` each session; build and validate updated engines with strict tool checks only (`qwen4-35b-strata` stays pinned; `Strata DeepSeek` is frozen; `llama.cpp` has no active route).
 2. **DeepSeek NaN on Strata:** resolved with `--ssd-cache 0` since November 12; keep RAM store off unless re-tested on a full long run.
-3. **Sustained performance:** [long-context retrieval](../hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) covered the nine original routes and both Radiance configurations with short answers. Sustained generation remains open.
+3. **Sustained performance:** [long-context retrieval](../hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) covered the nine original routes and both Radiance configurations with short answers. Sustained generation on production routes remains open.
 4. **LAN client verification:** The gateway matches the Wi-Fi lease and passes authenticated checks on the server. The Mac reported “No route to host” over Wi-Fi. Check client LAN access before relying on this path. The address is still assigned by DHCP.
 5. **Stale metadata inside sealed profiles** (e.g. `"8GiB requested reserve"` notes): leave untouched until next re-seal.
 6. **Offline checks.** Run `python3 -B -m unittest discover -s hardware` and `python3 -B -m unittest discover -s dsh` in the operational checkout. See the [repository audit](../hardware/REPO-AUDIT-2026-12-12.md) for scope and results.

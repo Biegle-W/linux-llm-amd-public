@@ -61,6 +61,8 @@ Earlier run — [All nine routes and both Radiance trials](ALL-ROUTES-LONG-CONTE
 
 ## Broad ranking test (November 26)
 
+[Qwen4 TP2 trial](QWEN4-TP2-QUALITY-2026-12-12.md) tied one-card Strata at 31/45, with 21/30 core and 95/144 overall. At the 128K tier, sustained generation reached 261.7 tok/s for prose and 437.8 tok/s for Python. The active ranking below excludes isolated candidates.
+
 Seven underlying models and nine shared API names match the NVIDIA server. Validation now uses the same strict two-step DSH task and client timing definitions. Both servers rank the first 45 frozen items and report core and coverage separately. Historical engine timings retain their original definitions.
 
 The [shared rank tier](../benchmarks/shared/rank/README.md) uses the same first 45 strict grades on all enabled routes. Ties share rank. The first 30 items form the core. Each route continues in fixed order up to 144 items within its 15- or 30-minute budget. Time excludes loading, warm-up and grading.

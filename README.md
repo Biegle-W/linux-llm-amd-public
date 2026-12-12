@@ -64,7 +64,7 @@ Every enabled route has passed a tool round trip through the hub. The latest che
 
 ### Trials (not hub routes)
 
-[Qwen4 Strata-rdna3 TP2](linux/hardware/STRATA-RDNA3-TP2-2026-12-12.md) passed a strict DSH read on two GPUs with the existing UD-IQ4_XS weights after a Q4_K kernel patch. It completed the [128K ledger](linux/hardware/QWEN4-FOUR-2026-12-12.md) in 19.56 s. Production Qwen4 Strata remains on GPU 0.
+[Qwen4 Strata-rdna3 TP2](linux/hardware/STRATA-RDNA3-TP2-2026-12-12.md) passed a strict DSH read on two GPUs with the existing UD-IQ4_XS weights after a Q4_K kernel patch. It completed the [128K ledger](linux/hardware/QWEN4-FOUR-2026-12-12.md) in 19.56 s. The [quality and generation trial](linux/hardware/QWEN4-TP2-QUALITY-2026-12-12.md) scored 31/45. At the 128K tier, sustained generation reached 261.7 tok/s for prose and 437.8 tok/s for Python. Production Qwen4 Strata remains on GPU 0.
 
 New models tried on side servers. Adding one to the hub is the owner's decision.
 
@@ -117,6 +117,8 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - [Validation](VALIDATION.md): validation scope of this public reference.
 
 ### Latest changes (November 17 – December 12)
+
+- **Dec 12.** [Dual-GPU Strata quality and sustained generation](linux/hardware/QWEN4-TP2-QUALITY-2026-12-12.md) tied one-card Strata at 31/45 and completed six 4,096-token streams.
 
 - **Dec 12.** [Qwen4 long-context comparison](linux/hardware/QWEN4-FOUR-2026-12-12.md) gave 12 exact answers. The two-card Strata trial led at 32K, 64K and 128K.
 
