@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 12, [Qwen4 Strata-rdna3 TP2](STRATA-RDNA3-TP2-2026-12-12.md).** Enabled Q4_K down projections in a side build and passed strict DSH validation on both cards with existing IQ4_XS weights.
+
 - **Dec 12, [custom engine review](CUSTOM-ENGINES-2026-12-12.md).** Checked the Strata-rdna3 TP fix, weight reuse and the retired Radiance port. Research only.
 
 - **Dec 12, [repository audit](REPO-AUDIT-2026-12-12.md).** Repaired public JSON, relative links and runtime references, corrected the Strata admission test and excluded Radiance weights from Git.

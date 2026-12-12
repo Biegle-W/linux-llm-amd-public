@@ -64,6 +64,8 @@ Every enabled route has passed a tool round trip through the hub. The latest che
 
 ### Trials (not hub routes)
 
+[Qwen4 Strata-rdna3 TP2](linux/hardware/STRATA-RDNA3-TP2-2026-12-12.md) passed a strict DSH read on two GPUs with the existing UD-IQ4_XS weights after a Q4_K kernel patch. Production Qwen4 Strata remains on GPU 0.
+
 New models tried on side servers. Adding one to the hub is the owner's decision.
 
 | Model | Date | Engine | Placement | Decode tok/s | Prompt read tok/s | Quick quality test |
@@ -116,7 +118,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
-- **Dec 12.** [Custom engine review](linux/hardware/CUSTOM-ENGINES-2026-12-12.md) identifies Strata-rdna3 for a possible two-card Qwen4 trial. Production builds and measured results are unchanged.
+- **Dec 12.** [Two-card Qwen4 validation](linux/hardware/STRATA-RDNA3-TP2-2026-12-12.md) passed on patched Strata-rdna3 following the [custom engine review](linux/hardware/CUSTOM-ENGINES-2026-12-12.md). All eleven production routes are unchanged.
 
 - **Dec 12.** [Repository audit](linux/hardware/REPO-AUDIT-2026-12-12.md) corrected runtime paths, restored public JSON parsing and fixed the offline admission test. Production routes and scores are unchanged.
 

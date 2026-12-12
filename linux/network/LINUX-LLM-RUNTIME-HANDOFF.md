@@ -112,7 +112,7 @@ Use the existing private bearer key and access policy. Keep credentials out of h
 
 ## Open items
 
-**Research only.** [Strata-rdna3 TP2](../hardware/CUSTOM-ENGINES-2026-12-12.md) is a candidate for Qwen4 with the existing IQ4_XS files. Compatibility is unverified. Keep current pins and the Radiance packing fix. See the [source log](../hardware/FORUM-OPTIMIZATION-SOURCES.md#custom-engines-december-12-2026).
+**Qwen4 side trial.** [Strata-rdna3 TP2](../hardware/STRATA-RDNA3-TP2-2026-12-12.md) passed one strict DSH read using existing IQ4_XS files after adding Q4_K down support. Production Strata stays on GPU 0. Full-window performance remains unmeasured for the fork. Keep current pins and the Radiance packing fix. See the [source log](../hardware/FORUM-OPTIMIZATION-SOURCES.md#custom-engines-december-12-2026).
 
 1. **Daily engine updates (manual).** Run `python3 hardware/daily-update/manual_update.py check` each session; build and validate updated engines with strict tool checks only (`qwen4-35b-strata` stays pinned; `Strata DeepSeek` is frozen; `llama.cpp` has no active route).
 2. **DeepSeek NaN on Strata:** resolved with `--ssd-cache 0` since November 12; keep RAM store off unless re-tested on a full long run.

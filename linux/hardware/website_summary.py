@@ -134,6 +134,8 @@ QUICK = [  # model, route, agent core/12, agent extra/8, tool calls/16, general/
 
 # 6. Trials (not router entries) ---------------------------------------------------------------------------
 TRIALS = [
+    ('Qwen4-35B-A3B UD-IQ4_XS', 'Strata-rdna3 1789baa with Q4_K down patch, two RX 7900 XTX cards', '2026-12-12',
+     'passed one strict DSH read using existing weights, 5,120 experts per GPU. Production Strata remains on GPU 0', 'hardware/STRATA-RDNA3-TP2-2026-12-12.md'),
     ('Qwen4-35B-A3B on llama.cpp b12981', 'staged llama.cpp build (not installed), one card, built-in MTP depth 2', '2026-12-04',
      'matches Strata on the same cases (code 133 against 130 t/s; faster on a 7K prompt, slower on 42.6K); SGLang needs other weights and a gfx1100 port', 'hardware/QWEN4-OTHER-ENGINES-2026-12-04.md'),
     ('vLLM 0.34.0 + ROCm 10.0', 'isolated environment (ROCm 10.0 SDK as pip wheels), both cards, Qwen3.8-27B and Ripple', '2026-11-30',

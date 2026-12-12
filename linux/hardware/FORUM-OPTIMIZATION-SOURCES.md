@@ -2,6 +2,8 @@
 
 ## Custom engines December 12 2026
 
+[Local follow-up](STRATA-RDNA3-TP2-2026-12-12.md) confirmed TP2 on UD-IQ4_XS after a Q4_K down-projection patch. Only the short tool check ran.
+
 [Source review and local applicability](CUSTOM-ENGINES-2026-12-12.md) for dual gfx1100. All three sites were publicly accessible.
 
 - [Ben Lee, December 9](https://lcz.me/topic/3742) tested Qwen4 UD-Q4_K_M DFlash2, 64K English and Python, on two XTX cards with 64 GB RAM and ROCm 7.2.3. The [December 12 exchange fix](https://github.com/nicejunjie/Strata-rdna3/commit/bb0781374ced7941796f1b3b0b4a9baff893a904) postdates that trial.
