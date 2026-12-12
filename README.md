@@ -111,6 +111,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
+- **Dec 12:** Restored the LAN listener. [Gateway checks and client status](linux/network/LAN-GATEWAY-2026-12-12.md).
 - **Dec 12:** Maya 1.2.14 passed strict tool validation on both routes. DeepSeek 10.2 tok/s, GLM 13.1 tok/s ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 11 (second run):** Maya 1.2.12 (GLM, DeepSeek) promoted after parity and the strict tool check: GLM 12.5 tok/s (12.8 on 1.2.11), DeepSeek 6.8 tok/s (7.6), a warning ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 11:** daily engine update (the server was off on December 10). Maya 1.2.11 (GLM, DeepSeek) promoted after parity and the strict tool check: DeepSeek 7.6 tok/s (7.4 on 1.2.9), GLM 12.8 tok/s (13.2). Strata 0.2.29, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).

@@ -105,7 +105,7 @@ Use the existing private bearer key and access policy. Keep credentials out of h
 1. **Daily engine updates (manual).** Run `python3 hardware/daily-update/manual_update.py check` each session; build and validate updated engines with strict tool checks only (`qwen4-35b-strata` stays pinned; `Strata DeepSeek` is frozen; `llama.cpp` has no active route).
 2. **DeepSeek NaN on Strata:** resolved with `--ssd-cache 0` since November 12; keep RAM store off unless re-tested on a full long run.
 3. **No sustained benchmark:** all route speeds are short checks; a longer owned soak remains open.
-4. **LAN DHCP address drift:** `dsh/data/network-access.json` listens on `<private-ip>` while WiFi (`wlp0s20f3`) currently holds `<private-ip>` (Tailscale `<private-ip>` and loopback work normally). Set a router DHCP reservation for `<private-ip>` or update `network-access.json` on owner approval.
+4. **LAN client verification:** The gateway matches the Wi-Fi lease and passes authenticated checks on the server. The Mac reported “No route to host” over Wi-Fi. Check client LAN access before relying on this path. The address is still assigned by DHCP.
 5. **Stale metadata inside sealed profiles** (e.g. `"8GiB requested reserve"` notes): leave untouched until next re-seal.
 6. **Untracked private files:** `LOCAL-LLM-CLIENT.md`, `dsh/token-savings.json`, `hardware/experiments/campaign-prevention/` (never commit).
 7. **Unit tests:** `python3 -m unittest discover -s hardware -p "test_*.py"` (731 tests, 2 skipped) and `discover -s dsh` (76 tests) pass on December 9. Note: `router/shared/` fixes from Dec 9 updated `router/shared/MANIFEST.json` on AMD; sync `router/shared/` to the NVIDIA repo to keep both byte-identical.
