@@ -1,5 +1,9 @@
 # Forum optimization sources — October 17, 2026
 
+## Qwen4 DFlash2 draft-head timeout, December 12, 2026
+
+[Ben Lee, December 9](https://lcz.me/topic/3742) tested Qwen4 UD-Q4_K_M with DFlash2 on two RX 7900 XTX cards, including English and Python at 64K. This provides hardware context only. The AMD server uses UD-IQ4_XS and the failure occurred in a multi-turn tool run. Level1Techs Forums and Digital Spaceport were accessible. No directly relevant split-timeout fix surfaced in the searches. GitHub web access to the source file failed, so the [launch switch](https://github.com/nicejunjie/Strata-rdna3/blob/1789baa73c1d6b7ed44a33dec9100a8548fd95cb/src/program/generate.cpp#L11793-L11835) and [timeout handling](https://github.com/nicejunjie/Strata-rdna3/blob/1789baa73c1d6b7ed44a33dec9100a8548fd95cb/src/core/dflash2.cpp#L792-L810) were verified in the local checkout matching the remote HEAD. See the [incident follow-up](STRATA-DF2-2026-12-12.md).
+
 ## Flash-Next and DeepSeek on gfx1100, December 12, 2026
 
 - [Cennac, November 24](https://lcz.me/topic/3318) used dual RX 7900 XTX, ROCm 10.1, 96 GB RAM and Flash-Next GSQ-RCO IQ3_XXS with MTP and a 26/22 split. The author reports 193.30 code tokens/s on the rebuilt fork, median of three short prompts with 1,024 output tokens and a 131,072 capacity. The [pinned ablation](https://github.com/cennac/Strata-rdna3/blob/7d1c66ceac6e055ec76c285da4ba47f66630f08b/rdna3/benchmarks/2026-11-19.md) isolates pipelined penalties and BF16 hyper-connections on 0.2.16. Neither corresponding flag appears in the [0.2.30 engine](https://github.com/Niko1221/Strata/tree/68d642db54d4e41054f74ff09d9d173dbcaa446d/engine). First candidate for a separate trial is a one-request comparison of penalty history on and off using matching seeds and cache settings, with a greedy output check. Keep the existing BF16 setting. The fork numbers are external.

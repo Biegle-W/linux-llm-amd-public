@@ -121,6 +121,8 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
+- **Dec 12.** The [DFlash2 workaround](linux/hardware/STRATA-DF2-2026-12-12.md) passed offline checks. GPU validation awaits hold release.
+
 - **Dec 12.** [Qwen4 Strata full trial](linux/hardware/STRATA-AUTO-2026-12-12.md) · The isolated candidate scored 72.8 with 5/9 core episodes. The hub rerun stopped on a GPU page fault. The previous adapter was restored and its 54.9 score stands.
 
 - **Dec 12.** [Strata tool fix](linux/hardware/STRATA-TOOLS-2026-12-12.md) preserves call IDs and decodes typed booleans. Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix. The earlier sustained and broad tests predate this change.
