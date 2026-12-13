@@ -33,8 +33,8 @@ Seven underlying models and nine shared API names match the NVIDIA server. Valid
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 patched | Qwen4-35B-A3B IQ8R | TP2, P2P off | 131,072 | DFlash2, BF16 KV, disk n-grams |
 | `qwen4-35b-strata` | Strata-rdna3 `1789baa` + Q4_K down and tool patches plus automatic tool guidance | UD-IQ4_XS on shared SATA | TP2, PLE locked in RAM | 131,072 | DFlash2 with single-GPU draft head, INT8 KV, 5,120 experts per GPU |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek (`13eedf552417`, frozen) | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S (`/mnt/shared-nvme`) | SSD streaming (both cards) | 32,768 | expert profile, RAM store off (`--ssd-cache 0`), reserve 2048 MiB, 14 threads |
-| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.14 (`7feea0abca26`) | same DeepSeek UD-IQ1_S (`/mnt/shared-nvme`) | SSD streaming (both cards) | 32,768 | expert profile, `64gb-q1-v1` tier, reserve 2048 MiB, 20 threads |
-| `glm-5.3-flash-maya` | Maya 1.2.14 (`7feea0abca26`) | GLM-5.3-Flash Maya-S v2 IQ2_XXS (`/mnt/shared-nvme`) | SSD streaming (both cards) | 32,768 | `MAYA_GLM_RAM_GB=40`, expert profile, reserves 2048/2048 MiB |
+| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.16 (`58ad9406b093`) | same DeepSeek UD-IQ1_S (`/mnt/shared-nvme`) | SSD streaming (both cards) | 32,768 | expert profile, `64gb-q1-v1` tier, reserve 2048 MiB, 20 threads |
+| `glm-5.3-flash-maya` | Maya 1.2.16 (`58ad9406b093`) | GLM-5.3-Flash Maya-S v2 IQ2_XXS (`/mnt/shared-nvme`) | SSD streaming (both cards) | 32,768 | `MAYA_GLM_RAM_GB=40`, expert profile, reserves 2048/2048 MiB |
 
 - **API names (owner, November 26):** clients see the shared names in [`benchmarks/shared/models.json`](../benchmarks/shared/README.md#api-names) through the gateway (`/v1/models`, requests and responses), matching the NVIDIA server. The two AMD-only Radiance routes use their exact IDs. Internal route IDs remain accepted; loopback hub (`127.0.0.1:30100`) and DSH use internal IDs.
 - **Registries & seals:** `dsh/models.json` and `dsh/models-hip.ini` (llama; no active route since Dec 5), `dsh/vllm-profiles.json`, `dsh/sglang-profiles.json`, `dsh/strata-profiles.json`, `dsh/maya-profiles.json`, `dsh/radiance-profiles.json`, `dsh/qualified-native-profiles.json` (3 seals: GLM, DeepSeek Maya, DeepSeek Strata), and `dsh/qualified-strata-qwen-profiles.json` (5 seals: Flash-Next, 2-GPU Inkling, retired 1-GPU Inkling, Hy4-Flash, Qwen4-35B). `dsh/model_catalog.py` combines them.
@@ -66,17 +66,17 @@ Seven underlying models and nine shared API names match the NVIDIA server. Valid
 ## Runtime and source identities
 
 <!-- daily-update:begin -->
-**Engine versions in production** (last update December 12, by hand: Maya 1.2.14; Strata 0.2.30 and llama.cpp 767a4df74d7c; details in `hardware/DAILY-UPDATES.md`):
+**Engine versions in production** (last update December 13, by hand: Maya 1.2.16; Strata 0.2.30 and llama.cpp 261cd49cda06; details in `hardware/DAILY-UPDATES.md`):
 
 | Engine | Production |
 |---|---|
-| llama.cpp | `767a4df74d7c` (Dec 12, build only, unused — no enabled llama route since Dec 5) |
+| llama.cpp | `261cd49cda06` (Dec 13, build only, unused — no enabled llama route since Dec 5) |
 | vLLM | `0.33.0rc1.dev229+g3966924d5.rocm72` (`qwen3.8-27b-vllm`) |
 | SGLang | `f84475ccf593` (`qwen3.8-27b-sglang-dflash2`) |
 | Strata (Flash-Next, Inkling, Hy4-Flash) | upstream `v0.2.30` (`68d642db54d4`; `strata` 0.1.79, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67) in `runtimes/strata-0230-20261212c/` (rollback in `runtimes/strata-0229-2026-12-08/`) |
 | Radiance (pinned) | 2.9.0 `acd90986892f` with [CPU shard packing](../hardware/RADIANCE-PRODUCTION-2026-12-12.md), `runtimes/radiance-2.9.0-pack/`, `RADIANCE_PACK_SHARDS=1`. Verify both routes before replacing this manual pin. |
 | Strata Qwen4 (pinned) | `1789baa` + Q4_K down and tool patches plus automatic tool guidance in `runtimes/strata-rdna3-1789baa-auto-20261212/` with `dsh/strata-qwen4-35b-a3b-tp2-profile.json` |
-| Maya | `7feea0abca26` (v1.2.14, Dec 12) in `runtimes/daily-update/2026-12-12T-maya-b/` (rollback: `2026-12-12T-maya/`, v1.2.13) |
+| Maya | `58ad9406b093` (v1.2.16, Dec 13) in `runtimes/daily-update/2026-12-13T-maya/` (rollback: `2026-12-12T-maya-b/`, v1.2.14) |
 | Strata DeepSeek | `13eedf552417` (frozen: upstream removed this engine) in `runtimes/daily-update/2026-11-12T-manual/strata-dsv41/src` |
 | Graphics | ComfyUI 0.45.5; see `graphics/runtime-versions.json` |
 <!-- daily-update:end -->
@@ -92,10 +92,10 @@ ROCm SDK 7.2.3 and isolated runtime libraries are retained (`llm-tools/rocm-sdk`
 Keep all of `runtimes/`. The paths below in `hardware/generated/` are rollback material. Production engines run from `runtimes/`.
 
 - Strata DeepSeek: `runtimes/daily-update/2026-11-12T-manual/strata-dsv41/src` (`build-hip/strata-dsv41`).
-- Maya 1.2.14 (live) & 1.2.13 (rollback): `runtimes/daily-update/2026-12-12T-maya-b/maya/source` and `runtimes/daily-update/2026-12-12T-maya/maya/source` (pinned copies of the stage folders of the same names under `hardware/generated/daily-update/`)
+- Maya 1.2.16 (live) & 1.2.14 (rollback): `runtimes/daily-update/2026-12-13T-maya/maya/source` and `runtimes/daily-update/2026-12-12T-maya-b/maya/source` (pinned copies of the stage folders of the same names under `hardware/generated/daily-update/`)
 - Strata 0.2.30 (live) & 0.2.29 (rollback): `runtimes/strata-0230-20261212c/` and `runtimes/strata-0229-2026-12-08/` (plus `runtimes/strata-0220-2026-11-23/` for disabled 1-card Inkling seal).
 - Strata Qwen4 live and rollback builds are `runtimes/strata-rdna3-1789baa-auto-20261212/` and `runtimes/strata-rdna3-1789baa-tools-20261212/`.
-- llama.cpp `runtimes/llama-20261212-767a4df/llama.cpp/` with rollback in `runtimes/daily-update/2026-12-01T-llama-b12910/llama/llama.cpp/`.
+- llama.cpp `runtimes/llama-20261213-261cd49/llama.cpp/` with rollback in `runtimes/llama-20261212-767a4df/llama.cpp/`.
 - ComfyUI source: `/opt/local-llm/qualified-sources/comfyui` (`.venv` links to `runtime/comfyui/.venv`).
 
 ## Client access and managed lifecycle

@@ -4,12 +4,12 @@
     "deepseek-v4.1-flash-1017-maya-unsloth-q1": {
       "status": "requires-local-validation",
       "family": "maya",
-      "source": "/opt/local-llm/qualified-sources/maya-07d488cd75c6",
-      "source_commit": "07d488cd75c6e1dfc60b3c92364174c264e87193",
-      "binary": "/opt/local-llm/qualified-sources/maya-07d488cd75c6/build-hip/maya-ds4",
+      "source": "/opt/local-llm/qualified-sources/maya-58ad9406b093",
+      "source_commit": "58ad9406b09306780e809c23f8ec70463f398b73",
+      "binary": "/opt/local-llm/qualified-sources/maya-58ad9406b093/build-hip/maya-ds4",
       "binary_relative": "build-hip/maya-ds4",
-      "binary_sha256": "2fefdc06ee08c0f470b40fe188b316d0ff9f6a6d56362bdd9e1444c5517a00d7",
-      "config_sha256": "a713a62af2c7b9eb92a29f82d91fc8a8fe5df125cc3ff3093c096e8dd5068d68",
+      "binary_sha256": "36cc3edc70e8730d54da03ec54e714a8a53ef865af45cae9851145d6bf1e047c",
+      "config_sha256": "5bfde6f26309088c4faf26e69e44f937cfc6c091af10b5571be8d5f231a2fb9a",
       "pack": "/opt/local-llm/models/streaming/Maya/DeepSeek-Unsloth-Q1-20261103/pack",
       "pack_metadata_sha256": {
         "ds4.txt": "ae88e4283625824e9edac1f65628748e03a698f16bfaea4b0cd685d4430cb6bf",
@@ -63,19 +63,19 @@
           "sha256": "71c6c54dd1f20008e2130188cc655742d3738a365de4571d21a56de503b206b7"
         }
       },
-      "evidence": "hardware/generated/daily-update/2026-12-09T-maya/maya",
+      "evidence": "hardware/generated/daily-update/2026-12-13T-maya/maya",
       "transport": "Dual-card layer groups; no direct peer-copy claim",
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."
     },
     "glm-5.3-flash-maya": {
       "status": "requires-local-validation",
       "family": "maya",
-      "source": "/opt/local-llm/qualified-sources/maya-07d488cd75c6",
-      "source_commit": "07d488cd75c6e1dfc60b3c92364174c264e87193",
-      "binary": "/opt/local-llm/qualified-sources/maya-07d488cd75c6/build-hip/maya",
+      "source": "/opt/local-llm/qualified-sources/maya-58ad9406b093",
+      "source_commit": "58ad9406b09306780e809c23f8ec70463f398b73",
+      "binary": "/opt/local-llm/qualified-sources/maya-58ad9406b093/build-hip/maya",
       "binary_relative": "build-hip/maya",
-      "binary_sha256": "3d982ce67b178fcdd80fda88129ffab52711fe306006eea494bbf1566e8f6784",
-      "config_sha256": "9ec818928b1c883e873af9bb2dee959c9f90b3ff689701e5f2c1c979bd6e219c",
+      "binary_sha256": "51e1e5e4a6aa5799b7ed22e148d9260b5bb0e618a1438a8efbb5f2c5076898cf",
+      "config_sha256": "185bd10b96d8508940315ccaf260bf1da86a8c2d6b680bed51d7e4f7a0a86cbd",
       "pack": "/opt/local-llm/models/streaming/Maya/Maya-S-v2-IQ2_XXS/pack",
       "pack_metadata_sha256": {
         "sources.json": "83c44378cff6b648e2edb9b3e2b5b8c40c2a500114ce249396d68dc03cb0d6a3",
@@ -129,7 +129,7 @@
           "sha256": "2d65d88a69f8dc124c8d24bd33b33161ddab218918b4253ad4f500aeede84df5"
         }
       },
-      "evidence": "hardware/generated/daily-update/2026-12-09T-maya/maya",
+      "evidence": "hardware/generated/daily-update/2026-12-13T-maya/maya",
       "transport": "Dual-card layer groups; no direct peer-copy claim",
       "glm_ram_gb": 40,
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."

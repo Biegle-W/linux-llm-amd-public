@@ -4,6 +4,10 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## December 13, 2026
+
+[Build, parity and strict validation](ENGINE-UPDATE-2026-12-13.md) for Maya 1.2.16 and llama.cpp 261cd49cda06.
+
 ## Strata and llama.cpp on December 12, 2026
 
 [Strata v0.2.30](https://github.com/Niko1221/Strata/commit/68d642db54d4e41054f74ff09d9d173dbcaa446d) replaced v0.2.29 for three routes. The updater now retrieves the Inkling linker command from the bundled Ninja command database for the required non-PIE fallback. The first attempt failed at that step. A second build was stopped to correct the tool path. The fresh third build succeeded. All 22 weight and tokenizer hashes matched. The previous binaries remain available. Qwen4 and frozen DeepSeek stayed pinned.
