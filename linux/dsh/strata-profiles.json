@@ -84,8 +84,8 @@
     "qualification": {
       "status": "passed",
       "date": "2026-12-12",
-      "evidence": "hardware/STRATA-RDNA3-TP2-2026-12-12.md",
-      "scope": "Strict DSH read, matched long-context retrieval, rank tier and sustained generation on AMD."
+      "evidence": "hardware/STRATA-TOOLS-2026-12-12.md",
+      "scope": "Strict read round trip on patched Control. See report for multi-turn results."
     }
   }
 }

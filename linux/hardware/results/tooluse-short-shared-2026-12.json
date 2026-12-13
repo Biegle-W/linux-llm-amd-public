@@ -121,6 +121,22 @@
    "warmup_seconds": 0.324066
   },
   {
+   "model": "qwen4-35b-strata",
+   "group": "large",
+   "score": 54.9,
+   "single_correct": 35,
+   "episodes_passed": 2,
+   "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+   "timeouts": 0,
+   "episodes15_passed": 5,
+   "score15": 60.4,
+   "item_seconds": 194.847574,
+   "start_utc": "2026-12-13T00:39:42.605224+00:00",
+   "engine": "Strata-rdna3 TP2 1789baa + tool patch",
+   "load_seconds": 17.02,
+   "warmup_seconds": 0.257791
+  },
+  {
    "model": "hy4-flash-sq-64-strata",
    "engine": "Strata v0.2.29 strata-hy4",
    "group": "large",
@@ -162,22 +178,6 @@
    "load_seconds": 84.8,
    "item_seconds": 160.4,
    "start_utc": "2026-12-02T05:38:09Z"
-  },
-  {
-   "model": "qwen4-35b-strata",
-   "group": "large",
-   "score": 43.8,
-   "single_correct": 35,
-   "episodes_passed": 0,
-   "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
-   "timeouts": 0,
-   "episodes15_passed": 1,
-   "score15": 47.1,
-   "item_seconds": 187.80837,
-   "start_utc": "2026-12-12T23:23:13.037973+00:00",
-   "engine": "Strata-rdna3 TP2 1789baa + Q4_K patch",
-   "load_seconds": 58.11,
-   "warmup_seconds": 0.907452
   }
  ],
  "archived_runs": [
@@ -195,6 +195,22 @@
    "load_seconds": 25.1,
    "item_seconds": 469.9,
    "start_utc": "2026-12-04T12:12:24Z"
+  },
+  {
+   "model": "qwen4-35b-strata",
+   "group": "large",
+   "score": 43.8,
+   "single_correct": 35,
+   "episodes_passed": 0,
+   "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+   "timeouts": 0,
+   "episodes15_passed": 1,
+   "score15": 47.1,
+   "item_seconds": 187.80837,
+   "start_utc": "2026-12-12T23:23:13.037973+00:00",
+   "engine": "Strata-rdna3 TP2 1789baa + Q4_K patch",
+   "load_seconds": 58.11,
+   "warmup_seconds": 0.907452
   }
  ]
 }

@@ -5537,16 +5537,16 @@
     "qwen4-35b-strata": {
       "status": "requires-local-validation",
       "family": "strata-qwen",
-      "binary": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003/engine/strata",
+      "binary": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003-tools/engine/strata",
       "binary_sha256": "cdd4993f700397337c7fd03792aeb3a4da061b1a9ca2ab5af83b0653a4113b7e",
-      "control": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003/control",
+      "control": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003-tools/control",
       "control_sha256": {
         "serve/__init__.py": "7195d862b09ee0c290b6c28d5c1b6e7c5819212328ecbea7cd1422b4a5d4a3d6",
         "serve/cache_drop.py": "49dbc6e301f5f4005d7a30ebc8a0ea16a5df42a40e969aa93fc8c8df8711d618",
         "serve/cpu_affinity.py": "2f0394b97d94404fafbfc59bf637fdfb32f2fa71010b9b994aa771286348e51c",
         "serve/dsml.py": "27717ea9099dcdff1f61203d5104c9cab1a3e3b45962edcfa02d5586e723255d",
         "serve/fixtures/fake_sd_cli.py": "2916b3328c25f2b6d269b5d0989334629476237f50aa841dd8bf56543756ffa6",
-        "serve/frontend.py": "96f5c6d7421fc6e2e6bdefded547b09397c4d558c8004fd7f61b937ff522c7c4",
+        "serve/frontend.py": "0cef41c85abd9dc8b68f7adca80f696c020e4725685a8b1bb5df4ed08c9e4605",
         "serve/images.py": "dc584664cb6a8a33f8b765b4e76a3fe0d8f55f745fc4b2fafc7b0b193e283ecb",
         "serve/keepawake.py": "874d33da4aff553c12da2ded297a6856dce48e09877167f9c387b667cd7b060f",
         "serve/launch_identity.py": "d00c717832154c6eb4fafab5e5106f46b4347f10198ffc0ad91ae4e85dfdd21e",
@@ -5984,7 +5984,7 @@
         "tools/trellis/test_blockldl.py": "19e1aa141905b8f5e399cffb8f7cc3424feeb1ec7847a9a731f2746da2ac6848",
         "tools/trellis/test_tqenc_py.py": "95d7a98a2f62372622060d9b30e92e4f546f8fc5b01c6e9a7cc7306dea5a376b"
       },
-      "config_sha256": "a173569968fcee282aac17ff1c5d4f836c00fd5429f2cf032cdce3e5be118512",
+      "config_sha256": "058625aaa3abf6017aca6312bd4b61aa2d4258b95aa881cdb3f840370845740d",
       "gguf_files": [
         "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/qwen4-35b-a3b-trunk40.gguf",
         "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
@@ -6050,13 +6050,13 @@
           "bytes": 539374592,
           "sha256": "1893319cd75f00ca72338a63bba42c810de7d9a02e38481a47026856fd835284"
         },
-        "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003/control/data/draft_vocab.bin": {
+        "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003-tools/control/data/draft_vocab.bin": {
           "bytes": 425196,
           "sha256": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
         }
       },
       "qualified": "2026-12-12",
-      "evidence": "hardware/STRATA-RDNA3-TP2-2026-12-12.md",
+      "evidence": "hardware/STRATA-TOOLS-2026-12-12.md",
       "manual_runtime_pin": "Pinned Strata-rdna3 1789baa with Q4_K down support and DFlash2 on two RX 7900 XTX GPUs.",
       "previous_binary_sha256": "de3a2c6c659cf649c2bd9988170fa39265dc305f425d7867f725725c346be01e",
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."

@@ -1,5 +1,5 @@
 {
-  "exe": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003/engine/strata",
+  "exe": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003-tools/engine/strata",
   "args": [
     "--pack",
     "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/pack-trunk40",
@@ -27,7 +27,7 @@
     "2",
     "--kv-grow"
   ],
-  "cwd": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003/control",
+  "cwd": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003-tools/control",
   "tokenizer": "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/pack-trunk40/tokenizer",
   "lib_dirs": [
     "/opt/local-llm/llm-tools/rocm-sdk/opt/rocm-7.2.3/lib",
@@ -75,7 +75,8 @@
     "patch": "hardware/patches/strata-rdna3-1789baa-q4-down.patch",
     "build": "HIP gfx1100, ROCm 7.2.3, q4_lite, native experts, PREFILL_MMQ and MMQ_KQUANTS",
     "pinned": "Pinned Strata-rdna3 1789baa with Q4_K down support and DFlash2 on two RX 7900 XTX GPUs.",
-    "pins": "dsh/qwen4-35b-strata-runtime.json"
+    "pins": "dsh/qwen4-35b-strata-runtime.json",
+    "control_patch": "hardware/patches/strata-rdna3-1789baa-tools.patch"
   },
   "draft_model": "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/dflash2/dflash2-qwen4-q8.pack",
   "draft_tap": "block-input",

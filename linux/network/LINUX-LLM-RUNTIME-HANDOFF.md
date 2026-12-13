@@ -31,7 +31,7 @@ Seven underlying models and nine shared API names match the NVIDIA server. Valid
 | `hy4-flash-sq-64-strata` | Strata `v0.2.30` `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + Vision (`/mnt/shared-nvme`) | VRAM + RAM (both cards: ~34 GB VRAM, 22 GB RAM, ~36 GiB RAM free) | 32,768 | sealed package in `runtimes/strata-0230-20261212c/`, config `dsh/strata-hy4-flash-sq64-2gpu-profile.json`, `--vram-experts-gb 32.0 --ram-experts-gb 24.5`, `HY4_DEC_PCIE_SHARE=0`, `HY4_HIP_PEERS=1`, vision on |
 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 patched | Qwen4-35B-A3B IQ4R-V4 | TP2, P2P on | 131,072 | DFlash2, BF16 KV, disk n-grams |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 patched | Qwen4-35B-A3B IQ8R | TP2, P2P off | 131,072 | DFlash2, BF16 KV, disk n-grams |
-| `qwen4-35b-strata` | Strata-rdna3 `1789baa` + Q4_K down patch | UD-IQ4_XS on shared SATA | TP2, PLE locked in RAM | 131,072 | DFlash2, INT8 KV, 5,120 experts per GPU |
+| `qwen4-35b-strata` | Strata-rdna3 `1789baa` + Q4_K down and tool patches | UD-IQ4_XS on shared SATA | TP2, PLE locked in RAM | 131,072 | DFlash2, INT8 KV, 5,120 experts per GPU |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek (`13eedf552417`, frozen) | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S (`/mnt/shared-nvme`) | SSD streaming (both cards) | 32,768 | expert profile, RAM store off (`--ssd-cache 0`), reserve 2048 MiB, 14 threads |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.14 (`7feea0abca26`) | same DeepSeek UD-IQ1_S (`/mnt/shared-nvme`) | SSD streaming (both cards) | 32,768 | expert profile, `64gb-q1-v1` tier, reserve 2048 MiB, 20 threads |
 | `glm-5.3-flash-maya` | Maya 1.2.14 (`7feea0abca26`) | GLM-5.3-Flash Maya-S v2 IQ2_XXS (`/mnt/shared-nvme`) | SSD streaming (both cards) | 32,768 | `MAYA_GLM_RAM_GB=40`, expert profile, reserves 2048/2048 MiB |
@@ -75,7 +75,7 @@ Seven underlying models and nine shared API names match the NVIDIA server. Valid
 | SGLang | `f84475ccf593` (`qwen3.8-27b-sglang-dflash2`) |
 | Strata (Flash-Next, Inkling, Hy4-Flash) | upstream `v0.2.30` (`68d642db54d4`; `strata` 0.1.79, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67) in `runtimes/strata-0230-20261212c/` (rollback in `runtimes/strata-0229-2026-12-08/`) |
 | Radiance (pinned) | 2.9.0 `acd90986892f` with [CPU shard packing](../hardware/RADIANCE-PRODUCTION-2026-12-12.md), `runtimes/radiance-2.9.0-pack/`, `RADIANCE_PACK_SHARDS=1`. Verify both routes before replacing this manual pin. |
-| Strata Qwen4 (pinned) | `1789baa` + Q4_K down patch in `runtimes/strata-rdna3-1789baa-q4-down-20261212/` with `dsh/strata-qwen4-35b-a3b-tp2-profile.json` |
+| Strata Qwen4 (pinned) | `1789baa` + Q4_K down and tool patches in `runtimes/strata-rdna3-1789baa-tools-20261212/` with `dsh/strata-qwen4-35b-a3b-tp2-profile.json` |
 | Maya | `7feea0abca26` (v1.2.14, Dec 12) in `runtimes/daily-update/2026-12-12T-maya-b/` (rollback: `2026-12-12T-maya/`, v1.2.13) |
 | Strata DeepSeek | `13eedf552417` (frozen: upstream removed this engine) in `runtimes/daily-update/2026-11-12T-manual/strata-dsv41/src` |
 | Graphics | ComfyUI 0.45.5; see `graphics/runtime-versions.json` |
@@ -94,7 +94,7 @@ Keep all of `runtimes/`. The paths below in `hardware/generated/` are rollback m
 - Strata DeepSeek: `runtimes/daily-update/2026-11-12T-manual/strata-dsv41/src` (`build-hip/strata-dsv41`).
 - Maya 1.2.14 (live) & 1.2.13 (rollback): `runtimes/daily-update/2026-12-12T-maya-b/maya/source` and `runtimes/daily-update/2026-12-12T-maya/maya/source` (pinned copies of the stage folders of the same names under `hardware/generated/daily-update/`)
 - Strata 0.2.30 (live) & 0.2.29 (rollback): `runtimes/strata-0230-20261212c/` and `runtimes/strata-0229-2026-12-08/` (plus `runtimes/strata-0220-2026-11-23/` for disabled 1-card Inkling seal).
-- Strata Qwen4 live and rollback builds are `runtimes/strata-rdna3-1789baa-q4-down-20261212/` and `runtimes/strata-0228-qwen4-dflash2-2026-12-07/`.
+- Strata Qwen4 live and rollback builds are `runtimes/strata-rdna3-1789baa-tools-20261212/` and `runtimes/strata-rdna3-1789baa-q4-down-20261212/`.
 - llama.cpp `runtimes/llama-20261212-767a4df/llama.cpp/` with rollback in `runtimes/daily-update/2026-12-01T-llama-b12910/llama/llama.cpp/`.
 - ComfyUI source: `/opt/local-llm/qualified-sources/comfyui` (`.venv` links to `runtime/comfyui/.venv`).
 
@@ -116,7 +116,7 @@ Use the existing private bearer key and access policy. Keep credentials out of h
 
 1. **Daily engine updates (manual).** Run `python3 hardware/daily-update/manual_update.py check` each session; build and validate updated engines with strict tool checks only (`qwen4-35b-strata` stays pinned; `Strata DeepSeek` is frozen; `llama.cpp` has no active route).
 2. **DeepSeek NaN on Strata:** resolved with `--ssd-cache 0` since November 12; keep RAM store off unless re-tested on a full long run.
-3. **Sustained performance.** [Production tests](../hardware/AMD-RUN-2026-12-12.md) completed 84 Strata streams in 31 minutes and six per Radiance route. Longer stability remains open. IQ8R led Qwen4 tool use at 66.0. Review Strata’s zero core episode passes before relying on multi-turn tools. [Optimization sources](../hardware/FORUM-OPTIMIZATION-SOURCES.md) cover the next Flash-Next and DeepSeek trials.
+3. **Sustained performance.** [Production tests](../hardware/AMD-RUN-2026-12-12.md) completed 84 Strata streams in 31 minutes and six per Radiance route. Longer stability remains open. [Tool validation](../hardware/STRATA-TOOLS-2026-12-12.md) · Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix. Check multi-step outputs before acting on them. [Optimization sources](../hardware/FORUM-OPTIMIZATION-SOURCES.md) cover the next Flash-Next and DeepSeek trials.
 4. **LAN verification.** The Mac received the expected unauthenticated 401 directly over Wi-Fi. The server passed authenticated checks with eleven routes. Monitor DHCP lease changes.
 5. **Stale metadata inside sealed profiles** (e.g. `"8GiB requested reserve"` notes): leave untouched until next re-seal.
 6. **Offline checks.** Run `python3 -B -m unittest discover -s hardware` and `python3 -B -m unittest discover -s dsh` in the operational checkout. See the [repository audit](../hardware/REPO-AUDIT-2026-12-12.md) for scope and results.

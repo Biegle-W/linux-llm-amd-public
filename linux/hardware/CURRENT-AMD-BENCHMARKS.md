@@ -1,6 +1,6 @@
 # Current AMD results — December 12, 2026
 
-[Production measurements](AMD-RUN-2026-12-12.md) cover 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0. IQ8R led Qwen4 tool use at 66.0/100.
+[Production measurements](AMD-RUN-2026-12-12.md) cover 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0. [Tool adapter update](STRATA-TOOLS-2026-12-12.md) · Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix.
 
 [Qwen4 production](QWEN4-TP2-PRODUCTION-2026-12-12.md) uses both GPUs for Strata and both Radiance variants. All three passed strict DSH checks through the hub.
 
@@ -15,7 +15,7 @@ Eleven routes are enabled ([repository checks](REPO-AUDIT-2026-12-12.md)). Route
 | `hy4-flash-sq-64-strata` | Strata 0.2.30 `strata-hy4` (Dec 12) | passed | 104.5 | 578 | 39.1 | — | — | — | — | 54.2 |
 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | passed | 300.9 | 1,338 | 39.1 | — | — | — | — | 57.9 |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 171.4 | 858 | 27.3 | — | — | — | — | 66.0 |
-| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | passed | 165.2 | 4,431 | 17.0 | — | — | — | — | 43.8 |
+| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | passed | 231.6 | 4,482 | 17.0 | — | — | — | — | 54.9 |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek `13eedf552417` (frozen) | passed | 5.7 (10.7–12.2†) | 135 | 59.0 | 54 | 62 | 166¶ | 3 | 70.3 |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.14 (Dec 12) | passed | 10.2 (9.5–17.1†) | 82 | 116.0 | 54 | 63 | 168 | 2 | 63.5 |
 | `glm-5.3-flash-maya` | Maya 1.2.14 (Dec 12) | passed‡ | 13.1 (17.8–22.1†) | 140 | 113.4 | 53 | 62 | 136 | 9 | 53.6 |
@@ -99,9 +99,9 @@ Tool-calling ranking beside the broad test above, run on the **shared 55-item BF
 | 6 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.23 `strata-inkling` DFlash 2 (Dec 4) | 64.7 | 34 | 4 | 88 | 5.7 |
 | 7 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.9 (Dec 9) | 63.5 (57.9) | 33 | 4 | 63 | 46.8 |
 | 8 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 (Dec 12) | 57.9 (61.2) | 33 | 3 | 42 | 5.7 |
-| 9 | `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` (Dec 9) | 54.2 (54.2†) | 30 | 3 | 51 | 56.0 |
-| 10 | `glm-5.3-flash-maya` | Maya 1.2.9 (Dec 9) | 53.6 (52.5) | 34 | 2 | 104 | 34.4 |
-| 11 | `qwen4-35b-strata` | Strata-rdna3 TP2 1789baa + Q4_K patch (Dec 12) | 43.8 (47.1) | 35 | 0 | 58 | 3.1 |
+| 9 | `qwen4-35b-strata` | Strata-rdna3 TP2 1789baa + tool patch (Dec 12) | 54.9 (60.4) | 35 | 2 | 17 | 3.2 |
+| 10 | `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` (Dec 9) | 54.2 (54.2†) | 30 | 3 | 51 | 56.0 |
+| 11 | `glm-5.3-flash-maya` | Maya 1.2.9 (Dec 9) | 53.6 (52.5) | 34 | 2 | 104 | 34.4 |
 | — | `kolibri-1.1-iq4_xs` (retired Dec 5) | llama.cpp PR 32891 (Dec 2) | 44.3 | 31 | 1 | 85 | 2.7 |
 
 - One episode moves the score by 5.6 points, one single-turn item by 1.25; routes a few points apart are not separated (no significance test was run).

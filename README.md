@@ -20,7 +20,7 @@ Eleven qualified routes are configured through one OpenAI-compatible API on TCP 
 | SGLang (gfx1100 build) | `f84475ccf593` | Weights fully in VRAM, two-card tensor parallel, with a DFlash2 draft model: `qwen3.8-27b-sglang-dflash2` |
 | Strata | upstream `v0.2.30` (`68d642db54d4`; `strata` 0.1.79, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 12) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
 | Radiance | 2.9.0 `acd90986892f` with local CPU shard packing | Qwen4 IQ4R-V4 and IQ8R, both TP2 with BF16 KV and DFlash2 |
-| Strata Qwen4 (pinned) | Strata-rdna3 `1789baa` with Q4_K down patch | `qwen4-35b-strata` on both GPUs, DFlash2 and RAM-locked n-grams |
+| Strata Qwen4 (pinned) | Strata-rdna3 `1789baa` with Q4_K down and tool patches | `qwen4-35b-strata` on both GPUs, DFlash2 and RAM-locked n-grams |
 | Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
 | Maya | `7feea0abca26` (v1.2.14, December 12) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
 | llama.cpp | HIP build `767a4df74d7c` (December 12) | No route since Kolibri 1.1 was retired on December 5 |
@@ -39,7 +39,7 @@ Speed figures come from the latest standard short tool-call check on each route'
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | same UD-IQ1_S weights | 32,768 | SSD streaming (shared NVMe), RAM store off | 5.7 (10.7–12.2⁴) | 135 | 33/45 · 70.3 |
 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ4R-V4 + DFlash2 | 131,072 | Both cards, disk n-grams, P2P on | 300.9 | 1,338 | 32/45 · 57.9 |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ8R + DFlash2 | 131,072 | Both cards, disk n-grams, P2P off | 171.4 | 858 | 32/45 · 66.0 |
-| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | Qwen4-35B-A3B UD-IQ4_XS | 131,072 | Both cards, INT8 KV, PLE in RAM | 165.2 | 4,431 | 31/45 · 43.8 |
+| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | Qwen4-35B-A3B UD-IQ4_XS | 131,072 | Both cards, INT8 KV, PLE in RAM | 231.6 | 4,482 | 31/45 · 54.9 |
 | `hy4-flash-sq-64-strata` | Strata 0.2.30 `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | 32,768 | Both cards EP (~34 GB VRAM, 22 GB RAM, ~36 GiB RAM free) | 104.5 | 578 | 28/45 · 54.2 |
 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.30 `strata-inkling` (DFlash 2) | Inkling 2 Mini SQ-20 `.strata` + vision | 262,144 | VRAM, both cards EP (~9.6 GB on display card) | 144.2 | 2,231 | 23/45 · 64.7 |
 | `glm-5.3-flash-maya` | Maya 1.2.14 | GLM-5.3-Flash Maya-S v2 IQ2_XXS | 32,768 | SSD streaming (shared NVMe), 40 GB RAM tier | 13.1 | 140 | 22/45 · 53.6 |
@@ -53,7 +53,7 @@ Speed figures come from the latest standard short tool-call check on each route'
 
 Qwen4 and Strata 0.2.30 speeds use the shared client clock on short streamed calls with zero cached tokens. Earlier engine figures use different timing methods.
 
-[Sustained Qwen4 tests](linux/hardware/AMD-RUN-2026-12-12.md) completed 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0. IQ8R led Qwen4 tool use at 66.0/100.
+[Sustained Qwen4 tests](linux/hardware/AMD-RUN-2026-12-12.md) completed 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0. [Tool adapter update](linux/hardware/STRATA-TOOLS-2026-12-12.md) · Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix.
 
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
 - [All three Qwen4 routes](linux/hardware/QWEN4-TP2-PRODUCTION-2026-12-12.md) passed strict production validation. [Strata TP2](linux/hardware/QWEN4-TP2-QUALITY-2026-12-12.md) scored 31/45 and sustained 261.7 tok/s for prose and 437.8 tok/s for Python at the 128K tier.
@@ -118,6 +118,8 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - [Validation](VALIDATION.md): validation scope of this public reference.
 
 ### Latest changes (November 17 – December 12)
+
+- **Dec 12.** [Strata tool fix](linux/hardware/STRATA-TOOLS-2026-12-12.md) preserves call IDs and decodes typed booleans. Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix. The earlier sustained and broad tests predate this change.
 
 - **Dec 12.** [Engine maintenance and Qwen4 tests](linux/hardware/AMD-RUN-2026-12-12.md) updated Strata and inactive llama.cpp, ranked all three Qwen4 routes and checked long streams. The Mac reached the LAN API. [Research notes](linux/hardware/FORUM-OPTIMIZATION-SOURCES.md) cover Flash-Next and DeepSeek.
 

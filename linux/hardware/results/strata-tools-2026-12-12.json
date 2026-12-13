@@ -1,0 +1,348 @@
+{
+  "before": {
+    "stats": {
+      "model": "qwen4-35b-strata",
+      "group": "large",
+      "manifest_hash": "9241163fe3c1c9ac7c9ed9c1470ae42b812fd6205816875c8e160373e003aa01",
+      "start_utc": "2026-12-12T23:23:13.037973+00:00",
+      "end_utc": "2026-12-12T23:26:21.799310+00:00",
+      "load_seconds": 0.907452,
+      "item_seconds": 187.80837,
+      "status": "completed",
+      "health_answered": null,
+      "single_correct": 35,
+      "episodes_passed": 0,
+      "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+      "complete": true,
+      "score_meaningful": true,
+      "score": 43.8,
+      "timeouts": 0,
+      "pools": {
+        "parallel": {
+          "correct": 12,
+          "scored": 15,
+          "total": 15,
+          "timeouts": 0
+        },
+        "irrelevance": {
+          "correct": 14,
+          "scored": 15,
+          "total": 15,
+          "timeouts": 0
+        },
+        "simple": {
+          "correct": 9,
+          "scored": 10,
+          "total": 10,
+          "timeouts": 0
+        },
+        "mt_base": {
+          "correct": 1,
+          "scored": 5,
+          "total": 5,
+          "timeouts": 0
+        },
+        "mt_miss_param": {
+          "correct": 0,
+          "scored": 5,
+          "total": 5,
+          "timeouts": 0
+        },
+        "mt_miss_func": {
+          "correct": 0,
+          "scored": 5,
+          "total": 5,
+          "timeouts": 0
+        }
+      },
+      "episodes15_passed": 1,
+      "score15": 47.1
+    },
+    "episodes": [
+      {
+        "id": "multi_turn_base_138",
+        "core": true,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_param_84",
+        "core": true,
+        "result": "empty_turn_model_response",
+        "booleans": 0,
+        "wrong_type": 9
+      },
+      {
+        "id": "multi_turn_miss_func_87",
+        "core": true,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 2
+      },
+      {
+        "id": "multi_turn_base_184",
+        "core": true,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_param_27",
+        "core": true,
+        "result": "empty_turn_model_response",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_func_5",
+        "core": true,
+        "result": "execution_response_mismatch",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_base_71",
+        "core": true,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 2
+      },
+      {
+        "id": "multi_turn_miss_param_68",
+        "core": true,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 3
+      },
+      {
+        "id": "multi_turn_miss_func_85",
+        "core": true,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 3
+      },
+      {
+        "id": "multi_turn_base_27",
+        "core": false,
+        "result": "pass",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_param_184",
+        "core": false,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_func_184",
+        "core": false,
+        "result": "empty_turn_model_response",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_base_68",
+        "core": false,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 3
+      },
+      {
+        "id": "multi_turn_miss_param_86",
+        "core": false,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 3
+      },
+      {
+        "id": "multi_turn_miss_func_72",
+        "core": false,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 4
+      }
+    ]
+  },
+  "after": {
+    "stats": {
+      "model": "qwen4-35b-strata",
+      "group": "large",
+      "manifest_hash": "9241163fe3c1c9ac7c9ed9c1470ae42b812fd6205816875c8e160373e003aa01",
+      "start_utc": "2026-12-13T00:39:42.605224+00:00",
+      "end_utc": "2026-12-13T00:42:57.731396+00:00",
+      "load_seconds": 0.257791,
+      "item_seconds": 194.847574,
+      "status": "completed",
+      "health_answered": null,
+      "single_correct": 35,
+      "episodes_passed": 2,
+      "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+      "complete": true,
+      "score_meaningful": true,
+      "score": 54.9,
+      "timeouts": 0,
+      "pools": {
+        "parallel": {
+          "correct": 12,
+          "scored": 15,
+          "total": 15,
+          "timeouts": 0
+        },
+        "irrelevance": {
+          "correct": 14,
+          "scored": 15,
+          "total": 15,
+          "timeouts": 0
+        },
+        "simple": {
+          "correct": 9,
+          "scored": 10,
+          "total": 10,
+          "timeouts": 0
+        },
+        "mt_base": {
+          "correct": 3,
+          "scored": 5,
+          "total": 5,
+          "timeouts": 0
+        },
+        "mt_miss_param": {
+          "correct": 1,
+          "scored": 5,
+          "total": 5,
+          "timeouts": 0
+        },
+        "mt_miss_func": {
+          "correct": 1,
+          "scored": 5,
+          "total": 5,
+          "timeouts": 0
+        }
+      },
+      "episodes15_passed": 5,
+      "score15": 60.4
+    },
+    "episodes": [
+      {
+        "id": "multi_turn_base_138",
+        "core": true,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_param_84",
+        "core": true,
+        "result": "empty_turn_model_response",
+        "booleans": 1,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_func_87",
+        "core": true,
+        "result": "pass",
+        "booleans": 1,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_base_184",
+        "core": true,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_param_27",
+        "core": true,
+        "result": "empty_turn_model_response",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_func_5",
+        "core": true,
+        "result": "execution_response_mismatch",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_base_71",
+        "core": true,
+        "result": "pass",
+        "booleans": 1,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_param_68",
+        "core": true,
+        "result": "instance_state_mismatch",
+        "booleans": 1,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_func_85",
+        "core": true,
+        "result": "execution_response_mismatch",
+        "booleans": 1,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_base_27",
+        "core": false,
+        "result": "pass",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_param_184",
+        "core": false,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_func_184",
+        "core": false,
+        "result": "instance_state_mismatch",
+        "booleans": 0,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_base_68",
+        "core": false,
+        "result": "pass",
+        "booleans": 1,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_param_86",
+        "core": false,
+        "result": "pass",
+        "booleans": 1,
+        "wrong_type": 0
+      },
+      {
+        "id": "multi_turn_miss_func_72",
+        "core": false,
+        "result": "execution_response_mismatch",
+        "booleans": 1,
+        "wrong_type": 0
+      }
+    ]
+  },
+  "validation": {
+    "protocol": "dsh-client-v1",
+    "prompt_tokens": 5726,
+    "output_tokens": 39,
+    "cached_tokens": 0,
+    "ttft_s": 1.2776209239964373,
+    "prompt_tokens_per_ttft": 4481.767551277179,
+    "effective_prefill_tps": 4481.767551277179,
+    "client_decode_tps": 231.60043487030643,
+    "meaningful_chunks": 21,
+    "loading_excluded": true
+  }
+}

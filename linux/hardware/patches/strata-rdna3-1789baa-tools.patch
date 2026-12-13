@@ -1,0 +1,103 @@
+--- a/serve/frontend.py
++++ b/serve/frontend.py
+@@ -583,6 +583,8 @@
+         out = {"role": role, "content": _parts_of(content) if images else _text_of(content)}
+         if m.get("reasoning_content"):
+             out["reasoning_content"] = m["reasoning_content"]
++        if role == "tool" and isinstance(m.get("tool_call_id"), str):
++            out["tool_call_id"] = m["tool_call_id"]
+         if m.get("tool_calls"):
+             calls = []
+             for c in _object_list(m["tool_calls"], "tool_calls"):
+@@ -590,6 +592,8 @@
+                 if not isinstance(fn, dict):
+                     raise ValueError("tool_calls must be a list of objects (each with a \"function\" object)")
+                 calls.append({"function": {"name": fn.get("name"), "arguments": tool_arguments(fn.get("arguments"))}})
++                if isinstance(c.get("id"), str):
++                    calls[-1]["id"] = c["id"]
+             out["tool_calls"] = calls
+         messages.append(out)
+     tools = [t.get("function", t) if t.get("type") == "function" else t
+@@ -869,6 +873,25 @@
+ _JSON_FENCE = re.compile(r"```[ \t]*(?:json)?[ \t]*\r?\n\s*", re.I)
+
+
++def _typed_boolean(value, declared):
++    """Qwen may echo True/False from descriptions. Only explicit boolean fields opt in."""
++    if declared == "boolean" and isinstance(value, str):
++        token = value.strip().lower()
++        if token in ("true", "false"):
++            return token == "true"
++    return value
++
++
++def _xml_value(value, declared):
++    if declared == "string":
++        return value
++    try:
++        value = json.loads(value)
++    except ValueError:
++        pass
++    return _typed_boolean(value, declared)
++
++
+ def json_tool_call(body: str, schemas: dict) -> ToolCall | None:
+     """`{"name": N, "arguments": {...}}` (or "parameters", or the arguments as a JSON string) of a declared tool -> its
+     call; anything else -> None.  #2037: the object may sit in a Markdown fence (```json ... ```)."""
+@@ -891,7 +914,12 @@
+             return None
+     if args is None:
+         args = {}
+-    return ToolCall(name=obj["name"], arguments=args) if isinstance(args, dict) else None
++    if not isinstance(args, dict):
++        return None
++    props = ((schemas[obj["name"]] or {}).get("parameters") or {}).get("properties") or {}
++    return ToolCall(name=obj["name"], arguments={
++        k: _typed_boolean(v, (props.get(k) or {}).get("type")) for k, v in args.items()
++    })
+
+
+ def parse_tool_call(body: str, schema: dict | None = None) -> ToolCall:
+@@ -917,13 +945,7 @@
+         if value.endswith("\n"):
+             value = value[:-1]
+         declared = (props.get(pname) or {}).get("type")
+-        if declared == "string":
+-            args[pname] = value
+-        else:
+-            try:
+-                args[pname] = json.loads(value)
+-            except ValueError:
+-                args[pname] = value
++        args[pname] = _xml_value(value, declared)
+     return ToolCall(name=name, arguments=args)
+
+
+@@ -1156,6 +1178,7 @@
+         self.sfirst = True
+         self.sval_started = False
+         self.sdeclared = {}
++        self.sraw_type = None
+
+     def _wrapped_call_end(self) -> int:
+         # Without a closing tag the structural walk cannot finish. Search only
+@@ -1212,6 +1235,7 @@
+                         args('"')
+                         self.ss, self.sval_started = "str", False
+                     else:
++                        self.sraw_type = self.sdeclared.get(pname)
+                         self.ss = "raw"
+                 elif stripped.startswith("</function>"):
+                     self.sp += len("</function>")
+@@ -1252,10 +1276,7 @@
+                     value = value[1:]
+                 if value.endswith("\n"):
+                     value = value[:-1]
+-                try:
+-                    v = json.loads(value)
+-                except ValueError:
+-                    v = value
++                v = _xml_value(value, self.sraw_type)
+                 args(json.dumps(v, ensure_ascii=False))
+                 self.sp += end + len(PARAM_END)
+                 self.ss = "between"

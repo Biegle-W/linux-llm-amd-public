@@ -118,14 +118,15 @@
   "engine_commit": "1789baa73c1d6b7ed44a33dec9100a8548fd95cb",
   "engine_version": "0.1.49.1",
   "engine_build": "HIP gfx1100, ROCm 7.2.3, q4_lite, native experts, PREFILL_MMQ and MMQ_KQUANTS",
-  "engine_directory": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003",
+  "engine_directory": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003-tools",
   "engine_files_sha256": {
     "engine/strata": "cdd4993f700397337c7fd03792aeb3a4da061b1a9ca2ab5af83b0653a4113b7e",
     "control/strata.py": "8c7a97a9a0cc4a323f2662122ce4aec50fd55813fef16a108f52d6a4f0ae0b57",
     "control/serve/server.py": "4502f66f6923c0896bf97073cb6650e2a2b88740e46f95008b2ecca0e702acde",
-    "control/data/draft_vocab.bin": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
+    "control/data/draft_vocab.bin": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91",
+    "control/serve/frontend.py": "0cef41c85abd9dc8b68f7adca80f696c020e4725685a8b1bb5df4ed08c9e4605"
   },
-  "control_note": "Pinned fork control with the managed UI guard.",
+  "control_note": "Managed UI guard and schema-aware tool argument and call ID patch.",
   "update_pin": "Pinned Strata-rdna3 1789baa with Q4_K down support and DFlash2 on two RX 7900 XTX GPUs.",
   "drafting": "DFlash2 Q8 pack, block-input tap, spec 6, draft confidence 0.5",
   "tokenizer_directory": "models/streaming/Strata/qwen4-35b-a3b/pack-trunk40/tokenizer",
@@ -149,5 +150,6 @@
       "terminal/data/draft_vocab.bin": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
     }
   },
-  "patch_sha256": "2311fa073e6cab347360b664c8c087490b12698796b84f1ca8ab00421c74792c"
+  "patch_sha256": "2311fa073e6cab347360b664c8c087490b12698796b84f1ca8ab00421c74792c",
+  "control_patch_sha256": "5d85fadaa00086fce9e443fd71f18df1966d57567b4c6ef790981158a3f474a5"
 }
