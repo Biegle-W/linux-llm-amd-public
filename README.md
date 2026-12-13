@@ -4,8 +4,6 @@ Sanitized public reference for a separately maintained private operational repos
 
 Eleven qualified routes are configured through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. Updated December 12, 2026.
 
-**AMD GPU fault hold active.** [Qwen4 Strata incident](linux/hardware/STRATA-AUTO-2026-12-12.md) · GPU loads are paused pending owner release.
-
 ## Project overview
 
 ### Hardware and serving architecture
@@ -121,7 +119,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
-- **Dec 12.** The [DFlash2 workaround](linux/hardware/STRATA-DF2-2026-12-12.md) passed offline checks. GPU validation awaits hold release.
+- **Dec 12.** [DFlash2 validation](linux/hardware/STRATA-DF2-2026-12-12.md) · The restored tool adapter with the draft head on one GPU completed 55/55 in isolation, scoring 53.6/100 with 2/9 core episodes. No split timeout or GPU fault occurred. The hold is cleared. The live profile still uses the split draft head pending deployment approval.
 
 - **Dec 12.** [Qwen4 Strata full trial](linux/hardware/STRATA-AUTO-2026-12-12.md) · The isolated candidate scored 72.8 with 5/9 core episodes. The hub rerun stopped on a GPU page fault. The previous adapter was restored and its 54.9 score stands.
 
