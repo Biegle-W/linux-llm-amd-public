@@ -2,7 +2,7 @@
 
 Sanitized public reference for a separately maintained private operational repository. The Linux tree is in [`linux/`](linux/). Example paths use `/opt/local-llm`, `/mnt/shared` and `/mnt/shared-nvme`; configure them locally.
 
-Eleven qualified routes are configured through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. Updated December 12, 2026.
+Eleven qualified routes are configured through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. Updated December 13, 2026.
 
 ## Project overview
 
@@ -53,10 +53,10 @@ Speed figures come from the latest standard short tool-call check on each route'
 
 Qwen4 and Strata 0.2.30 speeds use the shared client clock on short streamed calls with zero cached tokens. Earlier engine figures use different timing methods.
 
-[Sustained Qwen4 tests](linux/hardware/AMD-RUN-2026-12-12.md) completed 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0. [Tool adapter update](linux/hardware/STRATA-TOOLS-2026-12-12.md) · Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix.
+[Sustained Qwen4 tests](linux/hardware/AMD-RUN-2026-12-12.md) completed 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0. [Combined Qwen4 Strata deployment](linux/hardware/STRATA-COMBINED-2026-12-12.md) passed strict hub validation. The current configuration scored 72.8 in isolation. The 54.9 hub ranking and sustained measurements predate it.
 
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
-- [All three Qwen4 routes](linux/hardware/QWEN4-TP2-PRODUCTION-2026-12-12.md) passed strict production validation. [Strata TP2](linux/hardware/QWEN4-TP2-QUALITY-2026-12-12.md) scored 31/45 and sustained 261.7 tok/s for prose and 437.8 tok/s for Python at the 128K tier.
+- [Qwen4 Strata](linux/hardware/STRATA-COMBINED-2026-12-12.md) and [both Radiance variants](linux/hardware/RADIANCE-PRODUCTION-2026-12-12.md) passed strict hub validation on December 12.
 - Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 12, on Strata 0.2.30 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Both Maya routes: strict tool check, December 12, on Maya 1.2.14 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Strata DeepSeek: strict tool check, December 7, after the weight move ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)).
@@ -117,15 +117,10 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - [Changelog](linux/hardware/CHANGELOG.md): every change, with links to dated reports.
 - [Validation](VALIDATION.md): validation scope of this public reference.
 
-### Latest changes (November 17 – December 12)
+### Latest changes
 
-- **Dec 12.** [Combined tool deployment](linux/hardware/STRATA-COMBINED-2026-12-12.md) · Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. The combined configuration is live and passed strict hub validation.
-
-- **Dec 12.** [DFlash2 validation](linux/hardware/STRATA-DF2-2026-12-12.md) · The restored tool adapter with the draft head on one GPU completed 55/55 in isolation, scoring 53.6/100 with 2/9 core episodes. No split timeout or GPU fault occurred. The hold is cleared. Qwen4 Strata passed the strict hub check with both GPUs on the main model and one GPU on the DFlash2 draft head.
-
-- **Dec 12.** [Qwen4 Strata full trial](linux/hardware/STRATA-AUTO-2026-12-12.md) · The isolated candidate scored 72.8 with 5/9 core episodes. The hub rerun stopped on a GPU page fault. The previous adapter was restored and its 54.9 score stands.
-
-- **Dec 12.** [Strata tool fix](linux/hardware/STRATA-TOOLS-2026-12-12.md) preserves call IDs and decodes typed booleans. Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix. The earlier sustained and broad tests predate this change.
+- **Dec 13.** [Project audit](linux/hardware/REPO-AUDIT-2026-12-13.md) verified all 11 routes and reclaimed 13.1 GB from superseded builds. No weights or production settings changed.
+- **Dec 12.** [Qwen4 Strata](linux/hardware/STRATA-COMBINED-2026-12-12.md) now combines automatic tool guidance with the [single-GPU draft head](linux/hardware/STRATA-DF2-2026-12-12.md). Both cards run the main model.
 
 - **Dec 12.** [Engine maintenance and Qwen4 tests](linux/hardware/AMD-RUN-2026-12-12.md) updated Strata and inactive llama.cpp, ranked all three Qwen4 routes and checked long streams. The Mac reached the LAN API. [Research notes](linux/hardware/FORUM-OPTIMIZATION-SOURCES.md) cover Flash-Next and DeepSeek.
 
@@ -147,6 +142,9 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - **Dec 12:** [Radiance trial](linux/hardware/RADIANCE-COMPAT-2026-12-12.md) passed the read-tool check on one and two cards with IQ4R-V4. IQ8R passed after the [loader workaround](linux/hardware/RADIANCE-IQ8R-FIX-2026-12-12.md). The hold is cleared.
 - **Dec 12:** Restored the LAN listener. [Gateway checks and client status](linux/network/LAN-GATEWAY-2026-12-12.md).
 - **Dec 12:** Maya 1.2.14 passed strict tool validation on both routes. DeepSeek 10.2 tok/s, GLM 13.1 tok/s ([ledger](linux/hardware/DAILY-UPDATES.md)).
+<details>
+<summary>Earlier changes, November 17 to December 11</summary>
+
 - **Dec 11 (second run):** Maya 1.2.12 (GLM, DeepSeek) promoted after parity and the strict tool check: GLM 12.5 tok/s (12.8 on 1.2.11), DeepSeek 6.8 tok/s (7.6), a warning ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 11:** daily engine update (the server was off on December 10). Maya 1.2.11 (GLM, DeepSeek) promoted after parity and the strict tool check: DeepSeek 7.6 tok/s (7.4 on 1.2.9), GLM 12.8 tok/s (13.2). Strata 0.2.29, vLLM and SGLang current ([ledger](linux/hardware/DAILY-UPDATES.md)).
 - **Dec 9:** completed the shared 55-item short tool-use ranking across the nine routes then enabled (Qwen3.8-27B SGLang 77.1, DeepSeek on Strata 70.3, Qwen3.8-27B vLLM 66.5, Flash-Next 66.5, Inkling 64.7, DeepSeek on Maya 63.5, Qwen4-35B 54.9, Hy4-Flash 54.2, GLM 53.6; [results](linux/hardware/results/tooluse-short-shared-2026-12.json)), hardened guards/hub/routers/ComfyUI locking/weights tracker, added `manual_update.py`, pruned ~21 GB of superseded builds, and synced `local-llm-public` ([changelog](linux/hardware/CHANGELOG.md)).
@@ -196,6 +194,8 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - **Nov 22:** cleanup deleted superseded trial builds and two old archives (10.9 GB and 3.2 GB) ([changelog](linux/hardware/CHANGELOG.md)).
 - **Nov 18:** one 1 GiB free-RAM floor for every model load; Maya and Strata DeepSeek wait up to 15 s for VRAM release after a switch ([changelog](linux/hardware/CHANGELOG.md)).
 - **Nov 17:** Flash-Next tuned, then moved to the RDNA3 fork with no fixed expert RAM budget; public suite 169 of 216 ([changelog](linux/hardware/CHANGELOG.md)).
+
+</details>
 
 ## Rules
 

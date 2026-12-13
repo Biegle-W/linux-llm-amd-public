@@ -4,6 +4,7 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 13, [Project audit](REPO-AUDIT-2026-12-13.md).** Verified 11 routes, removed 13.1 GB of obsolete build products and clarified the current Qwen4 results.
 - **Dec 12, [Combined Qwen4 Strata deployment](STRATA-COMBINED-2026-12-12.md).** Enabled automatic tool guidance with the single-GPU draft head. Strict hub read, follow-up and unload passed.
 - **Dec 12, [Combined Strata trial](STRATA-COMBINED-2026-12-12.md).** Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. Production stayed unchanged.
 - **Dec 12, [Qwen4 Strata deployment](STRATA-DF2-2026-12-12.md).** Disabled draft-head splitting on this route only. Strict hub read, follow-up and unload passed.
