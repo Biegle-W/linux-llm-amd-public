@@ -136,13 +136,15 @@ nice -n 10 cmake --build "{build}" --target strata-hy4 -j 6
             stdout=log, stderr=subprocess.STDOUT,
         ).returncode
         if ink_rc != 0 and not (build / 'src/inkling2/strata-inkling').is_file():
-            relink = subprocess.run(
-                ['bash', '-c', f'cd "{build}" && ninja -n src/inkling2/strata-inkling | tail -n 1'],
-                capture_output=True, text=True, check=True,
-            ).stdout.strip()
-            if 'strata-inkling' not in relink:
+            # A Ninja dry run prints a progress label, not the linker command.
+            commands = subprocess.check_output(
+                [str(toolchain / 'bin/ninja'), '-C', str(build), '-t', 'commands', 'src/inkling2/strata-inkling'],
+                text=True,
+            )
+            relink = commands.splitlines()[-1]
+            if ' -o src/inkling2/strata-inkling ' not in relink or '-O3 -DNDEBUG' not in relink:
                 raise RuntimeError('Could not locate strata-inkling link command')
-            cmd = relink.replace('-O3 -DNDEBUG', '-O3 -DNDEBUG -no-pie')
+            cmd = relink.replace('-O3 -DNDEBUG', '-O3 -DNDEBUG -no-pie', 1)
             subprocess.run(['bash', '-c', f'source "{ROOT}/hardware/rocm-env.sh"; '
                                           f'export LD_LIBRARY_PATH="{toolchain}/lib:$LD_LIBRARY_PATH"; '
                                           f'cd "{build}" && {cmd}'],

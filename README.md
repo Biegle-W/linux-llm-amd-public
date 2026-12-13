@@ -18,30 +18,30 @@ Eleven qualified routes are configured through one OpenAI-compatible API on TCP 
 |---|---|---|
 | vLLM (ROCm) | `0.33.0rc1.dev229+g3966924d5.rocm72` | Weights fully in VRAM, two-card tensor parallel: `qwen3.8-27b-vllm` |
 | SGLang (gfx1100 build) | `f84475ccf593` | Weights fully in VRAM, two-card tensor parallel, with a DFlash2 draft model: `qwen3.8-27b-sglang-dflash2` |
-| Strata | upstream `v0.2.29` (`3f72fa282604`; `strata` 0.1.77, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 8) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
+| Strata | upstream `v0.2.30` (`68d642db54d4`; `strata` 0.1.79, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 12) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
 | Radiance | 2.9.0 `acd90986892f` with local CPU shard packing | Qwen4 IQ4R-V4 and IQ8R, both TP2 with BF16 KV and DFlash2 |
 | Strata Qwen4 (pinned) | Strata-rdna3 `1789baa` with Q4_K down patch | `qwen4-35b-strata` on both GPUs, DFlash2 and RAM-locked n-grams |
 | Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
 | Maya | `7feea0abca26` (v1.2.14, December 12) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
-| llama.cpp | installed build b12910 (`6d0716cff496`, December 1) | No route since Kolibri 1.1 was retired on December 5 |
+| llama.cpp | HIP build `767a4df74d7c` (December 12) | No route since Kolibri 1.1 was retired on December 5 |
 | ComfyUI | 0.45.5 | Image and video ([graphics](linux/graphics/README.md)); not part of the LLM hub |
 
 ### Enabled models
 
-Speed figures come from the latest standard short tool-call check on each route's current engine: one DSH read-tool round trip with about 5.7–7.9K prompt tokens and 25 tool definitions from a cold start. **Main quality ranking** since November 26 is the broad [rank tier](linux/hardware/CURRENT-AMD-BENCHMARKS.md#broad-ranking-test-november-26) (correct out of 45 shared items). **Tool-use** is the shared 55-item short tool-use score out of 100 (completed across the nine routes then enabled on December 2–9; [results JSON](linux/hardware/results/tooluse-short-shared-2026-12.json)). All figures are short checks, not sustained or full-context benchmarks. Source: [current results](linux/hardware/CURRENT-AMD-BENCHMARKS.md).
+Speed figures come from the latest standard short tool-call check on each route's current engine: one DSH read-tool round trip with about 5.5–7.9K prompt tokens and 25 tool definitions from a cold start. **Main quality ranking** since November 26 is the broad [rank tier](linux/hardware/CURRENT-AMD-BENCHMARKS.md#broad-ranking-test-november-26) (correct out of 45 shared items). **Tool-use** is the shared 55-item short tool-use score out of 100 (completed across all eleven routes on December 2–12; [results JSON](linux/hardware/results/tooluse-short-shared-2026-12.json)). All figures are short checks, not sustained or full-context benchmarks. Source: [current results](linux/hardware/CURRENT-AMD-BENCHMARKS.md).
 
 | Hub name | Engine | Weights / quant | Context | Placement | Decode tok/s | Prompt read tok/s | Quality: broad /45 · tool-use /100 |
 |---|---|---|---:|---|---:|---:|---|
-| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.29 | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS | 262,144 | SSD streaming (shared NVMe), both cards | 180.3 | 1,581 | 37/45 · 66.5 |
+| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.30 | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS | 262,144 | SSD streaming (shared NVMe), both cards | 218.6 | 1,495 | 37/45 · 66.5 |
 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | Qwen3.8-27B AutoRound W4A16 + DFlash2 drafter | 163,840 | VRAM, both cards | 208.5 | 1,736 | 36/45 · 77.1 |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.14 | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S | 32,768 | SSD streaming (shared NVMe), `64gb-q1-v1` RAM tier | 10.2 | 82 | 35/45 · 63.5 |
 | `qwen3.8-27b-vllm` | vLLM TP2 | Qwen3.8-27B AutoRound W4A16 | 163,840 | VRAM, both cards | 153.1 | 1,766 | 34/45 · 66.5 |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | same UD-IQ1_S weights | 32,768 | SSD streaming (shared NVMe), RAM store off | 5.7 (10.7–12.2⁴) | 135 | 33/45 · 70.3 |
-| `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ4R-V4 + DFlash2 | 131,072 | Both cards, disk n-grams, P2P on | 300.9 | 1,338 | 32/45 · — |
-| `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ8R + DFlash2 | 131,072 | Both cards, disk n-grams, P2P off | 171.4 | 858 | 32/45 · — |
-| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | Qwen4-35B-A3B UD-IQ4_XS | 131,072 | Both cards, INT8 KV, PLE in RAM | 165.2 | 4,431 | 31/45 · — |
-| `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | 32,768 | Both cards EP (~34 GB VRAM, 22 GB RAM, ~36 GiB RAM free) | 69.3 | 602 | 28/45 · 54.2 |
-| `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.29 `strata-inkling` (DFlash 2) | Inkling 2 Mini SQ-20 `.strata` + vision | 262,144 | VRAM, both cards EP (~9.6 GB on display card) | 146.5 | 2,202 | 23/45 · 64.7 |
+| `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ4R-V4 + DFlash2 | 131,072 | Both cards, disk n-grams, P2P on | 300.9 | 1,338 | 32/45 · 57.9 |
+| `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ8R + DFlash2 | 131,072 | Both cards, disk n-grams, P2P off | 171.4 | 858 | 32/45 · 66.0 |
+| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | Qwen4-35B-A3B UD-IQ4_XS | 131,072 | Both cards, INT8 KV, PLE in RAM | 165.2 | 4,431 | 31/45 · 43.8 |
+| `hy4-flash-sq-64-strata` | Strata 0.2.30 `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | 32,768 | Both cards EP (~34 GB VRAM, 22 GB RAM, ~36 GiB RAM free) | 104.5 | 578 | 28/45 · 54.2 |
+| `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.30 `strata-inkling` (DFlash 2) | Inkling 2 Mini SQ-20 `.strata` + vision | 262,144 | VRAM, both cards EP (~9.6 GB on display card) | 144.2 | 2,231 | 23/45 · 64.7 |
 | `glm-5.3-flash-maya` | Maya 1.2.14 | GLM-5.3-Flash Maya-S v2 IQ2_XXS | 32,768 | SSD streaming (shared NVMe), 40 GB RAM tier | 13.1 | 140 | 22/45 · 53.6 |
 
 1. Measured on the Strata RDNA3 fork, which was replaced and deleted on November 23. The weights are the same, and quality was not rerun (owner rule).
@@ -51,11 +51,13 @@ Speed figures come from the latest standard short tool-call check on each route'
 5. Strict tool check through the hub on November 25, when the route was added: a 69-token answer to a 6,239-token prompt from a cold start, load 35 s, at least 2.4 GiB free on each card. The follow-up turn reused the prompt cache (first token 0.8 s).
 6. Source: [Hy4-Flash retry report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md). Measured on a side server on November 24 with the same engine and settings, before the route was added.
 
-Qwen4 speeds use the shared client clock on short streamed calls with zero cached tokens. Earlier engine figures use different timing methods. A dash means the separate tool-use ranking has yet to run.
+Qwen4 and Strata 0.2.30 speeds use the shared client clock on short streamed calls with zero cached tokens. Earlier engine figures use different timing methods.
+
+[Sustained Qwen4 tests](linux/hardware/AMD-RUN-2026-12-12.md) completed 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0. IQ8R led Qwen4 tool use at 66.0/100.
 
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
 - [All three Qwen4 routes](linux/hardware/QWEN4-TP2-PRODUCTION-2026-12-12.md) passed strict production validation. [Strata TP2](linux/hardware/QWEN4-TP2-QUALITY-2026-12-12.md) scored 31/45 and sustained 261.7 tok/s for prose and 437.8 tok/s for Python at the 128K tier.
-- Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 8, on Strata 0.2.29 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
+- Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 12, on Strata 0.2.30 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Both Maya routes: strict tool check, December 12, on Maya 1.2.14 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - Strata DeepSeek: strict tool check, December 7, after the weight move ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)).
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
@@ -99,7 +101,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - **Validation** runs after an engine, route or weights change. One strict DSH read, matching result, exact second-step answer and owned unload per affected route. The first request supplies client timings with model load excluded.
 - **Main quality ranking** uses the [shared rank tier](linux/benchmarks/shared/rank/README.md) on request. Rank strict correct answers out of the first 45, report the 30-item core and coverage out of 144. The budget after warm-up is 15 or 30 minutes according to route class.
 - **Other quality checks** including quick blocks and gBench run only on request.
-- **Tool-use ranking** uses the [separate short tool-use test](linux/hardware/quant-eval/tooluse/README.md). The [December results](linux/hardware/results/tooluse-short-shared-2026-12.json) cover the nine routes enabled before Radiance.
+- **Tool-use ranking** uses the [separate short tool-use test](linux/hardware/quant-eval/tooluse/README.md). The [December results](linux/hardware/results/tooluse-short-shared-2026-12.json) cover all eleven routes, including the three Qwen4 TP2 runs.
 - **Existing routes are not rerun.** The 216-item public suite runs only when the owner asks.
 - **Same benchmarks as the NVIDIA server** (owner, November 26): [`benchmarks/shared/`](linux/benchmarks/shared/README.md) holds the shared model set, the tool-use items, the two test types (the validation test, minutes, on every change; the quality rankings, only when the owner asks) and, since December 4, the rank tier itself (owner: both servers have the same quality tests; the rank tier is the main ranking on both, the short tool-use test the tool-calling ranking) and the speed report fields; `python3 benchmarks/shared/check_shared.py --server amd` checks the server against them.
 - **Engine update: strict tool check.** Each update is built in isolation and installed provisionally. Then every enabled route on that engine gets one strict two-step DSH read-tool round trip through the hub and an owned unload, followed by review and promotion, with rollback on failure. Since December 4 that is the whole check (owner): the six gBench template and tool cases (`run_golden.py --engine-check`, shared with NVIDIA) are a quality test and run only when the owner asks. A minor slowdown is never a reason to reject an update (sources: [engine update ledger](linux/hardware/DAILY-UPDATES.md), [method](linux/hardware/daily-update/README.md)).
@@ -116,6 +118,8 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - [Validation](VALIDATION.md): validation scope of this public reference.
 
 ### Latest changes (November 17 – December 12)
+
+- **Dec 12.** [Engine maintenance and Qwen4 tests](linux/hardware/AMD-RUN-2026-12-12.md) updated Strata and inactive llama.cpp, ranked all three Qwen4 routes and checked long streams. The Mac reached the LAN API. [Research notes](linux/hardware/FORUM-OPTIMIZATION-SOURCES.md) cover Flash-Next and DeepSeek.
 
 - **Dec 12.** [Qwen4 TP2 production](linux/hardware/QWEN4-TP2-PRODUCTION-2026-12-12.md) switched Strata to both GPUs and revalidated both Radiance variants. Existing API IDs are unchanged.
 

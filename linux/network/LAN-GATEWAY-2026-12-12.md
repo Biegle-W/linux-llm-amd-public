@@ -4,4 +4,4 @@ The private listener still pointed to a previous DHCP lease. Only loopback and T
 
 The server now listens on TCP 10000 on all three configured addresses. Authenticated requests from the server returned HTTP 200 for both `/health` and `/v1/models` on each address, with nine routes. No model was loaded.
 
-The Mac received HTTP 401 as expected without credentials over Tailscale. Its direct Wi-Fi request failed with “No route to host” before HTTP. Verify client network access separately. A future DHCP address change will require updating the listener again unless the router reserves the lease.
+After the two Radiance additions, authenticated server checks passed again on all three addresses with eleven routes. The Mac reached the Wi-Fi listener directly with proxies disabled and received the expected HTTP 401 without credentials. This verifies LAN reachability. Authenticated Mac inference was outside this check. A DHCP reservation would prevent another lease mismatch.

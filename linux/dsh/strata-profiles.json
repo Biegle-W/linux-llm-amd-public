@@ -1,13 +1,13 @@
 {
   "qwen3.8-flash-next-iq3_xxs": {
-    "name": "Qwen3.8-Flash-Next Strata 0.2.29 (256K, IQ3_XXS, dual AMD layer split, MTP)",
+    "name": "Qwen3.8-Flash-Next Strata 0.2.30 (256K, IQ3_XXS, dual AMD layer split, MTP)",
     "context": 262144,
     "config": "strata-iq3-upstream-profile.json",
     "enabled": true,
     "qualified_qwen_package": true,
     "qualification": {
       "status": "passed",
-      "date": "2026-12-08",
+      "date": "2026-12-12",
       "evidence": "hardware/STRATA-0219-RESEARCH-2026-11-22.md",
       "scope": "Six-request speed benchmark and one strict tool round trip; sustained and full-context use unqualified"
     }
@@ -46,7 +46,7 @@
     "resume_requires_owner_instruction": true
   },
   "inkling-2-mini-sq-20-strata-2gpu": {
-    "name": "Inkling 2 Mini SQ-20 Strata 0.2.29 (256K, both AMD cards, expert parallel, DFlash 2, thinking off)",
+    "name": "Inkling 2 Mini SQ-20 Strata 0.2.30 (256K, both AMD cards, expert parallel, DFlash 2, thinking off)",
     "context": 262144,
     "config": "strata-inkling-sq20-2gpu-profile.json",
     "family": "inkling2",
@@ -54,13 +54,13 @@
     "qualified_qwen_package": true,
     "qualification": {
       "status": "passed",
-      "date": "2026-12-08",
+      "date": "2026-12-12",
       "evidence": "hardware/STRATA-0219-RESEARCH-2026-11-22.md",
       "scope": "Speed benchmark to 217,533 tokens and one strict tool round trip; quality shared with the one-card entry; sustained use unqualified"
     }
   },
   "hy4-flash-sq-64-strata": {
-    "name": "Hy4-Flash SQ-64 Strata 0.2.29 (32K, both AMD cards, expert parallel, vision)",
+    "name": "Hy4-Flash SQ-64 Strata 0.2.30 (32K, both AMD cards, expert parallel, vision)",
     "context": 32768,
     "config": "strata-hy4-flash-sq64-2gpu-profile.json",
     "family": "hy4",
@@ -68,7 +68,7 @@
     "qualified_qwen_package": true,
     "qualification": {
       "status": "passed",
-      "date": "2026-12-08",
+      "date": "2026-12-12",
       "evidence": "hardware/HY4-FLASH-RETRY-2026-11-24.md",
       "scope": "Side-server speed run and short tool-use test (72.1) on November 24, one strict tool round trip through the hub; sustained use unqualified"
     }

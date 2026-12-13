@@ -69,7 +69,7 @@ class StrataGuardTests(unittest.TestCase):
                 proc=Mock();proc.pid=1234;proc.poll.return_value=None
                 health={'loaded':True,'model':router.DEFAULT,'max_context':router.PROFILES[router.DEFAULT]['context']}
                 with patch.object(router,'ROOT',root), \
-                     patch('hardware_guard.require_strata'), \
+                     patch.object(router,'admit'), \
                      patch.object(router,'swap_guard') as swap_guard, \
                      patch.object(router.urllib.request,'urlopen',return_value=io.StringIO(json.dumps(health))), \
                      patch.object(router,'vram_snapshot',return_value=[{'free':v} for v in free]), \

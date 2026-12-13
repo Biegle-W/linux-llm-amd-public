@@ -2,7 +2,7 @@
  "test": "short tool-use test on the shared items (benchmarks/shared/tooluse-short-manifest.json, NVIDIA's frozen fast-1 list)",
  "manifest_hash": "9241163fe3c1c9ac7c9ed9c1470ae42b812fd6205816875c8e160373e003aa01",
  "score": "50 x single-turn correct / 40 + 50 x core multi-turn episodes passed / 9",
- "note": "Complete across all 9 enabled AMD routes on the shared 55-item list (Dec 2-4: Qwen3.8-27B SGLang/vLLM, Inkling 2 Mini on Strata 0.2.23, Qwen4-35B on Strata PR #7774, plus retired Kolibri 1.1; Dec 9: Flash-Next and Hy4-Flash on Strata 0.2.29, GLM and DeepSeek on Maya 1.2.9, DeepSeek on frozen Strata DeepSeek). Every route completed all 40 single-turn items and all 9 core episodes with 0 timeouts; Hy4-Flash hit the 56-minute item budget at 14/15 extra episodes.",
+ "note": "Eleven active routes on the shared list, December 2–12. The three TP2 Qwen4 runs on December 12 completed all 55 items. Their load_seconds measure hub selection and warmup_seconds the benchmark warm-up separately. The earlier single-card Strata score is archived. Kolibri is retired. All active routes completed the 49 scored items without timeouts. Hy4-Flash finished 14 of 15 episodes.",
  "runs": [
   {
    "model": "qwen3.8-27b-sglang-dflash2",
@@ -61,6 +61,22 @@
    "start_utc": "2026-12-09T20:53:00Z"
   },
   {
+   "model": "qwen4-35b-radiance-iq8r",
+   "group": "large",
+   "score": 66.0,
+   "single_correct": 35,
+   "episodes_passed": 4,
+   "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+   "timeouts": 0,
+   "episodes15_passed": 6,
+   "score15": 63.8,
+   "item_seconds": 604.779248,
+   "start_utc": "2026-12-12T23:33:25.345259+00:00",
+   "engine": "Radiance 2.9.0 TP2",
+   "load_seconds": 27.31,
+   "warmup_seconds": 0.726967
+  },
+  {
    "model": "inkling-2-mini-sq-20-strata-2gpu",
    "engine": "Strata v0.2.23 strata-inkling (DFlash 2)",
    "group": "small",
@@ -89,19 +105,20 @@
    "start_utc": "2026-12-09T22:46:40Z"
   },
   {
-   "model": "qwen4-35b-strata",
-   "engine": "Strata PR #7774 ac85058",
+   "model": "qwen4-35b-radiance-iq4r",
    "group": "large",
-   "score": 54.9,
-   "single_correct": 35,
-   "episodes_passed": 2,
+   "score": 57.9,
+   "single_correct": 33,
+   "episodes_passed": 3,
    "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
    "timeouts": 0,
    "episodes15_passed": 6,
-   "score15": 63.8,
-   "load_seconds": 25.1,
-   "item_seconds": 469.9,
-   "start_utc": "2026-12-04T12:12:24Z"
+   "score15": 61.2,
+   "item_seconds": 340.980432,
+   "start_utc": "2026-12-12T23:27:10.388586+00:00",
+   "engine": "Radiance 2.9.0 TP2",
+   "load_seconds": 42.03,
+   "warmup_seconds": 0.324066
   },
   {
    "model": "hy4-flash-sq-64-strata",
@@ -145,6 +162,39 @@
    "load_seconds": 84.8,
    "item_seconds": 160.4,
    "start_utc": "2026-12-02T05:38:09Z"
+  },
+  {
+   "model": "qwen4-35b-strata",
+   "group": "large",
+   "score": 43.8,
+   "single_correct": 35,
+   "episodes_passed": 0,
+   "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+   "timeouts": 0,
+   "episodes15_passed": 1,
+   "score15": 47.1,
+   "item_seconds": 187.80837,
+   "start_utc": "2026-12-12T23:23:13.037973+00:00",
+   "engine": "Strata-rdna3 TP2 1789baa + Q4_K patch",
+   "load_seconds": 58.11,
+   "warmup_seconds": 0.907452
+  }
+ ],
+ "archived_runs": [
+  {
+   "model": "qwen4-35b-strata",
+   "engine": "Strata PR #7774 ac85058",
+   "group": "large",
+   "score": 54.9,
+   "single_correct": 35,
+   "episodes_passed": 2,
+   "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+   "timeouts": 0,
+   "episodes15_passed": 6,
+   "score15": 63.8,
+   "load_seconds": 25.1,
+   "item_seconds": 469.9,
+   "start_utc": "2026-12-04T12:12:24Z"
   }
  ]
 }

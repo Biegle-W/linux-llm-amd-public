@@ -10,26 +10,46 @@ GIB=1024**3
 # Owner headroom policy (99ec1b1, hardware/RESOURCE-GUARDS-2026-11-03.md): worker scopes are recomputed
 # as MemoryHigh=max / MemoryMax=MemTotal-1GiB / SwapMax=SwapTotal; RAM floor 1 GiB, VRAM floor 128 MiB.
 POLICY_LIMITS={'memory.high':'max','memory.max':63*GIB,'memory.swap.max':36000755712}
-IDS=('empero-qwen3.8-35b-a3b',)
-def enabled_catalog(ident):
+# No enabled VRAM-only llama.cpp preset remains since Kolibri 1.1 was retired on December 5 (owner);
+# the guard tests use its preset, plan and catalog row as a fixture under a fixture id.
+FIXTURE=json.loads((ROOT/'hardware/fixtures/vram-only-preset.json').read_text())
+IDS=(FIXTURE['id'],)
+def fixture_dir(tmp):
+    # Live dsh files plus the fixture row, plan and preset section.
+    p=Path(tmp);rows=json.loads((ROOT/'dsh/models.json').read_text())+[FIXTURE['catalog']]
+    plans=json.loads((ROOT/'dsh/moe-offload.json').read_text())
+    plans['models'][FIXTURE['id']]=FIXTURE['plan']
+    (p/'models.json').write_text(json.dumps(rows));(p/'moe-offload.json').write_text(json.dumps(plans))
+    (p/'models-hip.ini').write_text((ROOT/'dsh/models-hip.ini').read_text().rstrip('\n')+'\n\n['+FIXTURE['id']+']'+FIXTURE['preset_section'])
+    return p
+def enabled_catalog(ident,root=ROOT/'dsh'):
     # Retired presets are skipped at launch (owner retired Empero and Inkling Q8 on November 23); the guard
     # tests re-enable their subject in a temporary copy so the VRAM-only checks themselves stay covered.
-    rows=json.loads((ROOT/'dsh/models.json').read_text())
+    rows=json.loads((Path(root)/'models.json').read_text())
     for r in rows:
         if r['id']==ident:
             for k in ('enabled','disabled_reason','resume_requires_owner_instruction'):r.pop(k,None)
     return json.dumps(rows)
 
+def preset_parts(base,ident):
+    head,section=base.split('['+ident+']');section,_,rest=section.partition('\n[')
+    return head,section,'\n['+rest if rest else ''
+
 class VramDefaults(unittest.TestCase):
     def setUp(self):
-        self.plans=json.loads((ROOT/'dsh/moe-offload.json').read_text())['models']
+        self.fixture=tempfile.TemporaryDirectory();self.addCleanup(self.fixture.cleanup)
+        self.dsh=fixture_dir(self.fixture.name)
+        self.plans=json.loads((self.dsh/'moe-offload.json').read_text())['models']
         self.plan=copy.deepcopy(self.plans[IDS[0]])
+        patcher=patch.object(moe_memory,'profiles',return_value=copy.deepcopy(self.plans))
+        patcher.start();self.addCleanup(patcher.stop)
         # Hermetic: never derive scope limits from this host's /proc/meminfo.
         patcher=patch.object(resource_policy,'scope_limits',return_value=dict(POLICY_LIMITS))
         patcher.start();self.addCleanup(patcher.stop)
 
     def test_installed_profiles_explicitly_validate_and_other_moe_stays_cpu_backed(self):
         moe_memory.validate_profiles(ROOT/'dsh')
+        moe_memory.validate_profiles(self.dsh)
         for ident in IDS:self.assertEqual(self.plans[ident]['memory_placement'],'vram_only')
         for ident in ['nemotron-3.5-super-iq3']:
             self.assertTrue(self.plans[ident]['cpu_expert_layers'])
@@ -57,39 +77,40 @@ class VramDefaults(unittest.TestCase):
                 self.assertEqual(moe_memory.vram_worker_limits({**self.plan,'worker_memory_limits':limits}),POLICY_LIMITS)
 
     def test_preset_mutations_reject_before_launch(self):
-        # The enabled VRAM-only preset (Empero, the earlier subject, was retired by the owner on November 23).
-        ident='inkling-2-mini-q8';base=(ROOT/'dsh/models-hip.ini').read_text();head,section=base.split('['+ident+']')
-        for old,new in [('^output[.]weight$=ROCm0','^output[.]weight$=CPU'),
+        # The VRAM-only fixture preset (the former Kolibri 1.1 preset; Kolibri was retired on December 5).
+        ident=IDS[0];base=(self.dsh/'models-hip.ini').read_text();head,section,rest=preset_parts(base,ident)
+        for old,new in [('token_embd.*=ROCm0','token_embd.*=CPU'),
                         ('moe-cache-mib = 0','moe-cache-mib = 4096'),
                         ('load-mode = dio','load-mode = mmap'),
                         ('n-cpu-moe = 0','n-cpu-moe = 8'),
-                        ('ctx-size = 131072','ctx-size = 32768'),
+                        ('ctx-size = 262144','ctx-size = 32768'),
                         ('device = ROCm1,ROCm0','device = ROCm0')]:
             with self.subTest(setting=old),tempfile.TemporaryDirectory() as tmp:
                 p=Path(tmp);self.assertEqual(section.count(old),1)
-                (p/'moe-offload.json').write_bytes((ROOT/'dsh/moe-offload.json').read_bytes());(p/'models.json').write_text(enabled_catalog(ident))
-                (p/'models-hip.ini').write_text(head+'['+ident+']'+section.replace(old,new))
+                (p/'moe-offload.json').write_bytes((self.dsh/'moe-offload.json').read_bytes());(p/'models.json').write_text(enabled_catalog(ident,self.dsh))
+                (p/'models-hip.ini').write_text(head+'['+ident+']'+section.replace(old,new)+rest)
                 with self.assertRaisesRegex(RuntimeError,'VRAM-only preset'):
                     moe_memory.validate_profiles(p)
 
     def test_plan_declared_layout_is_enforced(self):
-        ident='inkling-2-mini-q8';plan=self.plans[ident];base=(ROOT/'dsh/models-hip.ini').read_text()
+        ident=IDS[0];plan=self.plans[ident];base=(self.dsh/'models-hip.ini').read_text()
         self.assertEqual(plan['memory_placement'],'vram_only');self.assertNotIn('CPU',plan['override_tensor'])
         def check(ini=base,change=None):
             with tempfile.TemporaryDirectory() as tmp:
                 p=Path(tmp);plans=copy.deepcopy(self.plans)
                 if change:plans[ident].update(change)
-                (p/'models.json').write_text(enabled_catalog(ident))
+                (p/'models.json').write_text(enabled_catalog(ident,self.dsh))
                 (p/'moe-offload.json').write_text(json.dumps({'models':plans}))
                 (p/'models-hip.ini').write_text(ini)
                 moe_memory.validate_profiles(p)
         check()
-        for old,new in [('tensor-split = 48,1','tensor-split = 1,1'),('device = ROCm1,ROCm0','device = ROCm1'),
-                        ('exps[.]weight$=ROCm0,','exps[.]weight$=CPU,'),('ubatch-size = 512','ubatch-size = 128'),
-                        ('ctx-size = 131072','ctx-size = 262144')]:
+        for old,new in [('tensor-split = 1,1','tensor-split = 3,1'),('device = ROCm1,ROCm0','device = ROCm1'),
+                        ('token_embd.*=ROCm0','token_embd.*=CPU'),('ubatch-size = 512','ubatch-size = 128'),
+                        ('ctx-size = 262144','ctx-size = 131072')]:
             with self.subTest(setting=old):
-                head,section=base.split('['+ident+']');self.assertEqual(section.count(old),1)
-                with self.assertRaisesRegex(RuntimeError,'VRAM-only preset'):check(head+'['+ident+']'+section.replace(old,new))
+                head,section,rest=preset_parts(base,ident)
+                self.assertEqual(section.count(old),1)
+                with self.assertRaisesRegex(RuntimeError,'VRAM-only preset'):check(head+'['+ident+']'+section.replace(old,new)+rest)
         for change in [{'device':'ROCm1'},{'device':'ROCm1,ROCm1'},{'override_tensor':'^output[.]weight$=CPU'}]:
             with self.subTest(plan=change),self.assertRaisesRegex(RuntimeError,'both cards'):check(change=change)
 

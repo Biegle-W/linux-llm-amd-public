@@ -4,6 +4,7 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 12, [engine maintenance and Qwen4 tests](AMD-RUN-2026-12-12.md).** Updated Strata and inactive llama.cpp, ranked three TP2 routes, measured 96 streams, fixed offline tests and verified Mac LAN access.
 - **Dec 12, [Qwen4 production](QWEN4-TP2-PRODUCTION-2026-12-12.md).** Promoted Strata TP2 under the existing ID and confirmed both Radiance routes through the hub.
 
 - **Dec 12, [Strata-rdna3 TP2 quality and sustained generation](QWEN4-TP2-QUALITY-2026-12-12.md).** The isolated Qwen4 candidate scored 31/45 and 95/144. Six streams produced 24,576 tokens in total.

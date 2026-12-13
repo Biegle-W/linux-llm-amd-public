@@ -8,9 +8,9 @@ Machine-readable summary for biegle.ca (read every 6 hours). AMD server only (tw
 |---|---|---|---:|---|---|
 | `qwen3.8-27b-sglang-dflash2` | Qwen3.8-27B AutoRound W4A16 (GPTQ) + DFlash2 W4A16 drafter | SGLang TP2, gfx1100 build `f84475ccf593` | 163,840 | 19 GB + 1.2 GB drafter, shared SATA SSD | VRAM only (both cards) |
 | `qwen3.8-27b-vllm` | Qwen3.8-27B AutoRound W4A16 (GPTQ) | vLLM TP2 `0.33.0rc1.dev229+g3966924d5.rocm72` | 163,840 | 19 GB, shared SATA SSD (same files as SGLang) | VRAM only (both cards) |
-| `inkling-2-mini-sq-20-strata-2gpu` | Inkling 2 Mini SQ-20 `.strata` + vision | Strata `v0.2.29` (`3f72fa282604`) `strata-inkling` | 262,144 | 19 GB, shared NVMe SSD | VRAM only (both cards, expert parallel) |
-| `hy4-flash-sq-64-strata` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | Strata `v0.2.29` (`3f72fa282604`) `strata-hy4` | 32,768 | 130 GB, shared NVMe SSD | Partly in system memory (experts split between both cards and RAM, nothing streamed from SSD) |
-| `qwen3.8-flash-next-iq3_xxs` | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS GGUF | Strata `v0.2.29` (`3f72fa282604`) | 262,144 | 78 GB (weights, pack and MTP head), second NVMe SSD | Partly in system memory (experts in RAM, streamed from SSD) |
+| `inkling-2-mini-sq-20-strata-2gpu` | Inkling 2 Mini SQ-20 `.strata` + vision | Strata `v0.2.30` (`68d642db54d4`) `strata-inkling` | 262,144 | 19 GB, shared NVMe SSD | VRAM only (both cards, expert parallel) |
+| `hy4-flash-sq-64-strata` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | Strata `v0.2.30` (`68d642db54d4`) `strata-hy4` | 32,768 | 130 GB, shared NVMe SSD | Partly in system memory (experts split between both cards and RAM, nothing streamed from SSD) |
+| `qwen3.8-flash-next-iq3_xxs` | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS GGUF | Strata `v0.2.30` (`68d642db54d4`) | 262,144 | 78 GB (weights, pack and MTP head), second NVMe SSD | Partly in system memory (experts in RAM, streamed from SSD) |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF | Maya 1.2.14 (`7feea0abca26`) | 32,768 | 233 GB, second NVMe SSD (shared with the Strata route) | Partly in system memory (RAM expert tier, streamed from SSD) |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S GGUF | Strata DeepSeek `13eedf552417` (frozen) | 32,768 | 233 GB, second NVMe SSD (shared with the Maya route) | Partly in system memory (streamed from SSD, RAM store off) |
 | `glm-5.3-flash-maya` | GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF | Maya 1.2.14 (`7feea0abca26`) | 32,768 | 96.5 GB, second NVMe SSD | Partly in system memory (40 GB RAM tier, streamed from SSD) |
@@ -26,6 +26,9 @@ One model is loaded at a time through one OpenAI-compatible API; an idle model u
 
 | API ID | Prompt / answer | Prompt / TTFT (tok/s) | First token (s) | Client decode (tok/s) | Cached tokens | Date |
 |---|---:|---:|---:|---:|---|---|
+| hy4-flash-strata | 5,530 / 27 | 577.9 | 9.57 | 104.5 | 0 | 2026-12-12 |
+| inkling-2-mini-strata | 6,976 / 98 | 2,231.5 | 3.13 | 144.2 | 0 | 2026-12-12 |
+| qwen3.8-flash-next-strata | 5,601 / 39 | 1,495.1 | 3.75 | 218.6 | 0 | 2026-12-12 |
 | qwen4-35b-strata | 5,722 / 37 | 4,430.7 | 1.29 | 165.2 | 0 | 2026-12-12 |
 | qwen4-35b-radiance-iq4r | 5,728 / 38 | 1,338.1 | 4.28 | 300.9 | 0 | 2026-12-12 |
 | qwen4-35b-radiance-iq8r | 5,728 / 38 | 858.1 | 6.68 | 171.4 | 0 | 2026-12-12 |
@@ -41,18 +44,15 @@ One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K p
 |---|---:|---:|---:|---:|---|---|
 | `qwen3.8-27b-sglang` | 1,736 | 3.86 s | 208.5 | 6,705 / 80 | 2026-11-09 | [AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json) |
 | `qwen3.8-27b-vllm` | 1,766 | 3.64 s | 153.1 | 6,420 / 77 | 2026-11-09 | [AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json) |
-| `inkling-2-mini-strata` | 2,202 | 3.60 s | 146.5 | 7,927 / 121 | 2026-12-08 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
-| `hy4-flash-strata` | 602 | 10.60 s | 69.3 | 6,385 / 68 | 2026-12-08 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
-| `qwen3.8-flash-next-strata` | 1,581 | 4.10 s | 180.3 | 6,485 / 84 | 2026-12-08 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `deepseek-v4.1-flash-maya` | 82 | 81.00 s | 10.2 | 6,671 / 105 | 2026-12-12 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 | `deepseek-v4.1-flash-strata` | 135 | 49.10 s | 5.7 | 6,338 / 113 | 2026-12-07 | [WEIGHTS-MOVE-2026-12-07.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/WEIGHTS-MOVE-2026-12-07.md) |
 | `glm-5.3-flash-maya` | 140 | 45.00 s | 13.1 | 6,318 / 55 | 2026-12-12 | [DAILY-UPDATES.md](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DAILY-UPDATES.md) |
 
 - Qwen4 Strata TP2 and both Radiance routes passed strict DSH checks on December 12. DeepSeek on Strata remains frozen at 13eedf552417 with RAM store off.
-- Flash-Next, Inkling and Hy4-Flash: checked after Strata 0.2.29 was installed on December 8 (one check each on the new engine; Inkling decode is the count the engine reports). Flash-Next keeps greedy decoding through its route-config sampling block (owner, November 25). Inkling drafts with DFlash 2 since November 30.
+- Flash-Next, Inkling and Hy4-Flash passed strict DSH checks on Strata 0.2.30 on December 12 with zero cached tokens.
 - DeepSeek on Maya and GLM: checked after Maya 1.2.14 was installed on December 12 (one check each on the new engine).
 - The Qwen3.8-27B routes: their engines have not changed since the November 9 check.
-- Decode here is a short burst (54-121 answer tokens), not a sustained rate.
+- Decode here is a short burst (27–121 answer tokens), not a sustained rate.
 - Each evidence link is the page that records the check or the engine update it followed; the raw per-request timings stay in the private stage folders.
 
 ## 3. Retired or removed routes
@@ -93,9 +93,9 @@ One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K p
 Strict scores determine the ranking. Equal strict counts share rank. See the current report for paired comparisons.
 - [Qwen4 production](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/QWEN4-TP2-PRODUCTION-2026-12-12.md) and [active ranking](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/qwen4-tp2-active-ranking-2026-12-12.md).
 
-### Tool-calling ranking: short tool-use test (shared 55-item list, December 2-9)
+### Tool-calling ranking: short tool-use test (shared 55-item list, December 2-12)
 
-The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/tooluse-short-manifest.json`, seed 20261122): 40 single-turn tool-calling items (parallel calls, irrelevance, simple calls) and 9 core multi-turn episodes; score = 50 x single-turn correct / 40 + 50 x episodes passed / 9, out of 100. Larger models (the large group) also run 6 extra episodes, shown as a 15-episode score. Completed across the nine routes then enabled on December 2-9 through the hub at temperature 0.6.
+The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/tooluse-short-manifest.json`, seed 20261122): 40 single-turn tool-calling items (parallel calls, irrelevance, simple calls) and 9 core multi-turn episodes; score = 50 x single-turn correct / 40 + 50 x episodes passed / 9, out of 100. Larger models (the large group) also run 6 extra episodes, shown as a 15-episode score. Completed across all eleven routes on December 2-12 through the hub at temperature 0.6.
 
 | Rank | Route | Model and quant | Engine at the run | Score /100 | Single-turn /40 | Episodes /9 | 15-episode score | Coverage |
 |---:|---|---|---|---:|---:|---:|---:|---|
@@ -103,13 +103,13 @@ The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/t
 | 2 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | DeepSeek-V4.1-Flash-1017 UD-IQ1_S | Strata DeepSeek `13eedf552417` (Dec 9) | 70.3 | 34 | 5 | 72.5 | complete (15/15 episodes) |
 | 3 | `qwen3.8-27b-vllm` | Qwen3.8-27B AutoRound W4A16 | vLLM TP2 0.33.0rc1 (Dec 2) | 66.5 | 31 | 5 | — | complete |
 | 3 | `qwen3.8-flash-next-iq3_xxs` | Qwen3.8-Flash-Next IQ3_XXS | Strata 0.2.29 (Dec 9) | 66.5 | 31 | 5 | 62.1 | complete (15/15 episodes) |
-| 5 | `inkling-2-mini-sq-20-strata-2gpu` | Inkling 2 Mini SQ-20 | Strata 0.2.23 `strata-inkling` DFlash 2 (Dec 4) | 64.7 | 34 | 4 | — | complete |
-| 6 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | DeepSeek-V4.1-Flash-1017 UD-IQ1_S | Maya 1.2.9 (Dec 9) | 63.5 | 33 | 4 | 57.9 | complete (15/15 episodes) |
-| 7 | `qwen4-35b-strata` | Qwen4-35B-A3B UD-IQ4_XS | Archived one-card Strata PR #7774 (Dec 4) | 54.9 | 35 | 2 | 63.8 | complete (15/15 episodes) |
-| 8 | `hy4-flash-sq-64-strata` | Hy4-Flash SQ-64 | Strata 0.2.29 `strata-hy4` (Dec 9) | 54.2 | 30 | 3 | 54.2 | core complete; 1 of 6 extra episodes cut by the 56-min budget |
-| 9 | `glm-5.3-flash-maya` | GLM-5.3-Flash Maya-S v2 IQ2_XXS | Maya 1.2.9 (Dec 9) | 53.6 | 34 | 2 | 52.5 | complete (15/15 episodes) |
-| — | `qwen4-35b-radiance-iq4r` | Qwen4-35B-A3B | Radiance | — | — | — | — | Not run |
-| — | `qwen4-35b-radiance-iq8r` | Qwen4-35B-A3B | Radiance | — | — | — | — | Not run |
+| 5 | `qwen4-35b-radiance-iq8r` | Qwen4-35B-A3B IQ8R | Radiance 2.9.0 TP2 (Dec 12) | 66.0 | 35 | 4 | 63.8 | complete (15/15 episodes) |
+| 6 | `inkling-2-mini-sq-20-strata-2gpu` | Inkling 2 Mini SQ-20 | Strata 0.2.23 `strata-inkling` DFlash 2 (Dec 4) | 64.7 | 34 | 4 | — | complete |
+| 7 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | DeepSeek-V4.1-Flash-1017 UD-IQ1_S | Maya 1.2.9 (Dec 9) | 63.5 | 33 | 4 | 57.9 | complete (15/15 episodes) |
+| 8 | `qwen4-35b-radiance-iq4r` | Qwen4-35B-A3B IQ4R-V4 | Radiance 2.9.0 TP2 (Dec 12) | 57.9 | 33 | 3 | 61.2 | complete (15/15 episodes) |
+| 9 | `hy4-flash-sq-64-strata` | Hy4-Flash SQ-64 | Strata 0.2.29 `strata-hy4` (Dec 9) | 54.2 | 30 | 3 | 54.2 | core complete; 1 of 6 extra episodes cut by the 56-min budget |
+| 10 | `glm-5.3-flash-maya` | GLM-5.3-Flash Maya-S v2 IQ2_XXS | Maya 1.2.9 (Dec 9) | 53.6 | 34 | 2 | 52.5 | complete (15/15 episodes) |
+| 11 | `qwen4-35b-strata` | Qwen4-35B-A3B UD-IQ4_XS | Strata-rdna3 TP2 1789baa + Q4_K patch (Dec 12) | 43.8 | 35 | 0 | 47.1 | complete (15/15 episodes) |
 
 - One episode moves the score by 5.6 points and one single-turn item by 1.25; routes a few points apart are not separated (no significance test).
 - Each tested route completed all 40 single-turn items and all 9 core episodes with 0 timeouts.
@@ -140,7 +140,9 @@ The AMD quick quality test runs only on request, including for new models and we
 | Hy4-Flash SQ-64 | `hy4-flash-sq-64-strata` | 12 | 8 | 9 | 5 | 2026-11-22 | tested on the one-card Strata 0.2.18 trial with the same weights |
 | Inkling 2 Mini SQ-20 | `inkling-2-mini-sq-20-strata-2gpu` | 12 | 8 | 11 | 4 | 2026-11-23 | tested on the retired one-card entry (Strata 0.2.19) with the same weights |
 
-[Strata TP2 sustained generation](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/QWEN4-TP2-QUALITY-2026-12-12.md) reached 261.7 tok/s for prose and 437.8 tok/s for Python at the 128K tier.
+### Sustained Qwen4 generation (December 12)
+
+[Production measurements](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/AMD-RUN-2026-12-12.md) include 84 full streams on Strata and six on each Radiance route. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0.
 
 ### Long-context retrieval (December 12)
 

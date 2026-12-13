@@ -4,6 +4,20 @@
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## Strata and llama.cpp on December 12, 2026
+
+[Strata v0.2.30](https://github.com/Niko1221/Strata/commit/68d642db54d4e41054f74ff09d9d173dbcaa446d) replaced v0.2.29 for three routes. The updater now retrieves the Inkling linker command from the bundled Ninja command database for the required non-PIE fallback. The first attempt failed at that step. A second build was stopped to correct the tool path. The fresh third build succeeded. All 22 weight and tokenizer hashes matched. The previous binaries remain available. Qwen4 and frozen DeepSeek stayed pinned.
+
+Each route passed one strict DSH read and follow-up through the hub, then unloaded. The client clock excludes load, with zero cached tokens. Short responses are sensitive to buffering. The figures below do not measure sustained decode. Earlier quality scores retain their original test dates.
+
+| API ID | Load s | Prompt | TTFT s | Prompt tok/s | Output | Client decode tok/s | Follow-up TTFT s |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `hy4-flash-strata` | 39.09 | 5,530 | 9.57 | 577.9 | 27 | 104.5 | 0.63 |
+| `inkling-2-mini-strata` | 32.03 | 6,976 | 3.13 | 2,231.5 | 98 | 144.2 | 0.29 |
+| `qwen3.8-flash-next-strata` | 102.08 | 5,601 | 3.75 | 1,495.1 | 39 | 218.6 | 2.92 |
+
+[llama.cpp 767a4df74d7c](https://github.com/ggml-org/llama.cpp/commit/767a4df74d7c5d7e955d7d202c815fe5b9401318) replaced 6d0716cff496 in the inactive HIP runtime. Build only, with no enabled route for DSH. Maya remained at 7feea0abca26.
+
 ## Maya 1.2.14 on December 12, 2026
 
 Promoted `7feea0abca26` from `b77079680433` after an isolated build and guarded validation. The release changes RDNA3 GLM attention and expert kernels. The upstream mixed-GPU figures use different hardware. Both local routes retained their settings. Each GPU passed 17 of 18 parity checks. The same nonblocking `hip_prefill_fused_parity` failure occurred on 1.2.13. The guard recorded no spill or faults and released the lock with no remaining GPU clients. Both pinned binaries matched the tested builds by SHA-256.
