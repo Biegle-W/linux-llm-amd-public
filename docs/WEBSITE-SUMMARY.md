@@ -16,7 +16,7 @@ Machine-readable summary for biegle.ca (read every 6 hours). AMD server only (tw
 | `glm-5.3-flash-maya` | GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF | Maya 1.2.14 (`7feea0abca26`) | 32,768 | 96.5 GB, second NVMe SSD | Partly in system memory (40 GB RAM tier, streamed from SSD) |
 | `qwen4-35b-radiance-iq4r` | Qwen4-35B-A3B IQ4R-V4 DFlash2 | Radiance 2.9.0 acd90986892f + CPU shard packing | 131,072 | 42.8 GB, second NVMe SSD | TP2, BF16 KV, disk n-grams, P2P on |
 | `qwen4-35b-radiance-iq8r` | Qwen4-35B-A3B IQ8R DFlash2 | Radiance 2.9.0 acd90986892f + CPU shard packing | 131,072 | 58.2 GB, second NVMe SSD | TP2, BF16 KV, disk n-grams, P2P off |
-| `qwen4-35b-strata` | Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata) | Strata-rdna3 1789baa with Q4_K down and tool patches, single-GPU DFlash2 draft head, pinned | 131,072 | 52 GB, SATA SSD | TP2, 5,120 experts per GPU, INT8 KV and locked RAM n-grams |
+| `qwen4-35b-strata` | Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata) | Strata-rdna3 1789baa with Q4_K down and tool patches, automatic tool guidance, single-GPU DFlash2 draft head, pinned | 131,072 | 52 GB, SATA SSD | TP2, 5,120 experts per GPU, INT8 KV and locked RAM n-grams |
 
 One model is loaded at a time through one OpenAI-compatible API; an idle model unloads after 600 s.
 
@@ -29,7 +29,7 @@ One model is loaded at a time through one OpenAI-compatible API; an idle model u
 | hy4-flash-strata | 5,530 / 27 | 577.9 | 9.57 | 104.5 | 0 | 2026-12-12 |
 | inkling-2-mini-strata | 6,976 / 98 | 2,231.5 | 3.13 | 144.2 | 0 | 2026-12-12 |
 | qwen3.8-flash-next-strata | 5,601 / 39 | 1,495.1 | 3.75 | 218.6 | 0 | 2026-12-12 |
-| qwen4-35b-strata | 5,726 / 39 | 4,431.6 | 1.29 | 234.5 | 0 | 2026-12-12 |
+| qwen4-35b-strata | 5,729 / 40 | 4,408.2 | 1.30 | 229.5 | 0 | 2026-12-12 |
 | qwen4-35b-radiance-iq4r | 5,728 / 38 | 1,338.1 | 4.28 | 300.9 | 0 | 2026-12-12 |
 | qwen4-35b-radiance-iq8r | 5,728 / 38 | 858.1 | 6.68 | 171.4 | 0 | 2026-12-12 |
 | qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |
@@ -113,7 +113,7 @@ The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/t
 
 - One episode moves the score by 5.6 points and one single-turn item by 1.25; routes a few points apart are not separated (no significance test).
 - Each tested route completed all 40 single-turn items and all 9 core episodes with 0 timeouts.
-- [Combined trial](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-COMBINED-2026-12-12.md) Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. Production stayed unchanged.
+- [Combined deployment](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-COMBINED-2026-12-12.md) Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. The combined configuration is live and passed strict hub validation.
 - [DFlash2 validation](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-DF2-2026-12-12.md) The restored tool adapter with the draft head on one GPU completed 55/55 in isolation, scoring 53.6/100 with 2/9 core episodes. No split timeout or GPU fault occurred. The hold is cleared. Qwen4 Strata passed the strict hub check with both GPUs on the main model and one GPU on the DFlash2 draft head.
 - [Qwen4 Strata full trial](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-AUTO-2026-12-12.md) The isolated candidate scored 72.8 with 5/9 core episodes. The hub rerun stopped on a GPU page fault. The previous adapter was restored and its 54.9 score stands.
 - [Strata adapter fix](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-TOOLS-2026-12-12.md) Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix.

@@ -84,8 +84,8 @@
     "qualification": {
       "status": "passed",
       "date": "2026-12-12",
-      "evidence": "hardware/STRATA-DF2-2026-12-12.md",
-      "scope": "TP2 with DFlash2 draft head on one GPU. Strict read validation."
+      "evidence": "hardware/STRATA-COMBINED-2026-12-12.md",
+      "scope": "TP2 with a single-GPU DFlash2 draft head and automatic tool guidance. Strict read validation."
     }
   }
 }

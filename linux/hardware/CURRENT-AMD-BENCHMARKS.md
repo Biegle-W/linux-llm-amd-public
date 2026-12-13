@@ -2,7 +2,7 @@
 
 [Production measurements](AMD-RUN-2026-12-12.md) cover 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0. [Tool adapter update](STRATA-TOOLS-2026-12-12.md) · Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix.
 
-[Qwen4 production](QWEN4-TP2-PRODUCTION-2026-12-12.md) uses both GPUs for Strata and both Radiance variants. All three passed strict DSH checks through the hub. The Qwen4 Strata speed row reflects the [single-GPU draft head deployment](STRATA-DF2-2026-12-12.md). Its 54.9 hub ranking and sustained measurements predate this setting.
+[Qwen4 production](QWEN4-TP2-PRODUCTION-2026-12-12.md) uses both GPUs for Strata and both Radiance variants. All three passed strict DSH checks through the hub. The Qwen4 Strata speed row reflects the [combined deployment](STRATA-COMBINED-2026-12-12.md). Its 54.9 hub ranking and sustained measurements predate this setting.
 
 Eleven routes are enabled ([repository checks](REPO-AUDIT-2026-12-12.md)). Routes retired since November 9 are marked below (`kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, completed across all eleven routes on December 2–12 ([results JSON](results/tooluse-short-shared-2026-12.json)). **Latest additions** are the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). Maya reached 1.2.14 on December 12 ([ledger](DAILY-UPDATES.md)). Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
 
@@ -15,7 +15,7 @@ Eleven routes are enabled ([repository checks](REPO-AUDIT-2026-12-12.md)). Route
 | `hy4-flash-sq-64-strata` | Strata 0.2.30 `strata-hy4` (Dec 12) | passed | 104.5 | 578 | 39.1 | — | — | — | — | 54.2 |
 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | passed | 300.9 | 1,338 | 39.1 | — | — | — | — | 57.9 |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 171.4 | 858 | 27.3 | — | — | — | — | 66.0 |
-| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | passed | 234.5 | 4,432 | 24.8 | — | — | — | — | 54.9 |
+| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | passed | 229.5 | 4,408 | 24.8 | — | — | — | — | 54.9 |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek `13eedf552417` (frozen) | passed | 5.7 (10.7–12.2†) | 135 | 59.0 | 54 | 62 | 166¶ | 3 | 70.3 |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.14 (Dec 12) | passed | 10.2 (9.5–17.1†) | 82 | 116.0 | 54 | 63 | 168 | 2 | 63.5 |
 | `glm-5.3-flash-maya` | Maya 1.2.14 (Dec 12) | passed‡ | 13.1 (17.8–22.1†) | 140 | 113.4 | 53 | 62 | 136 | 9 | 53.6 |
@@ -87,7 +87,7 @@ The [active comparison](results/qwen4-tp2-active-ranking-2026-12-12.md) uses the
 
 ## Short tool-use ranking
 
-[Combined trial](STRATA-COMBINED-2026-12-12.md) · Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. Production stayed unchanged. The last hub score predates the draft-head workaround.
+[Combined deployment](STRATA-COMBINED-2026-12-12.md) · Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. The combined configuration is live and passed strict hub validation. The last hub score predates the draft-head workaround.
 
 [Qwen4 Strata full trial](STRATA-AUTO-2026-12-12.md) · The isolated candidate scored 72.8 with 5/9 core episodes. The hub rerun stopped on a GPU page fault. The previous adapter was restored and its 54.9 score stands. [DFlash2 validation](STRATA-DF2-2026-12-12.md) · The restored tool adapter with the draft head on one GPU completed 55/55 in isolation, scoring 53.6/100 with 2/9 core episodes. No split timeout or GPU fault occurred.
 

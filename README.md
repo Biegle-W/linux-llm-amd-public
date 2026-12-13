@@ -20,7 +20,7 @@ Eleven qualified routes are configured through one OpenAI-compatible API on TCP 
 | SGLang (gfx1100 build) | `f84475ccf593` | Weights fully in VRAM, two-card tensor parallel, with a DFlash2 draft model: `qwen3.8-27b-sglang-dflash2` |
 | Strata | upstream `v0.2.30` (`68d642db54d4`; `strata` 0.1.79, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 12) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
 | Radiance | 2.9.0 `acd90986892f` with local CPU shard packing | Qwen4 IQ4R-V4 and IQ8R, both TP2 with BF16 KV and DFlash2 |
-| Strata Qwen4 (pinned) | Strata-rdna3 `1789baa` with Q4_K down and tool patches | `qwen4-35b-strata` on both GPUs, single-GPU DFlash2 draft head and RAM-locked n-grams |
+| Strata Qwen4 (pinned) | Strata-rdna3 `1789baa` with Q4_K down and tool patches | `qwen4-35b-strata` on both GPUs, automatic tool guidance, single-GPU DFlash2 draft head and RAM-locked n-grams |
 | Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
 | Maya | `7feea0abca26` (v1.2.14, December 12) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
 | llama.cpp | HIP build `767a4df74d7c` (December 12) | No route since Kolibri 1.1 was retired on December 5 |
@@ -39,7 +39,7 @@ Speed figures come from the latest standard short tool-call check on each route'
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | same UD-IQ1_S weights | 32,768 | SSD streaming (shared NVMe), RAM store off | 5.7 (10.7–12.2⁴) | 135 | 33/45 · 70.3 |
 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ4R-V4 + DFlash2 | 131,072 | Both cards, disk n-grams, P2P on | 300.9 | 1,338 | 32/45 · 57.9 |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ8R + DFlash2 | 131,072 | Both cards, disk n-grams, P2P off | 171.4 | 858 | 32/45 · 66.0 |
-| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | Qwen4-35B-A3B UD-IQ4_XS | 131,072 | Both cards, INT8 KV, PLE in RAM | 234.5 | 4,432 | 31/45 · 54.9 |
+| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | Qwen4-35B-A3B UD-IQ4_XS | 131,072 | Both cards, INT8 KV, PLE in RAM | 229.5 | 4,408 | 31/45 · 54.9 |
 | `hy4-flash-sq-64-strata` | Strata 0.2.30 `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | 32,768 | Both cards EP (~34 GB VRAM, 22 GB RAM, ~36 GiB RAM free) | 104.5 | 578 | 28/45 · 54.2 |
 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.30 `strata-inkling` (DFlash 2) | Inkling 2 Mini SQ-20 `.strata` + vision | 262,144 | VRAM, both cards EP (~9.6 GB on display card) | 144.2 | 2,231 | 23/45 · 64.7 |
 | `glm-5.3-flash-maya` | Maya 1.2.14 | GLM-5.3-Flash Maya-S v2 IQ2_XXS | 32,768 | SSD streaming (shared NVMe), 40 GB RAM tier | 13.1 | 140 | 22/45 · 53.6 |
@@ -119,7 +119,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
-- **Dec 12.** [Combined tool trial](linux/hardware/STRATA-COMBINED-2026-12-12.md) · Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. Production stayed unchanged.
+- **Dec 12.** [Combined tool deployment](linux/hardware/STRATA-COMBINED-2026-12-12.md) · Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. The combined configuration is live and passed strict hub validation.
 
 - **Dec 12.** [DFlash2 validation](linux/hardware/STRATA-DF2-2026-12-12.md) · The restored tool adapter with the draft head on one GPU completed 55/55 in isolation, scoring 53.6/100 with 2/9 core episodes. No split timeout or GPU fault occurred. The hold is cleared. Qwen4 Strata passed the strict hub check with both GPUs on the main model and one GPU on the DFlash2 draft head.
 

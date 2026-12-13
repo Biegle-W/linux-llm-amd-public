@@ -163,5 +163,25 @@
     "multi_turn_base_68": "correct",
     "multi_turn_miss_param_86": "correct",
     "multi_turn_miss_func_72": "wrong"
+  },
+  "production_validation": {
+    "status": "passed-one-short-DSH-check",
+    "client_report": {
+      "protocol": "dsh-client-v1",
+      "prompt_tokens": 5729,
+      "output_tokens": 40,
+      "cached_tokens": 0,
+      "ttft_s": 1.2996380210097414,
+      "prompt_tokens_per_ttft": 4408.150506053145,
+      "effective_prefill_tps": 4408.150506053145,
+      "client_decode_tps": 229.50219530067724,
+      "meaningful_chunks": 22,
+      "loading_excluded": true
+    },
+    "load_seconds": 24.772653982014162,
+    "owned_unload": "passed",
+    "draft_head_split": false,
+    "tensor_parallel": 2,
+    "guidance_patch": "hardware/patches/strata-qwen4-auto.patch"
   }
 }

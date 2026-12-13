@@ -1,10 +1,10 @@
-# Qwen4 Strata combined tool trial · December 12, 2026
+# Qwen4 Strata combined tool deployment · December 12, 2026
 
-Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. Production stayed unchanged.
+Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. The combined configuration is live and passed strict hub validation.
 
 ## Conditions
 
-The [guidance patch](patches/strata-qwen4-auto.patch) was reapplied to a copy of the live frontend and matched the trial frontend byte for byte. The engine binary matched production. Guidance applies to automatic tool selection in Qwen4 Strata Chat Completions when the conversation starts with a user and no client system or developer message is present.
+The [guidance patch](patches/strata-qwen4-auto.patch) was reapplied to a copy of the previous production frontend and matched the trial frontend byte for byte. The engine binary matched production. Guidance applies to automatic tool selection in Qwen4 Strata Chat Completions when the conversation starts with a user and no client system or developer message is present.
 
 The live [DFlash2 setting](STRATA-DF2-2026-12-12.md) kept the draft vocabulary on one GPU. Both RX 7900 XTX cards ran the main model with TP2, UD-IQ4_XS, INT8 KV, DFlash2 spec 6 and a 131,072-token limit. The two isolated launches passed the strict read and follow-up first, then the separate full tool test. Both engine processes exposed both cards and `STRATA_DF2_HEAD_SPLIT=0`. Both logs confirmed the main tensor-parallel head and DFlash2.
 
@@ -36,4 +36,12 @@ Compared with the workaround alone, two more single turns and three more core ep
 
 The combined ranking took 202.1 seconds excluding warm-up. Peak GPU sensor readings were 84.0 and 77.0 °C. The guard recorded 0 bytes of swap and 0 bytes of spill. Neither stage recorded a GPU fault or draft-head timeout. Both released their locks and left no KFD clients.
 
-One run cannot establish long-term stability or attribute every changed response to the settings. The live route still uses the workaround alone. The last hub quality score of 54.9 predates that workaround.
+One run cannot establish long-term stability or attribute every changed response to the settings. The last hub quality score of 54.9 predates the draft-head workaround and automatic guidance.
+
+## Production validation
+
+After owner approval, only Qwen4 Strata switched to the tested guidance adapter. The previous runtime remains available. Both AMD repositories retain rollback copies of the profile, qualification record, runtime metadata and route catalog, verified against the prior revisions. The public reference still requires local qualification.
+
+The hub loaded the combined package in 24.8 s. The process exposed both GPUs with `STRATA_DF2_HEAD_SPLIT=0`. The log confirmed the main output head was split and DFlash2 was active. The strict read-tool call and matching follow-up passed. The client recorded 5,729 prompt tokens, 40 output tokens, zero cached tokens, 1.30 s to first token, 4,408.2 prompt tokens/s and 229.5 decode tokens/s. The backend unloaded cleanly with no new GPU fault or draft-head timeout.
+
+The production check validates the tool round trip. The 72.8 score comes from the isolated run above. No new production quality ranking or sustained throughput test was run.

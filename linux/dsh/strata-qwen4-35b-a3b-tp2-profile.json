@@ -1,5 +1,5 @@
 {
-  "exe": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003-tools/engine/strata",
+  "exe": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003-auto/engine/strata",
   "args": [
     "--pack",
     "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/pack-trunk40",
@@ -27,7 +27,7 @@
     "2",
     "--kv-grow"
   ],
-  "cwd": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003-tools/control",
+  "cwd": "/opt/local-llm/qualified-packages/strata-qwen-cdd4993f7003-auto/control",
   "tokenizer": "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/pack-trunk40/tokenizer",
   "lib_dirs": [
     "/opt/local-llm/llm-tools/rocm-sdk/opt/rocm-7.2.3/lib",
