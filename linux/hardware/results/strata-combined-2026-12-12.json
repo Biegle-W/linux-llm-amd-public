@@ -1,0 +1,167 @@
+{
+  "isolated": {
+    "status": "passed",
+    "samples": 95,
+    "started_utc": "2026-12-13T02:05:24Z",
+    "finished_utc": "2026-12-13T02:05:52Z",
+    "max_owned_swap_bytes": 0,
+    "max_owned_spill_bytes": 0,
+    "min_available_bytes": 27709710336,
+    "owned_cgroups_empty": true,
+    "owned_lock_released": true,
+    "peak_gpu_sensor_c": [
+      70.0,
+      55.0
+    ],
+    "peak_used_vram_mib": [
+      18915,
+      18928
+    ],
+    "client_report": {
+      "protocol": "dsh-client-v1",
+      "prompt_tokens": 5732,
+      "output_tokens": 41,
+      "cached_tokens": 0,
+      "ttft_s": 1.2820581069972832,
+      "prompt_tokens_per_ttft": 4470.936199159456,
+      "effective_prefill_tps": 4470.936199159456,
+      "client_decode_tps": 230.4574263070361,
+      "meaningful_chunks": 23,
+      "loading_excluded": true
+    }
+  },
+  "diag-full": {
+    "status": "passed",
+    "samples": 794,
+    "started_utc": "2026-12-13T02:05:53Z",
+    "finished_utc": "2026-12-13T02:09:43Z",
+    "max_owned_swap_bytes": 0,
+    "max_owned_spill_bytes": 0,
+    "min_available_bytes": 25333063680,
+    "owned_cgroups_empty": true,
+    "owned_lock_released": true,
+    "peak_gpu_sensor_c": [
+      84.0,
+      77.0
+    ],
+    "peak_used_vram_mib": [
+      18920,
+      18933
+    ]
+  },
+  "ranking": {
+    "model": "qwen4-35b-strata",
+    "group": "large",
+    "manifest_hash": "9241163fe3c1c9ac7c9ed9c1470ae42b812fd6205816875c8e160373e003aa01",
+    "start_utc": "2026-12-13T02:06:19.858985+00:00",
+    "end_utc": "2026-12-13T02:09:42.220829+00:00",
+    "load_seconds": 0.248206,
+    "item_seconds": 202.077611,
+    "status": "completed",
+    "health_answered": null,
+    "single_correct": 36,
+    "episodes_passed": 5,
+    "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+    "complete": true,
+    "score_meaningful": true,
+    "score": 72.8,
+    "timeouts": 0,
+    "pools": {
+      "parallel": {
+        "correct": 12,
+        "scored": 15,
+        "total": 15,
+        "timeouts": 0
+      },
+      "irrelevance": {
+        "correct": 14,
+        "scored": 15,
+        "total": 15,
+        "timeouts": 0
+      },
+      "simple": {
+        "correct": 10,
+        "scored": 10,
+        "total": 10,
+        "timeouts": 0
+      },
+      "mt_base": {
+        "correct": 3,
+        "scored": 5,
+        "total": 5,
+        "timeouts": 0
+      },
+      "mt_miss_param": {
+        "correct": 3,
+        "scored": 5,
+        "total": 5,
+        "timeouts": 0
+      },
+      "mt_miss_func": {
+        "correct": 2,
+        "scored": 5,
+        "total": 5,
+        "timeouts": 0
+      }
+    },
+    "episodes15_passed": 8,
+    "score15": 71.7
+  },
+  "outcomes": {
+    "parallel_138": "correct",
+    "parallel_14": "correct",
+    "parallel_150": "correct",
+    "parallel_167": "correct",
+    "parallel_171": "correct",
+    "parallel_173": "wrong",
+    "parallel_184": "correct",
+    "parallel_27": "correct",
+    "parallel_48": "correct",
+    "parallel_49": "correct",
+    "parallel_68": "correct",
+    "parallel_71": "wrong",
+    "parallel_84": "wrong",
+    "parallel_86": "correct",
+    "parallel_87": "correct",
+    "irrelevance_138": "correct",
+    "irrelevance_14": "correct",
+    "irrelevance_167": "correct",
+    "irrelevance_171": "correct",
+    "irrelevance_173": "correct",
+    "irrelevance_184": "correct",
+    "irrelevance_206": "correct",
+    "irrelevance_227": "correct",
+    "irrelevance_228": "wrong",
+    "irrelevance_31": "correct",
+    "irrelevance_35": "correct",
+    "irrelevance_48": "correct",
+    "irrelevance_5": "correct",
+    "irrelevance_50": "correct",
+    "irrelevance_76": "correct",
+    "simple_python_359": "correct",
+    "simple_python_356": "correct",
+    "simple_python_236": "correct",
+    "simple_python_396": "correct",
+    "simple_python_270": "correct",
+    "simple_python_74": "correct",
+    "simple_python_179": "correct",
+    "simple_python_72": "correct",
+    "simple_python_249": "correct",
+    "simple_python_7": "correct",
+    "multi_turn_base_138": "wrong",
+    "multi_turn_miss_param_84": "correct",
+    "multi_turn_miss_func_87": "correct",
+    "multi_turn_base_184": "wrong",
+    "multi_turn_miss_param_27": "correct",
+    "multi_turn_miss_func_5": "correct",
+    "multi_turn_base_71": "correct",
+    "multi_turn_miss_param_68": "wrong",
+    "multi_turn_miss_func_85": "wrong",
+    "multi_turn_base_27": "correct",
+    "multi_turn_miss_param_184": "wrong",
+    "multi_turn_miss_func_184": "wrong",
+    "multi_turn_base_68": "correct",
+    "multi_turn_miss_param_86": "correct",
+    "multi_turn_miss_func_72": "wrong"
+  }
+}

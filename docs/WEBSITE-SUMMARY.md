@@ -113,6 +113,7 @@ The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/t
 
 - One episode moves the score by 5.6 points and one single-turn item by 1.25; routes a few points apart are not separated (no significance test).
 - Each tested route completed all 40 single-turn items and all 9 core episodes with 0 timeouts.
+- [Combined trial](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-COMBINED-2026-12-12.md) Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. Production stayed unchanged.
 - [DFlash2 validation](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-DF2-2026-12-12.md) The restored tool adapter with the draft head on one GPU completed 55/55 in isolation, scoring 53.6/100 with 2/9 core episodes. No split timeout or GPU fault occurred. The hold is cleared. Qwen4 Strata passed the strict hub check with both GPUs on the main model and one GPU on the DFlash2 draft head.
 - [Qwen4 Strata full trial](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-AUTO-2026-12-12.md) The isolated candidate scored 72.8 with 5/9 core episodes. The hub rerun stopped on a GPU page fault. The previous adapter was restored and its 54.9 score stands.
 - [Strata adapter fix](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-TOOLS-2026-12-12.md) Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix.
