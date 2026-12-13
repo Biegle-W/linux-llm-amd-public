@@ -41,7 +41,7 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
     ('qwen4-35b-radiance-iq4r', 'Qwen4-35B-A3B IQ4R-V4 DFlash2', 'Radiance 2.9.0 acd90986892f + CPU shard packing', 131072, '42.8 GB, second NVMe SSD', 'TP2, BF16 KV, disk n-grams, P2P on'),
     ('qwen4-35b-radiance-iq8r', 'Qwen4-35B-A3B IQ8R DFlash2', 'Radiance 2.9.0 acd90986892f + CPU shard packing', 131072, '58.2 GB, second NVMe SSD', 'TP2, BF16 KV, disk n-grams, P2P off'),
     ('qwen4-35b-strata', 'Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata)',
-     'Strata-rdna3 1789baa with Q4_K down and tool patches, DFlash2, pinned', 131072, '52 GB, SATA SSD', 'TP2, 5,120 experts per GPU, INT8 KV and locked RAM n-grams'),
+     'Strata-rdna3 1789baa with Q4_K down and tool patches, single-GPU DFlash2 draft head, pinned', 131072, '52 GB, SATA SSD', 'TP2, 5,120 experts per GPU, INT8 KV and locked RAM n-grams'),
 ]
 
 # 2. Speed rows: the standard short tool-call check (one DSH read-tool round trip, about 6.2-7.6K prompt tokens,
@@ -91,7 +91,7 @@ TOOLUSE = [  # route, model and quant, engine at the run, score, single/40, epis
     ('qwen3.8-flash-next-iq3_xxs', 'Qwen3.8-Flash-Next IQ3_XXS', 'Strata 0.2.29 (Dec 9)', 66.5, 31, 5, 62.1, 'complete (15/15 episodes)'),
     ('inkling-2-mini-sq-20-strata-2gpu', 'Inkling 2 Mini SQ-20', 'Strata 0.2.23 `strata-inkling` DFlash 2 (Dec 4)', 64.7, 34, 4, None, 'complete'),
     ('deepseek-v4.1-flash-1017-maya-unsloth-q1', 'DeepSeek-V4.1-Flash-1017 UD-IQ1_S', 'Maya 1.2.9 (Dec 9)', 63.5, 33, 4, 57.9, 'complete (15/15 episodes)'),
-    ('qwen4-35b-strata', 'Qwen4-35B-A3B UD-IQ4_XS', 'Strata-rdna3 TP2 1789baa + tool patch (Dec 12)', 54.9, 35, 2, 60.4, 'complete (15/15 episodes)'),
+    ('qwen4-35b-strata', 'Qwen4-35B-A3B UD-IQ4_XS', 'Strata-rdna3 TP2 1789baa + tool patch (Dec 12, before draft head change)', 54.9, 35, 2, 60.4, 'complete (15/15 episodes)'),
     ('qwen4-35b-radiance-iq4r', 'Qwen4-35B-A3B IQ4R-V4', 'Radiance 2.9.0 TP2 (Dec 12)', 57.9, 33, 3, 61.2, 'complete (15/15 episodes)'),
     ('qwen4-35b-radiance-iq8r', 'Qwen4-35B-A3B IQ8R', 'Radiance 2.9.0 TP2 (Dec 12)', 66.0, 35, 4, 63.8, 'complete (15/15 episodes)'),
     ('hy4-flash-sq-64-strata', 'Hy4-Flash SQ-64', 'Strata 0.2.29 `strata-hy4` (Dec 9)', 54.2, 30, 3, 54.2, 'core complete; 1 of 6 extra episodes cut by the 56-min budget'),
@@ -180,7 +180,7 @@ def render():
           '| hy4-flash-strata | 5,530 / 27 | 577.9 | 9.57 | 104.5 | 0 | 2026-12-12 |',
           '| inkling-2-mini-strata | 6,976 / 98 | 2,231.5 | 3.13 | 144.2 | 0 | 2026-12-12 |',
           '| qwen3.8-flash-next-strata | 5,601 / 39 | 1,495.1 | 3.75 | 218.6 | 0 | 2026-12-12 |',
-          '| qwen4-35b-strata | 5,726 / 39 | 4,481.8 | 1.28 | 231.6 | 0 | 2026-12-12 |',
+          '| qwen4-35b-strata | 5,726 / 39 | 4,431.6 | 1.29 | 234.5 | 0 | 2026-12-12 |',
           '| qwen4-35b-radiance-iq4r | 5,728 / 38 | 1,338.1 | 4.28 | 300.9 | 0 | 2026-12-12 |',
           '| qwen4-35b-radiance-iq8r | 5,728 / 38 | 858.1 | 6.68 | 171.4 | 0 | 2026-12-12 |',
           '| qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |', '',
@@ -218,7 +218,7 @@ def render():
         L.append(f'| {rank} | `{r[0]}` | {r[1]} | {r[2]} | {r[3]:.1f} | {r[4]} | {r[5]} | {"—" if r[6] is None else f"{r[6]:.1f}"} | {r[7]} |')
     L += ['', '- One episode moves the score by 5.6 points and one single-turn item by 1.25; routes a few points apart are not separated (no significance test).',
           '- Each tested route completed all 40 single-turn items and all 9 core episodes with 0 timeouts.',
-          f'- [DFlash2 validation]({GH}hardware/STRATA-DF2-2026-12-12.md) The restored tool adapter with the draft head on one GPU completed 55/55 in isolation, scoring 53.6/100 with 2/9 core episodes. No split timeout or GPU fault occurred. The hold is cleared. The live profile still uses the split draft head pending deployment approval.',
+          f'- [DFlash2 validation]({GH}hardware/STRATA-DF2-2026-12-12.md) The restored tool adapter with the draft head on one GPU completed 55/55 in isolation, scoring 53.6/100 with 2/9 core episodes. No split timeout or GPU fault occurred. The hold is cleared. Qwen4 Strata passed the strict hub check with both GPUs on the main model and one GPU on the DFlash2 draft head.',
           f'- [Qwen4 Strata full trial]({GH}hardware/STRATA-AUTO-2026-12-12.md) The isolated candidate scored 72.8 with 5/9 core episodes. The hub rerun stopped on a GPU page fault. The previous adapter was restored and its 54.9 score stands.',
           f'- [Strata adapter fix]({GH}hardware/STRATA-TOOLS-2026-12-12.md) Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix.',
           f'- Source: [shared results JSON]({GH}hardware/results/tooluse-short-shared-2026-12.json), [earlier Nov 24 unshared report]({GH}hardware/TOOLUSE-SHORT-TEST-2026-11-24.md), [test code]({GH}hardware/quant-eval/tooluse/README.md).', '',

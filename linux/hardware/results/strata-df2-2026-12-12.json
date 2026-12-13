@@ -163,5 +163,24 @@
     "multi_turn_base_68": "correct",
     "multi_turn_miss_param_86": "correct",
     "multi_turn_miss_func_72": "wrong"
+  },
+  "production_validation": {
+    "status": "passed-one-short-DSH-check",
+    "client_report": {
+      "protocol": "dsh-client-v1",
+      "prompt_tokens": 5726,
+      "output_tokens": 39,
+      "cached_tokens": 0,
+      "ttft_s": 1.292084970016731,
+      "prompt_tokens_per_ttft": 4431.5970952946345,
+      "effective_prefill_tps": 4431.5970952946345,
+      "client_decode_tps": 234.51552900472907,
+      "meaningful_chunks": 21,
+      "loading_excluded": true
+    },
+    "load_seconds": 24.788128718995722,
+    "owned_unload": "passed",
+    "draft_head_split": false,
+    "tensor_parallel": 2
   }
 }

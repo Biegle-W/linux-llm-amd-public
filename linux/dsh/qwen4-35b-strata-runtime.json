@@ -128,7 +128,7 @@
   },
   "control_note": "Managed UI guard and schema-aware tool argument and call ID patch.",
   "update_pin": "Pinned Strata-rdna3 1789baa with Q4_K down support and DFlash2 on two RX 7900 XTX GPUs.",
-  "drafting": "DFlash2 Q8 pack, block-input tap, spec 6, draft confidence 0.5",
+  "drafting": "DFlash2 Q8 pack, block-input tap, spec 6, draft confidence 0.5, STRATA_DF2_HEAD_SPLIT=0",
   "tokenizer_directory": "models/streaming/Strata/qwen4-35b-a3b/pack-trunk40/tokenizer",
   "tokenizer_files_sha256": {
     "chat_template.jinja": "50383841da44f207c2963a785171af043576cd160e905140878537cf72dd4e78",

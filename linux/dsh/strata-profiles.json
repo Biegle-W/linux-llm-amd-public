@@ -84,8 +84,8 @@
     "qualification": {
       "status": "passed",
       "date": "2026-12-12",
-      "evidence": "hardware/STRATA-TOOLS-2026-12-12.md",
-      "scope": "Strict read round trip on patched Control. See report for multi-turn results."
+      "evidence": "hardware/STRATA-DF2-2026-12-12.md",
+      "scope": "TP2 with DFlash2 draft head on one GPU. Strict read validation."
     }
   }
 }

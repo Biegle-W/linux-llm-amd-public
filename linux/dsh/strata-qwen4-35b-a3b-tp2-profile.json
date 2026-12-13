@@ -52,7 +52,8 @@
     "HIP_VISIBLE_DEVICES": "0,1",
     "STRATA_GDN_CHUNKED": "1",
     "STRATA_SPEC_CUM": "0.5",
-    "GPU_MAX_HW_QUEUES": "8"
+    "GPU_MAX_HW_QUEUES": "8",
+    "STRATA_DF2_HEAD_SPLIT": "0"
   },
   "model_name": "qwen4-35b-strata",
   "log": "/opt/local-llm/dsh/logs/strata-qwen4-35b-strata.log",

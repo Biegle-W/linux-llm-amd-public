@@ -5984,7 +5984,7 @@
         "tools/trellis/test_blockldl.py": "19e1aa141905b8f5e399cffb8f7cc3424feeb1ec7847a9a731f2746da2ac6848",
         "tools/trellis/test_tqenc_py.py": "95d7a98a2f62372622060d9b30e92e4f546f8fc5b01c6e9a7cc7306dea5a376b"
       },
-      "config_sha256": "058625aaa3abf6017aca6312bd4b61aa2d4258b95aa881cdb3f840370845740d",
+      "config_sha256": "4f4194e80103a2e52552adf597dc7ec6f1f38e0d7979e792f33717eec386f812",
       "gguf_files": [
         "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/qwen4-35b-a3b-trunk40.gguf",
         "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
@@ -6056,7 +6056,7 @@
         }
       },
       "qualified": "2026-12-12",
-      "evidence": "hardware/STRATA-TOOLS-2026-12-12.md",
+      "evidence": "hardware/STRATA-DF2-2026-12-12.md",
       "manual_runtime_pin": "Pinned Strata-rdna3 1789baa with Q4_K down support and DFlash2 on two RX 7900 XTX GPUs.",
       "previous_binary_sha256": "de3a2c6c659cf649c2bd9988170fa39265dc305f425d7867f725725c346be01e",
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."

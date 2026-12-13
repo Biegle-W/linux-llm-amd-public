@@ -4,6 +4,7 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 12, [Qwen4 Strata deployment](STRATA-DF2-2026-12-12.md).** Disabled draft-head splitting on this route only. Strict hub read, follow-up and unload passed.
 - **Dec 12, [Guarded DFlash2 validation](STRATA-DF2-2026-12-12.md).** The restored tool adapter with the draft head on one GPU completed 55/55 in isolation, scoring 53.6/100 with 2/9 core episodes. No split timeout or GPU fault occurred. The hold is cleared. The live profile still uses the split draft head pending deployment approval.
 - **Dec 12, [DFlash2 split workaround](STRATA-DF2-2026-12-12.md).** Prepared and checked a Qwen4-only profile patch offline. GPU hold retained.
 - **Dec 12, [Qwen4 Strata rollback](STRATA-AUTO-2026-12-12.md).** The isolated candidate scored 72.8 with 5/9 core episodes. The hub rerun stopped on a GPU page fault. The previous adapter was restored and its 54.9 score stands. AMD GPU work is on hold.
