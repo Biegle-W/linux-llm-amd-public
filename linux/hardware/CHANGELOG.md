@@ -4,6 +4,7 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 12, [Qwen4 Strata rollback](STRATA-AUTO-2026-12-12.md).** The isolated candidate scored 72.8 with 5/9 core episodes. The hub rerun stopped on a GPU page fault. The previous adapter was restored and its 54.9 score stands. AMD GPU work is on hold.
 - **Dec 12, [Strata multi-turn follow-up](STRATA-FOLLOWUP-2026-12-12.md).** Two of seven failed episodes passed consistently in isolation. Production stayed unchanged.
 - **Dec 12, [Qwen4 Strata tool calls](STRATA-TOOLS-2026-12-12.md).** Preserved call IDs, corrected boolean decoding and revalidated through the hub. Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix.
 - **Dec 12, [engine maintenance and Qwen4 tests](AMD-RUN-2026-12-12.md).** Updated Strata and inactive llama.cpp, ranked three TP2 routes, measured 96 streams, fixed offline tests and verified Mac LAN access.
