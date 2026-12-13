@@ -1,0 +1,216 @@
+{
+  "scope": "Isolated replay of seven previously failed Qwen4 Strata core episodes. Excluded from rankings.",
+  "base_commit": "5de732c",
+  "manifest_hash": "9241163fe3c1c9ac7c9ed9c1470ae42b812fd6205816875c8e160373e003aa01",
+  "patch_sha256": "ecbad07ae62f5989581c7d8c80d8ece9fa156210bc6f0ebfb9195dc12b5119fc",
+  "runs": {
+    "diag": {
+      "guard_status": "failed",
+      "cleanup_error": "RuntimeError: Owned runner has not committed a terminal result",
+      "correct": 4,
+      "episodes": [
+        {
+          "id": "multi_turn_base_138",
+          "outcome": "wrong",
+          "seconds": 13.591476,
+          "requests": 11
+        },
+        {
+          "id": "multi_turn_miss_param_84",
+          "outcome": "correct",
+          "seconds": 8.13541,
+          "requests": 11
+        },
+        {
+          "id": "multi_turn_base_184",
+          "outcome": "wrong",
+          "seconds": 10.753846,
+          "requests": 16
+        },
+        {
+          "id": "multi_turn_miss_param_27",
+          "outcome": "correct",
+          "seconds": 6.392186,
+          "requests": 13
+        },
+        {
+          "id": "multi_turn_miss_func_5",
+          "outcome": "correct",
+          "seconds": 9.484512,
+          "requests": 18
+        },
+        {
+          "id": "multi_turn_miss_param_68",
+          "outcome": "correct",
+          "seconds": 9.315463,
+          "requests": 18
+        },
+        {
+          "id": "multi_turn_miss_func_85",
+          "outcome": "wrong",
+          "seconds": 8.780267,
+          "requests": 13
+        }
+      ]
+    },
+    "diag2": {
+      "guard_status": "passed",
+      "cleanup_error": null,
+      "correct": 4,
+      "episodes": [
+        {
+          "id": "multi_turn_base_138",
+          "outcome": "wrong",
+          "seconds": 10.798681,
+          "requests": 11
+        },
+        {
+          "id": "multi_turn_miss_param_84",
+          "outcome": "correct",
+          "seconds": 8.41588,
+          "requests": 12
+        },
+        {
+          "id": "multi_turn_base_184",
+          "outcome": "correct",
+          "seconds": 14.400516,
+          "requests": 20
+        },
+        {
+          "id": "multi_turn_miss_param_27",
+          "outcome": "correct",
+          "seconds": 5.799907,
+          "requests": 13
+        },
+        {
+          "id": "multi_turn_miss_func_5",
+          "outcome": "correct",
+          "seconds": 11.956639,
+          "requests": 21
+        },
+        {
+          "id": "multi_turn_miss_param_68",
+          "outcome": "wrong",
+          "seconds": 9.235922,
+          "requests": 15
+        },
+        {
+          "id": "multi_turn_miss_func_85",
+          "outcome": "wrong",
+          "seconds": 9.248281,
+          "requests": 8
+        }
+      ]
+    },
+    "diag3": {
+      "guard_status": "passed",
+      "cleanup_error": null,
+      "correct": 3,
+      "episodes": [
+        {
+          "id": "multi_turn_base_138",
+          "outcome": "wrong",
+          "seconds": 9.760069,
+          "requests": 12
+        },
+        {
+          "id": "multi_turn_miss_param_84",
+          "outcome": "correct",
+          "seconds": 6.686269,
+          "requests": 11
+        },
+        {
+          "id": "multi_turn_base_184",
+          "outcome": "wrong",
+          "seconds": 8.255565,
+          "requests": 14
+        },
+        {
+          "id": "multi_turn_miss_param_27",
+          "outcome": "correct",
+          "seconds": 6.717983,
+          "requests": 13
+        },
+        {
+          "id": "multi_turn_miss_func_5",
+          "outcome": "wrong",
+          "seconds": 9.39338,
+          "requests": 18
+        },
+        {
+          "id": "multi_turn_miss_param_68",
+          "outcome": "correct",
+          "seconds": 9.593055,
+          "requests": 18
+        },
+        {
+          "id": "multi_turn_miss_func_85",
+          "outcome": "wrong",
+          "seconds": 10.33375,
+          "requests": 13
+        }
+      ]
+    },
+    "diag-final": {
+      "guard_status": "passed",
+      "cleanup_error": null,
+      "correct": 2,
+      "episodes": [
+        {
+          "id": "multi_turn_base_138",
+          "outcome": "wrong",
+          "seconds": 9.912734,
+          "requests": 12
+        },
+        {
+          "id": "multi_turn_miss_param_84",
+          "outcome": "correct",
+          "seconds": 8.75141,
+          "requests": 12
+        },
+        {
+          "id": "multi_turn_base_184",
+          "outcome": "wrong",
+          "seconds": 14.676934,
+          "requests": 18
+        },
+        {
+          "id": "multi_turn_miss_param_27",
+          "outcome": "correct",
+          "seconds": 6.066915,
+          "requests": 12
+        },
+        {
+          "id": "multi_turn_miss_func_5",
+          "outcome": "wrong",
+          "seconds": 11.584107,
+          "requests": 24
+        },
+        {
+          "id": "multi_turn_miss_param_68",
+          "outcome": "wrong",
+          "seconds": 9.259339,
+          "requests": 15
+        },
+        {
+          "id": "multi_turn_miss_func_85",
+          "outcome": "wrong",
+          "seconds": 12.041369,
+          "requests": 9
+        }
+      ]
+    }
+  },
+  "validation": {
+    "protocol": "dsh-client-v1",
+    "prompt_tokens": 5729,
+    "output_tokens": 40,
+    "cached_tokens": 0,
+    "ttft_s": 1.2819299580005463,
+    "prompt_tokens_per_ttft": 4469.0429178639715,
+    "effective_prefill_tps": 4469.0429178639715,
+    "client_decode_tps": 249.12690441775572,
+    "meaningful_chunks": 22,
+    "loading_excluded": true
+  }
+}

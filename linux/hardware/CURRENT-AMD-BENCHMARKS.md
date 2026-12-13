@@ -87,6 +87,8 @@ The [active comparison](results/qwen4-tp2-active-ranking-2026-12-12.md) uses the
 
 ## Short tool-use ranking
 
+[Isolated Strata follow-up](STRATA-FOLLOWUP-2026-12-12.md) recovered two of seven previously failed episodes consistently. It is excluded from this ranking.
+
 Tool-calling ranking beside the broad test above, run on the **shared 55-item BFCL v4 list** (`benchmarks/shared/tooluse-short-manifest.json`, seed `20261122`, identical to the NVIDIA server): 40 single-turn tool-call items (parallel calls 15, irrelevance 15, simple 10) and 9 core multi-turn episodes, through the hub at temperature 0.6. Score = 50 × single-turn correct / 40 + 50 × episodes passed / 9. Larger models also ran 6 extra episodes (15-episode score in brackets). Completed across all eleven routes on December 2–12 with 0 timeouts. [Shared results JSON](results/tooluse-short-shared-2026-12.json) · [earlier Nov 24 unshared report](TOOLUSE-SHORT-TEST-2026-11-24.md) · [test code](quant-eval/tooluse/README.md)
 
 | Rank | Route | Engine at the run | Score /100 | Single-turn /40 | Episodes /9 | Load s | Items min |

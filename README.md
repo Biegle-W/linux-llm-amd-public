@@ -119,6 +119,8 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes (November 17 – December 12)
 
+- **Dec 12.** The [Strata multi-turn trial](linux/hardware/STRATA-FOLLOWUP-2026-12-12.md) consistently recovered two of seven failures. The candidate remains isolated and the tool ranking is unchanged.
+
 - **Dec 12.** [Strata tool fix](linux/hardware/STRATA-TOOLS-2026-12-12.md) preserves call IDs and decodes typed booleans. Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix. The earlier sustained and broad tests predate this change.
 
 - **Dec 12.** [Engine maintenance and Qwen4 tests](linux/hardware/AMD-RUN-2026-12-12.md) updated Strata and inactive llama.cpp, ranked all three Qwen4 routes and checked long streams. The Mac reached the LAN API. [Research notes](linux/hardware/FORUM-OPTIMIZATION-SOURCES.md) cover Flash-Next and DeepSeek.

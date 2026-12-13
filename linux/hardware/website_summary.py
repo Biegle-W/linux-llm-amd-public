@@ -218,6 +218,7 @@ def render():
         L.append(f'| {rank} | `{r[0]}` | {r[1]} | {r[2]} | {r[3]:.1f} | {r[4]} | {r[5]} | {"—" if r[6] is None else f"{r[6]:.1f}"} | {r[7]} |')
     L += ['', '- One episode moves the score by 5.6 points and one single-turn item by 1.25; routes a few points apart are not separated (no significance test).',
           '- Each tested route completed all 40 single-turn items and all 9 core episodes with 0 timeouts.',
+          f'- [Isolated Strata follow-up]({GH}hardware/STRATA-FOLLOWUP-2026-12-12.md) recovered two of seven failed episodes consistently. Excluded from production scores.',
           f'- [Strata adapter fix]({GH}hardware/STRATA-TOOLS-2026-12-12.md) Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix.',
           f'- Source: [shared results JSON]({GH}hardware/results/tooluse-short-shared-2026-12.json), [earlier Nov 24 unshared report]({GH}hardware/TOOLUSE-SHORT-TEST-2026-11-24.md), [test code]({GH}hardware/quant-eval/tooluse/README.md).', '',
           '### Reference: old standard (216-item public suite)', '',

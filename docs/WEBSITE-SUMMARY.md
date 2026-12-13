@@ -113,6 +113,7 @@ The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/t
 
 - One episode moves the score by 5.6 points and one single-turn item by 1.25; routes a few points apart are not separated (no significance test).
 - Each tested route completed all 40 single-turn items and all 9 core episodes with 0 timeouts.
+- [Isolated Strata follow-up](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-FOLLOWUP-2026-12-12.md) recovered two of seven failed episodes consistently. Excluded from production scores.
 - [Strata adapter fix](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-TOOLS-2026-12-12.md) Strata TP2 scored 54.9/100 with 2/9 core episodes after the tool fix.
 - Source: [shared results JSON](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/tooluse-short-shared-2026-12.json), [earlier Nov 24 unshared report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/TOOLUSE-SHORT-TEST-2026-11-24.md), [test code](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/quant-eval/tooluse/README.md).
 
