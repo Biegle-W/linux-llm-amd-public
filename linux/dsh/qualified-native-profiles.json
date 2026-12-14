@@ -199,6 +199,85 @@
       "evidence": "hardware/generated/daily-update/2026-11-12T-manual/strata-dsv41",
       "transport": "Dual-card layer groups; no direct peer-copy claim",
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."
+    },
+    "deepseek-v4.1-flash-1214-maya-atomic-iq1_m": {
+      "status": "requires-local-validation",
+      "family": "maya",
+      "source": "/opt/local-llm/runtimes/daily-update/2026-12-13T-maya/maya/source",
+      "source_commit": "58ad9406b09306780e809c23f8ec70463f398b73",
+      "binary": "/opt/local-llm/runtimes/daily-update/2026-12-13T-maya/maya/source/build-hip/maya-ds4",
+      "binary_relative": "build-hip/maya-ds4",
+      "binary_sha256": "36cc3edc70e8730d54da03ec54e714a8a53ef865af45cae9851145d6bf1e047c",
+      "config_sha256": "d2e639a89ad7c26e304e13896c14f72727395d6ee8a709c6da6d1dea357344bd",
+      "pack": "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M",
+      "pack_metadata_sha256": {
+        "ds4.txt": "8ed376ff17a57830b9aa5eb290e7f55a1d4f3826dd7860e48d00a8a3257c11d3",
+        "tensors.txt": "d6d7cda3fe76706906e33065289fdcce60df7e5e0929d07a40d040399922c004",
+        "engram.bin": "08d55d6433f389b14aa115f4ea4eb31d6a2d63df1ae40821f03facf4c2d49142"
+      },
+      "tokenizer": "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/tokenizer",
+      "backing_identity": {
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/ds4.txt": {
+          "bytes": 1214
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/tensors.txt": {
+          "bytes": 3553053
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/engram.bin": {
+          "bytes": 517980
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/tokenizer/chat_template.jinja": {
+          "bytes": 5508,
+          "sha256": "e9f7db2fa773233bdfd0c5f21cf5d300283aad08fd6d056593634a5a375306fa"
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/tokenizer/merges.txt": {
+          "bytes": 1504833,
+          "sha256": "547bace837acea98652eef5669c9b01cee1c73ad1d2a44d6fdce9e6a81c22147"
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/tokenizer/token_type.json": {
+          "bytes": 387840,
+          "sha256": "0a61021438e5ce6041133495f18fc360a6587aea748b17d953f552d2119ba51e"
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/tokenizer/tokenizer.json": {
+          "bytes": 80,
+          "sha256": "5a47981b685b75154e29bfb0299584c9b3a4a28679585e86d524c34c065d037f"
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/tokenizer/vocab.json": {
+          "bytes": 2730577,
+          "sha256": "2f0bf5b31f4aa191d5d0d78291927a4f28c9ceb498a5e345b97e926c4cb99c1a"
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/weights/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M-00001-of-00007.gguf": {
+          "bytes": 5779232,
+          "sha256": "30c77997638e5dcff515f7653ea112e469901ee284594a60ca10a05bc6335e5c"
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/weights/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M-00002-of-00007.gguf": {
+          "bytes": 455086304,
+          "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/weights/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M-00003-of-00007.gguf": {
+          "bytes": 110595290592,
+          "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/weights/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M-00004-of-00007.gguf": {
+          "bytes": 32985007296,
+          "sha256": "f1f75f1902bc38b4b529a8bf5aa201cbfeff0b65f863252fdc9a69de7b6a25d8"
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/weights/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M-00005-of-00007.gguf": {
+          "bytes": 32221841856,
+          "sha256": "c2c9d58b1f379e9d792c69a4e39e55b3c43341e6d6faf258f168e46f7a8a0cd8"
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/weights/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M-00006-of-00007.gguf": {
+          "bytes": 32085238592,
+          "sha256": "6a424176f0221f9249a250d351b3fe886e5429bbfddcd35da64b883959ea3085"
+        },
+        "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/weights/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M-00007-of-00007.gguf": {
+          "bytes": 23125526112,
+          "sha256": "d2dd519f7adf69251ef02a8a5c789f2e71000a09fb4259940b6b075cb22a84d6"
+        }
+      },
+      "evidence": "hardware/generated/ds1214-atomic-iq1m/maya32",
+      "transport": "Dual-card layer groups; no direct peer-copy claim",
+      "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."
     }
   }
 }

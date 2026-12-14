@@ -27,7 +27,9 @@
     "config": "deepseek-v4.1-flash-1017-strata-unsloth-q1-profile.json",
     "name": "DeepSeek-V4.1-Flash-1017 Strata Unsloth Q1 (32K, dual AMD, bounded CPU/NVMe tiers)",
     "context": 32768,
-    "enabled": true
+    "enabled": false,
+    "disabled_reason": "Retired December 14, 2026. Use DeepSeek 1214 Maya. Assets retained for rollback.",
+    "resume_requires_owner_instruction": true
   },
   "inkling-2-mini-sq-20-strata": {
     "name": "Inkling 2 Mini SQ-20 Strata 0.2.20 (128K, one AMD card, DSpark, thinking off)",

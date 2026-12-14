@@ -16,12 +16,8 @@
       "nvidia": "flash-next-strata"
     },
     "deepseek-v4.1-flash-maya": {
-      "amd": "deepseek-v4.1-flash-1017-maya-unsloth-q1",
+      "amd": "deepseek-v4.1-flash-1214-maya-atomic-iq1_m",
       "nvidia": "deepseek-maya"
-    },
-    "deepseek-v4.1-flash-strata": {
-      "amd": "deepseek-v4.1-flash-1017-strata-unsloth-q1",
-      "nvidia": "deepseek-unsloth-strata"
     },
     "glm-5.3-flash-maya": {
       "amd": "glm-5.3-flash-maya",
@@ -81,24 +77,21 @@
       }
     },
     {
-      "model": "DeepSeek-V4.1-Flash-1017",
+      "model": "DeepSeek-V4.1-Flash",
       "engines": [
-        "Maya",
-        "Strata DeepSeek"
+        "Maya"
       ],
       "amd": {
         "routes": [
-          "deepseek-v4.1-flash-1017-maya-unsloth-q1",
-          "deepseek-v4.1-flash-1017-strata-unsloth-q1"
+          "deepseek-v4.1-flash-1214-maya-atomic-iq1_m"
         ],
-        "weights": "Unsloth UD-IQ1_S"
+        "weights": "1214 AtomicChat GSQ-RCO IQ1_M"
       },
       "nvidia": {
         "routes": [
-          "deepseek-maya",
-          "deepseek-unsloth-strata"
+          "deepseek-maya"
         ],
-        "weights": "Unsloth UD-IQ1_S"
+        "weights": "1017 Unsloth UD-IQ1_S"
       }
     },
     {
@@ -201,6 +194,14 @@
       ],
       "note": "AMD-only TP2 route with DFlash2. The shared Qwen4 Strata route remains available on both servers.",
       "api_name": "qwen4-35b-radiance-iq8r"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1017 (Strata)",
+      "server": "nvidia",
+      "routes": [
+        "deepseek-unsloth-strata"
+      ],
+      "note": "AMD retired 1017. NVIDIA retains its own Strata API mapping."
     }
   ]
 }

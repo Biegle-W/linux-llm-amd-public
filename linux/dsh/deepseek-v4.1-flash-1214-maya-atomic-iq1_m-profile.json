@@ -1,0 +1,67 @@
+{
+  "arch": "deepseek41",
+  "args": [
+    "--pack",
+    "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M",
+    "--max-context",
+    "32768",
+    "--tp",
+    "2",
+    "--dspark",
+    "none",
+    "--reserve-mib",
+    "2048",
+    "--expert-profile",
+    "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/expert-profile.bin",
+    "--cpu-threads",
+    "20"
+  ],
+  "backend": "hip",
+  "cwd": "/opt/local-llm/runtimes/daily-update/2026-12-13T-maya/maya/source",
+  "env": {
+    "DS4_ENGRAM_CACHE_MB": "1024",
+    "DS4_IQ_Q8K": "0",
+    "DS4_STREAM": "0",
+    "DS4_WARM_CAP_GB": "28",
+    "HSA_USERPTR_FOR_PAGED_MEM": "0",
+    "MAYA_DS4_HIP_PEER_AR": "0",
+    "MAYA_GLM_P2P": "0",
+    "NCCL_P2P_DISABLE": "0",
+    "STRATA_REQUEST_QUIET_S": "1800",
+    "STRATA_ENGINE_STALL_S": "1800"
+  },
+  "exe": "/opt/local-llm/runtimes/daily-update/2026-12-13T-maya/maya/source/build-hip/maya-ds4",
+  "gpu": [
+    0,
+    1
+  ],
+  "host": "127.0.0.1",
+  "host_ram_profile": "64gb-q1-v1",
+  "idle_unload_s": 0,
+  "layer_split": "auto",
+  "lib_dirs": [
+    "/opt/local-llm/llm-tools/rocm-sdk/opt/rocm-7.2.3/lib"
+  ],
+  "log": "/opt/local-llm/dsh/logs/maya-deepseek-v4.1-flash-1214-maya-atomic-iq1_m.log",
+  "mcp_servers": {},
+  "model_name": "deepseek-v4.1-flash-1214-maya-atomic-iq1_m",
+  "open_browser": false,
+  "parallel": 1,
+  "port": 18032,
+  "reasoning_effort": "none",
+  "resource_guard_policy": "owner-headroom-v1",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0
+  },
+  "split_skip_if_fits": false,
+  "startup_free_vram_gib": 0.125,
+  "tokenizer": "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M/tokenizer",
+  "worker_memory_limits": {
+    "memory.high": 45097156608,
+    "memory.max": 47244640256,
+    "memory.swap.max": "max"
+  },
+  "worker_swap_max_bytes": null,
+  "engine_ready_s": 1800
+}
