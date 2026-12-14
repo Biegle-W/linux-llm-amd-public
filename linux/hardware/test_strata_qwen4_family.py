@@ -77,16 +77,20 @@ class Qwen4Family(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(RuntimeError):
                 strata_runtime.check_qwen4_config(dict(cfg, **change), 63 * GIB, 48 * GIB)
 
-    def test_catalog_entry_is_pinned_and_sealed(self):
+    def test_catalog_entry_is_updateable_and_sealed(self):
         profile = json.loads((ROOT / 'dsh/strata-profiles.json').read_text())['qwen4-35b-strata']
         self.assertEqual(profile['family'], 'qwen4')
         self.assertTrue(profile['qualified_qwen_package'])
-        self.assertTrue(profile['manual_runtime_pin'])
+        self.assertNotIn('manual_runtime_pin', profile)
         cfg = json.loads((ROOT / 'dsh' / profile['config']).read_text())
         self.assertEqual(cfg['model_name'], 'qwen4-35b-strata')
         self.assertEqual((cfg['drafting'], cfg['draft_tap']), ('dflash2', 'block-input'))
         self.assertNotIn('--mtp', cfg['args'])
         record = json.loads((ROOT / 'dsh/qualified-strata-qwen-profiles.json').read_text())['profiles']['qwen4-35b-strata']
+        self.assertNotIn('manual_runtime_pin', record)
+        runtime = json.loads((ROOT / 'dsh/qwen4-35b-strata-runtime.json').read_text())
+        self.assertEqual(runtime['engine_commit'], cfg['engine_upstream']['commit'])
+        self.assertEqual(runtime['engine_files_sha256']['engine/strata'], record['binary_sha256'])
         self.assertEqual((record['family'], record['binary'], record['control']), ('strata-qwen', cfg['exe'], cfg['cwd']))
 
 

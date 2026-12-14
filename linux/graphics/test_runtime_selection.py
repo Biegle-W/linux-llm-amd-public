@@ -12,6 +12,9 @@ class Selection(unittest.TestCase):
   for args in [['init'],['config','user.name','Selection test'],['config','user.email','selection@example.invalid'],['add','main.py'],['commit','-m','Candidate']]:subprocess.run(['git','-C',str(source),*args],check=True,capture_output=True)
   revision=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True).strip()
   return {'status':'passed-six-normal-workflows','source_path':str(source),'source_commit':revision,'dependency_overlay':str(source/'python-overlay'),'qualified_device_order':'1,0','files':{'main.py':hashlib.sha256((source/'main.py').read_bytes()).hexdigest()}}
+ def test_seven_workflows(self):
+  record=self.candidate();record['status']='passed-seven-normal-workflows';self.write(record)
+  self.assertEqual(runtime.selection(self.root)['runtime'],record['source_path'])
  def test_absent_selection_retains_existing_runtime(self):self.assertEqual(runtime.selection(self.root),{'runtime':str(self.root/'runtime/comfyui'),'overlay':'','devices':'0,1'})
  def test_public_reference_cannot_launch_as_locally_qualified(self):
   self.write({'status':'requires-local-validation'})

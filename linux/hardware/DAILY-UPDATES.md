@@ -1,8 +1,12 @@
 # Engine updates
 
-**Manual since November 9, 2026 (owner).** Upstream is checked by hand and each update is installed and qualified by hand: isolated build, per-card parity where the engine has it, a provisional install, one strict two-step DSH read-tool check per enabled route, then review and promotion, with rollback on failure. The scheduled 03:00 updater is retired and no timer runs it; entries dated before November 9 are from that script. No routine full-window or throughput comparison is claimed. [Method and the retired script](daily-update/README.md)
+Daily agent maintenance runs at 03:00 Toronto time for Maya, llama.cpp, Strata including Qwen4, vLLM, SGLang, Radiance and ComfyUI. Validate eligible updates individually and roll back failed changes. The retired systemd updater stays disabled.
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
+
+## December 14, 2026
+
+[Seven-engine review and validation](ENGINE-UPDATE-2026-12-14.md) updated Strata 0.2.31, Qwen4 Strata-rdna3 0ffc979 and llama.cpp 0980447e53de plus ComfyUI 0.48.0.
 
 ## December 13, 2026
 

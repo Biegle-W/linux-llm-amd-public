@@ -4,18 +4,18 @@
 
 [Qwen4 production](QWEN4-TP2-PRODUCTION-2026-12-12.md) uses both GPUs for Strata and both Radiance variants. All three passed strict DSH checks through the hub. The Qwen4 Strata speed row reflects the [combined deployment](STRATA-COMBINED-2026-12-12.md). Its 54.9 hub ranking and sustained measurements predate this setting.
 
-Eleven routes are enabled ([repository checks](REPO-AUDIT-2026-12-13.md)). Routes retired since November 9 are marked below (`kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, completed across all eleven routes on December 2–12 ([results JSON](results/tooluse-short-shared-2026-12.json)). **Latest additions** are the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). Maya reached 1.2.16 on December 13 ([ledger](DAILY-UPDATES.md)). Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
+Eleven routes are enabled ([repository checks](REPO-AUDIT-2026-12-13.md)). Routes retired since November 9 are marked below (`kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, completed across all eleven routes on December 2–12 ([results JSON](results/tooluse-short-shared-2026-12.json)). **Latest additions** are the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). [Four Strata routes](ENGINE-UPDATE-2026-12-14.md) passed on December 14. Maya reached 1.2.16 on December 13 ([ledger](DAILY-UPDATES.md)). Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
 
 | Route | Engine | Tool call | Decode tok/s | Prompt read tok/s | Load s | 54-item suite | 64-item suite | Public suite (216) | Old rank (216) | Shared tool-use /100 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | passed | 208.5 | 1,736 | 34.4 | 52 | 62 | 163 | 4 | 77.1 |
 | `qwen3.8-27b-vllm` | vLLM TP2 | passed | 153.1 | 1,766 | 89.5 | 52 | 62 | 157 | 5 | 66.5 |
-| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.30 (Dec 12) | passed | 218.6 | 1,495 | 102.1 | 51 | 62 | 169‖ | 1 | 66.5 |
-| `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.30 `strata-inkling` (DFlash 2) | passed | 144.2 | 2,231 | 32.0 | — | — | — | — | 64.7 |
-| `hy4-flash-sq-64-strata` | Strata 0.2.30 `strata-hy4` (Dec 12) | passed | 104.5 | 578 | 39.1 | — | — | — | — | 54.2 |
+| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.31 (Dec 14) | passed | 186.6 | 1,386 | 118.1 | 51 | 62 | 169‖ | 1 | 66.5 |
+| `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.31 `strata-inkling` (DFlash 2) | passed | 147.3 | 2,160 | 63.1 | — | — | — | — | 64.7 |
+| `hy4-flash-sq-64-strata` | Strata 0.2.31 `strata-hy4` (Dec 14) | passed | 102.3 | 578 | 34.1 | — | — | — | — | 54.2 |
 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | passed | 300.9 | 1,338 | 39.1 | — | — | — | — | 57.9 |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 171.4 | 858 | 27.3 | — | — | — | — | 66.0 |
-| `qwen4-35b-strata` | Strata-rdna3 TP2 pinned | passed | 229.5 | 4,408 | 24.8 | — | — | — | — | 54.9 |
+| `qwen4-35b-strata` | Strata-rdna3 TP2 0ffc979 | passed | 247.4 | 4,411 | 22.0 | — | — | — | — | 54.9 |
 | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek `13eedf552417` (frozen) | passed | 5.7 (10.7–12.2†) | 135 | 59.0 | 54 | 62 | 166¶ | 3 | 70.3 |
 | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.16 (Dec 13) | passed | 6.4 (9.5–17.1†) | 82 | 67.0 | 54 | 63 | 168 | 2 | 63.5 |
 | `glm-5.3-flash-maya` | Maya 1.2.16 (Dec 13) | passed‡ | 13.2 (17.8–22.1†) | 236 | 120.1 | 53 | 62 | 136 | 9 | 53.6 |
@@ -25,7 +25,7 @@ Eleven routes are enabled ([repository checks](REPO-AUDIT-2026-12-13.md)). Route
 | `ripple-65b-vllm` (retired Dec 5) | vLLM TP2 0.34.0 | passed | 28.0 | 764 | 117.6 | 53* | 63* | 134§ | 10 | — |
 | `kolibri-1.1-iq4_xs` (retired Dec 5) | llama.cpp (PR #32891) | passed | 80.3 | 2,466 | 82.8 | — | — | — | — | 44.3 |
 
-Maya 1.2.16, Strata 0.2.30 and Qwen4 use the [shared client clock](QWEN4-TP2-PRODUCTION-2026-12-12.md) with 5.4–7K uncached prompt tokens. Client decode on short, buffered tool calls is sensitive to chunk timing.
+Maya 1.2.16, Strata 0.2.31 and Qwen4 use the [shared client clock](QWEN4-TP2-PRODUCTION-2026-12-12.md) with 5.4–7K uncached prompt tokens. Client decode on short, buffered tool calls is sensitive to chunk timing.
 
 How to read it:
 - **Tool call:** one DSH read-tool round trip with about 5.4–7.9K prompt tokens and 25 tool definitions, under the guarded harness ([standard](AMD-ALL-MODELS-SHORT-TOOL-2026-11-07.md)).

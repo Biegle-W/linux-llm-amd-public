@@ -1,5 +1,7 @@
 # Graphics model collection
 
+**December 14.** [ComfyUI 0.48.0](../hardware/ENGINE-UPDATE-2026-12-14.md) passed all seven saved workflows on both RX 7900 XTX cards.
+
 **November 16: ComfyUI moved to 0.45.5** (a partner-node and templates release; all seven saved workflows re-run, see [the update ledger](../hardware/DAILY-UPDATES.md)).
 
 **November 15: MiniMax H3 Image added; ComfyUI moved to 0.45.4.** The INT8 denoiser and the new image VAE were added, reusing the installed 32B encoder. 2048×2048 takes 36 s with the files cached in RAM (about 100 to 115 s read from SATA) and 4096×4096 takes 126 s. Every existing workflow was re-run on 0.45.4, including two-card H3 video. [Report and rollback](MINIMAX-H3-IMAGE-2026-11-15.md)

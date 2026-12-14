@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def selection(root=ROOT):
  root=Path(root);path=root/'graphics/runtime-versions.json';versions=json.loads(path.read_text());record=versions.get('runtime_selection')
  if record is None:return {'runtime':str(root/'runtime/comfyui'),'overlay':'','devices':'0,1'}
- if record.get('status')!='passed-six-normal-workflows':raise RuntimeError('ComfyUI source requires independent qualification on this host')
+ if record.get('status') not in ('passed-six-normal-workflows','passed-seven-normal-workflows'):raise RuntimeError('ComfyUI source requires independent qualification on this host')
  revision=record['source_commit'];runtime=Path(record['source_path']);overlay=Path(record['dependency_overlay'])
  if not runtime.is_absolute() or not re.fullmatch('[0-9a-f]{40}',revision) or not overlay.is_relative_to(runtime):raise RuntimeError('Invalid selected ComfyUI source/overlay')
  if subprocess.check_output(['git','-C',str(runtime),'rev-parse','HEAD'],text=True,timeout=10).strip()!=revision:raise RuntimeError('Selected ComfyUI revision changed')

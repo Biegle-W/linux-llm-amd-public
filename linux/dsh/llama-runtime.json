@@ -3,13 +3,13 @@
   "models": [
     "nemotron-3.5-super-iq3"
   ],
-  "source_commit": "261cd49cda06bcecb74380acc9c6565a22fd0a79",
+  "source_commit": "0980447e53de96698b19db261baba9a21d6a3707",
   "runtime_overrides": {},
   "source_overrides": {},
   "paused_models": {
     "nemotron-3.5-super-iq3": "Removed by owner November 2 to reclaim storage; IQ3 retired. Await RAM and separate guarded vLLM INT4 qualification; no automatic fallback or resume."
   },
   "p2p_models": [],
-  "source_path": "/opt/local-llm/runtimes/llama-20261213-261cd49/llama.cpp",
+  "source_path": "/opt/local-llm/runtimes/llama-20261214-0980447/llama.cpp",
   "no_graph_models": []
 }

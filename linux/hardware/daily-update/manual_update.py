@@ -3,7 +3,7 @@
 
 Supports Maya (via daily_update.Maya) and packaged upstream Strata (v0.2.x:
 strata, strata-inkling, strata-hy4 for Flash-Next, Inkling 2 Mini 2-GPU, and Hy4-Flash;
-qwen4-35b-strata remains pinned and untouched).
+qwen4-35b-strata is checked separately and uses the RDNA3 build process).
 
 Subcommands:
   check                        Check upstream versions vs production (read-only)
@@ -81,7 +81,14 @@ def check_upstream():
             if 'refs/tags/v0.' in line and not line.endswith('^{}')]
     lat_tag = tags[0] if tags else 'unknown'
     status = 'CURRENT' if cur_tag == lat_tag else 'UPDATE'
-    print(f'{"strata":10s} {status:8s} current={cur_tag:12s} latest={lat_tag:12s} (qwen4 pinned)')
+    print(f'{"strata":10s} {status:8s} current={cur_tag:12s} latest={lat_tag:12s}')
+    qwen = json.loads((ROOT / 'dsh/qwen4-35b-strata-runtime.json').read_text())
+    current = qwen['engine_commit']
+    head = subprocess.check_output(
+        ['git', 'ls-remote', '--exit-code', 'https://github.com/nicejunjie/Strata-rdna3.git', 'refs/heads/main'],
+        text=True, timeout=30).split()[0]
+    status = 'CURRENT' if current == head else 'UPDATE'
+    print(f'{"qwen4":10s} {status:8s} current={current[:12]} latest={head[:12]} (Strata-rdna3)')
 
 
 def prepare_maya(tag):

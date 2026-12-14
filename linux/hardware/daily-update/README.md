@@ -1,6 +1,8 @@
 # Daily engine updater
 
-**Retired November 9, 2026 (owner): "instead of using a script to upgrade, you should actively monitor the updates from now on".** `llm-daily-update.timer` is disabled. Engine updates are checked and installed by hand. The read-only `current()`/`latest()` methods in `daily_update.py` may still be used to compare versions, but the script is not run to upgrade. The unit sources stay in `systemd/`. The recovery service `llm-daily-update-recover.service` stays enabled; it only rolls back a build that an interrupted run left provisionally installed. What follows describes the retired script.
+Daily agent maintenance runs at 03:00 Toronto time for Maya, llama.cpp, Strata including Qwen4, vLLM, SGLang, Radiance and ComfyUI. Validate eligible updates individually and roll back failed changes. The retired systemd updater stays disabled. Qwen4 uses the RDNA3 fork with the local tool and draft-head fixes. Validate all saved graphics workflows for ComfyUI. See the [December 14 report](../ENGINE-UPDATE-2026-12-14.md).
+
+**Retired November 9, 2026 (owner): "instead of using a script to upgrade, you should actively monitor the updates from now on".** `llm-daily-update.timer` is disabled. The read-only `current()`/`latest()` methods in `daily_update.py` may still be used to compare versions, but the script is not run to upgrade. The unit sources stay in `systemd/`. The recovery service `llm-daily-update-recover.service` stays enabled; it only rolls back a build that an interrupted run left provisionally installed. What follows describes the retired script.
 
 The scheduled CLI is `daily_update.py`; it dispatches to `nightly.py`. The older builder APIs remain available to isolated preparation tools. The scheduled path uses **one strict two-step DSH read-tool round trip per enabled qualified profile**, then owned unload. That is the whole validation test after an engine update; the six gBench template and tool cases are a quality test and run only when the owner asks (owner, December 4). It does not run the former same-night baseline, routine full-window tests or throughput promotion gates.
 
@@ -20,8 +22,8 @@ The nightly run skips while any inference process or KFD owner exists, including
 - Maya/Strata DeepSeek selection comes from the enabled qualified native registry. Their retired legacy source pins are separate. No blanket validation or enablement of disabled profiles occurs.
 - Manual source/runtime holds remain excluded from automatic global replacement. A manual unpin requires actual qualification of that profile.
 - **Pinned runtimes (owner, December 11):** a promoted build is copied from its stage folder to `runtimes/` (same path below `hardware/generated/`) and the sealed profiles are repointed there with their seals carried over. Native Maya and Strata DeepSeek promotions do it in `native_updates.finalize`; after a hand promotion of the Strata Qwen family run `python3 hardware/pin_runtime.py pin`. `python3 hardware/pin_runtime.py check` exits 1 while any route still points into scratch.
-- **Pinned Qwen4.** `qwen4-35b-strata` uses Strata-rdna3 `1789baa` with the local Q4_K down patch and DFlash2 on both GPUs. [Production details](../QWEN4-TP2-PRODUCTION-2026-12-12.md). Keep its manual runtime pin outside routine updates.
-- ComfyUI and the separate RDNA3 vLLM checkout remain distinct manual qualification components. The RDNA3 checkout tracks `perf/rdna3_full_stack`; the repository's default branch is not a substitute.
+- **Qwen4.** Review the RDNA3 fork separately from packaged Strata. Keep TP2 and single-GPU draft-head behavior.
+- ComfyUI requires separate graphics validation. The separate RDNA3 vLLM checkout remains outside routine updates. The RDNA3 checkout tracks `perf/rdna3_full_stack`; the repository's default branch is not a substitute.
 - Weights, quantization, context, selected profile settings, custom-all-reduce exclusions and Torch/ROCm pins remain unchanged by a routine engine update.
 
 ## Guarded update and rollback

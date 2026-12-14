@@ -4,6 +4,7 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 14, [Engine maintenance](ENGINE-UPDATE-2026-12-14.md).** Updated Strata 0.2.31, Qwen4 Strata-rdna3 0ffc979 and llama.cpp 0980447e53de plus ComfyUI 0.48.0. Four strict hub checks passed.
 - **Dec 13, [Engine updates](ENGINE-UPDATE-2026-12-13.md).** Maya 1.2.16 passed both route checks. Built llama.cpp 261cd49cda06 for gfx1100 with no enabled routes.
 - **Dec 13, [Project audit](REPO-AUDIT-2026-12-13.md).** Verified 11 routes, removed 13.1 GB of obsolete build products and clarified the current Qwen4 results.
 - **Dec 12, [Combined Qwen4 Strata deployment](STRATA-COMBINED-2026-12-12.md).** Enabled automatic tool guidance with the single-GPU draft head. Strict hub read, follow-up and unload passed.

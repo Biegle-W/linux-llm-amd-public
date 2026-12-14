@@ -1,5 +1,5 @@
 {
-  "exe": "/opt/local-llm/qualified-packages/strata-b8cd77324337/engine/strata",
+  "exe": "/opt/local-llm/qualified-packages/strata-d2c2d057a7dd/engine/strata",
   "args": [
     "--pack",
     "/opt/local-llm/models/streaming/Strata/packs/iq3_xxs",
@@ -8,7 +8,7 @@
     "--ple-gguf",
     "/opt/local-llm/models/streaming/Strata/models/IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf",
     "--expert-profile",
-    "/opt/local-llm/qualified-packages/strata-b8cd77324337/control/data/expert-profile.bin",
+    "/opt/local-llm/qualified-packages/strata-d2c2d057a7dd/control/data/expert-profile.bin",
     "--expert-cache",
     "auto",
     "--prefill",
@@ -61,7 +61,7 @@
     "--adapt-swaps",
     "48"
   ],
-  "cwd": "/opt/local-llm/qualified-packages/strata-b8cd77324337/control",
+  "cwd": "/opt/local-llm/qualified-packages/strata-d2c2d057a7dd/control",
   "tokenizer": "/opt/local-llm/models/streaming/Strata/packs/iq3_xxs/tokenizer",
   "lib_dirs": [
     "/opt/local-llm/llm-tools/rocm-sdk/opt/rocm-7.2.3/lib",
@@ -88,7 +88,7 @@
     "STRATA_UNBUFFERED_LOAD": "1",
     "ROCR_VISIBLE_DEVICES": "0,1",
     "HIP_VISIBLE_DEVICES": "0,1",
-    "STRATA_HIPBLASLT_TUNING": "/opt/local-llm/qualified-packages/strata-b8cd77324337/control/tools/hip/gfx1100-hipblaslt-100202.txt",
+    "STRATA_HIPBLASLT_TUNING": "/opt/local-llm/qualified-packages/strata-d2c2d057a7dd/control/tools/hip/gfx1100-hipblaslt-100202.txt",
     "STRATA_HC_Q8": "0"
   },
   "port": 30021,
@@ -114,17 +114,17 @@
   "validation_status": "Sanitized source-host reference; independently qualify and seal before use.",
   "engine_upstream": {
     "repository": "https://github.com/Niko1221/Strata",
-    "tag": "v0.2.30",
-    "commit": "68d642db54d4",
-    "engine_version": "0.1.79",
-    "built": "2026-12-12",
+    "tag": "v0.2.31",
+    "commit": "53f58154dc32",
+    "engine_version": "0.1.80",
+    "built": "2026-12-14",
     "evidence": "hardware/STRATA-0219-RESEARCH-2026-11-22.md",
     "note": "Two-card layer split 26, upstream RDNA3 defaults, bf16 hyper-connection read (STRATA_HC_Q8=0).",
     "previous": {
-      "tag": "v0.2.29",
-      "commit": "3f72fa282604"
+      "tag": "v0.2.30",
+      "commit": "68d642db54d4"
     },
-    "promoted": "2026-12-12",
+    "promoted": "2026-12-14",
     "replaced": {
       "date": "2026-11-23",
       "what": "RDNA3 fork route (nicejunjie/Strata-rdna3 rows2 build in strata/)",
