@@ -1,4 +1,4 @@
-# Current AMD results — December 13, 2026
+# Current AMD results — December 14, 2026
 
 [Production measurements](AMD-RUN-2026-12-12.md) cover 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0.
 
@@ -48,6 +48,10 @@ How to read it:
 - `hy4-flash-sq-64-strata`, added November 25: Hy4-Flash SQ-64 on Strata 0.2.21.1 `strata-hy4` across both cards (expert parallel, experts capped at 32 GB in VRAM), 32,768 context. Strict tool check through the hub: 69 answer tokens in 0.93 s after the first token, a 6,239-token prompt read in 10.2 s from a cold start, load 34.7 s, at least 2.4 GiB free on each card. Its tool-use score is from the November 24 side-server run with the same engine and settings; it has not run the 54-, 64- or 216-item suites ([report](HY4-FLASH-RETRY-2026-11-24.md)).
 - **November 18 memory-guard changes (owner decisions), no speed or quality figure affected.** Every model load is admitted on 1 GiB of available RAM instead of a per-model figure (was 28.4 GiB for Flash-Next, 52 GiB for GLM and both DeepSeek routes), and after a backend switch Maya and Strata DeepSeek wait up to 15 s for the cards to report the stopped model's VRAM as free. One short request per affected route through the hub, load plus answer, not a benchmark: Flash-Next 65 s, DeepSeek Q1 on Maya 225 s, GLM on Maya 165 s, DeepSeek Q1 on Strata 84 s. Switching straight between loaded models was then verified the same way: Flash-Next 98 s, to DeepSeek Q1 on Maya 77 s, back to Flash-Next 148 s ([guard policy](RESOURCE-GUARDS-2026-11-03.md), [results](results/ram-floor-load-check-2026-11-18.json)).
 - Machine-readable results: [results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json](results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json), [results/public-quality-suite-2026-11-11.json](results/public-quality-suite-2026-11-11.json).
+
+## DeepSeek 1214 trial
+
+[DeepSeek V4.1 Flash 1214 IQ1_M](DEEPSEEK-1214-IQ1M-2026-12-14.md) · Maya and frozen Strata passed isolated dual-GPU read-tool validation at 8K. llama.cpp loaded with lazy Engram reads but timed out before the first token. No route was added. The short first-step decode samples were 17.60, 7.71 tok/s respectively. These are outside the rankings.
 
 ## Long-context retrieval
 

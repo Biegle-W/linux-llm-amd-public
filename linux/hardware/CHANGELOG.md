@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 14.** [DeepSeek V4.1 Flash 1214 IQ1_M](DEEPSEEK-1214-IQ1M-2026-12-14.md) · Maya and frozen Strata passed isolated dual-GPU read-tool validation at 8K. llama.cpp loaded with lazy Engram reads but timed out before the first token. No route was added.
+
 - **Dec 14, [Engine maintenance](ENGINE-UPDATE-2026-12-14.md).** Updated Strata 0.2.31, Qwen4 Strata-rdna3 0ffc979 and llama.cpp 0980447e53de plus ComfyUI 0.48.0. Four strict hub checks passed.
 - **Dec 13, [Engine updates](ENGINE-UPDATE-2026-12-13.md).** Maya 1.2.16 passed both route checks. Built llama.cpp 261cd49cda06 for gfx1100 with no enabled routes.
 - **Dec 13, [Project audit](REPO-AUDIT-2026-12-13.md).** Verified 11 routes, removed 13.1 GB of obsolete build products and clarified the current Qwen4 results.

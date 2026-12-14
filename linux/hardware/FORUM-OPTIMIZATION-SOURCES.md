@@ -1,5 +1,9 @@
 # Forum optimization sources — October 17, 2026
 
+## DeepSeek 1214 IQ1_M, December 14, 2026
+
+No directly comparable dual RX 7900 XTX 8K read-tool result was identified on [lcz.me](https://lcz.me/), [Level1Techs](https://forum.level1techs.com/) or [Digital Spaceport](https://digitalspaceport.com/). [AtomicChat’s guide](https://atomic.chat/blog/guides/how-to-run-deepseek-v4-1-flash-uncensored-locally) describes a 12 GB example with the earlier 1017 model. This trial used two 24 GB cards and does not establish a 12 GB minimum. The [llama.cpp model definition](https://github.com/ggml-org/llama.cpp/blob/0980447e53de96698b19db261baba9a21d6a3707/src/models/deepseek41.cpp#L149) and [lazy loader](https://github.com/ggml-org/llama.cpp/blob/0980447e53de96698b19db261baba9a21d6a3707/src/llama-model-loader.cpp#L1208) document the relevant implementation. See the local [DeepSeek V4.1 Flash 1214 IQ1_M](DEEPSEEK-1214-IQ1M-2026-12-14.md) trial.
+
 ## Qwen4 DFlash2 draft-head timeout, December 12, 2026
 
 [Ben Lee, December 9](https://lcz.me/topic/3742) tested Qwen4 UD-Q4_K_M with DFlash2 on two RX 7900 XTX cards, including English and Python at 64K. This provides hardware context only. The AMD server uses UD-IQ4_XS and the failure occurred in a multi-turn tool run. Level1Techs Forums and Digital Spaceport were accessible. No directly relevant split-timeout fix surfaced in the searches. GitHub web access to the source file failed, so the [launch switch](https://github.com/nicejunjie/Strata-rdna3/blob/1789baa73c1d6b7ed44a33dec9100a8548fd95cb/src/program/generate.cpp#L11793-L11835) and [timeout handling](https://github.com/nicejunjie/Strata-rdna3/blob/1789baa73c1d6b7ed44a33dec9100a8548fd95cb/src/core/dflash2.cpp#L792-L810) were verified in the local checkout matching the remote HEAD. See the [incident follow-up](STRATA-DF2-2026-12-12.md).

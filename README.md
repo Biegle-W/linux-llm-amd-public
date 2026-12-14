@@ -71,6 +71,9 @@ New models tried on side servers. Adding one to the hub is the owner's decision.
 
 | Model | Date | Engine | Placement | Decode tok/s | Prompt read tok/s | Quick quality test |
 |---|---|---|---|---:|---:|---|
+| [DeepSeek V4.1 Flash 1214 IQ1_M](linux/hardware/DEEPSEEK-1214-IQ1M-2026-12-14.md) | Dec 14 | Maya 1.2.16 | Dual GPU layer split | 17.60 | 125.41 | Validation only |
+| [DeepSeek V4.1 Flash 1214 IQ1_M](linux/hardware/DEEPSEEK-1214-IQ1M-2026-12-14.md) | Dec 14 | Frozen Strata | Dual GPU layer split | 7.71 | 111.14 | Validation only |
+| [DeepSeek V4.1 Flash 1214 IQ1_M](linux/hardware/DEEPSEEK-1214-IQ1M-2026-12-14.md) | Dec 14 | llama.cpp HIP | Dual GPU + CPU | — | — | Validation timed out |
 | **Hy4-Flash SQ-64** | **Nov 24** | **Strata 0.2.21.1 side server (`strata-hy4` 0.1.67)** | **both cards, expert parallel, 34 GB of experts in VRAM and 22 GB in RAM, 32,768 context; about 36 GiB of RAM left** | **41–45** | **833 (10.9K-token agent prompt)** | **short tool-use test 72.1** (31/40, episodes 6/9); became the hub route `hy4-flash-sq-64-strata` on November 25 ([report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md)) |
 | Hy4-Flash Maya-M | Nov 25 | Maya 1.1.78 side copy, tensor parallel (`--tp 2`, experts partly in RAM) | both cards, 35–45% of experts on the cards | 7–22 | 167–292 | not run (no faster than the layer split; [report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md#maya-m-tensor-parallel-november-25)) |
 | Hy4-Flash Maya-M | Nov 24 | Maya 1.1.78 side copy | both cards, layer split (tensor parallel does not fit) | 16–22 | 280–301 | not run (slower than Strata on every request) |
@@ -118,6 +121,8 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - [Validation](VALIDATION.md): validation scope of this public reference.
 
 ### Latest changes
+
+- **Dec 14.** [DeepSeek V4.1 Flash 1214 IQ1_M](linux/hardware/DEEPSEEK-1214-IQ1M-2026-12-14.md) · Maya and frozen Strata passed isolated dual-GPU read-tool validation at 8K. llama.cpp loaded with lazy Engram reads but timed out before the first token. No route was added.
 
 - **Dec 14.** [Engine maintenance](linux/hardware/ENGINE-UPDATE-2026-12-14.md) updated Strata 0.2.31, Qwen4 Strata-rdna3 0ffc979 and llama.cpp 0980447e53de plus ComfyUI 0.48.0. All four Strata routes passed strict hub validation.
 
