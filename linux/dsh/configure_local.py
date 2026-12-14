@@ -16,13 +16,16 @@ LOCAL = {'llama-local': 'inkling-2-mini-sq-20-strata-2gpu',
 # Default when the selected model is gone (owner retired the Empero default November 23).
 FALLBACK = 'qwen3.8-27b-sglang-dflash2'
 REPLACEMENTS = {
+    'deepseek-v4.1-flash-1017-maya-unsloth-q1': 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m',
+    'deepseek-v4.1-flash-1017-strata-unsloth-q1': 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m',
     'inkling-2-mini-q8': 'inkling-2-mini-sq-20-strata-2gpu',
     'inkling-2-mini-sq-20-strata': 'inkling-2-mini-sq-20-strata-2gpu',
     'qwen3.8-27b-q4': 'qwen3.8-27b-vllm',
-    'deepseek-v4.1-flash-1017-maya-s': 'deepseek-v4.1-flash-1017-maya-unsloth-q1',
-    'deepseek-v4.1-flash-1017-strata-s': 'deepseek-v4.1-flash-1017-strata-unsloth-q1',
+    'deepseek-v4.1-flash-1017-maya-s': 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m',
+    'deepseek-v4.1-flash-1017-strata-s': 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m',
 }
 NAMES = {
+    'deepseek-v4.1-flash-1214-maya-atomic-iq1_m': 'DeepSeek V4.1 Flash 1214 IQ1_M · Maya',
     'qwen3.8-27b-sglang-dflash2': 'Qwen3.8 27B · SGLang DFlash2',
     'qwen3.8-27b-vllm': 'Qwen3.8 27B · vLLM MTP',
     'qwen3.8-flash-next-iq3_xxs': 'Qwen3.8 Flash Next · Strata',
@@ -30,8 +33,6 @@ NAMES = {
     'hy4-flash-sq-64-strata': 'Hy4-Flash SQ-64 · Strata (2 GPU)',
     'qwen4-35b-strata': 'Qwen4 35B-A3B · Strata DFlash2',
     'glm-5.3-flash-maya': 'GLM 5.3 Flash · Maya',
-    'deepseek-v4.1-flash-1017-maya-unsloth-q1': 'DeepSeek V4.1 Flash 1017 Q1 · Maya',
-    'deepseek-v4.1-flash-1017-strata-unsloth-q1': 'DeepSeek V4.1 Flash 1017 Q1 · Strata',
 }
 
 

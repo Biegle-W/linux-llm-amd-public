@@ -61,8 +61,8 @@ class ConfigureLocalTests(unittest.TestCase):
         provider = result['llm-pi-ai']['providers']['amd-server']
         self.assertEqual(provider['displayName'], 'AMD server')
         self.assertEqual(provider['baseURL'], 'http://127.0.0.1:30100/v1')
-        self.assertEqual(len(provider['models']), 11)
-        self.assertEqual(len({m['id'] for m in provider['models']}), 11)
+        self.assertEqual(len(provider['models']), 10)
+        self.assertEqual(len({m['id'] for m in provider['models']}), 10)
 
     def test_external_selection_is_preserved(self):
         selection = {'provider': 'external-test', 'model': 'keep'}

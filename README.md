@@ -2,7 +2,7 @@
 
 Sanitized public reference for a separately maintained private operational repository. The Linux tree is in [`linux/`](linux/). Example paths use `/opt/local-llm`, `/mnt/shared` and `/mnt/shared-nvme`; configure them locally.
 
-Eleven qualified routes are configured through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. Updated December 13, 2026.
+Ten qualified routes are configured through one OpenAI-compatible API on TCP 10000. The [runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md) lists them with their settings, guards and pins. Updated December 13, 2026.
 
 ## Project overview
 
@@ -21,22 +21,20 @@ Eleven qualified routes are configured through one OpenAI-compatible API on TCP 
 | Strata | upstream `v0.2.31` (`53f58154dc32`; `strata` 0.1.80, `strata-inkling` 0.1.74, `strata-hy4` 0.1.67), built from source (December 14) | Large mixture-of-experts model streamed from SSD (`qwen3.8-flash-next-iq3_xxs`), Inkling 2 Mini through its `strata-inkling` engine (`inkling-2-mini-sq-20-strata-2gpu`), and Hy4-Flash through its `strata-hy4` engine (`hy4-flash-sq-64-strata`) |
 | Radiance | 2.9.0 `acd90986892f` with local CPU shard packing | Qwen4 IQ4R-V4 and IQ8R, both TP2 with BF16 KV and DFlash2 |
 | Strata Qwen4 | Strata-rdna3 `0ffc979` with Q4_K down and tool patches | `qwen4-35b-strata` on both GPUs, automatic tool guidance, single-GPU DFlash2 draft head and RAM-locked n-grams |
-| Strata DeepSeek | `13eedf552417`, frozen (upstream removed this engine) | `deepseek-v4.1-flash-1017-strata-unsloth-q1` |
-| Maya | `58ad9406b093` (v1.2.16, December 13) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1017-maya-unsloth-q1` |
+| Maya | `58ad9406b093` (v1.2.16, December 13) | SSD-streamed models with an expert RAM tier: `glm-5.3-flash-maya`, `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` |
 | llama.cpp | HIP build `0980447e53de` (December 14) | No route since Kolibri 1.1 was retired on December 5 |
 | ComfyUI | 0.48.0 | Image and video ([graphics](linux/graphics/README.md)); not part of the LLM hub |
 
 ### Enabled models
 
-Speed figures come from the latest standard short tool-call check on each route's current engine: one DSH read-tool round trip with about 5.4–7.9K prompt tokens and 25 tool definitions from a cold start. **Main quality ranking** since November 26 is the broad [rank tier](linux/hardware/CURRENT-AMD-BENCHMARKS.md#broad-ranking-test-november-26) (correct out of 45 shared items). **Tool-use** is the shared 55-item short tool-use score out of 100 (completed across all eleven routes on December 2–12; [results JSON](linux/hardware/results/tooluse-short-shared-2026-12.json)). All figures are short checks, not sustained or full-context benchmarks. Source: [current results](linux/hardware/CURRENT-AMD-BENCHMARKS.md).
+Speed figures come from the latest standard short tool-call check on each route's current engine: one DSH read-tool round trip with about 5.4–7.9K prompt tokens and 25 tool definitions from a cold start. **Main quality ranking** since November 26 is the broad [rank tier](linux/hardware/CURRENT-AMD-BENCHMARKS.md#broad-ranking-test-november-26) (correct out of 45 shared items). **Tool-use** is the shared 55-item short tool-use score out of 100 (completed across the eleven then-enabled routes on December 2–12; [results JSON](linux/hardware/results/tooluse-short-shared-2026-12.json)). All figures are short checks, not sustained or full-context benchmarks. Source: [current results](linux/hardware/CURRENT-AMD-BENCHMARKS.md).
 
 | Hub name | Engine | Weights / quant | Context | Placement | Decode tok/s | Prompt read tok/s | Quality: broad /45 · tool-use /100 |
 |---|---|---|---:|---|---:|---:|---|
 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.31 | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS | 262,144 | SSD streaming (shared NVMe), both cards | 186.6 | 1,386 | 37/45 · 66.5 |
 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | Qwen3.8-27B AutoRound W4A16 + DFlash2 drafter | 163,840 | VRAM, both cards | 208.5 | 1,736 | 36/45 · 77.1 |
-| `deepseek-v4.1-flash-1017-maya-unsloth-q1` | Maya 1.2.16 | DeepSeek-V4.1-Flash-1017 Unsloth UD-IQ1_S | 32,768 | SSD streaming (shared NVMe), `64gb-q1-v1` RAM tier | 6.4 | 82 | 35/45 · 63.5 |
+| `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.16 | DeepSeek V4.1 Flash 1214 AtomicChat IQ1_M | 32,768 | Dual GPU, NVMe streaming, RAM expert tier | 24.14 | 165.20 | Unranked |
 | `qwen3.8-27b-vllm` | vLLM TP2 | Qwen3.8-27B AutoRound W4A16 | 163,840 | VRAM, both cards | 153.1 | 1,766 | 34/45 · 66.5 |
-| `deepseek-v4.1-flash-1017-strata-unsloth-q1` | Strata DeepSeek | same UD-IQ1_S weights | 32,768 | SSD streaming (shared NVMe), RAM store off | 5.7 (10.7–12.2⁴) | 135 | 33/45 · 70.3 |
 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ4R-V4 + DFlash2 | 131,072 | Both cards, disk n-grams, P2P on | 300.9 | 1,338 | 32/45 · 57.9 |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ8R + DFlash2 | 131,072 | Both cards, disk n-grams, P2P off | 171.4 | 858 | 32/45 · 66.0 |
 | `qwen4-35b-strata` | Strata-rdna3 TP2 0ffc979 | Qwen4-35B-A3B UD-IQ4_XS | 131,072 | Both cards, INT8 KV, PLE in RAM | 247.4 | 4,411 | 31/45 · 54.9 |
@@ -47,7 +45,6 @@ Speed figures come from the latest standard short tool-call check on each route'
 1. Measured on the Strata RDNA3 fork, which was replaced and deleted on November 23. The weights are the same, and quality was not rerun (owner rule).
 2. Source: [Strata 0.2.19/0.2.20 report](linux/hardware/STRATA-0219-RESEARCH-2026-11-22.md). These requests differ from the table's standard 6.4K-token tool check.
 3. Scored on the retired one-card entry `inkling-2-mini-sq-20-strata` (Strata 0.2.19), which used the same weights. Thinking is always off on this route.
-4. The route has run with the RAM store off since November 12. The standard tool check (5.6 and 111) was measured with the store on and has not been rerun. The store-off figures are 400-token answers through the hub on November 12. The 166 was scored with the store off on engine `13eedf552417` (sources: current results, handoff open item 2).
 5. Strict tool check through the hub on November 25, when the route was added: a 69-token answer to a 6,239-token prompt from a cold start, load 35 s, at least 2.4 GiB free on each card. The follow-up turn reused the prompt cache (first token 0.8 s).
 6. Source: [Hy4-Flash retry report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md). Measured on a side server on November 24 with the same engine and settings, before the route was added.
 
@@ -58,8 +55,7 @@ Maya 1.2.16, Qwen4 and Strata 0.2.31 speeds use the shared client clock on short
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
 - [Qwen4 Strata](linux/hardware/ENGINE-UPDATE-2026-12-14.md) passed on December 14. [Both Radiance variants](linux/hardware/RADIANCE-PRODUCTION-2026-12-12.md) passed strict hub validation on December 12.
 - Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 14, on Strata 0.2.31 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
-- Both Maya routes: strict tool check, December 13, on Maya 1.2.16 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
-- Strata DeepSeek: strict tool check, December 7, after the weight move ([report](linux/hardware/WEIGHTS-MOVE-2026-12-07.md)).
+- [DeepSeek 1214](linux/hardware/MAYA-1214-PRODUCTION-2026-12-14.md) passed December 14. GLM passed December 13 on Maya 1.2.16.
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
 
 [Long-context retrieval](linux/hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) covered the nine original routes and both Radiance configurations. Flash-Next completed the longest ledger in 32.10 seconds. All seven configurations that fit it returned the exact answer, including both Radiance configurations.
@@ -71,7 +67,6 @@ New models tried on side servers. Adding one to the hub is the owner's decision.
 
 | Model | Date | Engine | Placement | Decode tok/s | Prompt read tok/s | Quick quality test |
 |---|---|---|---|---:|---:|---|
-| [DeepSeek V4.1 Flash 1214 IQ1_M](linux/hardware/DEEPSEEK-1214-IQ1M-2026-12-14.md) | Dec 14 | Maya 1.2.16 | Dual GPU layer split | 17.60 | 125.41 | Validation only |
 | [DeepSeek V4.1 Flash 1214 IQ1_M](linux/hardware/DEEPSEEK-1214-IQ1M-2026-12-14.md) | Dec 14 | Frozen Strata | Dual GPU layer split | 7.71 | 111.14 | Validation only |
 | [DeepSeek V4.1 Flash 1214 IQ1_M](linux/hardware/DEEPSEEK-1214-IQ1M-2026-12-14.md) | Dec 14 | llama.cpp HIP | Dual GPU + CPU | — | — | Validation timed out |
 | **Hy4-Flash SQ-64** | **Nov 24** | **Strata 0.2.21.1 side server (`strata-hy4` 0.1.67)** | **both cards, expert parallel, 34 GB of experts in VRAM and 22 GB in RAM, 32,768 context; about 36 GiB of RAM left** | **41–45** | **833 (10.9K-token agent prompt)** | **short tool-use test 72.1** (31/40, episodes 6/9); became the hub route `hy4-flash-sq-64-strata` on November 25 ([report](linux/hardware/HY4-FLASH-RETRY-2026-11-24.md)) |
@@ -86,6 +81,7 @@ Kolibri 1.1 was tried on a side server first and was the hub route `kolibri-1.1-
 
 | Name | Retired | Weights |
 |---|---|---|
+| DeepSeek 1017 Maya and Strata | December 14 | Retained for rollback |
 | `kolibri-1.1-iq4_xs` (llama.cpp PR #32891) | December 5 | Deleted Dec 5 (38 GB GGUF + 534 MB build) |
 | `ripple-65b-vllm` (vLLM) | December 5 | Deleted Dec 5 (33 GB GPTQ + 20 GB vLLM 0.34 venv) |
 | `inkling-2-mini-sq-20-strata` (one card) | November 23, replaced by the two-card entry | Kept; the two-card entry uses them and they must not be deleted |
@@ -104,7 +100,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - **Validation** runs after an engine, route or weights change. One strict DSH read, matching result, exact second-step answer and owned unload per affected route. The first request supplies client timings with model load excluded.
 - **Main quality ranking** uses the [shared rank tier](linux/benchmarks/shared/rank/README.md) on request. Rank strict correct answers out of the first 45, report the 30-item core and coverage out of 144. The budget after warm-up is 15 or 30 minutes according to route class.
 - **Other quality checks** including quick blocks and gBench run only on request.
-- **Tool-use ranking** uses the [separate short tool-use test](linux/hardware/quant-eval/tooluse/README.md). The [December results](linux/hardware/results/tooluse-short-shared-2026-12.json) cover all eleven routes, including the three Qwen4 TP2 runs.
+- **Tool-use ranking** uses the [separate short tool-use test](linux/hardware/quant-eval/tooluse/README.md). The [December results](linux/hardware/results/tooluse-short-shared-2026-12.json) cover the eleven then-enabled routes, including the three Qwen4 TP2 runs.
 - **Existing routes are not rerun.** The 216-item public suite runs only when the owner asks.
 - **Same benchmarks as the NVIDIA server** (owner, November 26): [`benchmarks/shared/`](linux/benchmarks/shared/README.md) holds the shared model set, the tool-use items, the two test types (the validation test, minutes, on every change; the quality rankings, only when the owner asks) and, since December 4, the rank tier itself (owner: both servers have the same quality tests; the rank tier is the main ranking on both, the short tool-use test the tool-calling ranking) and the speed report fields; `python3 benchmarks/shared/check_shared.py --server amd` checks the server against them.
 - **Engine update: strict tool check.** Each update is built in isolation and installed provisionally. Then every enabled route on that engine gets one strict two-step DSH read-tool round trip through the hub and an owned unload, followed by review and promotion, with rollback on failure. Since December 4 that is the whole check (owner): the six gBench template and tool cases (`run_golden.py --engine-check`, shared with NVIDIA) are a quality test and run only when the owner asks. A minor slowdown is never a reason to reject an update (sources: [engine update ledger](linux/hardware/DAILY-UPDATES.md), [method](linux/hardware/daily-update/README.md)).
@@ -121,6 +117,8 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - [Validation](VALIDATION.md): validation scope of this public reference.
 
 ### Latest changes
+
+- **Dec 14.** [Maya production switch](linux/hardware/MAYA-1214-PRODUCTION-2026-12-14.md) · Maya now serves DeepSeek 1214 AtomicChat IQ1_M at 32K. Both AMD 1017 routes retired. The ten enabled routes include eight shared API names and two Radiance routes.
 
 - **Dec 14.** [DeepSeek V4.1 Flash 1214 IQ1_M](linux/hardware/DEEPSEEK-1214-IQ1M-2026-12-14.md) · Maya and frozen Strata passed isolated dual-GPU read-tool validation at 8K. llama.cpp loaded with lazy Engram reads but timed out before the first token. No route was added.
 
@@ -217,7 +215,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 **Runtime safety**
 - Preserve installed paths, exact source and weight pins, manual runtime pins, every guard, the owner-selected kernel default (`7.0.14-42-vmpt1`, with the stock kernel installed as fallback), unrelated applications and paused schedules. Documentation upkeep never authorizes a trial, engine upgrade, restart, hold release or schedule change.
 - GPU work is serialized behind an owned `hardware/generated/GPU-LOCK`. A lock you do not own, or unknown KFD ownership, blocks you. After a GPU fault the lock is a fault hold: no GPU work, retries or reboots until the owner releases it. Since December 8 (owner) a hold needs fault evidence (kernel fault, watchdog fault, GPU client left behind, failed cleanup, or a real memory, temperature, VRAM-spill or storage trip); a failed run without it releases the lock.
-- Qualified native profiles are sealed (`config_sha256`) in `dsh/qualified-native-profiles.json` (3 seals) and `dsh/qualified-strata-qwen-profiles.json` (5 seals: `qwen3.8-flash-next-iq3_xxs`, `inkling-2-mini-sq-20-strata-2gpu`, retired `inkling-2-mini-sq-20-strata`, `hy4-flash-sq-64-strata`, and `qwen4-35b-strata`). Editing a sealed profile breaks admission until it is requalified and resealed; never fake a seal.
+- Qualified native profiles are sealed (`config_sha256`) in `dsh/qualified-native-profiles.json` (4 seals including two disabled 1017 profiles) and `dsh/qualified-strata-qwen-profiles.json` (5 seals: `qwen3.8-flash-next-iq3_xxs`, `inkling-2-mini-sq-20-strata-2gpu`, retired `inkling-2-mini-sq-20-strata`, `hy4-flash-sq-64-strata`, and `qwen4-35b-strata`). Editing a sealed profile breaks admission until it is requalified and resealed; never fake a seal.
 
 **Engines and models**
 - Engine update policy (owner, November 7): always take the latest engine version unless it breaks something. A minor slowdown is never a reason to reject.

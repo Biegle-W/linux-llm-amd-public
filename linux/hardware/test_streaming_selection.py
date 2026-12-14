@@ -8,8 +8,8 @@ import maya_runtime,backend_switch
 
 class SelectedAdmission(unittest.TestCase):
  def test_launcher_admits_only_requested_profile_before_any_handover(self):
-  # Old Maya-XS id was disabled (weights removed); 8a1d073 added the enabled Unsloth Q1 profile.
-  model='deepseek-v4.1-flash-1017-maya-unsloth-q1'
+  # Use the active 1214 Maya profile.
+  model='deepseek-v4.1-flash-1214-maya-atomic-iq1_m'
   with patch.object(sys,'argv',[str(W/'dsh/launch-backend.py'),'maya','--model',model]),patch.object(maya_runtime,'require_maya') as require,patch.object(backend_switch,'startup_handover',side_effect=RuntimeError('fixture boundary')),patch.object(backend_switch,'clear_owner'),contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
    with self.assertRaises(SystemExit):runpy.run_path(str(W/'dsh/launch-backend.py'),run_name='__main__')
   require.assert_called_once_with(model,before_handover=True)
@@ -27,7 +27,7 @@ class SelectedAdmission(unittest.TestCase):
   module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
   proc=Mock();proc.poll.return_value=None
   module.worker=proc;module.active='qwen3.8-flash-next-iq3_xxs';module.swap_guard=Mock();module.stop_worker=Mock()
-  target='deepseek-v4.1-flash-1017-strata-unsloth-q1'
+  target='hy4-flash-sq-64-strata'
   self.assertIn(target,module.PROFILES)
   with patch.object(module,'admit',side_effect=RuntimeError('fixture RAM gate')) as require:
    with self.assertRaisesRegex(RuntimeError,'fixture RAM gate'):module.ensure_worker.__wrapped__(target)

@@ -18,6 +18,14 @@
     "config": "deepseek-v4.1-flash-1017-maya-unsloth-q1-profile.json",
     "name": "DeepSeek-V4.1-Flash-1017 Maya Unsloth Q1 (32K, dual AMD, bounded CPU/NVMe tiers)",
     "context": 32768,
+    "enabled": false,
+    "disabled_reason": "Retired December 14, 2026. Use DeepSeek 1214 Maya. Assets retained for rollback.",
+    "resume_requires_owner_instruction": true
+  },
+  "deepseek-v4.1-flash-1214-maya-atomic-iq1_m": {
+    "config": "deepseek-v4.1-flash-1214-maya-atomic-iq1_m-profile.json",
+    "name": "DeepSeek-V4.1-Flash-1214 Maya AtomicChat IQ1_M (32K, dual AMD, CPU/NVMe)",
+    "context": 32768,
     "enabled": true
   }
 }

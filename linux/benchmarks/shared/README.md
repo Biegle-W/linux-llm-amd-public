@@ -14,7 +14,7 @@ Hardware-specific parts stay in each repo: engines and their launch settings, qu
 
 ## Models
 
-Seven models run on both servers: Qwen3.8-27B (vLLM and SGLang), Qwen3.8-Flash-Next (Strata), DeepSeek-V4.1-Flash-1017 (Maya and Strata DeepSeek), GLM-5.3-Flash (Maya), Inkling 2 Mini (Strata), Hy4-Flash (Strata) and Qwen4-35B-A3B (Strata). Each server picks the quant that fits it, so Inkling, Hy4-Flash and GLM use different weights on each side.
+Seven models run on both servers: Qwen3.8-27B (vLLM and SGLang), Qwen3.8-Flash-Next (Strata), DeepSeek-V4.1-Flash (Maya, 1214 on AMD and 1017 in the NVIDIA registry), GLM-5.3-Flash (Maya), Inkling 2 Mini (Strata), Hy4-Flash (Strata) and Qwen4-35B-A3B (Strata). Each server picks the quant that fits it, so Inkling, Hy4-Flash and GLM use different weights on each side.
 
 NVIDIA also serves Hy4-Flash through Maya. This extra route does not add another model. Match underlying models across servers even when the engine, weights, quantization or context differ.
 
@@ -22,15 +22,14 @@ When a model is added on one server, list it in `models.json`: under `models` if
 
 ## API names
 
-The model names clients see through each server's OpenAI-compatible API are the same on both servers (owner, November 26). `api_names` in `models.json` maps each shared name to the internal route that serves it on AMD and on NVIDIA. `/v1/models` lists the shared names, and requests may use either the shared name or the old internal route id, so saved client selections keep working. A response carries the name the request used. NVIDIA also accepts `hy4-flash-maya`.
+The model names clients see through each server's OpenAI-compatible API are the same on both servers (owner, November 26). `api_names` in `models.json` maps each shared name to the internal route that serves it on AMD and on NVIDIA. `/v1/models` lists the shared names, and requests may use either the shared name or the old internal route id, so saved client selections keep working. A response carries the name the request used. The AMD DeepSeek Strata alias retired on December 14. The NVIDIA registry retains Strata and `hy4-flash-maya`.
 
 | API name | AMD route | NVIDIA route |
 |---|---|---|
 | `qwen3.8-27b-vllm` | `qwen3.8-27b-vllm` | `qwen27b-hyperqwen` |
 | `qwen3.8-27b-sglang` | `qwen3.8-27b-sglang-dflash2` | `qwen27b-sglang` |
 | `qwen3.8-flash-next-strata` | `qwen3.8-flash-next-iq3_xxs` | `flash-next-strata` |
-| `deepseek-v4.1-flash-maya` | `deepseek-v4.1-flash-1017-maya-unsloth-q1` | `deepseek-maya` |
-| `deepseek-v4.1-flash-strata` | `deepseek-v4.1-flash-1017-strata-unsloth-q1` | `deepseek-unsloth-strata` |
+| `deepseek-v4.1-flash-maya` | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | `deepseek-maya` |
 | `glm-5.3-flash-maya` | `glm-5.3-flash-maya` | `glm-maya` |
 | `inkling-2-mini-strata` | `inkling-2-mini-sq-20-strata-2gpu` | `inkling-strata` |
 | `hy4-flash-strata` | `hy4-flash-sq-64-strata` | `hy4-flash-strata` |
