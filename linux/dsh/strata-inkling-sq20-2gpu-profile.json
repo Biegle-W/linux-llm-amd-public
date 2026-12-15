@@ -1,5 +1,5 @@
 {
-  "exe": "/opt/local-llm/qualified-packages/strata-inkling-1783a9553cc3/engine/strata-inkling",
+  "exe": "/opt/local-llm/qualified-packages/strata-inkling-db7e84dd59cb/engine/strata-inkling",
   "args": [
     "--native",
     "/mnt/shared-nvme/LLM-Models/Inkling-2-Mini-Strata/Inkling-2-Mini-SQ-20.strata",
@@ -14,8 +14,8 @@
     "--kv",
     "fp16"
   ],
-  "cwd": "/opt/local-llm/qualified-packages/strata-inkling-1783a9553cc3/control",
-  "tokenizer": "/opt/local-llm/runtimes/strata-0231-20261214/data/inkling-tokenizer",
+  "cwd": "/opt/local-llm/qualified-packages/strata-inkling-db7e84dd59cb/control",
+  "tokenizer": "/opt/local-llm/runtimes/strata-0232-20261215/data/inkling-tokenizer",
   "arch": "inkling2_loop",
   "lib_dirs": [
     "/opt/local-llm/llm-tools/rocm-sdk/opt/rocm-7.2.3/lib",
@@ -49,16 +49,16 @@
   "validation_status": "Sanitized source-host reference; independently qualify and seal before use.",
   "engine_upstream": {
     "repository": "https://github.com/Niko1221/Strata",
-    "tag": "v0.2.31",
-    "commit": "53f58154dc32",
-    "engine": "strata-inkling 0.1.74",
+    "tag": "v0.2.32",
+    "commit": "5b5df5c206da",
+    "engine": "strata-inkling 0.1.81",
     "weights": "strata-engine/Inkling-2-Mini-Strata SQ-20 + Vision (sha256 pinned in the 0.2.19 source)",
     "evidence": "hardware/STRATA-0219-RESEARCH-2026-11-22.md",
     "note": "Expert parallel over both cards (0.2.20): the second card leads and holds the trunk, cache, DSpark and 60% of experts; about 9.6 GB on the display card. 16-bit cache, 262K context; thinking always off; vision on.",
-    "promoted": "2026-12-14",
+    "promoted": "2026-12-15",
     "previous": {
-      "tag": "v0.2.30",
-      "commit": "68d642db54d4"
+      "tag": "v0.2.31",
+      "commit": "53f58154dc32"
     }
   }
 }

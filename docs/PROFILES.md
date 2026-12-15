@@ -27,7 +27,7 @@ Use the two Qwen3.8-27B rows to compare runtimes without changing the main weigh
 
 ## Reproduce the Qwen4 comparison
 
-- **Strata-rdna3** uses a packed 40-layer trunk, expert profile, separate n-gram shard and DFlash2 pack. The main model runs on both cards. Keep the draft head on one card. Match INT8 KV, 5,120 experts per card, the Q4_K down-projection fix and [tool adapter changes](../linux/hardware/STRATA-TOOLS-2026-12-12.md). Read the [initial build](../linux/hardware/STRATA-RDNA3-TP2-2026-12-12.md) alongside the [December 14 revision](../linux/hardware/ENGINE-UPDATE-2026-12-14.md).
+- **Strata-rdna3** uses a packed 40-layer trunk, expert profile, separate n-gram shard and DFlash2 pack. The main model runs on both cards. Keep the draft head on one card. Match INT8 KV, 5,120 experts per card, the Q4_K down-projection fix and [tool adapter changes](../linux/hardware/STRATA-TOOLS-2026-12-12.md). Read the [initial build](../linux/hardware/STRATA-RDNA3-TP2-2026-12-12.md) alongside the [December 15 revision](../linux/hardware/ENGINE-UPDATE-2026-12-15.md).
 - **Radiance** uses engine-specific .rad containers, TP2, BF16 KV and DFlash2. Both profiles require [CPU shard packing](../linux/hardware/RADIANCE-IQ8R-FIX-2026-12-12.md). Keep peer access **on for IQ4R-V4** and **off for IQ8R** on this layout. The IQ8R configuration previously faulted. Verify the patch and topology before attempting it. Budget [19.07 GiB of host memory](../linux/hardware/RADIANCE-RAM-2026-12-14.md) for n-grams.
 
 ## Move beyond VRAM

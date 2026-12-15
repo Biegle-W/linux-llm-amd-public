@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 15.** [Engine validation](ENGINE-UPDATE-2026-12-15.md) · llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. Maya 1.2.18 failed the DeepSeek tool check and rolled back to 1.2.16.
+
 - **Dec 15.** [Public documentation](../../docs/PUBLIC-GUIDE-2026-12-15.md) · Benchmark comparison, dual-GPU setup and profile guides.
 
 - **Dec 14.** [Radiance RAM placement](RADIANCE-RAM-2026-12-14.md) · Both Radiance routes use 19.07 GiB of host RAM for n-grams. Matched DSH calls were faster after loading, with longer startup.
