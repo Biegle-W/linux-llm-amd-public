@@ -1,4 +1,11 @@
 # Forum optimization sources — October 17, 2026
+## Engine review, December 15, 2026
+
+- [Simon Li 0, LCZ, December 7](https://lcz.me/topic/3639) used one of two RX 7900 XTX cards with Qwen4-35B-A3B UD-IQ4_XS on ROCm 10.2 for Chinese chat and long context up to 1M. The [RDNA3 fork changes](https://github.com/nicejunjie/Strata-rdna3/compare/0ffc979...30f2e5f) include TP cache changes. Our test uses two cards, a 128K limit and a short read-tool request.
+- [ivgranite, Level1Techs, May 31](https://forum.level1techs.com/t/7900xtx-llm-inference-notes/250869) compared Qwen3.6 and Gemma4 on a 7900 XTX with ROCm 7.2. Different models and tasks limit applicability to these engine updates.
+- [Digital Spaceport, October GPU analysis](https://digitalspaceport.com/local-ai-gpu-price-analysis-and-predictions-for-october-2026/) covers 7900 XTX pricing. No matching dual-card engine validation was found there. No external rates were used.
+- [Local checks and upstream revisions](ENGINE-UPDATE-2026-12-15.md) record the selected builds. No tuning settings were taken from these reports.
+
 
 ## Qwen4 Radiance n-grams, December 14, 2026
 

@@ -4,6 +4,10 @@ Daily agent maintenance runs at 03:00 Toronto time for Maya, llama.cpp, Strata i
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## December 15, 2026
+
+[Validation and selections](ENGINE-UPDATE-2026-12-15.md) · llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. Maya 1.2.18 failed the DeepSeek tool check and rolled back to 1.2.16.
+
 ## December 14, 2026
 
 [Seven-engine review and validation](ENGINE-UPDATE-2026-12-14.md) updated Strata 0.2.31, Qwen4 Strata-rdna3 0ffc979 and llama.cpp 0980447e53de plus ComfyUI 0.48.0.
@@ -1035,4 +1039,3 @@ Maya gates (baseline = production the same night):
 | deepseek-v4.1-flash-1017-maya-s | prose_ttft_s | 0.537 | 0.612 | +14.1% |
 | deepseek-v4.1-flash-1017-maya-s | markers | 3.000 | 3.000 |  |
 | deepseek-v4.1-flash-1017-maya-s | verdict | | | pass |
-

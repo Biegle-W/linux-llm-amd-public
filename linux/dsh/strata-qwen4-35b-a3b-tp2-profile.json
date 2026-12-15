@@ -1,5 +1,5 @@
 {
-  "exe": "/opt/local-llm/qualified-packages/strata-qwen-874e75a41283/engine/strata",
+  "exe": "/opt/local-llm/qualified-packages/strata-qwen-51d5050906eb/engine/strata",
   "args": [
     "--pack",
     "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/pack-trunk40",
@@ -27,7 +27,7 @@
     "2",
     "--kv-grow"
   ],
-  "cwd": "/opt/local-llm/qualified-packages/strata-qwen-874e75a41283/control",
+  "cwd": "/opt/local-llm/qualified-packages/strata-qwen-51d5050906eb/control",
   "tokenizer": "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/pack-trunk40/tokenizer",
   "lib_dirs": [
     "/opt/local-llm/llm-tools/rocm-sdk/opt/rocm-7.2.3/lib",
@@ -70,12 +70,12 @@
   "validation_status": "Sanitized source-host reference; independently qualify and seal before use.",
   "engine_upstream": {
     "repository": "https://github.com/nicejunjie/Strata-rdna3",
-    "commit": "0ffc97927283bb6b053944e7d14a361322097ae3",
+    "commit": "30f2e5fde10a065e2527113a9d7c41680845ce92",
     "branch": "main",
-    "built": "2026-12-14",
+    "built": "2026-12-15",
     "patch": "hardware/patches/strata-rdna3-1789baa-q4-down.patch",
     "build": "HIP gfx1100, ROCm 7.2.3, q4_lite, native experts, PREFILL_MMQ and MMQ_KQUANTS",
-    "pinned": "Strata-rdna3 0ffc979 with Q4_K down support and DFlash2 on two RX 7900 XTX GPUs. Eligible for routine updates.",
+    "pinned": "Strata-rdna3 30f2e5f with Q4_K down support and DFlash2 on two RX 7900 XTX GPUs. Eligible for routine updates.",
     "pins": "dsh/qwen4-35b-strata-runtime.json",
     "control_patch": "hardware/patches/strata-rdna3-1789baa-tools.patch"
   },
