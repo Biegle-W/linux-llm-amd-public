@@ -56,6 +56,8 @@ How to read it:
 
 ## Long-context retrieval
 
+[Maya 1214](MAYA-1214-LONG-CONTEXT-2026-12-14.md) · Maya 1214 retrieved all three codes in order and generated 512 tokens at 32K, 64K, 128K and 256K. Production remains at 32K. Decode rates were 10.07 / 11.58 / 11.23 / 8.58 tok/s respectively.
+
 [Qwen4 comparison](QWEN4-FOUR-2026-12-12.md) on matched prompts gave 12 exact answers. At 130,579 tokens the isolated Strata-rdna3 TP2 took 19.56 s, Radiance IQ4R 37.24 s, previous single-card Strata 52.35 s and Radiance IQ8R 52.40 s.
 
 Earlier run — [All nine routes and both Radiance trials](ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) found all three codes in each request. One Inkling answer included repeats. Flash-Next finished the longest ledger in 32.10 s, Radiance IQ4R in 35.72 s and Qwen4 Strata in 52.46 s.

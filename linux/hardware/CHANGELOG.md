@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 14.** [Maya 1214 context sweep](MAYA-1214-LONG-CONTEXT-2026-12-14.md) · Maya 1214 retrieved all three codes in order and generated 512 tokens at 32K, 64K, 128K and 256K. Production remains at 32K.
+
 - **Dec 14.** [DeepSeek 1214 production](MAYA-1214-PRODUCTION-2026-12-14.md) · Maya now serves DeepSeek 1214 AtomicChat IQ1_M at 32K. Both AMD 1017 routes retired. The ten enabled routes include eight shared API names and two Radiance routes.
 
 - **Dec 14.** [DeepSeek V4.1 Flash 1214 IQ1_M](DEEPSEEK-1214-IQ1M-2026-12-14.md) · Maya and frozen Strata passed isolated dual-GPU read-tool validation at 8K. llama.cpp loaded with lazy Engram reads but timed out before the first token. No route was added.
