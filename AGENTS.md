@@ -2,7 +2,7 @@
 
 This is the sanitized public reference for a dual RX 7900 XTX Linux server. The private operational repository is maintained separately; configure example paths locally. Read in order and stop when you have what you need:
 
-1. [README.md](README.md): scope, rules and the doc map.
+1. [README.md](README.md) for results and [setup](docs/SETUP.md). Keep the public README focused on readers reproducing the benchmarks. Preserve [operating rules and the doc map](REFERENCE.md) separately when syncing.
 2. [Runtime handoff](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md): current state, enabled routes, guards, pins and open items.
 3. [Current results](linux/hardware/CURRENT-AMD-BENCHMARKS.md): only when the task needs measurements.
 4. [Changelog](linux/hardware/CHANGELOG.md): what changed recently, with links to the dated reports.
