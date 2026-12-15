@@ -6,6 +6,8 @@ Daily agent maintenance runs at 03:00 Toronto time for Maya, llama.cpp, Strata i
 
 ## December 15, 2026
 
+[Maya 1.2.19](MAYA-1-2-19-2026-12-15.md) replaced 1.2.16 after both isolated and hub checks passed.
+
 [Validation and selections](ENGINE-UPDATE-2026-12-15.md) · llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. Maya 1.2.18 failed the DeepSeek tool check and rolled back to 1.2.16.
 
 ## December 14, 2026

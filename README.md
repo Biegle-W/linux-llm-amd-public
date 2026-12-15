@@ -17,13 +17,13 @@ Through December 15, 2026 · one active model at a time · sorted by broad score
 | [Flash-Next IQ3_XXS · Strata](linux/dsh/strata-iq3-upstream-profile.json) | 262,144 | 1,442.2 | 186.5 | **37** | 66.5 |
 | [Qwen3.8-27B W4A16 · SGLang + DFlash2](linux/dsh/sglang-profiles.json) † | 163,840 | 1,736 | 208.5 | 36 | **77.1** |
 | [Qwen3.8-27B W4A16 · vLLM](linux/vllm/start-qwen-rocm) ‡ | 163,840 | 1,721.1 | 193.1 | 34 | 66.5 |
-| [DeepSeek V4.1 Flash 1214 IQ1_M · Maya](linux/hardware/MAYA-1214-128K-2026-12-14.md) | 131,072 | 173.48 | 11.79 | 32 | 64.0 |
+| [DeepSeek V4.1 Flash 1214 IQ1_M · Maya](linux/hardware/MAYA-1214-128K-2026-12-14.md) | 131,072 | 125.6 | 17.5 | 32 | 64.0 |
 | [Qwen4 IQ4R-V4 · Radiance](linux/hardware/RADIANCE-RAM-2026-12-14.md) | 131,072 | **6,527.3** | **340.3** | 32 | 57.9 |
 | [Qwen4 IQ8R · Radiance](linux/hardware/RADIANCE-RAM-2026-12-14.md) | 131,072 | 3,943.0 | 208.0 | 32 | 66.0 |
 | [Qwen4 UD-IQ4_XS · Strata](linux/dsh/strata-qwen4-35b-a3b-tp2-profile.json) | 131,072 | 4,339.2 | 242.0 | 31 | 54.9 |
 | [Hy4-Flash SQ-64 · Strata](linux/dsh/strata-hy4-flash-sq64-2gpu-profile.json) | 32,768 | 572.7 | 101.9 | 28 | 54.2 |
 | [Inkling 2 Mini SQ-20 · Strata](linux/dsh/strata-inkling-sq20-2gpu-profile.json) | 262,144 | 2,229.0 | 157.4 | 23 | 64.7 |
-| [GLM-5.3-Flash IQ2_XXS · Maya](linux/dsh/maya-glm-profile.json) | 32,768 | 236.0 | 13.2 | 22 | 53.6 |
+| [GLM-5.3-Flash IQ2_XXS · Maya](linux/dsh/maya-glm-profile.json) | 32,768 | 234.1 | 13.1 | 22 | 53.6 |
 
 **Read the speed columns as short bursts.** The client timed a streamed tool call with about 5,400–7,000 input tokens and 23–93 answer tokens. Model loading is excluded. Prompt rate divides input tokens by time to first token. Buffering can skew decode. Context is the configured limit, not the measured input length.
 
@@ -39,6 +39,6 @@ The test machine uses a PCIe 4.0 x16 switch uplink with x8 to each card. The fir
 
 ## Explore the evidence
 
-- **Latest measurements** · [December 15 engine checks](linux/hardware/ENGINE-UPDATE-2026-12-15.md) · [Radiance RAM placement](linux/hardware/RADIANCE-RAM-2026-12-14.md) · [DeepSeek 1214 at 128K](linux/hardware/MAYA-1214-128K-2026-12-14.md)
+- **Latest measurements** · [Maya 1.2.19](linux/hardware/MAYA-1-2-19-2026-12-15.md) · [December 15 engine checks](linux/hardware/ENGINE-UPDATE-2026-12-15.md) · [Radiance RAM placement](linux/hardware/RADIANCE-RAM-2026-12-14.md) · [DeepSeek 1214 at 128K](linux/hardware/MAYA-1214-128K-2026-12-14.md)
 - **More experiments** · [All benchmark reports](linux/hardware/CURRENT-AMD-BENCHMARKS.md) · [Trials and retired models](TRIALS.md) · [ComfyUI image and video](linux/graphics/README.md)
 - **Project reference** · [Repository map and rules](REFERENCE.md) · [Changelog](linux/hardware/CHANGELOG.md) · [Runtime inventory](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md)

@@ -18,7 +18,7 @@
     "2048"
   ],
   "backend": "hip",
-  "cwd": "/opt/local-llm/qualified-sources/maya-58ad9406b093",
+  "cwd": "/opt/local-llm/qualified-sources/maya-f8cbd3e0ba75",
   "env": {
     "MAYA_GLM_PREFILL_FUSED": "0",
     "MAYA_GLM_PREFILL_MB": "4096",
@@ -32,7 +32,7 @@
     "STRATA_REQUEST_QUIET_S": "1800",
     "STRATA_ENGINE_STALL_S": "1800"
   },
-  "exe": "/opt/local-llm/qualified-sources/maya-58ad9406b093/build-hip/maya",
+  "exe": "/opt/local-llm/qualified-sources/maya-f8cbd3e0ba75/build-hip/maya",
   "expert_profile_seed_sha256": "53b03a13482b6fedc599d149be2d69f88c38d9edc4611a740da46314ab1dc5a7",
   "gpu": [
     0,
@@ -54,11 +54,11 @@
   ],
   "local_validation": {
     "status": "requires-local-validation",
-    "source_commit": "58ad9406b09306780e809c23f8ec70463f398b73",
-    "binary_sha256": "51e1e5e4a6aa5799b7ed22e148d9260b5bb0e618a1438a8efbb5f2c5076898cf",
+    "source_commit": "f8cbd3e0ba75bd661664dc146ea64ec5ea1017fb",
+    "binary_sha256": "e4a4848e35f7522c1b004fa0ff01b45dd1858548376d90c425625d1f5724ef02",
     "scope": "Sanitized source-host short-test reference; independently qualify and seal on the receiving host.",
-    "config_sha256": "185bd10b96d8508940315ccaf260bf1da86a8c2d6b680bed51d7e4f7a0a86cbd",
-    "evidence": "hardware/generated/daily-update/2026-12-13T-maya/maya"
+    "config_sha256": "1269049b38c204c95b6ccfda26ea294582e0bbfd9b0bc528d4fc1fdae0346dd5",
+    "evidence": "hardware/MAYA-1-2-19-2026-12-15.md"
   },
   "log": "/opt/local-llm/dsh/logs/maya-glm-5.3-flash-maya.log",
   "mcp_servers": {},
