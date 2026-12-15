@@ -105,7 +105,12 @@ def require_profile(cfg,record,before_handover=False):
             or (args and args[-1] in checked_flags)):
         raise RuntimeError('Qualified native flags must appear at most once each as separate tokens with a value')
     def value(flag):return args[args.index(flag)+1] if flag in args else None
-    if value('--max-context')!='32768':raise RuntimeError('Native context must remain the tested 32K')
+    # Only the independently qualified Maya 1214 profile uses the larger window.
+    expected_context = '131072' if (
+        record['family'] == 'maya' and cfg.get('model_name') == 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m'
+    ) else '32768'
+    if value('--max-context') != expected_context:
+        raise RuntimeError('Native context differs from the qualified limit of ' + expected_context)
     glm='--glm-pack' in args
     if glm:
         ram_gb=record.get('glm_ram_gb',8)

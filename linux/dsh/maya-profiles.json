@@ -24,8 +24,8 @@
   },
   "deepseek-v4.1-flash-1214-maya-atomic-iq1_m": {
     "config": "deepseek-v4.1-flash-1214-maya-atomic-iq1_m-profile.json",
-    "name": "DeepSeek-V4.1-Flash-1214 Maya AtomicChat IQ1_M (32K, dual AMD, CPU/NVMe)",
-    "context": 32768,
+    "name": "DeepSeek-V4.1-Flash-1214 Maya AtomicChat IQ1_M (128K, dual AMD, CPU/NVMe)",
+    "context": 131072,
     "enabled": true
   }
 }

@@ -33,7 +33,7 @@ Speed figures come from the latest standard short tool-call check on each route'
 |---|---|---|---:|---|---:|---:|---|
 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.31 | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS | 262,144 | SSD streaming (shared NVMe), both cards | 186.6 | 1,386 | 37/45 · 66.5 |
 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | Qwen3.8-27B AutoRound W4A16 + DFlash2 drafter | 163,840 | VRAM, both cards | 208.5 | 1,736 | 36/45 · 77.1 |
-| `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.16 | DeepSeek V4.1 Flash 1214 AtomicChat IQ1_M | 32,768 | Dual GPU, NVMe streaming, RAM expert tier | 24.14 | 165.20 | Unranked |
+| `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.16 | DeepSeek V4.1 Flash 1214 AtomicChat IQ1_M | 131,072 | Dual GPU, NVMe streaming, RAM expert tier | 11.79 | 173.48 | 32/45 · 64.0 |
 | `qwen3.8-27b-vllm` | vLLM TP2 | Qwen3.8-27B AutoRound W4A16 | 163,840 | VRAM, both cards | 153.1 | 1,766 | 34/45 · 66.5 |
 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ4R-V4 + DFlash2 | 131,072 | Both cards, disk n-grams, P2P on | 300.9 | 1,338 | 32/45 · 57.9 |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ8R + DFlash2 | 131,072 | Both cards, disk n-grams, P2P off | 171.4 | 858 | 32/45 · 66.0 |
@@ -55,7 +55,7 @@ Maya 1.2.16, Qwen4 and Strata 0.2.31 speeds use the shared client clock on short
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
 - [Qwen4 Strata](linux/hardware/ENGINE-UPDATE-2026-12-14.md) passed on December 14. [Both Radiance variants](linux/hardware/RADIANCE-PRODUCTION-2026-12-12.md) passed strict hub validation on December 12.
 - Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 14, on Strata 0.2.31 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
-- [DeepSeek 1214](linux/hardware/MAYA-1214-PRODUCTION-2026-12-14.md) passed December 14. GLM passed December 13 on Maya 1.2.16.
+- [DeepSeek 1214](linux/hardware/MAYA-1214-128K-2026-12-14.md) passed December 14. GLM passed December 13 on Maya 1.2.16.
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
 
 [Long-context retrieval](linux/hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) covered the nine original routes and both Radiance configurations. Flash-Next completed the longest ledger in 32.10 seconds. All seven configurations that fit it returned the exact answer, including both Radiance configurations.
@@ -100,7 +100,7 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - **Validation** runs after an engine, route or weights change. One strict DSH read, matching result, exact second-step answer and owned unload per affected route. The first request supplies client timings with model load excluded.
 - **Main quality ranking** uses the [shared rank tier](linux/benchmarks/shared/rank/README.md) on request. Rank strict correct answers out of the first 45, report the 30-item core and coverage out of 144. The budget after warm-up is 15 or 30 minutes according to route class.
 - **Other quality checks** including quick blocks and gBench run only on request.
-- **Tool-use ranking** uses the [separate short tool-use test](linux/hardware/quant-eval/tooluse/README.md). The [December results](linux/hardware/results/tooluse-short-shared-2026-12.json) cover the eleven then-enabled routes, including the three Qwen4 TP2 runs.
+- **Tool-use ranking** uses the [separate short tool-use test](linux/hardware/quant-eval/tooluse/README.md). The [December results](linux/hardware/results/tooluse-short-shared-2026-12.json) cover the eleven then-enabled routes, including the three Qwen4 TP2 runs. [Maya 1214](linux/hardware/results/maya-1214-tooluse-2026-12-14.json) completed all 55 items on December 14.
 - **Existing routes are not rerun.** The 216-item public suite runs only when the owner asks.
 - **Same benchmarks as the NVIDIA server** (owner, November 26): [`benchmarks/shared/`](linux/benchmarks/shared/README.md) holds the shared model set, the tool-use items, the two test types (the validation test, minutes, on every change; the quality rankings, only when the owner asks) and, since December 4, the rank tier itself (owner: both servers have the same quality tests; the rank tier is the main ranking on both, the short tool-use test the tool-calling ranking) and the speed report fields; `python3 benchmarks/shared/check_shared.py --server amd` checks the server against them.
 - **Engine update: strict tool check.** Each update is built in isolation and installed provisionally. Then every enabled route on that engine gets one strict two-step DSH read-tool round trip through the hub and an owned unload, followed by review and promotion, with rollback on failure. Since December 4 that is the whole check (owner): the six gBench template and tool cases (`run_golden.py --engine-check`, shared with NVIDIA) are a quality test and run only when the owner asks. A minor slowdown is never a reason to reject an update (sources: [engine update ledger](linux/hardware/DAILY-UPDATES.md), [method](linux/hardware/daily-update/README.md)).
@@ -118,9 +118,11 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 
 ### Latest changes
 
-- **Dec 14.** [Maya long-context tests](linux/hardware/MAYA-1214-LONG-CONTEXT-2026-12-14.md) · Maya 1214 retrieved all three codes in order and generated 512 tokens at 32K, 64K, 128K and 256K. Production remains at 32K. Decode rates were 10.07 / 11.58 / 11.23 / 8.58 tok/s respectively.
+- **Dec 14.** [Maya 128K and rankings](linux/hardware/MAYA-1214-128K-2026-12-14.md) · Maya 1214 now serves 131,072 tokens. It tied for fourth at 32/45 in the broad ranking and scored 64.0/100 in tool use (rank 6 of 10).
 
-- **Dec 14.** [Maya production switch](linux/hardware/MAYA-1214-PRODUCTION-2026-12-14.md) · Maya now serves DeepSeek 1214 AtomicChat IQ1_M at 32K. Both AMD 1017 routes retired. The ten enabled routes include eight shared API names and two Radiance routes.
+- **Dec 14.** [Maya long-context tests](linux/hardware/MAYA-1214-LONG-CONTEXT-2026-12-14.md) · Maya 1214 retrieved all three codes in order and generated 512 tokens at 32K, 64K, 128K and 256K. Production now uses 128K. Decode rates were 10.07 / 11.58 / 11.23 / 8.58 tok/s respectively.
+
+- **Dec 14.** [Maya production switch](linux/hardware/MAYA-1214-PRODUCTION-2026-12-14.md) · Maya initially served DeepSeek 1214 AtomicChat IQ1_M at 32K. Both AMD 1017 routes retired. The ten enabled routes include eight shared API names and two Radiance routes.
 
 - **Dec 14.** [DeepSeek V4.1 Flash 1214 IQ1_M](linux/hardware/DEEPSEEK-1214-IQ1M-2026-12-14.md) · Maya and frozen Strata passed isolated dual-GPU read-tool validation at 8K. llama.cpp loaded with lazy Engram reads but timed out before the first token. No route was added.
 
