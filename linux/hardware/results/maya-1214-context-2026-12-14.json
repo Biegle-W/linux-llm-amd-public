@@ -1,0 +1,198 @@
+[
+  {
+    "tier": 32,
+    "context": 32768,
+    "rows": 1070,
+    "count": 32124,
+    "usage": {
+      "prompt_tokens": 32124,
+      "completion_tokens": 512,
+      "total_tokens": 32636,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "load_seconds": 46.44936518499162,
+    "ttft": 52.62492802500492,
+    "prefill": 610.4331389248869,
+    "decode": 10.071338072662643,
+    "seconds": 103.47942452697316,
+    "finish": "length",
+    "exact": true,
+    "found": [
+      true,
+      true,
+      true
+    ],
+    "expected": [
+      "TKC9YQ7T8DRS",
+      "Q8HF53VE3QXN",
+      "DBPZ35HYXRR8"
+    ],
+    "prompt_sha256": "cc828c0c2d53ec25259f2a35d3b91046c0e299b0e78e2c7322bb849e0c2db798",
+    "peak_card_used_bytes": [
+      24407703552,
+      24341577728
+    ],
+    "started_utc": "2026-12-15T00:07:10Z",
+    "finished_utc": "2026-12-15T00:09:42Z",
+    "min_free_VRAM_bytes": [
+      1345323008,
+      1411448832
+    ],
+    "min_available_bytes": 55071633408,
+    "max_owned_swap_bytes": 985907200,
+    "max_owned_spill_bytes": 0,
+    "samples": 521,
+    "fault_evidence": [],
+    "owned_lock_released": true,
+    "remaining_KFD_clients": []
+  },
+  {
+    "tier": 64,
+    "context": 65536,
+    "rows": 2166,
+    "count": 64881,
+    "usage": {
+      "prompt_tokens": 64881,
+      "completion_tokens": 512,
+      "total_tokens": 65393,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "load_seconds": 43.96311819902621,
+    "ttft": 80.25737464503618,
+    "prefill": 808.4116915978987,
+    "decode": 11.583837478271372,
+    "seconds": 124.5113454600214,
+    "finish": "length",
+    "exact": true,
+    "found": [
+      true,
+      true,
+      true
+    ],
+    "expected": [
+      "SPUYL8MSCDBZ",
+      "D9CMBEMYRHBJ",
+      "UK5RGYWNR6ZF"
+    ],
+    "prompt_sha256": "bb444a6bd8e9affe4df7a692c86b692eac6d59b2f2cbfab81f424b129ce34381",
+    "peak_card_used_bytes": [
+      24410894336,
+      24344604672
+    ],
+    "started_utc": "2026-12-15T00:09:43Z",
+    "finished_utc": "2026-12-15T00:12:33Z",
+    "min_free_VRAM_bytes": [
+      1342132224,
+      1408421888
+    ],
+    "min_available_bytes": 54861082624,
+    "max_owned_swap_bytes": 1230962688,
+    "max_owned_spill_bytes": 0,
+    "samples": 604,
+    "fault_evidence": [],
+    "owned_lock_released": true,
+    "remaining_KFD_clients": []
+  },
+  {
+    "tier": 128,
+    "context": 131072,
+    "rows": 4353,
+    "count": 130437,
+    "usage": {
+      "prompt_tokens": 130437,
+      "completion_tokens": 512,
+      "total_tokens": 130949,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "load_seconds": 46.211932454956695,
+    "ttft": 129.43040213995846,
+    "prefill": 1007.7771361550207,
+    "decode": 11.232512783119754,
+    "seconds": 174.94286303798435,
+    "finish": "length",
+    "exact": true,
+    "found": [
+      true,
+      true,
+      true
+    ],
+    "expected": [
+      "JR29YGVKKXB4",
+      "GLEGHTXZYAAD",
+      "P2QZMB54NNAM"
+    ],
+    "prompt_sha256": "3a0497564bc1c6bac48488c8f79a5ba1873351577e158a5d73c1c7408d0010a3",
+    "peak_card_used_bytes": [
+      24419815424,
+      24347201536
+    ],
+    "started_utc": "2026-12-15T00:12:33Z",
+    "finished_utc": "2026-12-15T00:16:16Z",
+    "min_free_VRAM_bytes": [
+      1333211136,
+      1405825024
+    ],
+    "min_available_bytes": 54396592128,
+    "max_owned_swap_bytes": 2478080,
+    "max_owned_spill_bytes": 0,
+    "samples": 788,
+    "fault_evidence": [],
+    "owned_lock_released": true,
+    "remaining_KFD_clients": []
+  },
+  {
+    "tier": 256,
+    "context": 262144,
+    "rows": 8737,
+    "count": 261474,
+    "usage": {
+      "prompt_tokens": 261474,
+      "completion_tokens": 512,
+      "total_tokens": 261986,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "load_seconds": 49.96591201296542,
+    "ttft": 288.84788239200134,
+    "prefill": 905.2308011908784,
+    "decode": 8.582421425101987,
+    "seconds": 348.5202234000317,
+    "finish": "length",
+    "exact": true,
+    "found": [
+      true,
+      true,
+      true
+    ],
+    "expected": [
+      "J9Z67K3AKDBE",
+      "HZ8U9AS7UPDN",
+      "LYRXXCLYJSSA"
+    ],
+    "prompt_sha256": "1465e2417617dcec1eb469e2a67d0d04c0a3bc337aeecb0288b85bbac0963f6b",
+    "peak_card_used_bytes": [
+      24417611776,
+      24342884352
+    ],
+    "started_utc": "2026-12-15T00:16:17Z",
+    "finished_utc": "2026-12-15T00:22:58Z",
+    "min_free_VRAM_bytes": [
+      1335414784,
+      1410142208
+    ],
+    "min_available_bytes": 54038204416,
+    "max_owned_swap_bytes": 2050375680,
+    "max_owned_spill_bytes": 0,
+    "samples": 1417,
+    "fault_evidence": [],
+    "owned_lock_released": true,
+    "remaining_KFD_clients": []
+  }
+]

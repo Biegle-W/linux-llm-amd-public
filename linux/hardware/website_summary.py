@@ -239,6 +239,8 @@ def render():
     L += [f'| {q[0]} | `{q[1]}` | {q[2]} | {q[3]} | {q[4]} | {q[5]} | {q[6]} | {q[7]} |' for q in QUICK]
     L += ['', '### Sustained Qwen4 generation (December 12)', '',
           f'[Production measurements]({GH}hardware/AMD-RUN-2026-12-12.md) include 84 full streams on Strata and six on each Radiance route. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0.', '']
+    L += ['### Maya 1214 long-context tests (December 14)', '',
+          f'[Isolated ledger tests]({GH}hardware/MAYA-1214-LONG-CONTEXT-2026-12-14.md) · Maya 1214 retrieved all three codes in order and generated 512 tokens at 32K, 64K, 128K and 256K. Production remains at 32K. Decode rates were 10.07 / 11.58 / 11.23 / 8.58 tok/s respectively.', '']
     L += ['### Long-context retrieval (December 12)', '',
           'Qwen4 comparison, 12 exact replies. The isolated Strata-rdna3 TP2 trial finished 32K, 64K and 128K in 4.55, 8.73 and 19.56 s. At 128K Radiance IQ4R took 37.24 s, previous single-card Strata 52.35 s and IQ8R 52.40 s.',
           f'[Qwen4 comparison]({GH}hardware/QWEN4-FOUR-2026-12-12.md)', '',
