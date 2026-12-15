@@ -75,7 +75,7 @@
       "binary": "/opt/local-llm/qualified-sources/maya-f8cbd3e0ba75/build-hip/maya",
       "binary_relative": "build-hip/maya",
       "binary_sha256": "e4a4848e35f7522c1b004fa0ff01b45dd1858548376d90c425625d1f5724ef02",
-      "config_sha256": "1269049b38c204c95b6ccfda26ea294582e0bbfd9b0bc528d4fc1fdae0346dd5",
+      "config_sha256": "fcc2c68ed3070332b4283d22d9728d95fe6b4778722b621a848921ce30be98cc",
       "pack": "/opt/local-llm/models/streaming/Maya/Maya-S-v2-IQ2_XXS/pack",
       "pack_metadata_sha256": {
         "sources.json": "83c44378cff6b648e2edb9b3e2b5b8c40c2a500114ce249396d68dc03cb0d6a3",
@@ -129,7 +129,7 @@
           "sha256": "2d65d88a69f8dc124c8d24bd33b33161ddab218918b4253ad4f500aeede84df5"
         }
       },
-      "evidence": "hardware/MAYA-1-2-19-2026-12-15.md",
+      "evidence": "hardware/MAYA-CACHE-2026-12-15.md",
       "transport": "Dual-card layer groups; no direct peer-copy claim",
       "glm_ram_gb": 40,
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."

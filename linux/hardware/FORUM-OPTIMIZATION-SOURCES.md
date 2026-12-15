@@ -1,4 +1,8 @@
 # Forum optimization sources — October 17, 2026
+## Maya loading review, December 15, 2026
+
+[Peng Xiao, LCZ, October 23](https://lcz.me/topic/2534/3) tested streamed and non-streamed DeepSeek Flash 1017 Maya-S on a three-NVIDIA-card host with 252 GB RAM and up to 384K context. [ivgranite’s RX 7900 XTX notes, May 31](https://forum.level1techs.com/t/7900xtx-llm-inference-notes/250869) cover other models. [Digital Spaceport’s GPU comparison](https://digitalspaceport.com/local-ai-gpu-price-and-performance/) covers hardware economics. None established a matching GLM or 1214 cache setting. The [local trials](MAYA-CACHE-2026-12-15.md) use the pinned upstream source, inspected locally because the web fetch of the settings file failed.
+
 ## Engine review, December 15, 2026
 
 - [Simon Li 0, LCZ, December 7](https://lcz.me/topic/3639) used one of two RX 7900 XTX cards with Qwen4-35B-A3B UD-IQ4_XS on ROCm 10.2 for Chinese chat and long context up to 1M. The [RDNA3 fork changes](https://github.com/nicejunjie/Strata-rdna3/compare/0ffc979...30f2e5f) include TP cache changes. Our test uses two cards, a 128K limit and a short read-tool request.
