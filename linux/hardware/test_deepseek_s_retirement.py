@@ -8,6 +8,19 @@ sys.path.insert(0, str(ROOT / 'dsh'))
 from model_catalog import catalog
 
 class Retirement(unittest.TestCase):
+    def test_maya_1214_context_matches_sealed_launch_and_catalog(self):
+        from qualified_native_runtime import config_fingerprint
+        from model_catalog import public_catalog
+        route = public_catalog(ROOT)['deepseek-v4.1-flash-maya']
+        self.assertEqual(route['context_length'], 131072)
+        self.assertEqual(route['route'], 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m')
+        dsh = ROOT / 'dsh'
+        registry = json.loads((dsh / 'qualified-native-profiles.json').read_text())
+        cfg = json.loads((dsh / (route['route'] + '-profile.json')).read_text())
+        self.assertEqual(cfg['args'][cfg['args'].index('--max-context') + 1], '131072')
+        self.assertEqual(config_fingerprint(cfg), registry['profiles'][route['route']]['config_sha256'])
+        self.assertEqual(catalog(ROOT)['glm-5.3-flash-maya']['context_length'], 32768)
+
     def test_both_xs_aliases_remain_and_retired_s_cannot_be_selected(self):
         models = catalog(ROOT)
         self.assertEqual(len(models), 10)  # Includes both AMD-only Radiance routes.

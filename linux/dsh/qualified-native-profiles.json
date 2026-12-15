@@ -208,7 +208,7 @@
       "binary": "/opt/local-llm/runtimes/daily-update/2026-12-13T-maya/maya/source/build-hip/maya-ds4",
       "binary_relative": "build-hip/maya-ds4",
       "binary_sha256": "36cc3edc70e8730d54da03ec54e714a8a53ef865af45cae9851145d6bf1e047c",
-      "config_sha256": "d2e639a89ad7c26e304e13896c14f72727395d6ee8a709c6da6d1dea357344bd",
+      "config_sha256": "75554f88f60a5e8d3bb22ad8ab239c1db7aae078c5cec350b58da53e04960e6f",
       "pack": "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M",
       "pack_metadata_sha256": {
         "ds4.txt": "8ed376ff17a57830b9aa5eb290e7f55a1d4f3826dd7860e48d00a8a3257c11d3",
@@ -275,7 +275,7 @@
           "sha256": "d2dd519f7adf69251ef02a8a5c789f2e71000a09fb4259940b6b075cb22a84d6"
         }
       },
-      "evidence": "hardware/generated/ds1214-atomic-iq1m/maya32",
+      "evidence": "hardware/MAYA-1214-128K-2026-12-14.md",
       "transport": "Dual-card layer groups; no direct peer-copy claim",
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."
     }

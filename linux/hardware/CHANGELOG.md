@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 14.** [Maya 1214 at 128K](MAYA-1214-128K-2026-12-14.md) · Maya 1214 now serves 131,072 tokens. It tied for fourth at 32/45 in the broad ranking and scored 64.0/100 in tool use (rank 6 of 10).
+
 - **Dec 14.** [Maya 1214 context sweep](MAYA-1214-LONG-CONTEXT-2026-12-14.md) · Maya 1214 retrieved all three codes in order and generated 512 tokens at 32K, 64K, 128K and 256K. Production remains at 32K.
 
 - **Dec 14.** [DeepSeek 1214 production](MAYA-1214-PRODUCTION-2026-12-14.md) · Maya now serves DeepSeek 1214 AtomicChat IQ1_M at 32K. Both AMD 1017 routes retired. The ten enabled routes include eight shared API names and two Radiance routes.

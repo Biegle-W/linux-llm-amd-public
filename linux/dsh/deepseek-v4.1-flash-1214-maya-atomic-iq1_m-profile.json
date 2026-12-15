@@ -4,7 +4,7 @@
     "--pack",
     "/opt/local-llm/models/streaming/Maya/DeepSeek-1214-Atomic-IQ1_M",
     "--max-context",
-    "32768",
+    "131072",
     "--tp",
     "2",
     "--dspark",

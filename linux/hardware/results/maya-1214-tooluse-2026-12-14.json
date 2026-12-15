@@ -1,0 +1,58 @@
+{
+  "model": "deepseek-v4.1-flash-maya",
+  "group": "large",
+  "manifest_hash": "9241163fe3c1c9ac7c9ed9c1470ae42b812fd6205816875c8e160373e003aa01",
+  "start_utc": "2026-12-15T01:05:39.027950+00:00",
+  "end_utc": "2026-12-15T01:53:35.390406+00:00",
+  "load_seconds": 2.057171,
+  "item_seconds": 2874.006576,
+  "status": "completed",
+  "health_answered": null,
+  "single_correct": 29,
+  "episodes_passed": 5,
+  "coverage": "single 40/40, episodes 9/9, episodes15 15/15",
+  "complete": true,
+  "score_meaningful": true,
+  "score": 64.0,
+  "timeouts": 0,
+  "pools": {
+    "parallel": {
+      "correct": 11,
+      "scored": 15,
+      "total": 15,
+      "timeouts": 0
+    },
+    "irrelevance": {
+      "correct": 11,
+      "scored": 15,
+      "total": 15,
+      "timeouts": 0
+    },
+    "simple": {
+      "correct": 7,
+      "scored": 10,
+      "total": 10,
+      "timeouts": 0
+    },
+    "mt_base": {
+      "correct": 4,
+      "scored": 5,
+      "total": 5,
+      "timeouts": 0
+    },
+    "mt_miss_param": {
+      "correct": 2,
+      "scored": 5,
+      "total": 5,
+      "timeouts": 0
+    },
+    "mt_miss_func": {
+      "correct": 1,
+      "scored": 5,
+      "total": 5,
+      "timeouts": 0
+    }
+  },
+  "episodes15_passed": 7,
+  "score15": 59.6
+}
