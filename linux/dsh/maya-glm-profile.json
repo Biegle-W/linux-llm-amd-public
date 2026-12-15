@@ -27,10 +27,12 @@
     "MAYA_GLM_RAM_HEADROOM_GB": "1",
     "MAYA_GLM_RESERVE_LATER_MB": "2048",
     "MAYA_GLM_RESERVE_MB": "2048",
-    "MAYA_HIPBLASLT_TUNING": "/opt/local-llm/maya/upstream/tools/hip/gfx1100-glm-hipblaslt-100202.txt:/opt/local-llm/maya/upstream/tools/hip/gfx1100-glm-hipblaslt-100500.txt",
+    "MAYA_HIPBLASLT_TUNING": "/opt/local-llm/qualified-sources/maya-f8cbd3e0ba75/tools/hip/gfx1100-glm-hipblaslt-100202.txt",
     "NCCL_P2P_DISABLE": "0",
     "STRATA_REQUEST_QUIET_S": "1800",
-    "STRATA_ENGINE_STALL_S": "1800"
+    "STRATA_ENGINE_STALL_S": "1800",
+    "MAYA_GLM_WARM_SEQ": "1",
+    "MAYA_GLM_READ_CHUNKS": "4"
   },
   "exe": "/opt/local-llm/qualified-sources/maya-f8cbd3e0ba75/build-hip/maya",
   "expert_profile_seed_sha256": "53b03a13482b6fedc599d149be2d69f88c38d9edc4611a740da46314ab1dc5a7",
@@ -57,8 +59,8 @@
     "source_commit": "f8cbd3e0ba75bd661664dc146ea64ec5ea1017fb",
     "binary_sha256": "e4a4848e35f7522c1b004fa0ff01b45dd1858548376d90c425625d1f5724ef02",
     "scope": "Sanitized source-host short-test reference; independently qualify and seal on the receiving host.",
-    "config_sha256": "1269049b38c204c95b6ccfda26ea294582e0bbfd9b0bc528d4fc1fdae0346dd5",
-    "evidence": "hardware/MAYA-1-2-19-2026-12-15.md"
+    "config_sha256": "fcc2c68ed3070332b4283d22d9728d95fe6b4778722b621a848921ce30be98cc",
+    "evidence": "hardware/MAYA-CACHE-2026-12-15.md"
   },
   "log": "/opt/local-llm/dsh/logs/maya-glm-5.3-flash-maya.log",
   "mcp_servers": {},

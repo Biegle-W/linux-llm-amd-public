@@ -32,6 +32,13 @@ def install(family,stage,revision,source,models=None):
   path=ROOT/'dsh'/catalog[model]['config'];cfg=json.loads(path.read_text())
   binary=source/record['binary_relative']
   if not binary.is_file():raise RuntimeError('Candidate lacks qualified binary '+str(binary))
+  if family=='maya' and '--glm-pack' in cfg.get('args',[]) and 'MAYA_HIPBLASLT_TUNING' in cfg.get('env',{}):
+   # Match the pinned ROCm 7.2.3 SDK. Never inherit a different build's solution IDs.
+   table=source/'tools/hip/gfx1100-glm-hipblaslt-100202.txt'
+   rows=[line.split() for line in table.read_text().splitlines() if line.strip() and not line.lstrip().startswith('#')]
+   if len(rows)<2 or rows[0]!=['MAYA_HIPBLASLT_TUNING_V1','gfx1100','100202']:
+    raise RuntimeError('Missing or incompatible gfx1100 Maya GLM hipBLASLt tuning table')
+   cfg['env']['MAYA_HIPBLASLT_TUNING']=str(table)
   cfg.update(cwd=str(source),exe=str(binary));cfg['local_validation']={'status':'candidate','source_commit':revision,'binary_sha256':digest(binary),'scope':'Provisional short-tool qualification; public callers are rejected until finalization.'}
   write(path,cfg)
   updated=dict(record,status='candidate',candidate_owner=token,source=str(source),source_commit=revision,binary=str(binary),binary_sha256=digest(binary),config_sha256=config_fingerprint(cfg))

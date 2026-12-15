@@ -44,6 +44,31 @@ class SelectedTrial(unittest.TestCase):
         self.assertFalse((self.stage/'native-rollback').exists())
         self.assertEqual({p:Path(p).read_bytes() for p in self.original},self.original)
 
+    def glm_table(self,header):
+        path=self.root/'dsh/glm.json'
+        cfg=json.loads(path.read_text())
+        cfg.update(args=['--glm-pack','pack'],env={'MAYA_HIPBLASLT_TUNING':'stale','MAYA_GLM_PREFILL_FUSED':'0'})
+        path.write_text(json.dumps(cfg))
+        table=self.source/'tools/hip/gfx1100-glm-hipblaslt-100202.txt'
+        table.parent.mkdir(parents=True)
+        table.write_text('# solution table\n'+header+'\nf16 8192 4096 8192 1024 1147\n')
+        return path,table
+
+    def test_glm_table_follows_candidate(self):
+        path,table=self.glm_table('MAYA_HIPBLASLT_TUNING_V1 gfx1100 100202')
+        original=path.read_bytes()
+        self.install(['glm'])
+        self.assertEqual(json.loads(path.read_text())['env'],{'MAYA_HIPBLASLT_TUNING':str(table),'MAYA_GLM_PREFILL_FUSED':'0'})
+        native_updates.rollback(self.stage)
+        self.assertEqual(path.read_bytes(),original)
+
+    def test_glm_rejects_strata_header(self):
+        path,_=self.glm_table('STRATA_HIPBLASLT_TUNING_V1 gfx1100 100202')
+        original=path.read_bytes()
+        with self.assertRaisesRegex(RuntimeError,'incompatible'):
+            self.install(['glm'])
+        self.assertEqual(path.read_bytes(),original)
+
     def test_default_still_selects_all_enabled_profiles(self):
         self.install(None)
         data=json.loads((self.root/'dsh/qualified-native-profiles.json').read_text())

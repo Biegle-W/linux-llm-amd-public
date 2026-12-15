@@ -19,7 +19,7 @@ Ten routes are enabled ([Maya 1214](MAYA-1214-128K-2026-12-14.md)). Routes retir
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 208.0 | 3,943 | 43.0 | — | — | — | — | 66.0 |
 | `qwen4-35b-strata` | Strata-rdna3 TP2 30f2e5f | passed | 242.0 | 4,339 | 19.6 | — | — | — | — | 54.9 |
 | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.19 (Dec 15) | passed | 17.5 | 125.6 | 63.1 | — | — | — | — | 64.0 |
-| `glm-5.3-flash-maya` | Maya 1.2.19 (Dec 15) | passed | 13.1 | 234.1 | 106.1 | 53 | 62 | 136 | 9 | 53.6 |
+| `glm-5.3-flash-maya` | Maya 1.2.19 (Dec 15) | passed | 13.9 | 297.0 | 92.1 | 53 | 62 | 136 | 9 | 53.6 |
 | `empero-qwen3.8-35b-a3b` (retired Nov 23) | llama.cpp | passed | 173.3 | 2,893 | 47.7 | 53 | 62 | 151 | 6 | — |
 | `inkling-2-mini-q8` (retired Nov 23) | llama.cpp (RDNA3 branch) | passed | 43.0 | 1,508 | 48.7 | — | — | 149# | 7 | — |
 | `nemotron-3.5-bolt-vllm` (retired Nov 23) | vLLM | passed | 40.1 | 1,963 | 219.4 | 52 | 61 | 143 | 8 | — |
@@ -51,6 +51,8 @@ How to read it:
 - Machine-readable results: [results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json](results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json), [results/public-quality-suite-2026-11-11.json](results/public-quality-suite-2026-11-11.json).
 
 ## DeepSeek 1214 production and trials
+
+[Maya cache and GLM tuning](MAYA-CACHE-2026-12-15.md) compares eleven isolated checks and both GLM hub checks.
 
 [Hub validation and rankings](MAYA-1214-128K-2026-12-14.md) · Maya 1214 now serves 131,072 tokens. It tied for fourth at 32/45 in the broad ranking and scored 64.0/100 in tool use (rank 6 of 10). Both 1017 routes remain retired.
 
