@@ -25,6 +25,46 @@ class Export(unittest.TestCase):
         for key,value in [('ROOT',self.root),('PUBLIC',self.public)]:
             p=patch.object(publish,key,value);p.start();self.addCleanup(p.stop)
     def put(self,name,data):(self.root/'dsh'/name).write_text(json.dumps(data))
+    def test_maya_hash_uses_sanitized_paths(self):
+        source=str(self.root/'build')
+        record={'status':'passed','family':'maya','source':source,'source_commit':'a'*40,
+                'config_sha256':'old'}
+        self.put('qualified-native-profiles.json',{'profiles':{'glm':record}})
+        self.put('maya-profiles.json',{'glm':{'enabled':True,'config':'glm.json'}})
+        self.put('glm.json',{'model_name':'glm','cwd':source,'local_validation':{'status':'passed'}})
+        publish.public_runtime_references()
+        from qualified_native_runtime import config_fingerprint
+        folder=self.public/'linux/dsh'
+        cfg=json.loads((folder/'glm.json').read_text())
+        reg=json.loads((folder/'qualified-native-profiles.json').read_text())['profiles']['glm']
+        self.assertNotEqual(cfg['cwd'],source)
+        self.assertEqual(reg['status'],'requires-local-validation')
+        self.assertEqual(reg['config_sha256'],config_fingerprint(cfg))
+        self.assertEqual(cfg['local_validation']['config_sha256'],reg['config_sha256'])
+
+    def test_graphics_selection_export(self):
+        source=self.root/'comfyui'
+        source.mkdir()
+        (source/'main.py').touch()
+        manifest=self.root/'graphics/runtime-versions.json'
+        manifest.parent.mkdir()
+        def select(status):
+            manifest.write_text(json.dumps({'runtime_selection':{
+                'source_path':str(source),'source_commit':'a'*40,'status':status}}))
+        with patch.object(publish.subprocess,'check_output',return_value='a'*40):
+            for status in ('passed-six-normal-workflows','passed-seven-normal-workflows'):
+                select(status)
+                publish.public_runtime_references()
+                data=json.loads((self.public/'linux/graphics/runtime-versions.json').read_text())
+                self.assertEqual(data['runtime_selection']['status'],'requires-local-validation')
+        select('requires-local-validation')
+        with self.assertRaisesRegex(RuntimeError,'Unqualified ComfyUI'):
+            publish.public_runtime_references()
+        select('passed-seven-normal-workflows')
+        with patch.object(publish.subprocess,'check_output',return_value='b'*40):
+            with self.assertRaisesRegex(RuntimeError,'Selected ComfyUI source changed'):
+                publish.public_runtime_references()
+
     def test_registry_and_config_are_included_and_sanitized(self):
         paths=publish.public_runtime_references()
         self.assertIn('linux/dsh/qualified-strata-qwen-profiles.json',paths)

@@ -34,7 +34,7 @@ Use the two Qwen3.8-27B rows to compare runtimes without changing the main weigh
 
 For a streaming run, keep the large files on fast local NVMe and verify every shard before starting. Match the expert cache and RAM tier as well as the quant. A model stored on NVMe can still execute entirely from RAM and VRAM after loading, as Hy4 does here.
 
-For [DeepSeek 1214](../linux/hardware/MAYA-1214-PRODUCTION-2026-12-14.md), match Maya 1.2.16 and the AtomicChat IQ1_M files. Check display-card memory first. The reference rig had only about 1 GiB spare on that card. Test at 32K before moving to [128K](../linux/hardware/MAYA-1214-128K-2026-12-14.md) and watch for swap activity.
+For [DeepSeek 1214](../linux/hardware/MAYA-1214-PRODUCTION-2026-12-14.md), match [Maya 1.2.19](../linux/hardware/MAYA-1-2-19-2026-12-15.md) and the AtomicChat IQ1_M files. Check display-card memory first. The reference rig had only about 1 GiB spare on that card. Test at 32K before moving to [128K](../linux/hardware/MAYA-1214-128K-2026-12-14.md) and watch for swap activity.
 
 ## Check the adaptation
 

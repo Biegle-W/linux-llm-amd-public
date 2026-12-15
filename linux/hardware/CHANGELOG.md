@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 15.** [Maya 1.2.19](MAYA-1-2-19-2026-12-15.md) passed GLM and DeepSeek 1214 validation on both cards.
+
 - **Dec 15.** [Engine validation](ENGINE-UPDATE-2026-12-15.md) · llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. Maya 1.2.18 failed the DeepSeek tool check and rolled back to 1.2.16.
 
 - **Dec 15.** [Public documentation](../../docs/PUBLIC-GUIDE-2026-12-15.md) · Benchmark comparison, dual-GPU setup and profile guides.

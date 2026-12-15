@@ -4,7 +4,7 @@
 
 [Qwen4 production](QWEN4-TP2-PRODUCTION-2026-12-12.md) uses both GPUs for Strata and both Radiance variants. All three passed strict DSH checks through the hub. The Qwen4 Strata speed row reflects the [combined deployment](STRATA-COMBINED-2026-12-12.md). Its 54.9 hub ranking and sustained measurements predate this setting.
 
-Ten routes are enabled ([Maya 1214](MAYA-1214-128K-2026-12-14.md)). Routes retired since November 9 are marked below (`kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, measured on December 2–14 ([results JSON](results/tooluse-short-shared-2026-12.json)). The December 12 additions were the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). [December 15 maintenance](ENGINE-UPDATE-2026-12-15.md) updated llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. Maya 1.2.18 failed the DeepSeek tool check and rolled back to 1.2.16. Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
+Ten routes are enabled ([Maya 1214](MAYA-1214-128K-2026-12-14.md)). Routes retired since November 9 are marked below (`kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, measured on December 2–14 ([results JSON](results/tooluse-short-shared-2026-12.json)). The December 12 additions were the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). [December 15 maintenance](ENGINE-UPDATE-2026-12-15.md) updated llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. [Maya 1.2.19](MAYA-1-2-19-2026-12-15.md) subsequently passed both routes. Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
 
 [Reader comparison](../../README.md#benchmark-results) · [Measurement guide](../../docs/BENCHMARKS.md). The vLLM and SGLang speed rows below retain November 9 timings. For vLLM see the [December 12 client measurement](../../docs/WEBSITE-SUMMARY.md#2-speed-standard-short-tool-call-check).
 
@@ -18,15 +18,15 @@ Ten routes are enabled ([Maya 1214](MAYA-1214-128K-2026-12-14.md)). Routes retir
 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | passed | 340.3 | 6,527 | 53.1 | — | — | — | — | 57.9 |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 208.0 | 3,943 | 43.0 | — | — | — | — | 66.0 |
 | `qwen4-35b-strata` | Strata-rdna3 TP2 30f2e5f | passed | 242.0 | 4,339 | 19.6 | — | — | — | — | 54.9 |
-| `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.16 | passed | 11.79 | 173.48 | 52.05 | — | — | — | — | 64.0 |
-| `glm-5.3-flash-maya` | Maya 1.2.16 (Dec 13) | passed‡ | 13.2 (17.8–22.1†) | 236 | 120.1 | 53 | 62 | 136 | 9 | 53.6 |
+| `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.19 (Dec 15) | passed | 17.5 | 125.6 | 63.1 | — | — | — | — | 64.0 |
+| `glm-5.3-flash-maya` | Maya 1.2.19 (Dec 15) | passed | 13.1 | 234.1 | 106.1 | 53 | 62 | 136 | 9 | 53.6 |
 | `empero-qwen3.8-35b-a3b` (retired Nov 23) | llama.cpp | passed | 173.3 | 2,893 | 47.7 | 53 | 62 | 151 | 6 | — |
 | `inkling-2-mini-q8` (retired Nov 23) | llama.cpp (RDNA3 branch) | passed | 43.0 | 1,508 | 48.7 | — | — | 149# | 7 | — |
 | `nemotron-3.5-bolt-vllm` (retired Nov 23) | vLLM | passed | 40.1 | 1,963 | 219.4 | 52 | 61 | 143 | 8 | — |
 | `ripple-65b-vllm` (retired Dec 5) | vLLM TP2 0.34.0 | passed | 28.0 | 764 | 117.6 | 53* | 63* | 134§ | 10 | — |
 | `kolibri-1.1-iq4_xs` (retired Dec 5) | llama.cpp (PR #32891) | passed | 80.3 | 2,466 | 82.8 | — | — | — | — | 44.3 |
 
-Maya 1.2.16, Strata 0.2.32 and Qwen4 use the [shared client clock](QWEN4-TP2-PRODUCTION-2026-12-12.md) with 5.4–7K uncached prompt tokens. Client decode on short, buffered tool calls is sensitive to chunk timing.
+Maya 1.2.19, Strata 0.2.32 and Qwen4 use the [shared client clock](QWEN4-TP2-PRODUCTION-2026-12-12.md) with 5.4–7K uncached prompt tokens. Client decode on short, buffered tool calls is sensitive to chunk timing.
 
 How to read it:
 - **Tool call:** one DSH read-tool round trip with about 5.4–7.9K prompt tokens and 25 tool definitions, under the guarded harness ([standard](AMD-ALL-MODELS-SHORT-TOOL-2026-11-07.md)).

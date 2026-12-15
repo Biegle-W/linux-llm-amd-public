@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT.parent/'local-llm-public'
@@ -205,7 +206,7 @@ def public_runtime_references(results=None):
     if graphics.exists():
         selected=json.loads(graphics.read_text()).get('runtime_selection')
         if selected:
-            if selected.get('status')!='passed-six-normal-workflows':raise RuntimeError('Unqualified ComfyUI selection cannot be exported')
+            if selected.get('status') not in ('passed-six-normal-workflows','passed-seven-normal-workflows'):raise RuntimeError('Unqualified ComfyUI selection cannot be exported')
             source=Path(selected['source_path'])
             actual=subprocess.check_output(['git','-C',str(source),'rev-parse','HEAD'],text=True,timeout=10).strip()
             if actual!=selected['source_commit'] or not (source/'main.py').is_file():raise RuntimeError('Selected ComfyUI source changed; not exported')
@@ -245,7 +246,29 @@ def public_runtime_references(results=None):
             text=json.dumps(data,indent=2)+'\n'
         if PRIVATE.search(text) or any(v in text for v in ['CODEX_THREAD_ID','context_meter','checkpoint.private','candidate_owner']):raise RuntimeError('Private runtime reference content: '+name)
         planned.append((name,text,source.stat().st_mode&0o777))
+    # The example paths are part of the configuration hash. Only hash sanitized
+    # profiles exported together with their registry. Never confer local approval.
+    native_name='dsh/qualified-native-profiles.json'
+    pending={name:text for name,text,_ in planned}
+    if native_name in pending:
+        native=json.loads(pending[native_name])
+        for name,text,mode in planned:
+            if not name.endswith('.json') or not name.startswith('dsh/'):continue
+            cfg=json.loads(text)
+            record=native['profiles'].get(cfg.get('model_name'))
+            if not record or record.get('family')!='maya':continue
+            if record['status']!='requires-local-validation' or cfg['local_validation']['status']!='requires-local-validation':
+                raise RuntimeError('Unexpected native reference status')
+            sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'dsh'))
+            try:
+                from qualified_native_runtime import config_fingerprint
+            finally:
+                sys.path.pop(0)
+            record['config_sha256']=cfg['local_validation']['config_sha256']=config_fingerprint(cfg)
+            pending[name]=json.dumps(cfg,indent=2)+'\n'
+        pending[native_name]=json.dumps(native,indent=2)+'\n'
     for name,text,mode in planned:
+        text=pending[name]
         target=PUBLIC/'linux'/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(text);target.chmod(mode);exported.append('linux/'+name)
     return exported
 
