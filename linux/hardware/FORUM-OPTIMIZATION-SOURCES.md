@@ -1,5 +1,9 @@
 # Forum optimization sources — October 17, 2026
 
+## Qwen4 Radiance n-grams, December 14, 2026
+
+[asd2667 on LCZ](https://lcz.me/topic/3736) reported a single RX 7900 XTX running a different IQ4R build with disk n-grams, 32K decode and concurrent requests. The post date was unavailable. Searches of [Level1Techs](https://forum.level1techs.com/) and [Digital Spaceport](https://digitalspaceport.com/) found no matched dual-card RAM comparison. All three sites were accessible. The [Radiance specification](https://codeberg.org/StillDeadcode/radiance/src/commit/acd90986892f8c6da16342989a24fc4850191d2a/spec.md#L896) and [placement code](https://codeberg.org/StillDeadcode/radiance/src/commit/acd90986892f8c6da16342989a24fc4850191d2a/core/engine_bringup.cpp#L783) describe the RAM copy and disk reads. See the [local comparison](RADIANCE-RAM-2026-12-14.md) for the dual gfx1100 measurements.
+
 ## DeepSeek 1214 IQ1_M, December 14, 2026
 
 No directly comparable dual RX 7900 XTX 8K read-tool result was identified on [lcz.me](https://lcz.me/), [Level1Techs](https://forum.level1techs.com/) or [Digital Spaceport](https://digitalspaceport.com/). [AtomicChat’s guide](https://atomic.chat/blog/guides/how-to-run-deepseek-v4-1-flash-uncensored-locally) describes a 12 GB example with the earlier 1017 model. This trial used two 24 GB cards and does not establish a 12 GB minimum. The [llama.cpp model definition](https://github.com/ggml-org/llama.cpp/blob/0980447e53de96698b19db261baba9a21d6a3707/src/models/deepseek41.cpp#L149) and [lazy loader](https://github.com/ggml-org/llama.cpp/blob/0980447e53de96698b19db261baba9a21d6a3707/src/llama-model-loader.cpp#L1208) document the relevant implementation. See the local [DeepSeek V4.1 Flash 1214 IQ1_M](DEEPSEEK-1214-IQ1M-2026-12-14.md) trial.

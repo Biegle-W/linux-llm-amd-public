@@ -13,8 +13,8 @@ Ten routes are enabled ([Maya 1214](MAYA-1214-128K-2026-12-14.md)). Routes retir
 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.31 (Dec 14) | passed | 186.6 | 1,386 | 118.1 | 51 | 62 | 169‖ | 1 | 66.5 |
 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.31 `strata-inkling` (DFlash 2) | passed | 147.3 | 2,160 | 63.1 | — | — | — | — | 64.7 |
 | `hy4-flash-sq-64-strata` | Strata 0.2.31 `strata-hy4` (Dec 14) | passed | 102.3 | 578 | 34.1 | — | — | — | — | 54.2 |
-| `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | passed | 300.9 | 1,338 | 39.1 | — | — | — | — | 57.9 |
-| `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 171.4 | 858 | 27.3 | — | — | — | — | 66.0 |
+| `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | passed | 340.3 | 6,527 | 53.1 | — | — | — | — | 57.9 |
+| `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 208.0 | 3,943 | 43.0 | — | — | — | — | 66.0 |
 | `qwen4-35b-strata` | Strata-rdna3 TP2 0ffc979 | passed | 247.4 | 4,411 | 22.0 | — | — | — | — | 54.9 |
 | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.16 | passed | 11.79 | 173.48 | 52.05 | — | — | — | — | 64.0 |
 | `glm-5.3-flash-maya` | Maya 1.2.16 (Dec 13) | passed‡ | 13.2 (17.8–22.1†) | 236 | 120.1 | 53 | 62 | 136 | 9 | 53.6 |
@@ -63,6 +63,8 @@ How to read it:
 Earlier run — [All nine routes and both Radiance trials](ALL-ROUTES-LONG-CONTEXT-2026-12-12.md) found all three codes in each request. One Inkling answer included repeats. Flash-Next finished the longest ledger in 32.10 s, Radiance IQ4R in 35.72 s and Qwen4 Strata in 52.46 s.
 
 ## Radiance in production
+
+[RAM placement](RADIANCE-RAM-2026-12-14.md) · Both Radiance routes use 19.07 GiB of host RAM for n-grams. Matched DSH calls were faster after loading, with longer startup. The long-context and quality results below used disk n-grams.
 
 [Long-context checks](RADIANCE-LONG-CONTEXT-2026-12-12.md) passed at 32,777, 65,567 and 130,579 input tokens on both TP2 configurations. At the longest prompt IQ4R-V4 took 35.72 s and IQ8R 52.28 s, with zero cached tokens.
 

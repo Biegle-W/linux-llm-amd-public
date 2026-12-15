@@ -21,6 +21,7 @@ class RadianceTests(unittest.TestCase):
             self.assertEqual((row['tp'], row['cards']), (2, [0, 1]))
             self.assertEqual(row['max-model-len'], 131072)
             self.assertEqual(row['kv-cache-dtype'], 'bf16')
+            self.assertEqual(row['ngram-placement'], 'ram')
             self.assertEqual(row['p2p'], 'off' if name.endswith('iq8r') else 'on')
             self.assertNotIn('hardware/generated', row['model'])
             with self.assertRaises(RuntimeError):

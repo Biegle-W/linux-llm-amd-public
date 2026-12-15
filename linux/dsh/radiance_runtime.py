@@ -35,7 +35,7 @@ def configuration(model, row):
             'memory': {'gpu-headroom-mib': 1024, 'host-headroom-mib': 6144},
             'scheduler': {'load-timeout': '900s'},
             'models': {model: {'model': str(path), 'cards': [0, 1], 'tp': 2, 'p2p': row['p2p'],
-                               'ngram-placement': 'disk', 'max-num-seqs': 1, 'max-model-len': row['context'],
+                               'ngram-placement': 'ram', 'max-num-seqs': 1, 'max-model-len': row['context'],
                                'kv-cache-dtype': 'bf16', 'num-speculative-tokens': 'auto',
                                'checkpoint-slots': 4, 'prefix-cache-mib': 256}}}
 

@@ -35,8 +35,8 @@ Speed figures come from the latest standard short tool-call check on each route'
 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | Qwen3.8-27B AutoRound W4A16 + DFlash2 drafter | 163,840 | VRAM, both cards | 208.5 | 1,736 | 36/45 · 77.1 |
 | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.16 | DeepSeek V4.1 Flash 1214 AtomicChat IQ1_M | 131,072 | Dual GPU, NVMe streaming, RAM expert tier | 11.79 | 173.48 | 32/45 · 64.0 |
 | `qwen3.8-27b-vllm` | vLLM TP2 | Qwen3.8-27B AutoRound W4A16 | 163,840 | VRAM, both cards | 153.1 | 1,766 | 34/45 · 66.5 |
-| `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ4R-V4 + DFlash2 | 131,072 | Both cards, disk n-grams, P2P on | 300.9 | 1,338 | 32/45 · 57.9 |
-| `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ8R + DFlash2 | 131,072 | Both cards, disk n-grams, P2P off | 171.4 | 858 | 32/45 · 66.0 |
+| `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ4R-V4 + DFlash2 | 131,072 | Both cards, RAM n-grams, P2P on | 340.3 | 6,527 | 32/45 · 57.9 |
+| `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | Qwen4-35B-A3B IQ8R + DFlash2 | 131,072 | Both cards, RAM n-grams, P2P off | 208.0 | 3,943 | 32/45 · 66.0 |
 | `qwen4-35b-strata` | Strata-rdna3 TP2 0ffc979 | Qwen4-35B-A3B UD-IQ4_XS | 131,072 | Both cards, INT8 KV, PLE in RAM | 247.4 | 4,411 | 31/45 · 54.9 |
 | `hy4-flash-sq-64-strata` | Strata 0.2.31 `strata-hy4` | Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision | 32,768 | Both cards EP (~34 GB VRAM, 22 GB RAM, ~36 GiB RAM free) | 102.3 | 578 | 28/45 · 54.2 |
 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.31 `strata-inkling` (DFlash 2) | Inkling 2 Mini SQ-20 `.strata` + vision | 262,144 | VRAM, both cards EP (~9.6 GB on display card) | 147.3 | 2,160 | 23/45 · 64.7 |
@@ -53,7 +53,7 @@ Maya 1.2.16, Qwen4 and Strata 0.2.31 speeds use the shared client clock on short
 [Sustained Qwen4 tests](linux/hardware/AMD-RUN-2026-12-12.md) completed 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0. [Combined Qwen4 Strata deployment](linux/hardware/STRATA-COMBINED-2026-12-12.md) passed strict hub validation. The current configuration scored 72.8 in isolation. The 54.9 hub ranking and sustained measurements predate it.
 
 Every enabled route has passed a tool round trip through the hub. The latest check for each route:
-- [Qwen4 Strata](linux/hardware/ENGINE-UPDATE-2026-12-14.md) passed on December 14. [Both Radiance variants](linux/hardware/RADIANCE-PRODUCTION-2026-12-12.md) passed strict hub validation on December 12.
+- [Qwen4 Strata](linux/hardware/ENGINE-UPDATE-2026-12-14.md) passed on December 14. [Both Radiance variants](linux/hardware/RADIANCE-RAM-2026-12-14.md) passed strict hub validation on December 14 with RAM n-grams. Earlier sustained and quality results used disk.
 - Flash-Next, the two-card Inkling and Hy4-Flash: strict tool check, December 14, on Strata 0.2.31 ([engine update ledger](linux/hardware/DAILY-UPDATES.md)).
 - [DeepSeek 1214](linux/hardware/MAYA-1214-128K-2026-12-14.md) passed December 14. GLM passed December 13 on Maya 1.2.16.
 - Both Qwen3.8-27B routes: guarded short tool-call check, November 7 and November 9; the vLLM Qwen route passed the strict check again on November 30. Their engines have had no update since (changelog, handoff).
@@ -117,6 +117,8 @@ The registry entries of the routes retired on November 23 stay disabled. They ar
 - [Validation](VALIDATION.md): validation scope of this public reference.
 
 ### Latest changes
+
+- **Dec 14.** [Radiance RAM placement](linux/hardware/RADIANCE-RAM-2026-12-14.md) · Both Radiance routes use 19.07 GiB of host RAM for n-grams. Matched DSH calls were faster after loading, with longer startup.
 
 - **Dec 14.** [Maya 128K and rankings](linux/hardware/MAYA-1214-128K-2026-12-14.md) · Maya 1214 now serves 131,072 tokens. It tied for fourth at 32/45 in the broad ranking and scored 64.0/100 in tool use (rank 6 of 10).
 
