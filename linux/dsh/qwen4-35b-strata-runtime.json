@@ -115,19 +115,19 @@
     }
   ],
   "engine_source": "https://github.com/nicejunjie/Strata-rdna3",
-  "engine_commit": "30f2e5fde10a065e2527113a9d7c41680845ce92",
+  "engine_commit": "b69cf81735f260f757dd3c1fd2e07652ce3203c3",
   "engine_version": "0.1.49.1",
   "engine_build": "HIP gfx1100, ROCm 7.2.3, q4_lite, native experts, PREFILL_MMQ and MMQ_KQUANTS",
-  "engine_directory": "/opt/local-llm/qualified-packages/strata-qwen-51d5050906eb",
+  "engine_directory": "/opt/local-llm/qualified-packages/strata-qwen-d8dd3acc2e22",
   "engine_files_sha256": {
-    "engine/strata": "51d5050906eb79d171d9e86c306259b96ece682325ddd4409707e6a0bde4a05e",
+    "engine/strata": "d8dd3acc2e228dc65316cc322f2193c3680748ace2f80d2d6ceb5e71b9f4e391",
     "control/strata.py": "8c7a97a9a0cc4a323f2662122ce4aec50fd55813fef16a108f52d6a4f0ae0b57",
     "control/serve/server.py": "4502f66f6923c0896bf97073cb6650e2a2b88740e46f95008b2ecca0e702acde",
     "control/data/draft_vocab.bin": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91",
     "control/serve/frontend.py": "5a1cff86aa81003df248a83da086c052a8d955c0d7a6aede4e05de070f7738fc"
   },
   "control_note": "Managed UI guard and schema-aware tool argument and call ID patch plus automatic tool guidance for Qwen4 tool chats without client system or developer messages.",
-  "update_pin": "Strata-rdna3 30f2e5f with Q4_K down support and DFlash2 on two RX 7900 XTX GPUs. Eligible for routine updates.",
+  "update_pin": "Strata-rdna3 b69cf81 with Q4_K down support and DFlash2 on two RX 7900 XTX GPUs. Eligible for routine updates.",
   "drafting": "DFlash2 Q8 pack, block-input tap, spec 6, draft confidence 0.5, STRATA_DF2_HEAD_SPLIT=0",
   "tokenizer_directory": "models/streaming/Strata/qwen4-35b-a3b/pack-trunk40/tokenizer",
   "tokenizer_files_sha256": {

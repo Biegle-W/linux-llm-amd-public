@@ -5609,9 +5609,9 @@
     "qwen4-35b-strata": {
       "status": "requires-local-validation",
       "family": "strata-qwen",
-      "binary": "/opt/local-llm/qualified-packages/strata-qwen-51d5050906eb/engine/strata",
-      "binary_sha256": "51d5050906eb79d171d9e86c306259b96ece682325ddd4409707e6a0bde4a05e",
-      "control": "/opt/local-llm/qualified-packages/strata-qwen-51d5050906eb/control",
+      "binary": "/opt/local-llm/qualified-packages/strata-qwen-d8dd3acc2e22/engine/strata",
+      "binary_sha256": "d8dd3acc2e228dc65316cc322f2193c3680748ace2f80d2d6ceb5e71b9f4e391",
+      "control": "/opt/local-llm/qualified-packages/strata-qwen-d8dd3acc2e22/control",
       "control_sha256": {
         "serve/__init__.py": "7195d862b09ee0c290b6c28d5c1b6e7c5819212328ecbea7cd1422b4a5d4a3d6",
         "serve/cache_drop.py": "49dbc6e301f5f4005d7a30ebc8a0ea16a5df42a40e969aa93fc8c8df8711d618",
@@ -6056,7 +6056,7 @@
         "tools/trellis/test_blockldl.py": "19e1aa141905b8f5e399cffb8f7cc3424feeb1ec7847a9a731f2746da2ac6848",
         "tools/trellis/test_tqenc_py.py": "95d7a98a2f62372622060d9b30e92e4f546f8fc5b01c6e9a7cc7306dea5a376b"
       },
-      "config_sha256": "7cf6129d17fd2c230cb17f0516bedc6a901393315f95f7a8691e497f0b50550e",
+      "config_sha256": "ea712b966fdfb6fc4241e548c3bfd2c77674dad2ff47a1ae7b5f8bb4ca80f2be",
       "gguf_files": [
         "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/qwen4-35b-a3b-trunk40.gguf",
         "/opt/local-llm/models/streaming/Strata/qwen4-35b-a3b/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
@@ -6122,14 +6122,14 @@
           "bytes": 539374592,
           "sha256": "1893319cd75f00ca72338a63bba42c810de7d9a02e38481a47026856fd835284"
         },
-        "/opt/local-llm/qualified-packages/strata-qwen-51d5050906eb/control/data/draft_vocab.bin": {
+        "/opt/local-llm/qualified-packages/strata-qwen-d8dd3acc2e22/control/data/draft_vocab.bin": {
           "bytes": 425196,
           "sha256": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
         }
       },
-      "qualified": "2026-12-15",
-      "evidence": "hardware/ENGINE-UPDATE-2026-12-15.md",
-      "previous_binary_sha256": "874e75a41283c5ef177a608e763e1c72550d23820c5f7f67caee92eccef0b9c7",
+      "qualified": "2026-12-16",
+      "evidence": "hardware/ENGINE-UPDATE-2026-12-16.md",
+      "previous_binary_sha256": "51d5050906eb79d171d9e86c306259b96ece682325ddd4409707e6a0bde4a05e",
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."
     }
   }

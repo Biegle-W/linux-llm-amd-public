@@ -84,8 +84,8 @@
     "qualified_qwen_package": true,
     "qualification": {
       "status": "passed",
-      "date": "2026-12-15",
-      "evidence": "hardware/ENGINE-UPDATE-2026-12-15.md",
+      "date": "2026-12-16",
+      "evidence": "hardware/ENGINE-UPDATE-2026-12-16.md",
       "scope": "TP2 with a single-GPU DFlash2 draft head and automatic tool guidance. Strict read validation."
     }
   }
