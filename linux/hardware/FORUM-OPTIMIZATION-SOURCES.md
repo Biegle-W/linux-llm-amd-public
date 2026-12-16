@@ -1,4 +1,8 @@
 # Forum optimization sources — October 17, 2026
+## Qwen4 and llama.cpp review, December 16, 2026
+
+[Ben Lee, LCZ, December 2026](https://lcz.me/topic/3742) tested Qwen4 UD-Q4_K_M on two RX 7900 XTX cards up to 1M context. [aussie6869, Level1Techs, December 10](https://forum.level1techs.com/t/dual-radeon-7900xtxs-in-a-proxmox-vm-deployment-help/261895) discussed a Proxmox deployment with Qwen3.8-27B Q4_K_M. [Digital Spaceport, October](https://digitalspaceport.com/local-ai-gpu-price-analysis-and-predictions-for-october-2026/) covered hardware pricing. These differ from the local UD-IQ4_XS tool check. [Pinned revisions and local results](ENGINE-UPDATE-2026-12-16.md) record the changes.
+
 ## Maya loading review, December 15, 2026
 
 [Peng Xiao, LCZ, October 23](https://lcz.me/topic/2534/3) tested streamed and non-streamed DeepSeek Flash 1017 Maya-S on a three-NVIDIA-card host with 252 GB RAM and up to 384K context. [ivgranite’s RX 7900 XTX notes, May 31](https://forum.level1techs.com/t/7900xtx-llm-inference-notes/250869) cover other models. [Digital Spaceport’s GPU comparison](https://digitalspaceport.com/local-ai-gpu-price-and-performance/) covers hardware economics. None established a matching GLM or 1214 cache setting. The [local trials](MAYA-CACHE-2026-12-15.md) use the pinned upstream source, inspected locally because the web fetch of the settings file failed.
