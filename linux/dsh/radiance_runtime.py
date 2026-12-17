@@ -11,9 +11,10 @@ from shared_storage import NEW_STREAM_MODELS, ensure_model_paths
 from streaming_memory import require_free_ram
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = ROOT / 'runtimes/radiance-2.9.0-pack'
+PIN = ROOT / 'runtimes/radiance-2.10.1-gather'
 BINARY = PIN / 'bin/radiance'
-SHA256 = '0aaf9b0770b1a7f958d61251542b4a279ef0892d46c7708a1b56e0bd08f10244'
+SHA256 = '3772b16f54777798ac2e1970871f20c95193db3758b1713d5df8453453edd491'
+R3D_SHA256 = '564609b0a2e67926b6f01f449cfe8c98545573322de110734573463febb1ec2c'
 PORT = 30041
 LAYOUTS = {
     'qwen4-35b-radiance-iq4r': ('qwen4-35b-a3b-iq4r-v4-df2.rad', 'on'),
@@ -58,6 +59,13 @@ def require_radiance(model, before_handover=False):
     with BINARY.open('rb') as f:
         if hashlib.file_digest(f, 'sha256').hexdigest() != SHA256:
             raise RuntimeError('Radiance requires the verified CPU shard packing build')
+    # The two-rank gather kernel is in the plugin, outside the executable.
+    plugin = PIN / 'radiance_home/kernels/libr3d.so'
+    if plugin.resolve() != plugin or not plugin.is_file():
+        raise RuntimeError('Missing pinned Radiance RDNA3 plugin')
+    with plugin.open('rb') as f:
+        if hashlib.file_digest(f, 'sha256').hexdigest() != R3D_SHA256:
+            raise RuntimeError('Radiance requires the verified two-rank gather kernel')
     if not before_handover:
         from rocm_runtime import require_rocm_headroom
         require_rocm_headroom()

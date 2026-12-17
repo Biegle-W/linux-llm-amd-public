@@ -190,6 +190,7 @@ def is_inference(p, root=ROOT):
                  'strata-dsv41/upstream/build-hip/strata-dsv41',
                  'maya/upstream/build-hip/maya', 'maya/upstream/build-hip/maya-ds4')}
     binaries.add(str(root / 'runtimes/radiance-2.9.0-pack/bin/radiance'))
+    binaries.add(str(root / 'runtimes/radiance-2.10.1-gather/bin/radiance'))
     binaries.update(qualified_llama_binaries(root))
     native_binaries, native_configs = qualified_native_entries(root)
     binaries.update(native_binaries)

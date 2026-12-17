@@ -74,7 +74,7 @@ def unit_of(path):
 def busy():
     if (GEN / 'GPU-LOCK').exists():
         return 'hardware/generated/GPU-LOCK is held'
-    out = subprocess.run(['pgrep', '-af', r'launch-backend\.py|strata-router\.py|maya-router\.py|radiance-2\.9\.0-pack/bin/radiance|strata-dsv41|build-hip/(maya|strata)'],
+    out = subprocess.run(['pgrep', '-af', r'launch-backend\.py|strata-router\.py|maya-router\.py|radiance-(2\.9\.0-pack|2\.10\.1-gather)/bin/radiance|strata-dsv41|build-hip/(maya|strata)'],
                          capture_output=True, text=True).stdout
     workers = [line for line in out.splitlines() if 'pin_runtime' not in line]
     return 'route worker running: ' + workers[0][:120] if workers else None

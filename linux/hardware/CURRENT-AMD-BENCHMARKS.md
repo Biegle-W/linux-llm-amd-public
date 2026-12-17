@@ -1,5 +1,7 @@
 # Current AMD results — December 17, 2026
 
+[Radiance 2.10.1](RADIANCE-GATHER-2026-12-17.md) passed strict checks on both routes. Quality scores remain from December 12.
+
 [Production measurements](AMD-RUN-2026-12-12.md) cover 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0.
 
 [Qwen4 production](QWEN4-TP2-PRODUCTION-2026-12-12.md) uses both GPUs for Strata and both Radiance variants. All three passed strict DSH checks through the hub. The Qwen4 Strata speed row reflects the [combined deployment](STRATA-COMBINED-2026-12-12.md). Its 54.9 hub ranking and sustained measurements predate this setting.
@@ -15,8 +17,8 @@
 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.33 (Dec 17) | passed | 67.7 | 1,428.2 | 112.1 | 51 | 62 | 169‖ | 1 | 66.5 |
 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.33 `strata-inkling` (DFlash 2) | passed | 158.2 | 2,218.5 | 73.1 | — | — | — | — | 64.7 |
 | `hy4-flash-sq-64-strata` | Strata 0.2.33 `strata-hy4` (Dec 17) | passed | 96.4 | 565.5 | 44.1 | — | — | — | — | 54.2 |
-| `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | passed | 340.3 | 6,527 | 53.1 | — | — | — | — | 57.9 |
-| `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 208.0 | 3,943 | 43.0 | — | — | — | — | 66.0 |
+| `qwen4-35b-radiance-iq4r` | Radiance 2.10.1 TP2 patched | passed | 320.9 | 6,506.0 | 54.1 | — | — | — | — | 57.9 |
+| `qwen4-35b-radiance-iq8r` | Radiance 2.10.1 TP2 patched | passed | 212.4 | 3,913.5 | 44.1 | — | — | — | — | 66.0 |
 | `qwen4-35b-strata` | Strata-rdna3 TP2 29ab4f2 | passed | 216.4 | 4,214.6 | 22.8 | — | — | — | — | 54.9 |
 | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.22 (Dec 17) | passed | 17.3 | 113.4 | 67.1 | — | — | — | — | 64.0 |
 | `glm-5.3-flash-maya` | Maya 1.2.22 (Dec 17) | passed | 14.0 | 281.8 | 176.2 | 53 | 62 | 136 | 9 | 53.6 |
