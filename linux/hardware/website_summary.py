@@ -60,7 +60,7 @@ SPEED_NOTES = [
 
 # 3. Retired or removed routes -----------------------------------------------------------------------------
 RETIRED = [
-    ('deepseek-v4.1-flash-1017-maya-unsloth-q1, deepseek-v4.1-flash-1017-strata-unsloth-q1', '2026-12-14', 'Replaced by Maya 1214. Both 1017 routes disabled, weights retained.'),
+    ('deepseek-v4.1-flash-1017-maya-unsloth-q1, deepseek-v4.1-flash-1017-strata-unsloth-q1', '2026-12-14', 'Replaced by Maya 1214. Both 1017 routes disabled, 1017 GGUF set removed December 17.'),
     ('kolibri-1.1-iq4_xs', '2026-12-05', 'retired (owner); entries removed; weights and llama.cpp build deleted 2026-12-05'),
     ('ripple-65b-vllm', '2026-12-05', 'retired (owner); entries and launchers removed; weights deleted 2026-12-05'),
     ('inkling-2-mini-sq-20-strata', '2026-11-23', 'retired; replaced by the two-card entry (same weights)'),
@@ -79,7 +79,7 @@ RETIRED = [
 # Owner, November 26 ("Yes, make it main"): the broad rank tier (BROAD) is the main quality ranking.
 # November 24-26 the short tool-use test (the NVIDIA server's test) was the ranking; it stays as the tool-calling ranking.
 # First AMD run: November 24 (hardware/TOOLUSE-SHORT-TEST-2026-11-24.md). The old 216-item results stay below as reference.
-TOOLUSE = [  # route, model and quant, engine at the run, score, single/40, episodes/9, 15-episode score or None, coverage note (shared 55-item list, Dec 2-14)
+TOOLUSE = [  # route, model and quant, engine at the run, score, single/40, episodes/9, 15-episode score or None, coverage note (shared 55-item list, Dec 2-17)
     ('deepseek-v4.1-flash-1214-maya-atomic-iq1_m', 'DeepSeek V4.1 Flash 1214 AtomicChat IQ1_M', 'Maya 1.2.16 (Dec 14)', 64.0, 29, 5, 59.6, 'single 40/40, episodes 9/9, episodes15 15/15'),
     ('qwen3.8-27b-sglang-dflash2', 'Qwen3.8-27B AutoRound W4A16 + DFlash2', 'SGLang TP2 `f84475ccf593` (Dec 2)', 77.1, 35, 6, None, 'complete'),
 
@@ -87,20 +87,20 @@ TOOLUSE = [  # route, model and quant, engine at the run, score, single/40, epis
     ('qwen3.8-flash-next-iq3_xxs', 'Qwen3.8-Flash-Next IQ3_XXS', 'Strata 0.2.29 (Dec 9)', 66.5, 31, 5, 62.1, 'complete (15/15 episodes)'),
     ('inkling-2-mini-sq-20-strata-2gpu', 'Inkling 2 Mini SQ-20', 'Strata 0.2.23 `strata-inkling` DFlash 2 (Dec 4)', 64.7, 34, 4, None, 'complete'),
 
-    ('qwen4-35b-strata', 'Qwen4-35B-A3B UD-IQ4_XS', 'Strata-rdna3 TP2 1789baa + tool patch (Dec 12, before draft head change)', 54.9, 35, 2, 60.4, 'complete (15/15 episodes)'),
-    ('qwen4-35b-radiance-iq4r', 'Qwen4-35B-A3B IQ4R-V4', 'Radiance 2.9.0 TP2 (Dec 12)', 57.9, 33, 3, 61.2, 'complete (15/15 episodes)'),
-    ('qwen4-35b-radiance-iq8r', 'Qwen4-35B-A3B IQ8R', 'Radiance 2.9.0 TP2 (Dec 12)', 66.0, 35, 4, 63.8, 'complete (15/15 episodes)'),
+    ('qwen4-35b-strata', 'Qwen4-35B-A3B UD-IQ4_XS', 'Strata-rdna3 TP2 29ab4f2 (Dec 17)', 67.2, 36, 4, 65.0, 'complete (15/15 episodes)'),
+    ('qwen4-35b-radiance-iq4r', 'Qwen4-35B-A3B IQ4R-V4', 'Radiance 2.10.1 TP2 (Dec 17)', 59.2, 34, 3, 59.2, 'complete (15/15 episodes)'),
+    ('qwen4-35b-radiance-iq8r', 'Qwen4-35B-A3B IQ8R', 'Radiance 2.10.1 TP2 (Dec 17)', 66.0, 35, 4, 63.8, 'complete (15/15 episodes)'),
     ('hy4-flash-sq-64-strata', 'Hy4-Flash SQ-64', 'Strata 0.2.29 `strata-hy4` (Dec 9)', 54.2, 30, 3, 54.2, 'core complete; 1 of 6 extra episodes cut by the 56-min budget'),
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS', 'Maya 1.2.9 (Dec 9)', 53.6, 34, 2, 52.5, 'complete (15/15 episodes)'),
 ]
-BROAD = [  # rank, route, correct/45, core/30, coverage on December 14
+BROAD = [  # rank, route, correct/45, core/30, coverage through December 17
     (1, 'qwen3.8-flash-next-iq3_xxs', 37, 24, 137),
     (2, 'qwen3.8-27b-sglang-dflash2', 36, 26, 134),
     (3, 'qwen3.8-27b-vllm', 34, 25, 123),
     (4, 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m', 32, 24, 45),
-    (4, 'qwen4-35b-radiance-iq4r', 32, 21, 144),
     (4, 'qwen4-35b-radiance-iq8r', 32, 21, 144),
-    (7, 'qwen4-35b-strata', 31, 21, 144),
+    (6, 'qwen4-35b-strata', 31, 21, 144),
+    (7, 'qwen4-35b-radiance-iq4r', 30, 19, 144),
     (8, 'hy4-flash-sq-64-strata', 28, 18, 144),
     (9, 'inkling-2-mini-sq-20-strata-2gpu', 23, 16, 144),
     (10, 'glm-5.3-flash-maya', 22, 16, 111),
@@ -172,7 +172,7 @@ def render():
     L += [f'[December 15 engine maintenance]({GH}hardware/ENGINE-UPDATE-2026-12-15.md) updated llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. Maya 1.2.18 failed the DeepSeek tool check and rolled back to 1.2.16.', '']
     L += [f'[Radiance 2.10.1]({GH}hardware/RADIANCE-GATHER-2026-12-17.md) passed both strict checks after correcting the two-GPU gather offset.', '']
     L += [f'[Radiance RAM placement]({GH}hardware/RADIANCE-RAM-2026-12-14.md) · Both Radiance routes use 19.07 GiB of host RAM for n-grams. Matched DSH calls were faster after loading, with longer startup.', '']
-    L += [f'[Maya 1214 production and rankings]({GH}hardware/MAYA-1214-128K-2026-12-14.md) · Maya 1214 now serves 131,072 tokens. It tied for fourth at 32/45 in the broad ranking and scored 64.0/100 in tool use (rank 6 of 10).', '']
+    L += [f'[Maya 1214 production and rankings]({GH}hardware/MAYA-1214-128K-2026-12-14.md) · Maya 1214 now serves 131,072 tokens. It tied for fourth at 32/45 in the broad ranking and scored 64.0/100 in tool use (then rank 6 of 10).', '']
     L += [f'[December 14 engine maintenance]({GH}hardware/ENGINE-UPDATE-2026-12-14.md) updated Strata 0.2.31, Qwen4 Strata-rdna3 0ffc979 and llama.cpp 0980447e53de plus ComfyUI 0.48.0.', '']
     L += [f'[December 13 engine update]({GH}hardware/ENGINE-UPDATE-2026-12-13.md) installed Maya 1.2.16 and inactive llama.cpp 261cd49cda06.', '']
     L += [f'[December 13 audit]({GH}hardware/REPO-AUDIT-2026-12-13.md) verified all 11 routes and removed 13.1 GB of superseded build products.', '']
@@ -211,16 +211,16 @@ def render():
     L += ['', '## 4. Quality ranking', '',
           'The active tables include Maya 1214 and exclude both retired 1017 routes.', '',
           '**Standard (owner, November 26): the broad ranking test.** A broad mix (knowledge, math, code, instructions, reasoning, tool calls) in 15 minutes for smaller models and 30 for large ones. '
-          'Each route answers a 30-item core and up to 144 items. All reached the 45-item ranking checkpoint. The promoted Strata TP2 entry uses the pre-promotion run on this build. '
+          'Each route answers a 30-item core and up to 144 items. All reached the 45-item ranking checkpoint. Qwen4 grades come from December 17 production runs. '
           'Temperature zero, thinking off.', '',
           '| Rank | Route | Correct /45 | Core /30 | Items answered in budget |', '|---:|---|---:|---:|---:|']
     L += [f'| {b[0]} | `{public.get(b[1],b[1])}` | {b[2]} | {b[3]} | {b[4]} |' for b in BROAD]
     L += ['', 'Strict scores determine the ranking. Equal strict counts share rank. See the current report for paired comparisons.',
-          f'- [Qwen4 production]({GH}hardware/QWEN4-TP2-PRODUCTION-2026-12-12.md) and [active ranking]({GH}hardware/results/maya-1214-active-ranking-2026-12-14.md).', '',
-          '### Tool-calling ranking: short tool-use test (shared 55-item list, December 2-14)', '',
+          f'- [Qwen4 production]({GH}hardware/QWEN4-TP2-PRODUCTION-2026-12-12.md) and [active ranking]({GH}hardware/AMD-PRODUCTION-2026-12-17.md).', '',
+          '### Tool-calling ranking: short tool-use test (shared 55-item list, December 2-17)', '',
           'The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/tooluse-short-manifest.json`, seed 20261122): 40 single-turn tool-calling items '
           '(parallel calls, irrelevance, simple calls) and 9 core multi-turn episodes; score = 50 x single-turn correct / 40 + 50 x episodes passed / 9, out of 100. '
-          'Larger models (the large group) also run 6 extra episodes, shown as a 15-episode score. Measured for the ten active routes on December 2-14 through the hub at temperature 0.6.', '',
+          'Larger models (the large group) also run 6 extra episodes, shown as a 15-episode score. Measured for the ten active routes on December 2-17 through the hub at temperature 0.6.', '',
           '| Rank | Route | Model and quant | Engine at the run | Score /100 | Single-turn /40 | Episodes /9 | 15-episode score | Coverage |',
           '|---:|---|---|---|---:|---:|---:|---:|---|']
     prev, rank = None, 0
@@ -230,7 +230,7 @@ def render():
         L.append(f'| {rank} | `{r[0]}` | {r[1]} | {r[2]} | {r[3]:.1f} | {r[4]} | {r[5]} | {"—" if r[6] is None else f"{r[6]:.1f}"} | {r[7]} |')
     L += ['', '- One episode moves the score by 5.6 points and one single-turn item by 1.25; routes a few points apart are not separated (no significance test).',
           '- Maya 1214 coverage was single 40/40, episodes 9/9, episodes15 15/15, with 0 timeouts. The other active routes completed the shared core without timeouts.',
-          f'- [Combined deployment]({GH}hardware/STRATA-COMBINED-2026-12-12.md) Qwen4 Strata with automatic tool guidance and the single-GPU draft head scored 72.8/100 in isolation, with 36/40 single turns and 5/9 core episodes. The combined configuration passed strict hub validation. The 54.9 hub ranking predates deployment.',
+          f'- [December 17 results]({GH}hardware/AMD-PRODUCTION-2026-12-17.md) Qwen4 Strata scored 67.2/100 through the hub, up from 54.9. It passed 36/40 single turns and 4/9 core episodes. The isolated 72.8 run passed one more episode.',
           f'- Source: [shared results JSON]({GH}hardware/results/tooluse-short-shared-2026-12.json), [earlier Nov 24 unshared report]({GH}hardware/TOOLUSE-SHORT-TEST-2026-11-24.md), [test code]({GH}hardware/quant-eval/tooluse/README.md).', '',
           '### Reference: old standard (216-item public suite)', '',
           'Not comparable with the rankings above or with the NVIDIA ranking: 216-item public suite (MMLU-Pro, MATH-500, AIME, BigCodeBench, IFEval, BFCL, MuSR), '
@@ -246,8 +246,8 @@ def render():
           'The AMD quick quality test runs only on request, including for new models and weights. Its sample is too small to rank models.', '',
           '| Model and quant | Route | Agent core /12 | Agent extra /8 | Tool calls /16 | General /10 | Date | Note |', '|---|---|---:|---:|---:|---:|---|---|']
     L += [f'| {q[0]} | `{q[1]}` | {q[2]} | {q[3]} | {q[4]} | {q[5]} | {q[6]} | {q[7]} |' for q in QUICK]
-    L += ['', '### Sustained Qwen4 generation (December 12)', '',
-          f'[Production measurements]({GH}hardware/AMD-RUN-2026-12-12.md) include 84 full streams on Strata and six on each Radiance route. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0.', '']
+    L += ['', '### Sustained generation (December 17)', '',
+          f'[Radiance endurance test]({GH}hardware/AMD-PRODUCTION-2026-12-17.md) · IQ4R-V4 completed 78 streams, with 186.1 tok/s for prose and 381.2 for Python at the 128K tier. IQ8R stalled on stream 22 and triggered a GPU hold. Six sustained tests remain pending.', '']
     L += ['### Maya 1214 long-context tests (December 14)', '',
           f'[Isolated ledger tests]({GH}hardware/MAYA-1214-LONG-CONTEXT-2026-12-14.md) · Maya 1214 retrieved all three codes in order and generated 512 tokens at 32K, 64K, 128K and 256K. Production now uses 128K. Decode rates were 10.07 / 11.58 / 11.23 / 8.58 tok/s respectively.', '']
     L += ['### Long-context retrieval (December 12)', '',

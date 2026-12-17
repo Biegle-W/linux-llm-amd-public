@@ -25,7 +25,7 @@ Kolibri 1.1 was tried on a side server first and was the hub route `kolibri-1.1-
 
 | Name | Retired | Weights |
 |---|---|---|
-| DeepSeek 1017 Maya and Strata | December 14 | Retained for rollback |
+| DeepSeek 1017 Maya and Strata | December 14 | Disabled. The 1017 GGUF set was removed December 17 |
 | `kolibri-1.1-iq4_xs` (llama.cpp PR #32891) | December 5 | Deleted Dec 5 (38 GB GGUF + 534 MB build) |
 | `ripple-65b-vllm` (vLLM) | December 5 | Deleted Dec 5 (33 GB GPTQ + 20 GB vLLM 0.34 venv) |
 | `inkling-2-mini-sq-20-strata` (one card) | November 23, replaced by the two-card entry | Kept; the two-card entry uses them and they must not be deleted |

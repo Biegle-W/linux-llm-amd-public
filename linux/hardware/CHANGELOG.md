@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 17.** [Production rankings and sustained generation](AMD-PRODUCTION-2026-12-17.md) · IQ8R stalled on stream 22. GPU work stopped. Retired 1017 weights freed 233 GB. Qwen4 Strata led the three Qwen4 routes in tool use at 67.2/100 and Radiance IQ8R led them in broad accuracy at 32/45.
+
 - **Dec 17.** [Guard audit](GUARD-AUDIT-2026-12-17.md) tightened GPU reservations, fault recovery, admission and publication checks and refreshed storage and benchmark notes.
 
 - **Dec 17.** [Radiance 2.10.1](RADIANCE-GATHER-2026-12-17.md) fixed the two-card gather offset and passed both Qwen4 tool checks.
