@@ -39,6 +39,7 @@ The test machine uses a PCIe 4.0 x16 switch uplink with x8 to each card. The fir
 
 ## Explore the evidence
 
+- [GPU startup and reservation checks](linux/hardware/GUARD-AUDIT-2026-12-17.md) · [Storage planning](linux/hardware/MODEL-STORAGE-INVENTORY.md)
 - **Latest measurements** · [Radiance 2.10.1 validation](linux/hardware/RADIANCE-GATHER-2026-12-17.md) · [December 17 checks](linux/hardware/ENGINE-UPDATE-2026-12-17.md) · [GLM tuning and DeepSeek cache trials](linux/hardware/MAYA-CACHE-2026-12-15.md) · [Maya 1.2.19](linux/hardware/MAYA-1-2-19-2026-12-15.md) · [December 15 engine checks](linux/hardware/ENGINE-UPDATE-2026-12-15.md) · [Radiance RAM placement](linux/hardware/RADIANCE-RAM-2026-12-14.md) · [DeepSeek 1214 at 128K](linux/hardware/MAYA-1214-128K-2026-12-14.md)
 - **More experiments** · [All benchmark reports](linux/hardware/CURRENT-AMD-BENCHMARKS.md) · [Trials and retired models](TRIALS.md) · [ComfyUI image and video](linux/graphics/README.md)
 - **Project reference** · [Repository map and rules](REFERENCE.md) · [Changelog](linux/hardware/CHANGELOG.md) · [Runtime inventory](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md)

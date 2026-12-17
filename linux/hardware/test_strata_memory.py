@@ -71,7 +71,7 @@ class StrataGuardTests(unittest.TestCase):
                 with patch.object(router,'ROOT',root), \
                      patch.object(router,'admit'), \
                      patch.object(router,'swap_guard') as swap_guard, \
-                     patch.object(router.urllib.request,'urlopen',return_value=io.StringIO(json.dumps(health))), \
+                     patch.object(router.LOCAL_HTTP, 'open',return_value=io.StringIO(json.dumps(health))), \
                      patch.object(router,'vram_snapshot',return_value=[{'free':v} for v in free]), \
                      patch.object(router.os,'killpg') as kill:
                     swap_guard.spawn.return_value = proc

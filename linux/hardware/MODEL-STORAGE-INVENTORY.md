@@ -1,14 +1,18 @@
-# LLM model storage — current inventory (December 9, 2026)
+# LLM model storage — current inventory (December 17, 2026)
 
 All drives must stay below **90% used** (checked daily by `hardware/weights_tracker.py` and before downloads by `dsh/shared_storage.py --place static|streaming --size-gb N`).
 
 ## Current drives and active model weights
 
-| Drive | Mount | FS | Use (Dec 9) | Active weights |
-|---|---|---|---:|---|
-| System NVMe (Crucial P3 Plus 1 TB) | `/` | ext4 | 29% (595 GB free) | Streaming packs, tokenizers, profiles (`models/streaming/`); large weight files are symlinks to `shared NVMe (`/mnt/shared-nvme`)` / `shared SATA (`/mnt/shared`)` (moved Dec 7) |
-| Shared NVMe (Crucial P3 Plus 1 TB, exFAT) | `shared NVMe (`/mnt/shared-nvme`)` | exfat | 56% (441 GB free) | `LLM-Models/DeepSeek-V4.1-Flash-1017-UD-IQ1_S/UD-IQ1_S` (233 GB), `LLM-Models/Hy4-Flash-Strata` (130.5 GB), `LLM-Models/GLM-5.3-Flash-Maya-S-v2-IQ2_XXS` (96.5 GB), `LLM-Models/Qwen3.8-Flash-Next-Strata` (77.3 GB), `LLM-Models/Inkling-2-Mini-Strata` (20.5 GB incl. `dflash2.safetensors`) |
-| Shared SATA (Samsung 870 QVO 1 TB, exFAT) | `shared SATA (`/mnt/shared`)` | exfat | 25% (751 GB free) | `vLLM-Models/Qwen3.8-27B-W4A16-AutoRound-GPTQ` + `drafts/Qwen3.8-27B-DFlash2-W4A16` (20.0 GB), `GGUF-Models/Qwen4-35B-A3B-Strata` (51.9 GB + 2.0 GB rollback `mtp/rt`), `Graphics-Models/` (159.5 GB ComfyUI Qwen-Image/FLUX/H3) |
+The December 17 tracker classified the weights. Filesystem counters on the same day give the utilization and available space below, in decimal GB.
+
+| Drive | Mount | FS | Used | Available | Active weights |
+|---|---|---|---:|---:|---|
+| System NVMe | `/` | ext4 | 34.51% | 588.6 GB | Streaming packs, tokenizers and profiles |
+| Shared NVMe | `/mnt/shared-nvme` | exFAT | 89.11% | 108.9 GB | GLM, DeepSeek 1214 IQ1_M (231.5 GB), Flash-Next, Inkling, Hy4-Flash and Radiance (101.0 GB) |
+| Shared SATA | `/mnt/shared` | exFAT | 24.95% | 750.6 GB | Qwen3.8-27B, Qwen4 Strata and ComfyUI |
+
+The shared NVMe has about 8.9 GB of headroom before the 90% limit. Always run the placement check first. The 233.0 GB of disabled DeepSeek 1017 weights remain available for rollback. No files were moved or deleted.
 
 ## Recent storage changes
 

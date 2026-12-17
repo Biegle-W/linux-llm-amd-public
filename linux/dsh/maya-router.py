@@ -10,6 +10,7 @@ import sys
 import threading
 import time
 import urllib.request
+from gpu_reservation import check_reservation
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -19,6 +20,7 @@ from streaming_memory import scope_properties, scope_limits
 from moe_memory import host_memory, worker_memory
 from strata_memory import MemoryGuard, vram_snapshot
 
+LOCAL_HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 ROOT = Path(__file__).resolve().parent
 from maya_runtime import profiles, require_maya
 PROFILES = profiles()
@@ -71,7 +73,7 @@ def queue_model_switch(model):
     # Background native jobs may outlive their HTTP response. Check them too.
     try:
         if worker_ready():
-            with urllib.request.urlopen(f'http://127.0.0.1:{WORKER_PORT}/status', timeout=3) as response:
+            with LOCAL_HTTP.open(f'http://127.0.0.1:{WORKER_PORT}/status', timeout=3) as response:
                 status = json.load(response)
                 if status.get('busy') or status.get('queued') or status.get('active'):
                     raise BlockingIOError('Maya is answering. Finish or cancel the current request first.')
@@ -86,6 +88,7 @@ def queue_model_switch(model):
         global memory_fault
         try:
             with lifecycle:
+                check_reservation()
                 memory_fault = None  # Explicit, validated load only, same as /models/load.
             ensure_worker(model)
             with switch_state_lock:
@@ -177,6 +180,7 @@ def ensure_worker(model):
             raise RuntimeError(memory_fault + '; use /models/load explicitly or restart after freeing GPU memory')
         if active == model and worker is not None and worker.poll() is None:
             return
+        check_reservation()
         require_maya(model,before_handover=True)
         stop_worker()
         time.sleep(2)
@@ -188,6 +192,7 @@ def ensure_worker(model):
         script='run-qualified-native-backend' if record_for(cfg,'maya') is not None else 'run-maya-backend'
         logfile = (ROOT / 'logs' / ('maya-' + model + '.log')).open('a')
         print('Loading', model, 'from its configured model volume; other Maya weights are unloaded.', flush=True)
+        check_reservation()
         worker = swap_guard.spawn(['systemd-run', '--user', '--scope', '--quiet',
                                    *scope_properties(cfg), str(ROOT / script),
                                    '--config', str(config), '--port', str(WORKER_PORT)],
@@ -201,7 +206,7 @@ def ensure_worker(model):
             if proc.poll() is not None:
                 raise RuntimeError('Maya failed to load; see dsh/logs/maya-' + model + '.log')
             try:
-                with urllib.request.urlopen(f'http://127.0.0.1:{WORKER_PORT}/health', timeout=2) as response:
+                with LOCAL_HTTP.open(f'http://127.0.0.1:{WORKER_PORT}/health', timeout=2) as response:
                     health = json.load(response)
             except (OSError, ValueError):
                 stopping.wait(1)
@@ -285,6 +290,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json(200, {'success': True})
                 if self.path == '/models/load':
                     with lifecycle:
+                        check_reservation()
                         memory_fault = None
                 ensure_worker(model)
                 if self.path == '/models/load':

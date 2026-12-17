@@ -15,6 +15,7 @@ import time
 import urllib.error
 import urllib.request
 
+LOCAL_HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'dsh'))
 from inference_swap import WorkerSwapGuard
@@ -42,7 +43,7 @@ def busy(port):
     try:
         if clients(port):
             return True
-        with urllib.request.urlopen('http://127.0.0.1:%d/queue' % port, timeout=5) as response:
+        with LOCAL_HTTP.open('http://127.0.0.1:%d/queue' % port, timeout=5) as response:
             queue = json.load(response)
         return bool(queue['queue_running'] or queue['queue_pending'])
     except Exception:
@@ -61,15 +62,17 @@ def unload_idle_hub_backend():
         headers={'Content-Type': 'application/json'},
     )
     try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with LOCAL_HTTP.open(req, timeout=15) as resp:
             resp.read()
     except urllib.error.HTTPError as err:
         if err.code == 409:
             raise SystemExit('An LLM backend is actively answering a request; ComfyUI was not started.') from None
         if err.code == 503:
             raise SystemExit('GPUs are reserved or busy; ComfyUI was not started.') from None
-    except OSError:
-        pass  # Hub is not running.
+        raise
+    except urllib.error.URLError as err:
+        if not isinstance(err.reason, ConnectionRefusedError):
+            raise
 
 
 def claim_gpu_lock():
@@ -81,7 +84,14 @@ def claim_gpu_lock():
     except FileExistsError:
         raise SystemExit('GPUs are reserved by an existing task/fault hold; ComfyUI was not started.') from None
     try:
-        os.write(fd, (json.dumps(claim) + '\n').encode())
+        payload = (json.dumps(claim) + '\n').encode()
+        if os.write(fd, payload) != len(payload):
+            raise OSError('Incomplete GPU reservation')
+        os.fsync(fd)
+    except OSError:
+        if GPU_LOCK.exists() and os.path.samestat(os.fstat(fd), GPU_LOCK.stat()):
+            GPU_LOCK.unlink()
+        raise
     finally:
         os.close(fd)
 

@@ -3,6 +3,7 @@ import sys,os,json,time,signal,subprocess,uuid,re,traceback
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];W=Path(sys.argv[1]).resolve()
 sys.path[:0]=[str(R/'dsh'),str(R/'hardware')]
+from prevention_guard import boot_id,durable
 from backend_switch import processes,is_inference
 from strata_memory import MemoryGuard,vram_snapshot,startup_vram_blocker
 from moe_memory import host_memory
@@ -15,7 +16,6 @@ result={'label':label,'owner':owner,'controller_pid':os.getpid(),'started_utc':t
 def save():
  target=W/(label+'.guard.private.json');temp=target.with_suffix('.tmp');temp.write_text(json.dumps(result,indent=2)+'\n');temp.replace(target)
  if spec.get('prevention'):
-  from prevention_guard import durable
   durable(W/(label+'.heartbeat.private.json'),{'monotonic':time.monotonic(),'owner':owner,'controller_pid':os.getpid(),'owned_units':list(owned),'owned_scopes':{unit:{'directory':str(scope.directory),'device':os.fstat(scope.fd).st_dev,'inode':os.fstat(scope.fd).st_ino} for unit,scope in owned.items() if not scope.closed},'runner_unit':result.get('runner_unit'),'cleanup_started':result.get('cleanup_started')})
 def interrupt(*a):
  if not globals().get('cleanup_active',False):raise KeyboardInterrupt
@@ -29,7 +29,9 @@ def discover():
    membership=(p/'cgroup').read_text().strip()
    if in_known_scope(membership,boundaries):continue
    if ('LOCAL_LLM_TASK_OWNER='+owner).encode() not in (p/'environ').read_bytes().split(b'\0'):continue
-   membership=(p/'cgroup').read_text().strip();assert membership.startswith('0::/user.slice/'),membership
+   membership=(p/'cgroup').read_text().strip()
+   if not (membership.startswith('0::/user.slice/')):
+    raise RuntimeError(membership)
    rel=membership.split('::',1)[1];directory=Path('/sys/fs/cgroup')/rel.lstrip('/');unit=directory.name
    if unit not in owned and unit.endswith('.scope') and (unit.startswith('dsh-worker-') or unit==result.get('runner_unit')):
     owned[unit]=OwnedScope(directory,unit)
@@ -62,13 +64,16 @@ def freeze_sources():
   if active!='active':continue
   rel=subprocess.check_output(['systemctl','--user','show',unit,'-p','ControlGroup','--value'],text=True).strip()
   cg=Path('/sys/fs/cgroup')/rel.lstrip('/')
-  assert str(pid) in (cg/'cgroup.procs').read_text().split(),'Download ownership changed'
+  if not (str(pid) in (cg/'cgroup.procs').read_text().split()):
+   raise RuntimeError('Download ownership changed')
   cmd=[x.decode() for x in Path('/proc',str(pid),'cmdline').read_bytes().split(b'\0') if x]
   cwd=Path('/proc',str(pid),'cwd').resolve()
   if 'argv_prefix' in item:
-   assert cmd[:len(item['argv_prefix'])]==item['argv_prefix'],'Background task identity changed'
+   if not (cmd[:len(item['argv_prefix'])]==item['argv_prefix']):
+    raise RuntimeError('Background task identity changed')
   else:
-   assert any((cwd/x).resolve()==Path(item['script']) for x in cmd[1:]),'Download script ownership changed'
+   if not (any((cwd/x).resolve()==Path(item['script']) for x in cmd[1:])):
+    raise RuntimeError('Download script ownership changed')
   if (cg/'cgroup.freeze').read_text().strip()=='1':continue
   subprocess.run(['systemctl','--user','freeze',unit],check=True,timeout=10)
   frozen.append(item)
@@ -82,17 +87,27 @@ def thaw_sources():
  if errors:raise RuntimeError('Failed to thaw frozen units: '+'; '.join(errors))
  result['owned_downloads_thawed']=True
 try:
- assert not (R/'hardware/generated/STOP').exists(),'Persistent STOP hold; preserve it'
- assert not any(is_inference(p) for p in processes().values()),'Unrelated inference active; preserve it'
- assert not list(Path('/sys/class/kfd/kfd/proc').glob('[0-9]*')),'Existing KFD client; preserve it'
+ if (R/'hardware/generated/STOP').exists():
+  raise RuntimeError('Persistent STOP hold; preserve it')
+ if any(is_inference(p) for p in processes().values()):
+  raise RuntimeError('Unrelated inference active; preserve it')
+ if list(Path('/sys/class/kfd/kfd/proc').glob('[0-9]*')):
+  raise RuntimeError('Existing KFD client; preserve it')
  claim={'owner':owner,'pid':os.getpid(),'purpose':spec.get('purpose',label),'expected_end':'bounded daily updater stage'}
  fd=os.open(lock,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o644);locked=True;os.write(fd,(json.dumps(claim)+'\n').encode());os.close(fd)
- assert not any(is_inference(p) for p in processes().values()),'Unrelated inference active; preserve it'
- assert not list(Path('/sys/class/kfd/kfd/proc').glob('[0-9]*')),'Existing KFD client; preserve it'
+ if any(is_inference(p) for p in processes().values()):
+  raise RuntimeError('Unrelated inference active; preserve it')
+ if list(Path('/sys/class/kfd/kfd/proc').glob('[0-9]*')):
+  raise RuntimeError('Existing KFD client; preserve it')
  freeze_sources()
- reason=startup_vram_blocker(vram_snapshot());assert not reason,reason
- assert host_memory()[1]>=spec.get('minimum_available_GiB',3)*2**30,'Insufficient host headroom'
- cur=subprocess.check_output(['journalctl','-k','-n','0','--show-cursor','--no-pager'],text=True);result['kernel_start_cursor']=cur.split('-- cursor: ')[-1].strip();assert result['kernel_start_cursor'].startswith('s=')
+ reason=startup_vram_blocker(vram_snapshot())
+ if reason:
+  raise RuntimeError(reason)
+ if host_memory()[1] < spec.get('minimum_available_GiB',3)*2**30:
+  raise RuntimeError('Insufficient host headroom')
+ cur=subprocess.check_output(['journalctl','-k','-n','0','--show-cursor','--no-pager'],text=True);result['kernel_start_cursor']=cur.split('-- cursor: ')[-1].strip()
+ if not (result['kernel_start_cursor'].startswith('s=')):
+  raise RuntimeError('Missing kernel journal cursor')
  env=os.environ.copy();env.update(spec.get('env',{}));env['LOCAL_LLM_TASK_OWNER']=owner
  result['runner_unit']='llm-update-run-'+uuid.uuid4().hex+'.scope'
  command=['systemd-run','--user','--scope','--quiet','--unit='+result['runner_unit'],'-p','MemoryMax='+spec['runner_memory_max'],'-p','MemoryHigh=infinity',*spec['command']]
@@ -103,7 +118,8 @@ try:
   from prevention_guard import start_ticks,DEFAULT
   # A used stage folder still holds the last run's watchdog markers: an old fault refuses the start (nothing has run yet),
   # and an old stop marker is removed, or the new watchdog would exit at once (December 8 2026).
-  assert not (W/(label+'.watchdog-fault.private.json')).exists(),'Earlier watchdog fault in this stage folder; start a new stage'
+  if (W/(label+'.watchdog-fault.private.json')).exists():
+   raise RuntimeError('Earlier watchdog fault in this stage folder; start a new stage')
   (W/(label+'.watchdog-stop.private.json')).unlink(missing_ok=True)
   save();watchdog_log=(W/(label+'.watchdog.private.log')).open('w')
   watchdog=subprocess.Popen([sys.executable,str(R/'hardware/daily-update/prevention_guard.py'),str(W),label,str(os.getpid()),start_ticks(os.getpid()),owner,json.dumps(spec.get('watchdog_limits',DEFAULT))],stdout=watchdog_log,stderr=subprocess.STDOUT,start_new_session=True)
@@ -195,7 +211,10 @@ try:
    if now-last_kernel>=.5:check_kernel();last_kernel=now;save()
    if now-start>spec.get('timeout',10800):raise TimeoutError('Daily updater stage deadline')
    time.sleep(.25)
-  result['runner_exit_code']=proc.returncode;result['elapsed_seconds']=time.monotonic()-start;assert proc.returncode==0,'Stage runner exit '+str(proc.returncode);result['status']='passed'
+  result['runner_exit_code']=proc.returncode;result['elapsed_seconds']=time.monotonic()-start
+  if proc.returncode != 0:
+   raise RuntimeError('Stage runner exit '+str(proc.returncode))
+  result['status']='passed'
 except BaseException as e:result.update(status='failed',error=type(e).__name__+': '+str(e),traceback=traceback.format_exc())
 finally:
  cleanup_active=True
@@ -211,7 +230,6 @@ finally:
   if 'kernel_start_cursor' in result:check_kernel()
  except BaseException as e:result.update(status='failed',cleanup_error=type(e).__name__+': '+str(e))
  if watchdog is not None:
-  from prevention_guard import durable
   durable(W/(label+'.watchdog-stop.private.json'),{'monotonic':time.monotonic()})
   watchdog.terminate()
   try:watchdog.wait(timeout=3)
@@ -231,15 +249,14 @@ finally:
   # other clean failure releases the lock (fault_hold_policy.py). The evidence is recorded with the result.
   result['fault_evidence']=fault_evidence(result)
   if needs_fault_hold(result,spec):
-   hold=result.get('prior_fault_hold',{'owner':'daily-update-fault-'+label,'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip()})
+   hold=result.get('prior_fault_hold',{'owner':'daily-update-fault-'+label,'boot_id':boot_id()})
    hold.update(purpose='Persistent fault hold after guarded daily updater failure; review before any GPU continuation',last_failed_stage=label,new_kernel_faults=result.get('new_kernel_faults',[]),evidence=result['fault_evidence'])
-   temp=lock.with_name('GPU-LOCK.'+owner+'.tmp');temp.write_text(json.dumps(hold,indent=2)+'\n');temp.replace(lock);result['fault_hold_latched']=True
+   durable(lock,hold);result['fault_hold_latched']=True
   elif result.get('owned_cgroups_empty') and result.get('runner_exited'):
    # One bounded trial is not permission to resume the held task.
    if 'prior_fault_hold' in result:
     hold=dict(result['prior_fault_hold'])
     hold['last_bounded_trial']={'label':label,'status':result['status'],'campaign_resumed':False}
-    from prevention_guard import durable
     durable(lock,hold);result['prior_hold_restored']=True
    else:
     lock.unlink();result['owned_lock_released']=True

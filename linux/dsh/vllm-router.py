@@ -16,6 +16,7 @@ from inference_swap import WorkerSwapGuard
 from rocm_runtime import require_rocm_headroom
 from shared_storage import ensure_vllm_models
 
+LOCAL_HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 ROOT = Path(__file__).resolve().parent
 BACKEND = os.environ.get('LOCAL_VLLM_BACKEND', 'vllm')
 if BACKEND != 'vllm':
@@ -48,7 +49,7 @@ def stop_worker():
             logfile = None
 
 def get_worker(path):
-    with urllib.request.urlopen(f'http://127.0.0.1:{WORKER_PORT}' + path, timeout=2) as response:
+    with LOCAL_HTTP.open(f'http://127.0.0.1:{WORKER_PORT}' + path, timeout=2) as response:
         body = response.read()
         return json.loads(body) if body else {}
 

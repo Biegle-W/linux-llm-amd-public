@@ -57,7 +57,7 @@ One model is loaded at a time through one OpenAI-compatible API; an idle model u
 | qwen4-35b-radiance-iq8r | 5,731 / 39 | 3,913.5 | 1.46 | 212.4 | 0 | 2026-12-17 |
 | qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |
 
-One strict DSH run per entry, load excluded. All three Qwen4 routes had zero cached tokens, so prompt rate equals effective prefill. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.
+One strict DSH run per entry, load excluded. Eight entries reported zero cached tokens. Cache reuse for Qwen3.8-27B vLLM is unknown. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.
 
 ### Historical speed records
 
@@ -66,12 +66,11 @@ One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K p
 | Route | Prefill t/s | Time to first token | Decode t/s | Prompt / answer tokens | Date | Evidence |
 |---|---:|---:|---:|---:|---|---|
 | `qwen3.8-27b-sglang` | 1,736 | 3.86 s | 208.5 | 6,705 / 80 | 2026-11-09 | [AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json) |
-| `qwen3.8-27b-vllm` | 1,766 | 3.64 s | 153.1 | 6,420 / 77 | 2026-11-09 | [AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json) |
 
 - Qwen4 Strata TP2 passed on December 17 and both Radiance routes passed with the gather fix on December 17.
 - Flash-Next, Inkling and Hy4-Flash passed strict DSH checks on Strata 0.2.33 on December 17.
 - Maya 1.2.22 passed with GLM and DeepSeek 1214 on December 17.
-- The Qwen3.8-27B routes: their engines have not changed since the November 9 check.
+- The historical Qwen3.8-27B SGLang measurement uses the November 9 method.
 - Decode here is a short burst (23–121 answer tokens), not a sustained rate.
 - Each evidence link is the page that records the check or the engine update it followed; the raw per-request timings stay in the private stage folders.
 
@@ -150,7 +149,7 @@ Not comparable with the rankings above or with the NVIDIA ranking: 216-item publ
 | 5 | Ripple-65B-Preview GPTQ W4A16 | `ripple-65b-vllm` | 134 | 62.0% | 55.4-68.2% | 5 | 17 | 42 | 32 | 14 | 24 | lower bound: 65 answers cut off while still reasoning; route retired 2026-12-05 |
 
 - Old-standard ties: ranks 1-3 are not statistically separated, nor are ranks 4-5 (exact McNemar, Holm-corrected).
-- Not on the old standard: `inkling-2-mini-sq-20-strata-2gpu`, `hy4-flash-sq-64-strata` and `qwen4-35b-strata` (no 216-item run).
+- No 216-item score was recorded for DeepSeek 1214, dual-card Inkling, Hy4-Flash or any of the three Qwen4 routes. The historical DeepSeek score belongs to 1017.
 - Source: [current results](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/CURRENT-AMD-BENCHMARKS.md#old-quality-ranking-216-item-public-suite).
 
 ## 5. Short quality test
@@ -180,6 +179,7 @@ Earlier run — All nine original routes found all three codes. Inkling repeated
 
 ## 6. Trials (not router entries)
 
+- **DeepSeek V4.1 Flash 1214 IQ1_M** (two RX 7900 XTX cards, 8K context, 2026-12-14): Maya 1.2.16 passed at 17.60 tok/s and frozen Strata passed at 7.71 tok/s. llama.cpp HIP timed out before the first token. [Report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/DEEPSEEK-1214-IQ1M-2026-12-14.md) **Trial, not for the website.**
 - **Qwen4-35B-A3B on llama.cpp b12981** (staged llama.cpp build (not installed), one card, built-in MTP depth 2, 2026-12-04): matches Strata on the same cases (code 133 against 130 t/s; faster on a 7K prompt, slower on 42.6K); SGLang needs other weights and a gfx1100 port. [Report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/QWEN4-OTHER-ENGINES-2026-12-04.md) **Trial, not for the website.**
 - **vLLM 0.34.0 + ROCm 10.0** (isolated environment (ROCm 10.0 SDK as pip wheels), both cards, Qwen3.8-27B and Ripple, 2026-11-30): both pass the strict check; Ripple read a 30K prompt at 845 against 616 t/s and moved to 0.34 (route retired December 5); Qwen decoded 30K answers about 10% slower and stays on dev229. [Report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/VLLM-034-RIPPLE-2026-11-30.md) **Trial, not for the website.**
 - **Hy4-Flash Maya-M, tensor parallel** (Maya 1.1.78 side copy, both cards, `--tp 2` with experts partly in RAM, 32,768 context, 2026-11-25): decode 7-22 t/s and a 10.9K prompt in 37-65 s, no faster than the layer split; the Strata route is far ahead (41-45 t/s). [Report](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/HY4-FLASH-RETRY-2026-11-24.md) **Trial, not for the website.**

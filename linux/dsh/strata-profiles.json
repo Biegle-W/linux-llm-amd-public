@@ -8,7 +8,7 @@
     "qualification": {
       "status": "passed",
       "date": "2026-12-17",
-      "evidence": "hardware/ENGINE-UPDATE-2026-12-15.md",
+      "evidence": "hardware/ENGINE-UPDATE-2026-12-17.md",
       "scope": "Six-request speed benchmark and one strict tool round trip; sustained and full-context use unqualified"
     }
   },
@@ -57,7 +57,7 @@
     "qualification": {
       "status": "passed",
       "date": "2026-12-17",
-      "evidence": "hardware/ENGINE-UPDATE-2026-12-15.md",
+      "evidence": "hardware/ENGINE-UPDATE-2026-12-17.md",
       "scope": "Speed benchmark to 217,533 tokens and one strict tool round trip; quality shared with the one-card entry; sustained use unqualified"
     }
   },
@@ -71,7 +71,7 @@
     "qualification": {
       "status": "passed",
       "date": "2026-12-17",
-      "evidence": "hardware/ENGINE-UPDATE-2026-12-15.md",
+      "evidence": "hardware/ENGINE-UPDATE-2026-12-17.md",
       "scope": "Side-server speed run and short tool-use test (72.1) on November 24, one strict tool round trip through the hub; sustained use unqualified"
     }
   },
