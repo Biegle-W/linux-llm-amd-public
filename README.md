@@ -18,9 +18,9 @@ Through December 17, 2026 · one active model at a time · sorted by broad score
 | [Qwen3.8-27B W4A16 · SGLang + DFlash2](linux/dsh/sglang-profiles.json) † | 163,840 | 1,736 | 208.5 | 36 | **77.1** |
 | [Qwen3.8-27B W4A16 · vLLM](linux/vllm/start-qwen-rocm) ‡ | 163,840 | 1,721.1 | 193.1 | 34 | 66.5 |
 | [DeepSeek V4.1 Flash 1214 IQ1_M · Maya](linux/hardware/MAYA-1214-128K-2026-12-14.md) | 131,072 | 113.4 | 17.3 | 32 | 64.0 |
-| [Qwen4 IQ4R-V4 · Radiance](linux/hardware/RADIANCE-GATHER-2026-12-17.md) | 131,072 | 6,506.0 | 320.9 | 32 | 57.9 |
 | [Qwen4 IQ8R · Radiance](linux/hardware/RADIANCE-GATHER-2026-12-17.md) | 131,072 | 3,913.5 | 212.4 | 32 | 66.0 |
-| [Qwen4 UD-IQ4_XS · Strata](linux/dsh/strata-qwen4-35b-a3b-tp2-profile.json) | 131,072 | 4,214.6 | 216.4 | 31 | 54.9 |
+| [Qwen4 UD-IQ4_XS · Strata](linux/dsh/strata-qwen4-35b-a3b-tp2-profile.json) | 131,072 | 4,214.6 | 216.4 | 31 | 67.2 |
+| [Qwen4 IQ4R-V4 · Radiance](linux/hardware/RADIANCE-GATHER-2026-12-17.md) | 131,072 | 6,506.0 | 320.9 | 30 | 59.2 |
 | [Hy4-Flash SQ-64 · Strata](linux/dsh/strata-hy4-flash-sq64-2gpu-profile.json) | 32,768 | 565.5 | 96.4 | 28 | 54.2 |
 | [Inkling 2 Mini SQ-20 · Strata](linux/dsh/strata-inkling-sq20-2gpu-profile.json) | 262,144 | 2,218.5 | 158.2 | 23 | 64.7 |
 | [GLM-5.3-Flash IQ2_XXS · Maya](linux/dsh/maya-glm-profile.json) | 32,768 | 281.8 | 14.0 | 22 | 53.6 |
@@ -28,6 +28,8 @@ Through December 17, 2026 · one active model at a time · sorted by broad score
 **Read the speed columns as short bursts.** The client timed a streamed tool call with about 5,400–7,000 input tokens and 23–93 answer tokens. Model loading is excluded. Prompt rate divides input tokens by time to first token. Buffering can skew decode. Context is the configured limit, not the measured input length.
 
 † SGLang uses the November 9 timing method. ‡ vLLM uses the December 12 client measurement with unknown cache reuse. The other eight rows had zero cached tokens. Quality tests ran separately, sometimes on earlier builds. [Dates, builds and cache state](docs/WEBSITE-SUMMARY.md) · [Scoring and measurement guide](docs/BENCHMARKS.md)
+
+[Production rankings and sustained generation](linux/hardware/AMD-PRODUCTION-2026-12-17.md) · IQ4R-V4 completed 78 streams, with 186.1 tok/s for prose and 381.2 for Python at the 128K tier. IQ8R stalled on stream 22 and triggered a GPU hold. Six sustained tests remain pending. Qwen4 Strata scored 67.2 in tool use. IQ8R scored 32/45 in the broad test.
 
 ## Build your own setup
 

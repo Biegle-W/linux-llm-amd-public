@@ -15,11 +15,11 @@ The December 12 retrieval test asked for three codes in order. All twelve answer
 
 [Four-way test and prompt hashes](../linux/hardware/QWEN4-FOUR-2026-12-12.md) · [All-model retrieval](../linux/hardware/ALL-ROUTES-LONG-CONTEXT-2026-12-12.md)
 
-The [December 14 Radiance change](../linux/hardware/RADIANCE-RAM-2026-12-14.md) put 19.07 GiB of n-grams in host RAM. That increased load time and reduced short request time. The table predates that change. The 340.3 tok/s README figure measures a 58-token answer after loading. Neither test establishes the current long-prompt winner on the revised builds.
+The [December 14 Radiance change](../linux/hardware/RADIANCE-RAM-2026-12-14.md) put 19.07 GiB of n-grams in host RAM. That increased load time and reduced short request time. The table predates that change. The README speed columns measure short tool calls after loading. Neither test establishes the current long-prompt winner on the revised builds.
 
 ## How fast is a long answer?
 
-The [Strata TP2 sustained test](../linux/hardware/QWEN4-TP2-QUALITY-2026-12-12.md#sustained-generation) generated 4,096 tokens per stream. With about 126K tokens already in context, engine decode reached **261.7 tok/s for prose** and **437.8 tok/s for Python**. Match the task as well as the context before comparing speculative decoding.
+[December 17 production test](../linux/hardware/AMD-PRODUCTION-2026-12-17.md) · IQ4R-V4 completed 78 streams, with 186.1 tok/s for prose and 381.2 for Python at the 128K tier. IQ8R stalled on stream 22 and triggered a GPU hold. Six sustained tests remain pending. These streams requested 4,096 output tokens. The linked report lists actual input lengths, time to first content and the failed IQ8R request.
 
 [DeepSeek 1214 on Maya](../linux/hardware/MAYA-1214-LONG-CONTEXT-2026-12-14.md) retrieved all three codes at every length. With 130,437 input tokens, it took 129.43 s to first token and generated 512 tokens at 11.23 tok/s. The 256K experiment succeeded at 8.58 tok/s. [The deployed limit is 128K](../linux/hardware/MAYA-1214-128K-2026-12-14.md).
 

@@ -9,10 +9,10 @@ The December 17 tracker classified the weights. Filesystem counters on the same 
 | Drive | Mount | FS | Used | Available | Active weights |
 |---|---|---|---:|---:|---|
 | System NVMe | `/` | ext4 | 34.51% | 588.6 GB | Streaming packs, tokenizers and profiles |
-| Shared NVMe | `/mnt/shared-nvme` | exFAT | 89.11% | 108.9 GB | GLM, DeepSeek 1214 IQ1_M (231.5 GB), Flash-Next, Inkling, Hy4-Flash and Radiance (101.0 GB) |
+| Shared NVMe | `/mnt/shared-nvme` | exFAT | 65.82% | 341.9 GB | GLM, DeepSeek 1214 IQ1_M (231.5 GB), Flash-Next, Inkling, Hy4-Flash and Radiance (101.0 GB) |
 | Shared SATA | `/mnt/shared` | exFAT | 24.95% | 750.6 GB | Qwen3.8-27B, Qwen4 Strata and ComfyUI |
 
-The shared NVMe has about 8.9 GB of headroom before the 90% limit. Always run the placement check first. The 233.0 GB of disabled DeepSeek 1017 weights remain available for rollback. No files were moved or deleted.
+The shared NVMe has about 241.9 GB of headroom before the 90% limit. Always run the placement check first. [Removing the retired 1017 set](AMD-PRODUCTION-2026-12-17.md) freed 233 GB. Rollback requires reacquiring those weights.
 
 ## Recent storage changes
 
