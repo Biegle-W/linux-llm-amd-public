@@ -36,8 +36,8 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
      'Maya 1.2.22 (`223fb900e78b`)', 131072, '231.47 GB, shared NVMe SSD', 'Partly in system memory (RAM expert tier, streamed from SSD)'),
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF',
      'Maya 1.2.22 (`223fb900e78b`)', 32768, '96.5 GB, second NVMe SSD', 'Partly in system memory (40 GB RAM tier, streamed from SSD)'),
-    ('qwen4-35b-radiance-iq4r', 'Qwen4-35B-A3B IQ4R-V4 DFlash2', 'Radiance 2.9.0 acd90986892f + CPU shard packing', 131072, '42.8 GB, second NVMe SSD', 'TP2, BF16 KV, RAM n-grams, P2P on'),
-    ('qwen4-35b-radiance-iq8r', 'Qwen4-35B-A3B IQ8R DFlash2', 'Radiance 2.9.0 acd90986892f + CPU shard packing', 131072, '58.2 GB, second NVMe SSD', 'TP2, BF16 KV, RAM n-grams, P2P off'),
+    ('qwen4-35b-radiance-iq4r', 'Qwen4-35B-A3B IQ4R-V4 DFlash2', 'Radiance 2.10.1 fb0b4a3cfdf4 + CPU packing and gather fix', 131072, '42.8 GB, second NVMe SSD', 'TP2, BF16 KV, RAM n-grams, P2P on'),
+    ('qwen4-35b-radiance-iq8r', 'Qwen4-35B-A3B IQ8R DFlash2', 'Radiance 2.10.1 fb0b4a3cfdf4 + CPU packing and gather fix', 131072, '58.2 GB, second NVMe SSD', 'TP2, BF16 KV, RAM n-grams, P2P off'),
     ('qwen4-35b-strata', 'Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata)',
      'Strata-rdna3 29ab4f2 with Q4_K down and tool patches, automatic tool guidance, single-GPU DFlash2 draft head', 131072, '52 GB, SATA SSD', 'TP2, 5,120 experts per GPU, INT8 KV and locked RAM n-grams'),
 ]
@@ -51,7 +51,7 @@ SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer
 }
 CLIENT_ONLY = {'glm-5.3-flash-maya', 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m', 'hy4-flash-sq-64-strata', 'inkling-2-mini-sq-20-strata-2gpu', 'qwen3.8-flash-next-iq3_xxs', 'qwen4-35b-radiance-iq4r', 'qwen4-35b-radiance-iq8r', 'qwen4-35b-strata'}
 SPEED_NOTES = [
-    'Qwen4 Strata TP2 passed on December 17 and both Radiance routes passed with RAM n-grams on December 14.',
+    'Qwen4 Strata TP2 passed on December 17 and both Radiance routes passed with the gather fix on December 17.',
     'Flash-Next, Inkling and Hy4-Flash passed strict DSH checks on Strata 0.2.33 on December 17.',
     'Maya 1.2.22 passed with GLM and DeepSeek 1214 on December 17.',
     'The Qwen3.8-27B routes: their engines have not changed since the November 9 check.',
@@ -168,6 +168,7 @@ def render():
     L += [f'[GLM tuning and DeepSeek cache trials]({GH}hardware/MAYA-CACHE-2026-12-15.md) · GLM uses the matching gfx1100 table and sequential warm-up.', '']
     L += [f'[Maya 1.2.19]({GH}hardware/MAYA-1-2-19-2026-12-15.md) passed GLM and DeepSeek 1214 on December 15.', '']
     L += [f'[December 15 engine maintenance]({GH}hardware/ENGINE-UPDATE-2026-12-15.md) updated llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. Maya 1.2.18 failed the DeepSeek tool check and rolled back to 1.2.16.', '']
+    L += [f'[Radiance 2.10.1]({GH}hardware/RADIANCE-GATHER-2026-12-17.md) passed both strict checks after correcting the two-GPU gather offset.', '']
     L += [f'[Radiance RAM placement]({GH}hardware/RADIANCE-RAM-2026-12-14.md) · Both Radiance routes use 19.07 GiB of host RAM for n-grams. Matched DSH calls were faster after loading, with longer startup.', '']
     L += [f'[Maya 1214 production and rankings]({GH}hardware/MAYA-1214-128K-2026-12-14.md) · Maya 1214 now serves 131,072 tokens. It tied for fourth at 32/45 in the broad ranking and scored 64.0/100 in tool use (rank 6 of 10).', '']
     L += [f'[December 14 engine maintenance]({GH}hardware/ENGINE-UPDATE-2026-12-14.md) updated Strata 0.2.31, Qwen4 Strata-rdna3 0ffc979 and llama.cpp 0980447e53de plus ComfyUI 0.48.0.', '']
@@ -189,8 +190,8 @@ def render():
           '| inkling-2-mini-strata | 6,976 / 93 | 2,218.5 | 3.14 | 158.2 | 0 | 2026-12-17 |',
           '| qwen3.8-flash-next-strata | 5,604 / 40 | 1,428.2 | 3.92 | 67.7 | 0 | 2026-12-17 |',
           '| qwen4-35b-strata | 5,726 / 39 | 4,214.6 | 1.36 | 216.4 | 0 | 2026-12-17 |',
-          '| qwen4-35b-radiance-iq4r | 5,737 / 58 | 6,527.3 | 0.88 | 340.3 | 0 | 2026-12-14 |',
-          '| qwen4-35b-radiance-iq8r | 5,731 / 39 | 3,943.0 | 1.45 | 208.0 | 0 | 2026-12-14 |',
+          '| qwen4-35b-radiance-iq4r | 5,731 / 54 | 6,506.0 | 0.88 | 320.9 | 0 | 2026-12-17 |',
+          '| qwen4-35b-radiance-iq8r | 5,731 / 39 | 3,913.5 | 1.46 | 212.4 | 0 | 2026-12-17 |',
           '| qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |', '',
           'One strict DSH run per entry, load excluded. All three Qwen4 routes had zero cached tokens, so prompt rate equals effective prefill. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.', '',
           '### Historical speed records', '',

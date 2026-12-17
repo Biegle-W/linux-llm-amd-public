@@ -6,6 +6,8 @@ Daily agent maintenance runs at 03:00 Toronto time for Maya, llama.cpp, Strata i
 
 ## December 17, 2026
 
+[Radiance 2.10.1](RADIANCE-GATHER-2026-12-17.md) promoted on both routes with CPU packing and corrected two-rank gather. Retain 2.9.0 for rollback. Check the gather helper and both tool continuations before replacing the patch.
+
 [Production checks](ENGINE-UPDATE-2026-12-17.md) · llama.cpp 0c93da0d76cb (inactive), Maya 1.2.22, Qwen4 Strata-rdna3 29ab4f2, Strata 0.2.33.
 
 ## December 16, 2026

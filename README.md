@@ -6,7 +6,7 @@ Two 24 GB cards, an Intel i5-13600KF and 64 GB of DDR5. How far can this Linux m
 
 - **For tool use**, Qwen3.8-27B on SGLang scored **77.1/100**. Its weights and draft model fit on the two cards.
 - **For broad accuracy**, Flash-Next on Strata led with **37/45**. It streams experts from NVMe.
-- **For long Qwen4 prompts**, dual-GPU Strata retrieved three codes from 130,579 tokens in **19.56 s**. Radiance IQ4R led the short generation check. [See the two workloads side by side](docs/BENCHMARKS.md).
+- **For long Qwen4 prompts**, dual-GPU Strata retrieved three codes from 130,579 tokens in **19.56 s**. Radiance runs both quantizations with a corrected two-GPU gather kernel. [See the two workloads side by side](docs/BENCHMARKS.md).
 
 ## Benchmark results
 
@@ -18,8 +18,8 @@ Through December 17, 2026 · one active model at a time · sorted by broad score
 | [Qwen3.8-27B W4A16 · SGLang + DFlash2](linux/dsh/sglang-profiles.json) † | 163,840 | 1,736 | 208.5 | 36 | **77.1** |
 | [Qwen3.8-27B W4A16 · vLLM](linux/vllm/start-qwen-rocm) ‡ | 163,840 | 1,721.1 | 193.1 | 34 | 66.5 |
 | [DeepSeek V4.1 Flash 1214 IQ1_M · Maya](linux/hardware/MAYA-1214-128K-2026-12-14.md) | 131,072 | 113.4 | 17.3 | 32 | 64.0 |
-| [Qwen4 IQ4R-V4 · Radiance](linux/hardware/RADIANCE-RAM-2026-12-14.md) | 131,072 | **6,527.3** | **340.3** | 32 | 57.9 |
-| [Qwen4 IQ8R · Radiance](linux/hardware/RADIANCE-RAM-2026-12-14.md) | 131,072 | 3,943.0 | 208.0 | 32 | 66.0 |
+| [Qwen4 IQ4R-V4 · Radiance](linux/hardware/RADIANCE-GATHER-2026-12-17.md) | 131,072 | 6,506.0 | 320.9 | 32 | 57.9 |
+| [Qwen4 IQ8R · Radiance](linux/hardware/RADIANCE-GATHER-2026-12-17.md) | 131,072 | 3,913.5 | 212.4 | 32 | 66.0 |
 | [Qwen4 UD-IQ4_XS · Strata](linux/dsh/strata-qwen4-35b-a3b-tp2-profile.json) | 131,072 | 4,214.6 | 216.4 | 31 | 54.9 |
 | [Hy4-Flash SQ-64 · Strata](linux/dsh/strata-hy4-flash-sq64-2gpu-profile.json) | 32,768 | 565.5 | 96.4 | 28 | 54.2 |
 | [Inkling 2 Mini SQ-20 · Strata](linux/dsh/strata-inkling-sq20-2gpu-profile.json) | 262,144 | 2,218.5 | 158.2 | 23 | 64.7 |
@@ -39,6 +39,6 @@ The test machine uses a PCIe 4.0 x16 switch uplink with x8 to each card. The fir
 
 ## Explore the evidence
 
-- **Latest measurements** · [December 17 checks](linux/hardware/ENGINE-UPDATE-2026-12-17.md) · [GLM tuning and DeepSeek cache trials](linux/hardware/MAYA-CACHE-2026-12-15.md) · [Maya 1.2.19](linux/hardware/MAYA-1-2-19-2026-12-15.md) · [December 15 engine checks](linux/hardware/ENGINE-UPDATE-2026-12-15.md) · [Radiance RAM placement](linux/hardware/RADIANCE-RAM-2026-12-14.md) · [DeepSeek 1214 at 128K](linux/hardware/MAYA-1214-128K-2026-12-14.md)
+- **Latest measurements** · [Radiance 2.10.1 validation](linux/hardware/RADIANCE-GATHER-2026-12-17.md) · [December 17 checks](linux/hardware/ENGINE-UPDATE-2026-12-17.md) · [GLM tuning and DeepSeek cache trials](linux/hardware/MAYA-CACHE-2026-12-15.md) · [Maya 1.2.19](linux/hardware/MAYA-1-2-19-2026-12-15.md) · [December 15 engine checks](linux/hardware/ENGINE-UPDATE-2026-12-15.md) · [Radiance RAM placement](linux/hardware/RADIANCE-RAM-2026-12-14.md) · [DeepSeek 1214 at 128K](linux/hardware/MAYA-1214-128K-2026-12-14.md)
 - **More experiments** · [All benchmark reports](linux/hardware/CURRENT-AMD-BENCHMARKS.md) · [Trials and retired models](TRIALS.md) · [ComfyUI image and video](linux/graphics/README.md)
 - **Project reference** · [Repository map and rules](REFERENCE.md) · [Changelog](linux/hardware/CHANGELOG.md) · [Runtime inventory](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md)

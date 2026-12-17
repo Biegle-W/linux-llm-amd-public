@@ -879,3 +879,7 @@ Reviewed official [release0.2.4](https://github.com/Niko1221/Strata/releases/tag
 ## December 17 AMD update review
 
 [Qwen4 hardware comparison](https://lcz.me/topic/3611) covers other runs. Level1Techs results concerned different cards and Digital Spaceport yielded no matching dual XTX run. No external speed or tuning claim was used for the [local checks](ENGINE-UPDATE-2026-12-17.md).
+
+## Radiance gather review · December 17, 2026
+
+[LCZ topic 3929](https://lcz.me/topic/3929) concerns an IQ8R-HQ variant. [ivgranite’s Level1Techs notes, May 31](https://forum.level1techs.com/t/7900xtx-llm-inference-notes/250869) cover other RX 7900 XTX workloads. Direct web access to both was limited. [Digital Spaceport’s GPU comparison](https://digitalspaceport.com/local-ai-gpu-price-and-performance/) covers hardware economics. None supplied a matching Qwen4 TP2 tool fix. The [local investigation](RADIANCE-GATHER-2026-12-17.md) used the [upstream HIP implementation](https://codeberg.org/StillDeadcode/radiance/src/commit/fb0b4a3cfdf4f810592f1bdb3d02dd1f10fa8949/libhalo/halo_ar_gather_2rank.hip#L43) and tested both 131,072-context configurations on two RX 7900 XTX cards with short tool calls.

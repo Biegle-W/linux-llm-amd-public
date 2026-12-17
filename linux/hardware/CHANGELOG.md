@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 17.** [Radiance 2.10.1](RADIANCE-GATHER-2026-12-17.md) fixed the two-card gather offset and passed both Qwen4 tool checks.
+
 - **Dec 17.** [Engine checks](ENGINE-UPDATE-2026-12-17.md) updated llama.cpp 0c93da0d76cb (inactive), Maya 1.2.22, Qwen4 Strata-rdna3 29ab4f2, Strata 0.2.33.
 
 - **Dec 16.** [Engine updates](ENGINE-UPDATE-2026-12-16.md) promoted llama.cpp 3be4d10d9b05 and Qwen4 Strata-rdna3 b69cf81.

@@ -12,6 +12,8 @@ Machine-readable summary for biegle.ca (read every 6 hours). AMD server only (tw
 
 [December 15 engine maintenance](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/ENGINE-UPDATE-2026-12-15.md) updated llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. Maya 1.2.18 failed the DeepSeek tool check and rolled back to 1.2.16.
 
+[Radiance 2.10.1](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/RADIANCE-GATHER-2026-12-17.md) passed both strict checks after correcting the two-GPU gather offset.
+
 [Radiance RAM placement](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/RADIANCE-RAM-2026-12-14.md) · Both Radiance routes use 19.07 GiB of host RAM for n-grams. Matched DSH calls were faster after loading, with longer startup.
 
 [Maya 1214 production and rankings](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/MAYA-1214-128K-2026-12-14.md) · Maya 1214 now serves 131,072 tokens. It tied for fourth at 32/45 in the broad ranking and scored 64.0/100 in tool use (rank 6 of 10).
@@ -33,8 +35,8 @@ Machine-readable summary for biegle.ca (read every 6 hours). AMD server only (tw
 | `qwen3.8-flash-next-iq3_xxs` | Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS GGUF | Strata `v0.2.33` (`4f07a6b1821d`) | 262,144 | 78 GB (weights, pack and MTP head), second NVMe SSD | Partly in system memory (experts in RAM, streamed from SSD) |
 | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | DeepSeek-V4.1-Flash-1214 AtomicChat IQ1_M GGUF | Maya 1.2.22 (`223fb900e78b`) | 131,072 | 231.47 GB, shared NVMe SSD | Partly in system memory (RAM expert tier, streamed from SSD) |
 | `glm-5.3-flash-maya` | GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF | Maya 1.2.22 (`223fb900e78b`) | 32,768 | 96.5 GB, second NVMe SSD | Partly in system memory (40 GB RAM tier, streamed from SSD) |
-| `qwen4-35b-radiance-iq4r` | Qwen4-35B-A3B IQ4R-V4 DFlash2 | Radiance 2.9.0 acd90986892f + CPU shard packing | 131,072 | 42.8 GB, second NVMe SSD | TP2, BF16 KV, RAM n-grams, P2P on |
-| `qwen4-35b-radiance-iq8r` | Qwen4-35B-A3B IQ8R DFlash2 | Radiance 2.9.0 acd90986892f + CPU shard packing | 131,072 | 58.2 GB, second NVMe SSD | TP2, BF16 KV, RAM n-grams, P2P off |
+| `qwen4-35b-radiance-iq4r` | Qwen4-35B-A3B IQ4R-V4 DFlash2 | Radiance 2.10.1 fb0b4a3cfdf4 + CPU packing and gather fix | 131,072 | 42.8 GB, second NVMe SSD | TP2, BF16 KV, RAM n-grams, P2P on |
+| `qwen4-35b-radiance-iq8r` | Qwen4-35B-A3B IQ8R DFlash2 | Radiance 2.10.1 fb0b4a3cfdf4 + CPU packing and gather fix | 131,072 | 58.2 GB, second NVMe SSD | TP2, BF16 KV, RAM n-grams, P2P off |
 | `qwen4-35b-strata` | Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata) | Strata-rdna3 29ab4f2 with Q4_K down and tool patches, automatic tool guidance, single-GPU DFlash2 draft head | 131,072 | 52 GB, SATA SSD | TP2, 5,120 experts per GPU, INT8 KV and locked RAM n-grams |
 
 One model is loaded at a time through one OpenAI-compatible API; an idle model unloads after 600 s.
@@ -51,8 +53,8 @@ One model is loaded at a time through one OpenAI-compatible API; an idle model u
 | inkling-2-mini-strata | 6,976 / 93 | 2,218.5 | 3.14 | 158.2 | 0 | 2026-12-17 |
 | qwen3.8-flash-next-strata | 5,604 / 40 | 1,428.2 | 3.92 | 67.7 | 0 | 2026-12-17 |
 | qwen4-35b-strata | 5,726 / 39 | 4,214.6 | 1.36 | 216.4 | 0 | 2026-12-17 |
-| qwen4-35b-radiance-iq4r | 5,737 / 58 | 6,527.3 | 0.88 | 340.3 | 0 | 2026-12-14 |
-| qwen4-35b-radiance-iq8r | 5,731 / 39 | 3,943.0 | 1.45 | 208.0 | 0 | 2026-12-14 |
+| qwen4-35b-radiance-iq4r | 5,731 / 54 | 6,506.0 | 0.88 | 320.9 | 0 | 2026-12-17 |
+| qwen4-35b-radiance-iq8r | 5,731 / 39 | 3,913.5 | 1.46 | 212.4 | 0 | 2026-12-17 |
 | qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |
 
 One strict DSH run per entry, load excluded. All three Qwen4 routes had zero cached tokens, so prompt rate equals effective prefill. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.
@@ -66,7 +68,7 @@ One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K p
 | `qwen3.8-27b-sglang` | 1,736 | 3.86 s | 208.5 | 6,705 / 80 | 2026-11-09 | [AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json) |
 | `qwen3.8-27b-vllm` | 1,766 | 3.64 s | 153.1 | 6,420 / 77 | 2026-11-09 | [AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json) |
 
-- Qwen4 Strata TP2 passed on December 17 and both Radiance routes passed with RAM n-grams on December 14.
+- Qwen4 Strata TP2 passed on December 17 and both Radiance routes passed with the gather fix on December 17.
 - Flash-Next, Inkling and Hy4-Flash passed strict DSH checks on Strata 0.2.33 on December 17.
 - Maya 1.2.22 passed with GLM and DeepSeek 1214 on December 17.
 - The Qwen3.8-27B routes: their engines have not changed since the November 9 check.
