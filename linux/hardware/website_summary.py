@@ -47,14 +47,13 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
 # was installed. Decode = (answer tokens - 1) / (time after the first token); prefill = prompt / time to first token.
 SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer tokens, date, evidence)
     'qwen3.8-27b-sglang-dflash2': (1736, 3.86, 208.5, 6705, 80, '2026-11-09', 'hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json'),
-    'qwen3.8-27b-vllm': (1766, 3.64, 153.1, 6420, 77, '2026-11-09', 'hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json'),
 }
-CLIENT_ONLY = {'glm-5.3-flash-maya', 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m', 'hy4-flash-sq-64-strata', 'inkling-2-mini-sq-20-strata-2gpu', 'qwen3.8-flash-next-iq3_xxs', 'qwen4-35b-radiance-iq4r', 'qwen4-35b-radiance-iq8r', 'qwen4-35b-strata'}
+CLIENT_ONLY = {'qwen3.8-27b-vllm', 'glm-5.3-flash-maya', 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m', 'hy4-flash-sq-64-strata', 'inkling-2-mini-sq-20-strata-2gpu', 'qwen3.8-flash-next-iq3_xxs', 'qwen4-35b-radiance-iq4r', 'qwen4-35b-radiance-iq8r', 'qwen4-35b-strata'}
 SPEED_NOTES = [
     'Qwen4 Strata TP2 passed on December 17 and both Radiance routes passed with the gather fix on December 17.',
     'Flash-Next, Inkling and Hy4-Flash passed strict DSH checks on Strata 0.2.33 on December 17.',
     'Maya 1.2.22 passed with GLM and DeepSeek 1214 on December 17.',
-    'The Qwen3.8-27B routes: their engines have not changed since the November 9 check.',
+    'The historical Qwen3.8-27B SGLang measurement uses the November 9 method.',
     'Decode here is a short burst (23–121 answer tokens), not a sustained rate.',
     'Each evidence link is the page that records the check or the engine update it followed; the raw per-request timings stay in the private stage folders.',
 ]
@@ -127,6 +126,9 @@ QUICK = [  # model, route, agent core/12, agent extra/8, tool calls/16, general/
 
 # 6. Trials (not router entries) ---------------------------------------------------------------------------
 TRIALS = [
+    ('DeepSeek V4.1 Flash 1214 IQ1_M', 'two RX 7900 XTX cards, 8K context', '2026-12-14',
+     'Maya 1.2.16 passed at 17.60 tok/s and frozen Strata passed at 7.71 tok/s. llama.cpp HIP timed out before the first token',
+     'hardware/DEEPSEEK-1214-IQ1M-2026-12-14.md'),
     ('Qwen4-35B-A3B on llama.cpp b12981', 'staged llama.cpp build (not installed), one card, built-in MTP depth 2', '2026-12-04',
      'matches Strata on the same cases (code 133 against 130 t/s; faster on a 7K prompt, slower on 42.6K); SGLang needs other weights and a gfx1100 port', 'hardware/QWEN4-OTHER-ENGINES-2026-12-04.md'),
     ('vLLM 0.34.0 + ROCm 10.0', 'isolated environment (ROCm 10.0 SDK as pip wheels), both cards, Qwen3.8-27B and Ripple', '2026-11-30',
@@ -193,7 +195,7 @@ def render():
           '| qwen4-35b-radiance-iq4r | 5,731 / 54 | 6,506.0 | 0.88 | 320.9 | 0 | 2026-12-17 |',
           '| qwen4-35b-radiance-iq8r | 5,731 / 39 | 3,913.5 | 1.46 | 212.4 | 0 | 2026-12-17 |',
           '| qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |', '',
-          'One strict DSH run per entry, load excluded. All three Qwen4 routes had zero cached tokens, so prompt rate equals effective prefill. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.', '',
+          'One strict DSH run per entry, load excluded. Eight entries reported zero cached tokens. Cache reuse for Qwen3.8-27B vLLM is unknown. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.', '',
           '### Historical speed records', '',
           'One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K prompt tokens and 25 tool definitions. '
           'Historical rows use earlier client timing estimates. For new comparisons use dsh-client-v1 effective prefill, client first token and client decode. Report cache state, prompt and answer counts, build, context and storage. Report the first valid run and label any repeat separately.', '',
@@ -238,7 +240,7 @@ def render():
     for i, r in enumerate(RANKING_216, 1):
         L.append(f'| {i} | {r[0]} | `{r[1]}` | {r[2]} | {r[3]} | {r[4]} | ' + ' | '.join(str(x) for x in r[5:11]) + f' | {r[11]} |')
     L += ['', '- Old-standard ties: ranks 1-3 are not statistically separated, nor are ranks 4-5 (exact McNemar, Holm-corrected).',
-          '- Not on the old standard: `inkling-2-mini-sq-20-strata-2gpu`, `hy4-flash-sq-64-strata` and `qwen4-35b-strata` (no 216-item run).',
+          '- No 216-item score was recorded for DeepSeek 1214, dual-card Inkling, Hy4-Flash or any of the three Qwen4 routes. The historical DeepSeek score belongs to 1017.',
           f'- Source: [current results]({GH}hardware/CURRENT-AMD-BENCHMARKS.md#old-quality-ranking-216-item-public-suite).', '']
     L += ['## 5. Short quality test', '',
           'The AMD quick quality test runs only on request, including for new models and weights. Its sample is too small to rank models.', '',

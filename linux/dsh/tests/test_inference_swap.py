@@ -106,7 +106,7 @@ class OwnedWatchTests(unittest.TestCase):
         self.assertEqual(watch.activity.summary()['inference_window_samples'], 1)
 
     def test_pressure_requires_three_consecutive_samples(self):
-        for values, reason in [({'available': 2*1024**3-1}, 'low_host_memory'),
+        for values, reason in [({'available': 1024**3-1}, 'low_host_memory'),
                                ({'psi': 10.01}, 'memory_full_psi')]:
             with self.subTest(reason=reason):
                 watch = self.make_watch(**values)
@@ -191,6 +191,10 @@ class OwnershipTests(unittest.TestCase):
 
 
 class LifecycleTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch('inference_swap.StorageHealthMonitor'))
+        self.enterContext(patch('strata_memory.vram_snapshot', return_value=[{'free': 8*1024**3}]*2))
+
     def test_detected_fault_latches_when_stop_wins_callback_race(self):
         import inference_swap as swap
         import threading
@@ -468,7 +472,7 @@ class ContainmentTests(unittest.TestCase):
         scope.kill_fd = -1
         with patch.object(scope, 'snapshot', return_value={}), \
              patch.object(scope, 'populated', return_value=True), \
-             patch.object(swap.time, 'monotonic', side_effect=[0, 1, 1, 5]), \
+             patch.object(swap.time, 'monotonic', side_effect=[0, 1, 1, 17]), \
              patch.object(swap.os, 'write') as kill:
             with self.assertRaisesRegex(RuntimeError, 'shutdown unverified'):
                 scope.terminate()
@@ -477,15 +481,15 @@ class ContainmentTests(unittest.TestCase):
                 scope.close()
             self.assertFalse(scope.closed)
 
-    def test_scope_keeps_stricter_properties_without_nested_scope(self):
+    def test_scope_uses_owner_policy_without_nested_scope(self):
         import inference_swap as swap
         proc, scope = swap.spawn_owned(['systemd-run', '--user', '--scope', '--quiet',
                                       '-p', 'MemoryMax=64M', '--property=MemorySwapMax=0',
                                       '/usr/bin/sleep', '60'], start_new_session=True,
                                       expected_memory_limits={'memory.max':64*1024**2, 'memory.swap.max':0})
         try:
-            self.assertEqual((scope.directory/'memory.max').read_text().strip(), str(64*1024**2))
-            self.assertEqual((scope.directory/'memory.swap.max').read_text().strip(), '0')
+            for field, expected in swap.resource_policy.scope_limits().items():
+                self.assertEqual((scope.directory/field).read_text().strip(), str(expected))
             self.assertTrue(scope.populated())
         finally:
             scope.terminate()
@@ -493,7 +497,7 @@ class ContainmentTests(unittest.TestCase):
             self.assertFalse(scope.populated())
             scope.close()
 
-    def test_loading_swap_infinity_preserves_ram_caps_and_kernel_max(self):
+    def test_loading_profile_caps_cannot_override_owner_policy(self):
         import inference_swap as swap
         proc, scope = swap.spawn_owned(['systemd-run', '--user', '--scope', '--quiet',
             '--property=MemoryHigh=64M', '--property=MemoryMax=96M',
@@ -501,9 +505,8 @@ class ContainmentTests(unittest.TestCase):
             start_new_session=True, expected_memory_limits={
                 'memory.high':64*1024**2, 'memory.max':96*1024**2, 'memory.swap.max':'max'})
         try:
-            self.assertEqual((scope.directory/'memory.high').read_text().strip(),str(64*1024**2))
-            self.assertEqual((scope.directory/'memory.max').read_text().strip(),str(96*1024**2))
-            self.assertEqual((scope.directory/'memory.swap.max').read_text().strip(),'max')
+            for field, expected in swap.resource_policy.scope_limits().items():
+                self.assertEqual((scope.directory/field).read_text().strip(), str(expected))
             self.assertTrue(scope.populated())
         finally:
             scope.terminate()
@@ -516,6 +519,9 @@ class ContainmentTests(unittest.TestCase):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             marker = Path(tmp)/'must-not-run'
+            # Simulate a kernel limit different from the owner policy at the exec gate.
+            self.enterContext(patch.object(swap.resource_policy, 'properties',
+                                           return_value=['--property=MemoryMax=64M']))
             with self.assertRaisesRegex(RuntimeError, 'differs from the required limit'):
                 swap.spawn_owned(['systemd-run', '--user', '--scope', '--quiet',
                     '--property=MemoryMax=64M', '--property=MemorySwapMax=0',
@@ -782,8 +788,11 @@ class RouterIntegrationTests(unittest.TestCase):
                             socket = stack.enter_context(patch.object(module.socket, 'socket'))
                             socket.return_value.__enter__.return_value.connect_ex.return_value = 1
                     else:
-                        stack.enter_context(patch.object(Path,'read_text',return_value=json.dumps(scope_cfg)))
-                        stack.enter_context(patch('hardware_guard.require_strata'))
+                        stack.enter_context(patch('resource_policy.scope_limits', return_value={'memory.high': 'max', 'memory.max': 60*1024**3, 'memory.swap.max': 0}))
+                        stack.enter_context(patch.object(Path,'read_text',return_value=json.dumps(dict(scope_cfg, args=['--reserve-mib', '2048']))))
+                        stack.enter_context(patch('qualified_native_runtime.record_for', return_value=None))
+                        if name == 'strata':
+                            stack.enter_context(patch.object(module, 'admit'))
                         if name == 'maya':
                             module.require_maya = Mock()
                         module.vram_snapshot = Mock(return_value=[{'free':8*1024**3}]*2)
@@ -791,7 +800,8 @@ class RouterIntegrationTests(unittest.TestCase):
                         response = Mock()
                         response.__enter__ = Mock(side_effect=lambda: io.StringIO(json.dumps(health)))
                         response.__exit__ = Mock(return_value=False)
-                        stack.enter_context(patch.object(module.urllib.request, 'urlopen', return_value=response))
+                        stack.enter_context(patch.object(module, 'check_reservation'))
+                        stack.enter_context(patch.object(module.LOCAL_HTTP, 'open', return_value=response))
                 ensure()
                 guard.check.assert_called()
                 guard.spawn.assert_called_once()

@@ -1,5 +1,7 @@
 """Only the two locally validated dual-card Radiance layouts are admitted."""
 import hashlib
+import os
+import tempfile
 import json
 import resource
 from pathlib import Path
@@ -15,6 +17,7 @@ PIN = ROOT / 'runtimes/radiance-2.10.1-gather'
 BINARY = PIN / 'bin/radiance'
 SHA256 = '3772b16f54777798ac2e1970871f20c95193db3758b1713d5df8453453edd491'
 R3D_SHA256 = '564609b0a2e67926b6f01f449cfe8c98545573322de110734573463febb1ec2c'
+RKB_SHA256 = '1ef17fb9cf0a5401f8426b110fcc665c9a70ef6c568b7cf01e8141a17c6a92dd'
 PORT = 30041
 LAYOUTS = {
     'qwen4-35b-radiance-iq4r': ('qwen4-35b-a3b-iq4r-v4-df2.rad', 'on'),
@@ -52,10 +55,17 @@ def require_radiance(model, before_handover=False):
     stat = path.stat()
     if path.resolve() != path or (stat.st_size, stat.st_mtime_ns) != (row['size'], row['mtime_ns']):
         raise RuntimeError('Radiance container changed, reverify before loading')
-    if resource.getrlimit(resource.RLIMIT_MEMLOCK)[0] not in (resource.RLIM_INFINITY, 12 * 1024**3):
+    limit = resource.getrlimit(resource.RLIMIT_MEMLOCK)[0]
+    if limit != resource.RLIM_INFINITY and limit < 12 * 1024**3:
         raise RuntimeError('Use the hub with the qualified 12 GiB memlock limit')
     if BINARY.resolve() != BINARY or not (PIN / 'radiance_home/kernels.rkb').is_file():
         raise RuntimeError('Missing pinned Radiance runtime')
+    bundle = PIN / 'radiance_home/kernels.rkb'
+    if bundle.resolve() != bundle:
+        raise RuntimeError('Unexpected kernel bundle path')
+    with bundle.open('rb') as f:
+        if hashlib.file_digest(f, 'sha256').hexdigest() != RKB_SHA256:
+            raise RuntimeError('Radiance kernel bundle changed')
     with BINARY.open('rb') as f:
         if hashlib.file_digest(f, 'sha256').hexdigest() != SHA256:
             raise RuntimeError('Radiance requires the verified CPU shard packing build')
@@ -76,5 +86,14 @@ def require_radiance(model, before_handover=False):
 def worker_args(model, cfg):
     import yaml
     path = ROOT / 'dsh/logs' / (model + '.yaml')
-    path.write_text(yaml.safe_dump(cfg, sort_keys=False, default_flow_style=None))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, mode='w', delete=False) as tmp:
+        try:
+            yaml.safe_dump(cfg, tmp, sort_keys=False, default_flow_style=None)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+            os.replace(tmp.name, path)
+        except BaseException:
+            Path(tmp.name).unlink(missing_ok=True)
+            raise
     return [str(ROOT / 'dsh/run-radiance-backend'), str(PIN), str(path)]

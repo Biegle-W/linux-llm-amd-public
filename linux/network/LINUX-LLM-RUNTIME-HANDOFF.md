@@ -50,6 +50,8 @@ Eight shared API names cover seven model families. AMD and NVIDIA DeepSeek revis
 
 ## Guards (do not weaken)
 
+- [GPU reservations](../hardware/GUARD-AUDIT-2026-12-17.md) apply to same-backend switches and Desktop startup. Verify the Radiance kernel bundle and RDNA3 plugin alongside the executable.
+
 - 100 °C stop for CPU, GPU edge/junction/memory and SSD; SMART health checks.
 - One 1 GiB available-RAM floor for every model load; 128 MiB free VRAM per card while live; dedicated-VRAM spill check; supervisor heartbeat (6 s, 30 s for Maya); phase budgets of 1800 s; owned cleanup within 15 s.
 - Native VRAM reserve: ≥ 2048 MiB per card (`MIN_RESERVE_MIB`); Maya and Strata DeepSeek poll up to 15 s for 16 GiB free per card after a switch.

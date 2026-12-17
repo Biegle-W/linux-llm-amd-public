@@ -27,10 +27,11 @@ GEN = ROOT / 'hardware/generated'
 PIN = ROOT / 'runtimes'
 DSH = ROOT / 'dsh'
 REGISTRIES = ('qualified-native-profiles.json', 'qualified-strata-qwen-profiles.json')
-GEN_RE = re.compile(re.escape(str(GEN)) + r'/[^"\s:]+')
+GEN_RE = re.compile(r'''(?:[^\s"':=]*?/)?hardware/generated/[^"\s:]+''')
 # The unit that is copied for a referenced path: a whole Strata build folder, or one engine source tree
 # inside a daily-update stage (its logs, rollback copies and case folders stay in scratch).
-UNIT_RES = (re.compile(r'^(strata-[^/]+)'),
+UNIT_RES = (re.compile(r'^(radiance-[^/]+)'),
+            re.compile(r'^(strata-[^/]+)'),
             re.compile(r'^(daily-update/[^/]+/[^/]+/(?:source|src|llama\.cpp))'),
             re.compile(r'^(daily-update/[^/]+/llama/llama\.cpp)'))
 
@@ -54,15 +55,24 @@ def profile_files():
     return sorted(p for p in DSH.glob('*.json') if p.name not in ('package.json', 'package-lock.json'))
 
 
+def without_evidence(obj):
+    obj.pop('evidence', None)
+    return obj
+
+
 def references():
     refs = {}
     for path in profile_files():
-        for hit in GEN_RE.findall(path.read_text()):
+        # Historical evidence lives in scratch and is never executed or pinned.
+        content = json.dumps(json.loads(path.read_text(), object_hook=without_evidence))
+        for hit in GEN_RE.findall(content):
             refs.setdefault(hit, set()).add(path.name)
     return refs
 
 
 def unit_of(path):
+    if not Path(path).is_relative_to(GEN) or '..' in Path(path).parts:
+        raise SystemExit(f'Review nonlocal or relative scratch reference before pinning: {path}')
     rel = Path(path).relative_to(GEN).as_posix()
     for pattern in UNIT_RES:
         m = pattern.match(rel)
@@ -74,7 +84,7 @@ def unit_of(path):
 def busy():
     if (GEN / 'GPU-LOCK').exists():
         return 'hardware/generated/GPU-LOCK is held'
-    out = subprocess.run(['pgrep', '-af', r'launch-backend\.py|strata-router\.py|maya-router\.py|radiance-(2\.9\.0-pack|2\.10\.1-gather)/bin/radiance|strata-dsv41|build-hip/(maya|strata)'],
+    out = subprocess.run(['pgrep', '-af', r'launch-backend\.py|strata-router\.py|maya-router\.py|radiance-[^/\s]+/bin/radiance|strata-dsv41|build-hip/(maya|strata)'],
                          capture_output=True, text=True).stdout
     workers = [line for line in out.splitlines() if 'pin_runtime' not in line]
     return 'route worker running: ' + workers[0][:120] if workers else None
@@ -117,10 +127,9 @@ def verify_same(old, new):
 
 def use_root(root):
     """Point the module at another checkout (tests pass a temporary root)."""
-    global ROOT, GEN, PIN, DSH, GEN_RE
+    global ROOT, GEN, PIN, DSH
     ROOT = Path(root)
     GEN, PIN, DSH = ROOT / 'hardware/generated', ROOT / 'runtimes', ROOT / 'dsh'
-    GEN_RE = re.compile(re.escape(str(GEN)) + r'/[^"\s:]+')
 
 
 def pin(dry, check_busy=True, root=None):

@@ -77,7 +77,7 @@ def serving(kind, model):
 
 def gpu_lock_owner():
     try:
-        return json.loads(GPU_LOCK.read_text()).get('owner', 'unknown')
+        return json.loads(GPU_LOCK.read_text()).get('owner') or 'unknown'
     except FileNotFoundError:
         return None
     except (OSError, ValueError, AttributeError):
@@ -174,6 +174,8 @@ class Driver:
             if self.serving is serving and kind in ('strata', 'maya', 'radiance'):
                 health = backend_health(kind, timeout=2)
                 if isinstance(health, dict) and health.get('active_model') != route:
+                    if gpu_lock_owner():
+                        raise HubError(503, 'GPUs are reserved; no backend was started.', 'gpu_reserved')
                     req = urllib.request.Request(
                         f'http://127.0.0.1:{BACKENDS[kind][1]}/models/load',
                         data=json.dumps({'model': route}).encode(),

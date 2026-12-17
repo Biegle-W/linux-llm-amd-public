@@ -71,3 +71,6 @@ linux/maya/rocwmma-7.2.3/
 
 # Independently pinned Empero runtime build
 /linux/llm-tools/llama-empero-*/
+*.strata
+*.strata.*
+.DS_Store

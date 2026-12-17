@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-if [[ -e "$repo/hardware/generated/GPU-LOCK" ]]; then
-    printf 'GPUs are reserved by an existing task/fault hold; Comfy Desktop was not started.\n' >&2
-    exit 1
-fi
 app="/opt/Comfy Desktop/comfyui-desktop-2"
 state="$repo/graphics/generated"
 mkdir -p "$state"
@@ -12,10 +8,23 @@ mkdir -p "$state"
 exec 9>"$state/server.lock"
 if ! flock -n 9; then
     if [[ -s "$state/desktop.pid" ]] && [[ "$(readlink -f "/proc/$(cat "$state/desktop.pid")/exe" 2>/dev/null || true)" == "$app" ]]; then
+        python3 -B - "$repo" "$state/desktop.pid" <<'PY'
+import json, sys
+from pathlib import Path
+lock = json.loads((Path(sys.argv[1]) / 'hardware/generated/GPU-LOCK').read_text())
+child = int(Path(sys.argv[2]).read_text())
+parent = int(Path(f'/proc/{child}/status').read_text().split('PPid:')[1].split()[0])
+if lock.get('owner') != 'comfyui-desktop' or lock.get('pid') != parent:
+    raise SystemExit('Desktop does not own the GPU reservation')
+PY
         exec "$app" "$@"
     fi
     printf 'The terminal ComfyUI server is already running. Close its terminal with Ctrl+C before opening Desktop.\n' >&2
     command -v zenity >/dev/null && zenity --info --text='ComfyUI is already running in a terminal. Close that server with Ctrl+C, then open Comfy Desktop.' || true
+    exit 1
+fi
+if [[ -e "$repo/hardware/generated/GPU-LOCK" ]]; then
+    printf 'GPUs are reserved by an existing task/fault hold; Comfy Desktop was not started.\n' >&2
     exit 1
 fi
 runtime=$(python3 "$repo/graphics/runtime_selection.py" runtime)
@@ -26,8 +35,6 @@ export ROCR_VISIBLE_DEVICES="$devices" OMP_NUM_THREADS=8 PYTHONUNBUFFERED=1
 if [[ -n "$overlay" ]]; then
     export PYTHONPATH="$overlay${PYTHONPATH:+:$PYTHONPATH}" HIP_VISIBLE_DEVICES=0,1
 fi
-python3 "$repo/graphics/install-device-loaders.py" --runtime "$runtime"
-"$runtime/.venv/bin/python" -c 'import torch; assert torch.version.hip and torch.cuda.device_count() == 2, "This profile requires two ROCm GPUs"'
 ulimit -c 0
 python3 - <<'PY' "$repo" "$$"
 import json, os, sys, urllib.error, urllib.request
@@ -37,22 +44,32 @@ lock = repo / 'hardware/generated/GPU-LOCK'
 req = urllib.request.Request('http://127.0.0.1:30100/router/unload', data=b'{}',
                              headers={'Content-Type': 'application/json'})
 try:
-    with urllib.request.urlopen(req, timeout=15) as r:
+    with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=15) as r:
         r.read()
 except urllib.error.HTTPError as e:
     if e.code in (409, 503):
         raise SystemExit('LLM hub is busy or reserved; Comfy Desktop was not started.')
-except OSError:
-    pass
+    raise
+except urllib.error.URLError as e:
+    if not isinstance(e.reason, ConnectionRefusedError):
+        raise
 lock.parent.mkdir(parents=True, exist_ok=True)
 try:
     fd = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
 except FileExistsError:
     raise SystemExit('GPUs are reserved by an existing task/fault hold; Comfy Desktop was not started.')
-with os.fdopen(fd, 'w') as f:
-    json.dump({'owner': 'comfyui-desktop', 'pid': pid, 'purpose': 'Comfy Desktop',
-               'expected_end': 'manual close'}, f)
-    f.write('\n')
+try:
+    payload = (json.dumps({'owner': 'comfyui-desktop', 'pid': pid, 'purpose': 'Comfy Desktop',
+                           'expected_end': 'manual close'}) + '\n').encode()
+    if os.write(fd, payload) != len(payload):
+        raise OSError('Incomplete GPU reservation')
+    os.fsync(fd)
+except OSError:
+    if lock.exists() and os.path.samestat(os.fstat(fd), lock.stat()):
+        lock.unlink()
+    raise
+finally:
+    os.close(fd)
 PY
 cleanup_desktop_lock() {
     python3 - <<'PY' "$repo" "$$"
@@ -68,6 +85,8 @@ except (OSError, ValueError):
 PY
 }
 trap cleanup_desktop_lock EXIT
+python3 -B "$repo/graphics/install-device-loaders.py" --runtime "$runtime"
+"$runtime/.venv/bin/python" -B -c 'import torch, sys; sys.exit(0 if torch.version.hip and torch.cuda.device_count() == 2 else "This profile requires two ROCm GPUs")'
 stamp=$(date +%Y%m%d-%H%M%S)
 "$app" "$@" >>"$state/desktop-$stamp.log" 2>&1 &
 app_pid=$!

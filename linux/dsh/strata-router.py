@@ -10,6 +10,7 @@ import subprocess
 import threading
 import time
 import urllib.request
+from gpu_reservation import check_reservation
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from inference_idle import inference_request
@@ -19,6 +20,7 @@ from strata_prefix import add_document_prefix
 from moe_memory import host_memory, worker_memory
 from strata_memory import MemoryGuard, startup_vram_blocker, vram_snapshot
 
+LOCAL_HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 ROOT = Path(__file__).resolve().parent
 RADIANCE = __name__ == '__main__' and '--radiance' in sys.argv
 if RADIANCE:
@@ -126,6 +128,7 @@ def ensure_worker(model):
             raise RuntimeError('Radiance worker exited, explicit restart required')
         if active == model and worker is not None and worker.poll() is None:
             return
+        check_reservation()
         admit(before_handover=True, model=model)
         stop_worker()
         cfg = admit(model=model)
@@ -142,6 +145,7 @@ def ensure_worker(model):
             from qualified_native_runtime import record_for
             if record_for(cfg,'strata') is not None:script='run-qualified-native-backend'
             command = [str(ROOT / script), '--config', str(config), '--port', str(WORKER_PORT)]
+        check_reservation()
         worker = swap_guard.spawn(['systemd-run', '--user', '--scope', '--quiet',
                                    *scope_properties(cfg), *command],
                                   stdout=logfile, stderr=subprocess.STDOUT, start_new_session=True,
@@ -150,13 +154,14 @@ def ensure_worker(model):
         startup_free_vram = None
         proc = worker
     try:
-        for _ in range(600):
+        deadline = time.monotonic() + (900 if RADIANCE else 600)
+        while time.monotonic() < deadline:
             if stopping.is_set():
                 raise RuntimeError(ENGINE + ' is shutting down')
             if proc.poll() is not None:
                 raise RuntimeError(ENGINE + ' failed to load; see dsh/logs/' + ENGINE.lower() + '-' + model + '.log')
             try:
-                with urllib.request.urlopen(f'http://127.0.0.1:{WORKER_PORT}/health', timeout=2) as response:
+                with LOCAL_HTTP.open(f'http://127.0.0.1:{WORKER_PORT}/health', timeout=2) as response:
                     health = json.load(response)
             except (OSError, ValueError):
                 stopping.wait(1)
@@ -183,7 +188,7 @@ def ensure_worker(model):
                 active = model
                 startup_free_vram = [r['free'] for r in readings]
             return
-        raise RuntimeError(ENGINE + ' startup exceeded 10 minutes')
+        raise RuntimeError(ENGINE + (' startup exceeded 15 minutes' if RADIANCE else ' startup exceeded 10 minutes'))
     except Exception:
         with lifecycle:
             stop_worker()
@@ -249,6 +254,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json(200, {'success': True})
                 if self.path == '/models/load':
                     with lifecycle:
+                        check_reservation()
                         memory_fault = None
                 ensure_worker(model)
                 if self.path == '/models/load':

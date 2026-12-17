@@ -128,7 +128,7 @@ class ControllerTests(unittest.TestCase):
     def test_background_generation_rejects_switch_and_releases_lock(self):
         for status in ({'busy': True}, {'busy': False, 'queued': 1}, {'busy': False, 'active': 1}):
             with self.subTest(status=status), patch.object(self.router, 'worker_ready', return_value=True), \
-                 patch.object(self.router.urllib.request, 'urlopen', return_value=io.BytesIO(json.dumps(status).encode())):
+                 patch.object(self.router.LOCAL_HTTP, 'open', return_value=io.BytesIO(json.dumps(status).encode())):
                 with self.assertRaises(BlockingIOError): self.router.queue_model_switch(self.model)
                 self.assertFalse(self.router.requests.locked())
 

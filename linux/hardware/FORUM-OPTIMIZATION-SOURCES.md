@@ -1,4 +1,5 @@
-# Forum optimization sources — October 17, 2026
+# Forum optimization sources
+
 ## Qwen4 and llama.cpp review, December 16, 2026
 
 [Ben Lee, LCZ, December 2026](https://lcz.me/topic/3742) tested Qwen4 UD-Q4_K_M on two RX 7900 XTX cards up to 1M context. [aussie6869, Level1Techs, December 10](https://forum.level1techs.com/t/dual-radeon-7900xtxs-in-a-proxmox-vm-deployment-help/261895) discussed a Proxmox deployment with Qwen3.8-27B Q4_K_M. [Digital Spaceport, October](https://digitalspaceport.com/local-ai-gpu-price-analysis-and-predictions-for-october-2026/) covered hardware pricing. These differ from the local UD-IQ4_XS tool check. [Pinned revisions and local results](ENGINE-UPDATE-2026-12-16.md) record the changes.

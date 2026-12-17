@@ -14,6 +14,8 @@ Subcommands:
 """
 from pathlib import Path
 import argparse
+import re
+from shlex import quote
 import datetime
 import json
 import os
@@ -45,6 +47,8 @@ def rocwmma_include_dir():
 
 
 def stage_of(engine, tag):
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', tag) or '..' in tag:
+        raise ValueError('Expected a single safe stage tag')
     if engine == 'strata':
         return ROOT / 'hardware/generated' / tag
     return builders.WORK / tag / engine
@@ -72,7 +76,6 @@ def check_upstream():
         lat = e.latest()
         status = 'CURRENT' if cur == lat else 'UPDATE'
         print(f'{key:10s} {status:8s} current={cur[:12]} latest={lat[:12]}')
-    reg = json.loads((ROOT / 'dsh/qualified-strata-qwen-profiles.json').read_text())
     cfg = json.loads((ROOT / 'dsh/strata-iq3-upstream-profile.json').read_text())
     cur_tag = cfg.get('engine_upstream', {}).get('tag', 'unknown')
     out = subprocess.check_output(['git', 'ls-remote', '--tags', '--sort=-v:refname', STRATA_REPO],
@@ -117,29 +120,29 @@ def prepare_strata(tag, git_ref):
                  f'--sysroot={toolchain}/x86_64-conda-linux-gnu/sysroot')
     rocwmma = rocwmma_include_dir()
     script = f"""set -euo pipefail
-source "{ROOT}/hardware/rocm-env.sh"
-export CC="{toolchain}/bin/x86_64-conda-linux-gnu-cc"
-export CXX="{toolchain}/bin/x86_64-conda-linux-gnu-c++"
-export LD_LIBRARY_PATH="{toolchain}/lib:$LD_LIBRARY_PATH"
-cmake -S "{src}/engine" -B "{build}" -G Ninja -DCMAKE_BUILD_TYPE=Release \\
+source {quote(str(ROOT))}"/hardware/rocm-env.sh"
+export CC={quote(str(toolchain))}"/bin/x86_64-conda-linux-gnu-cc"
+export CXX={quote(str(toolchain))}"/bin/x86_64-conda-linux-gnu-c++"
+export LD_LIBRARY_PATH={quote(str(toolchain))}"/lib:$LD_LIBRARY_PATH"
+cmake -S {quote(str(src))}"/engine" -B {quote(str(build))} -G Ninja -DCMAKE_BUILD_TYPE=Release \\
   -DSTRATA_ENABLE_CUDA=OFF -DSTRATA_ENABLE_HIP=ON -DSTRATA_BUILD_TESTS=OFF \\
   -DSTRATA_Q6K_EXPERTS=ON -DSTRATA_BUILD_INKLING2=ON -DSTRATA_BUILD_HY4=ON \\
   -DCMAKE_HIP_ARCHITECTURES=gfx1100 -DGGML_CCACHE=OFF \\
-  -DSTRATA_ROCWMMA_INCLUDE_DIR="{rocwmma}" \\
+  -DSTRATA_ROCWMMA_INCLUDE_DIR={quote(str(rocwmma))} \\
   -DCMAKE_HIP_COMPILER="$ROCM_PATH/llvm/bin/clang++" \\
   -DCMAKE_HIP_COMPILER_ROCM_ROOT="$ROCM_PATH" \\
-  -DCMAKE_HIP_FLAGS="{hip_flags}" -DCMAKE_PREFIX_PATH="$ROCM_PATH" \\
+  -DCMAKE_HIP_FLAGS={quote(str(hip_flags))} -DCMAKE_PREFIX_PATH="$ROCM_PATH" \\
   -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link,/usr/lib/x86_64-linux-gnu"
-nice -n 10 cmake --build "{build}" --target strata -j 6
-nice -n 10 cmake --build "{build}" --target strata-hy4 -j 6
+nice -n 10 cmake --build {quote(str(build))} --target strata -j 6
+nice -n 10 cmake --build {quote(str(build))} --target strata-hy4 -j 6
 """
     with (st / 'build.private.log').open('w') as log:
         subprocess.run(['bash', '-c', script], stdout=log, stderr=subprocess.STDOUT, check=True)
         # strata-inkling requires -no-pie on gfx1100; build and relink if needed.
         ink_rc = subprocess.run(
-            ['bash', '-c', f'source "{ROOT}/hardware/rocm-env.sh"; '
-                           f'export LD_LIBRARY_PATH="{toolchain}/lib:$LD_LIBRARY_PATH"; '
-                           f'nice -n 10 cmake --build "{build}" --target strata-inkling -j 6'],
+            ['bash', '-c', f'source {quote(str(ROOT))}"/hardware/rocm-env.sh"; '
+                           f'export LD_LIBRARY_PATH={quote(str(toolchain))}"/lib:$LD_LIBRARY_PATH"; '
+                           f'nice -n 10 cmake --build {quote(str(build))} --target strata-inkling -j 6'],
             stdout=log, stderr=subprocess.STDOUT,
         ).returncode
         if ink_rc != 0 and not (build / 'src/inkling2/strata-inkling').is_file():
@@ -152,9 +155,9 @@ nice -n 10 cmake --build "{build}" --target strata-hy4 -j 6
             if ' -o src/inkling2/strata-inkling ' not in relink or '-O3 -DNDEBUG' not in relink:
                 raise RuntimeError('Could not locate strata-inkling link command')
             cmd = relink.replace('-O3 -DNDEBUG', '-O3 -DNDEBUG -no-pie', 1)
-            subprocess.run(['bash', '-c', f'source "{ROOT}/hardware/rocm-env.sh"; '
-                                          f'export LD_LIBRARY_PATH="{toolchain}/lib:$LD_LIBRARY_PATH"; '
-                                          f'cd "{build}" && {cmd}'],
+            subprocess.run(['bash', '-c', f'source {quote(str(ROOT))}"/hardware/rocm-env.sh"; '
+                                          f'export LD_LIBRARY_PATH={quote(str(toolchain))}"/lib:$LD_LIBRARY_PATH"; '
+                                          f'cd {quote(str(build))} && exec bash -e -c "$1"', 'relink', cmd],
                            stdout=log, stderr=subprocess.STDOUT, check=True)
     for exe in (build / 'strata', build / 'src/inkling2/strata-inkling', build / 'strata-hy4'):
         if not exe.is_file():
@@ -235,12 +238,14 @@ def finalize_maya(tag):
     st = stage_of('maya', tag)
     plan = json.loads((st / 'plan.private.json').read_text())
     res = json.loads((st / 'result/result.private.json').read_text())
-    assert res.get('status') == 'passed-awaiting-review' or res.get('result') == 'passed-awaiting-review', res
+    if 'passed-awaiting-review' not in (res.get('status'), res.get('result')):
+        raise RuntimeError(f'Unverified stage: {res}')
     tok = st / 'candidate-token.private.json'
     if tok.exists():
         os.environ['LOCAL_LLM_UPDATE_CANDIDATE'] = json.loads(tok.read_text())['token']
     e.finalize(st, plan['latest'], 'Manual update: strict short-tool checks passed, reviewed by hand')
-    assert e.current() == plan['latest'], (e.current(), plan['latest'])
+    if e.current() != plan['latest']:
+        raise RuntimeError('Installed Maya revision differs from the validated plan')
     state = builders.load_state()
     state.pop('provisional', None)
     state['engines']['maya'] = {'production': plan['latest'], 'promoted': datetime.date.today().isoformat(),

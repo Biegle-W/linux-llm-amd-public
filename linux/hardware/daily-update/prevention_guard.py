@@ -16,6 +16,19 @@ def durable(path,value):
  try:os.fsync(fd)
  finally:os.close(fd)
 def start_ticks(pid):return Path('/proc',str(pid),'stat').read_text().rsplit(')',1)[1].split()[19]
+def boot_id():
+ try:return Path('/proc/sys/kernel/random/boot_id').read_text().strip() or 'unknown'
+ except OSError:return 'unknown'
+
+def latch_fault(lock,owner,label,last):
+ try:
+  old=json.loads(lock.read_text())
+  if old.get('owner')==owner:
+   durable(lock,{'owner':'watchdog-fault-'+label,'purpose':'Persistent hold: '+str(last),'stage':label,'prior_owner':owner,'boot_id':boot_id()})
+ except (OSError,ValueError,AttributeError) as error:
+  print(f'Cannot latch GPU-LOCK for {label}: {error}',file=sys.stderr,flush=True)
+  raise
+
 def main():
  directory=Path(sys.argv[1]);label=sys.argv[2];pid=int(sys.argv[3]);ticks=sys.argv[4];owner=sys.argv[5];limits=json.loads(sys.argv[6]);heartbeat=directory/(label+'.heartbeat.private.json');progress=directory/(label+'.progress.private.json');fault=directory/(label+'.watchdog-fault.private.json');stop=directory/(label+'.watchdog-stop.private.json');pinned={};boot=time.monotonic();last=None
  sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'dsh'));from inference_swap import OwnedScope
@@ -72,8 +85,5 @@ def main():
  # otherwise let guarded_stage.py's finally evaluate fault_hold_policy.py after verifying KFD/cgroups/kernel.
  if not controller_alive or errors or last not in DEADLINE_REASONS:
   lock=Path(__file__).resolve().parents[2]/'hardware/generated/GPU-LOCK'
-  try:
-   old=json.loads(lock.read_text())
-   if old.get('owner')==owner:durable(lock,{'owner':'watchdog-fault-'+label,'purpose':'Persistent hold: '+str(last),'stage':label,'prior_owner':owner,'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip()})
-  except (OSError,ValueError):pass
+  latch_fault(lock,owner,label,last)
 if __name__=='__main__':main()

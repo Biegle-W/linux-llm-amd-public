@@ -15,8 +15,10 @@ from inference_swap import WorkerSwapGuard
 from rocm_runtime import require_rocm_headroom
 from shared_storage import ensure_sglang_models
 
+LOCAL_HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 ROOT = Path(__file__).resolve().parent
-PROFILES = json.loads((ROOT / 'sglang-profiles.json').read_text())
+PROFILES = {k: v for k, v in json.loads((ROOT / 'sglang-profiles.json').read_text()).items()
+            if v.get('enabled', True)}
 MODEL = '/mnt/shared/vLLM-Models/Qwen3.8-27B-W4A16-AutoRound-GPTQ'
 DEFAULT = 'qwen3.8-27b-sglang-dflash2'
 lock = threading.Lock()
@@ -42,7 +44,7 @@ def stop_worker():
             logfile = None
 
 def get_worker(path):
-    with urllib.request.urlopen('http://127.0.0.1:30001' + path, timeout=2) as response:
+    with LOCAL_HTTP.open('http://127.0.0.1:30001' + path, timeout=2) as response:
         body = response.read()
         return json.loads(body) if body else {}
 

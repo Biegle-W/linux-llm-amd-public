@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 17.** [Guard audit](GUARD-AUDIT-2026-12-17.md) tightened GPU reservations, fault recovery, admission and publication checks and refreshed storage and benchmark notes.
+
 - **Dec 17.** [Radiance 2.10.1](RADIANCE-GATHER-2026-12-17.md) fixed the two-card gather offset and passed both Qwen4 tool checks.
 
 - **Dec 17.** [Engine checks](ENGINE-UPDATE-2026-12-17.md) updated llama.cpp 0c93da0d76cb (inactive), Maya 1.2.22, Qwen4 Strata-rdna3 29ab4f2, Strata 0.2.33.
