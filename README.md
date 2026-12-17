@@ -29,7 +29,7 @@ Through December 17, 2026 · one active model at a time · sorted by broad score
 
 † SGLang uses the November 9 timing method. ‡ vLLM uses the December 12 client measurement with unknown cache reuse. The other eight rows had zero cached tokens. Quality tests ran separately, sometimes on earlier builds. [Dates, builds and cache state](docs/WEBSITE-SUMMARY.md) · [Scoring and measurement guide](docs/BENCHMARKS.md)
 
-[Production rankings and sustained generation](linux/hardware/AMD-PRODUCTION-2026-12-17.md) · IQ4R-V4 completed 78 streams, with 186.1 tok/s for prose and 381.2 for Python at the 128K tier. IQ8R stalled on stream 22 and triggered a GPU hold. Six sustained tests remain pending. Qwen4 Strata scored 67.2 in tool use. IQ8R scored 32/45 in the broad test.
+[Strata and Maya endurance](linux/hardware/STRATA-MAYA-SUSTAINED-2026-12-17.md) · Qwen4 Strata completed 84 streams. At the 128K tier its median client decode was 254.3 tok/s for prose and 422.0 for Python. All six Strata and Maya routes finished. Both Radiance routes remain latched after the IQ8R stall. Qwen4 Strata scored 67.2 in tool use. IQ8R scored 32/45 in the broad test.
 
 ## Build your own setup
 

@@ -163,7 +163,7 @@ The AMD quick quality test runs only on request, including for new models and we
 
 ### Sustained generation (December 17)
 
-[Radiance endurance test](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/AMD-PRODUCTION-2026-12-17.md) · IQ4R-V4 completed 78 streams, with 186.1 tok/s for prose and 381.2 for Python at the 128K tier. IQ8R stalled on stream 22 and triggered a GPU hold. Six sustained tests remain pending.
+[Strata and Maya endurance](https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/hardware/STRATA-MAYA-SUSTAINED-2026-12-17.md) · Qwen4 Strata completed 84 streams. At the 128K tier its median client decode was 254.3 tok/s for prose and 422.0 for Python. All six Strata and Maya routes finished. Both Radiance routes remain latched after the IQ8R stall.
 
 ### Maya 1214 long-context tests (December 14)
 
