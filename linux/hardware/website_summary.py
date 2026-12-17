@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # The public checkout contains this script under linux/hardware/.
 PUBLIC = ROOT.parent if ROOT.name == 'linux' and (ROOT.parent / 'VALIDATION.md').is_file() else ROOT.parent / 'local-llm-public'
 OUT = PUBLIC / 'docs' / 'WEBSITE-SUMMARY.md'
-UPDATED = '2026-12-16'
+UPDATED = '2026-12-17'
 GH = 'https://github.com/Biegle-W/linux-llm-amd-public/blob/main/linux/'
 
 # 1. Enabled routes ---------------------------------------------------------------------------------------
@@ -27,19 +27,19 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
     ('qwen3.8-27b-vllm', 'Qwen3.8-27B AutoRound W4A16 (GPTQ)',
      'vLLM TP2 `0.33.0rc1.dev229+g3966924d5.rocm72`', 163840, '19 GB, shared SATA SSD (same files as SGLang)', 'VRAM only (both cards)'),
     ('inkling-2-mini-sq-20-strata-2gpu', 'Inkling 2 Mini SQ-20 `.strata` + vision',
-     'Strata `v0.2.32` (`5b5df5c206da`) `strata-inkling`', 262144, '19 GB, shared NVMe SSD', 'VRAM only (both cards, expert parallel)'),
+     'Strata `v0.2.33` (`4f07a6b1821d`) `strata-inkling`', 262144, '19 GB, shared NVMe SSD', 'VRAM only (both cards, expert parallel)'),
     ('hy4-flash-sq-64-strata', 'Tencent Hy4-Flash SQ-64 `.strata` + Engram Q8 + vision',
-     'Strata `v0.2.32` (`5b5df5c206da`) `strata-hy4`', 32768, '130 GB, shared NVMe SSD', 'Partly in system memory (experts split between both cards and RAM, nothing streamed from SSD)'),
+     'Strata `v0.2.33` (`4f07a6b1821d`) `strata-hy4`', 32768, '130 GB, shared NVMe SSD', 'Partly in system memory (experts split between both cards and RAM, nothing streamed from SSD)'),
     ('qwen3.8-flash-next-iq3_xxs', 'Qwen3.8-Flash-Next GSQ-RCO IQ3_XXS GGUF',
-     'Strata `v0.2.32` (`5b5df5c206da`)', 262144, '78 GB (weights, pack and MTP head), second NVMe SSD', 'Partly in system memory (experts in RAM, streamed from SSD)'),
+     'Strata `v0.2.33` (`4f07a6b1821d`)', 262144, '78 GB (weights, pack and MTP head), second NVMe SSD', 'Partly in system memory (experts in RAM, streamed from SSD)'),
     ('deepseek-v4.1-flash-1214-maya-atomic-iq1_m', 'DeepSeek-V4.1-Flash-1214 AtomicChat IQ1_M GGUF',
-     'Maya 1.2.19 (`f8cbd3e0ba75`)', 131072, '231.47 GB, shared NVMe SSD', 'Partly in system memory (RAM expert tier, streamed from SSD)'),
+     'Maya 1.2.22 (`223fb900e78b`)', 131072, '231.47 GB, shared NVMe SSD', 'Partly in system memory (RAM expert tier, streamed from SSD)'),
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF',
-     'Maya 1.2.19 (`f8cbd3e0ba75`)', 32768, '96.5 GB, second NVMe SSD', 'Partly in system memory (40 GB RAM tier, streamed from SSD)'),
+     'Maya 1.2.22 (`223fb900e78b`)', 32768, '96.5 GB, second NVMe SSD', 'Partly in system memory (40 GB RAM tier, streamed from SSD)'),
     ('qwen4-35b-radiance-iq4r', 'Qwen4-35B-A3B IQ4R-V4 DFlash2', 'Radiance 2.9.0 acd90986892f + CPU shard packing', 131072, '42.8 GB, second NVMe SSD', 'TP2, BF16 KV, RAM n-grams, P2P on'),
     ('qwen4-35b-radiance-iq8r', 'Qwen4-35B-A3B IQ8R DFlash2', 'Radiance 2.9.0 acd90986892f + CPU shard packing', 131072, '58.2 GB, second NVMe SSD', 'TP2, BF16 KV, RAM n-grams, P2P off'),
     ('qwen4-35b-strata', 'Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata)',
-     'Strata-rdna3 b69cf81 with Q4_K down and tool patches, automatic tool guidance, single-GPU DFlash2 draft head', 131072, '52 GB, SATA SSD', 'TP2, 5,120 experts per GPU, INT8 KV and locked RAM n-grams'),
+     'Strata-rdna3 29ab4f2 with Q4_K down and tool patches, automatic tool guidance, single-GPU DFlash2 draft head', 131072, '52 GB, SATA SSD', 'TP2, 5,120 experts per GPU, INT8 KV and locked RAM n-grams'),
 ]
 
 # 2. Speed rows: the standard short tool-call check (one DSH read-tool round trip, about 6.2-7.6K prompt tokens,
@@ -51,9 +51,9 @@ SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer
 }
 CLIENT_ONLY = {'glm-5.3-flash-maya', 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m', 'hy4-flash-sq-64-strata', 'inkling-2-mini-sq-20-strata-2gpu', 'qwen3.8-flash-next-iq3_xxs', 'qwen4-35b-radiance-iq4r', 'qwen4-35b-radiance-iq8r', 'qwen4-35b-strata'}
 SPEED_NOTES = [
-    'Qwen4 Strata TP2 passed on December 16 and both Radiance routes passed with RAM n-grams on December 14.',
-    'Flash-Next, Inkling and Hy4-Flash passed strict DSH checks on Strata 0.2.32 on December 15 with zero cached tokens.',
-    'Maya 1.2.19 passed with GLM and DeepSeek 1214 on December 15.',
+    'Qwen4 Strata TP2 passed on December 17 and both Radiance routes passed with RAM n-grams on December 14.',
+    'Flash-Next, Inkling and Hy4-Flash passed strict DSH checks on Strata 0.2.33 on December 17.',
+    'Maya 1.2.22 passed with GLM and DeepSeek 1214 on December 17.',
     'The Qwen3.8-27B routes: their engines have not changed since the November 9 check.',
     'Decode here is a short burst (23–121 answer tokens), not a sustained rate.',
     'Each evidence link is the page that records the check or the engine update it followed; the raw per-request timings stay in the private stage folders.',
@@ -163,6 +163,7 @@ def render():
          f'Machine-readable summary for biegle.ca (read every 6 hours). AMD server only (two RX 7900 XTX); the NVIDIA server has its own repository. '
          f'Updated {UPDATED}, in the same commit as any change to the routes or the results. Generated by `linux/hardware/website_summary.py` from the dated reports; '
          f'links point at the evidence.', '']
+    L += [f'[December 17 engine checks]({GH}hardware/ENGINE-UPDATE-2026-12-17.md) updated llama.cpp 0c93da0d76cb (inactive), Maya 1.2.22, Qwen4 Strata-rdna3 29ab4f2, Strata 0.2.33.', '']
     L += [f'[December 16 engine checks]({GH}hardware/ENGINE-UPDATE-2026-12-16.md) updated llama.cpp 3be4d10d9b05 and Qwen4 Strata-rdna3 b69cf81.', '']
     L += [f'[GLM tuning and DeepSeek cache trials]({GH}hardware/MAYA-CACHE-2026-12-15.md) · GLM uses the matching gfx1100 table and sequential warm-up.', '']
     L += [f'[Maya 1.2.19]({GH}hardware/MAYA-1-2-19-2026-12-15.md) passed GLM and DeepSeek 1214 on December 15.', '']
@@ -182,12 +183,12 @@ def render():
           '### Shared client validation (dsh-client-v1)', '',
           '| API ID | Prompt / answer | Prompt / TTFT (tok/s) | First token (s) | Client decode (tok/s) | Cached tokens | Date |',
           '|---|---:|---:|---:|---:|---|---|',
-          '| deepseek-v4.1-flash-maya | 5,721 / 54 | 125.6 | 45.56 | 17.5 | 0 | 2026-12-15 |',
-          '| glm-5.3-flash-maya | 5,441 / 24 | 297.0 | 18.32 | 13.9 | 0 | 2026-12-15 |',
-          '| hy4-flash-strata | 5,524 / 25 | 572.7 | 9.65 | 101.9 | 0 | 2026-12-15 |',
-          '| inkling-2-mini-strata | 6,976 / 93 | 2,229.0 | 3.13 | 157.4 | 0 | 2026-12-15 |',
-          '| qwen3.8-flash-next-strata | 5,601 / 39 | 1,442.2 | 3.88 | 186.5 | 0 | 2026-12-15 |',
-          '| qwen4-35b-strata | 5,726 / 39 | 4,167.3 | 1.37 | 254.9 | 0 | 2026-12-16 |',
+          '| deepseek-v4.1-flash-maya | 5,727 / 56 | 113.4 | 50.49 | 17.3 | 0 | 2026-12-17 |',
+          '| glm-5.3-flash-maya | 5,443 / 24 | 281.8 | 19.32 | 14.0 | 0 | 2026-12-17 |',
+          '| hy4-flash-strata | 5,527 / 26 | 565.5 | 9.77 | 96.4 | 0 | 2026-12-17 |',
+          '| inkling-2-mini-strata | 6,976 / 93 | 2,218.5 | 3.14 | 158.2 | 0 | 2026-12-17 |',
+          '| qwen3.8-flash-next-strata | 5,604 / 40 | 1,428.2 | 3.92 | 67.7 | 0 | 2026-12-17 |',
+          '| qwen4-35b-strata | 5,726 / 39 | 4,214.6 | 1.36 | 216.4 | 0 | 2026-12-17 |',
           '| qwen4-35b-radiance-iq4r | 5,737 / 58 | 6,527.3 | 0.88 | 340.3 | 0 | 2026-12-14 |',
           '| qwen4-35b-radiance-iq8r | 5,731 / 39 | 3,943.0 | 1.45 | 208.0 | 0 | 2026-12-14 |',
           '| qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |', '',

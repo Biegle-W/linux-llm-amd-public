@@ -4,6 +4,10 @@ Daily agent maintenance runs at 03:00 Toronto time for Maya, llama.cpp, Strata i
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## December 17, 2026
+
+[Production checks](ENGINE-UPDATE-2026-12-17.md) · llama.cpp 0c93da0d76cb (inactive), Maya 1.2.22, Qwen4 Strata-rdna3 29ab4f2, Strata 0.2.33.
+
 ## December 16, 2026
 
 [Validation and selections](ENGINE-UPDATE-2026-12-16.md) · llama.cpp 3be4d10d9b05 and Qwen4 Strata-rdna3 b69cf81. Qwen4 passed the strict hub check.

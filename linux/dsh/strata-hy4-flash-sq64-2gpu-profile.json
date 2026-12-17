@@ -1,5 +1,5 @@
 {
-  "exe": "/opt/local-llm/qualified-packages/strata-hy4-9f9af0d1c321/engine/strata-hy4",
+  "exe": "/opt/local-llm/qualified-packages/strata-hy4-6e7d0b0f6b7d/engine/strata-hy4",
   "args": [
     "--native",
     "/mnt/shared-nvme/LLM-Models/Hy4-Flash-Strata/Hy4-Flash-SQ-64.strata",
@@ -14,7 +14,7 @@
     "--ram-experts-gb",
     "24.5"
   ],
-  "cwd": "/opt/local-llm/qualified-packages/strata-hy4-9f9af0d1c321/control",
+  "cwd": "/opt/local-llm/qualified-packages/strata-hy4-6e7d0b0f6b7d/control",
   "arch": "hy4flash",
   "lib_dirs": [
     "/opt/local-llm/llm-tools/rocm-sdk/opt/rocm-7.2.3/lib",
@@ -39,7 +39,7 @@
     "HY4_DEC_PCIE_SHARE": "0",
     "HY4_HIP_PEERS": "1"
   },
-  "tokenizer": "/opt/local-llm/runtimes/strata-0232-20261215/data/hy4-tokenizer",
+  "tokenizer": "/opt/local-llm/runtimes/strata-0233-20261217/data/hy4-tokenizer",
   "model_name": "hy4-flash-sq-64-strata",
   "log": "/opt/local-llm/dsh/logs/strata-hy4-flash-sq-64-strata.log",
   "port": 30021,
@@ -54,16 +54,16 @@
   "validation_status": "Sanitized source-host reference; independently qualify and seal before use.",
   "engine_upstream": {
     "repository": "https://github.com/Niko1221/Strata",
-    "tag": "v0.2.32",
-    "commit": "5b5df5c206da",
-    "engine": "strata-hy4 0.1.81",
-    "promoted": "2026-12-15",
+    "tag": "v0.2.33",
+    "commit": "4f07a6b1821d",
+    "engine": "strata-hy4 0.1.83",
+    "promoted": "2026-12-17",
     "weights": "strata-engine/Hy4-Flash-Strata SQ-64 + Engram Q8 + Vision (downloaded November 22)",
     "evidence": "hardware/HY4-FLASH-RETRY-2026-11-24.md",
     "note": "Expert parallel over both cards with peer copies (HY4_HIP_PEERS=1); experts capped at 32 GB in VRAM and 24.5 GB in RAM because the engine's own plan filled one card; HY4_DEC_PCIE_SHARE=0 (upstream issue 6848); 32K context; vision on.",
     "previous": {
-      "tag": "v0.2.31",
-      "commit": "53f58154dc32"
+      "tag": "v0.2.32",
+      "commit": "5b5df5c206da"
     }
   }
 }
