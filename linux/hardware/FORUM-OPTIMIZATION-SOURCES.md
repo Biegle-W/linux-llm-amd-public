@@ -875,3 +875,7 @@ Accessed October24; post dates generally absent from the retrieved view.
 Reviewed official [release0.2.4](https://github.com/Niko1221/Strata/releases/tag/v0.2.4), [pinned source documentation](https://github.com/Niko1221/Strata/blob/8183c6b67162340c09b67360860177c577a65f2e/docs/DEEPSEEK41.md) and [packer](https://github.com/Niko1221/Strata/blob/8183c6b67162340c09b67360860177c577a65f2e/tools/dsv41/pack_gguf.py). Local validation uses both7900XTX/i9-13900KS/64GB, Maya S/XS reused quants,32K/24threads/HIP7.2.3.
 
 [LCZ post2016/4](https://lcz.me/topic/2016/4), flyer666, date absent in retrieved post: single7900XTX/QwenIQ3_S. [Level1Techs post15](https://forum.level1techs.com/t/llm-inference-workstation-4x-rtx6000-blackwell-pro-max-q-384gb-vram-threadripper-pro-7985wx-wrx90e-sage-se-512gb-ram-1700w/252181/15), ambientlight, September18,2026: fourRTX6000Blackwell/Threadripper/512GB/SGLang DeepSeek. Neither is matching Strata0.2.4/gfx1100 evidence; no settings or rates were adopted from them. Reviewed matching searches found no applicable recipe. Candidate RAM-store settings and all published rates are locally measured and separate from forum reports. [Outcome and limits](STRATA-DEEPSEEK-2026-10-24.md).
+
+## December 17 AMD update review
+
+[Qwen4 hardware comparison](https://lcz.me/topic/3611) covers other runs. Level1Techs results concerned different cards and Digital Spaceport yielded no matching dual XTX run. No external speed or tuning claim was used for the [local checks](ENGINE-UPDATE-2026-12-17.md).

@@ -1,10 +1,10 @@
-# Current AMD results — December 16, 2026
+# Current AMD results — December 17, 2026
 
 [Production measurements](AMD-RUN-2026-12-12.md) cover 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0.
 
 [Qwen4 production](QWEN4-TP2-PRODUCTION-2026-12-12.md) uses both GPUs for Strata and both Radiance variants. All three passed strict DSH checks through the hub. The Qwen4 Strata speed row reflects the [combined deployment](STRATA-COMBINED-2026-12-12.md). Its 54.9 hub ranking and sustained measurements predate this setting.
 
-[Qwen4 and llama.cpp validation](ENGINE-UPDATE-2026-12-16.md) · Ten routes are enabled ([Maya 1214](MAYA-1214-128K-2026-12-14.md)). Routes retired since November 9 are marked below (`kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, measured on December 2–14 ([results JSON](results/tooluse-short-shared-2026-12.json)). The December 12 additions were the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). [December 15 maintenance](ENGINE-UPDATE-2026-12-15.md) updated llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. [Maya 1.2.19](MAYA-1-2-19-2026-12-15.md) subsequently passed both routes. Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
+[December 17 validation](ENGINE-UPDATE-2026-12-17.md) · Ten routes are enabled ([Maya 1214](MAYA-1214-128K-2026-12-14.md)). Routes retired since November 9 are marked below (`kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, measured on December 2–14 ([results JSON](results/tooluse-short-shared-2026-12.json)). The December 12 additions were the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). [December 15 maintenance](ENGINE-UPDATE-2026-12-15.md) updated llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. [Maya 1.2.19](MAYA-1-2-19-2026-12-15.md) subsequently passed both routes. Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
 
 [Reader comparison](../../README.md#benchmark-results) · [Measurement guide](../../docs/BENCHMARKS.md). The vLLM and SGLang speed rows below retain November 9 timings. For vLLM see the [December 12 client measurement](../../docs/WEBSITE-SUMMARY.md#2-speed-standard-short-tool-call-check).
 
@@ -12,14 +12,14 @@
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `qwen3.8-27b-sglang-dflash2` | SGLang TP2 | passed | 208.5 | 1,736 | 34.4 | 52 | 62 | 163 | 4 | 77.1 |
 | `qwen3.8-27b-vllm` | vLLM TP2 | passed | 153.1 | 1,766 | 89.5 | 52 | 62 | 157 | 5 | 66.5 |
-| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.32 (Dec 15) | passed | 186.5 | 1,442 | 138.1 | 51 | 62 | 169‖ | 1 | 66.5 |
-| `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.32 `strata-inkling` (DFlash 2) | passed | 157.4 | 2,229 | 39.1 | — | — | — | — | 64.7 |
-| `hy4-flash-sq-64-strata` | Strata 0.2.32 `strata-hy4` (Dec 15) | passed | 101.9 | 573 | 44.1 | — | — | — | — | 54.2 |
+| `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.33 (Dec 17) | passed | 67.7 | 1,428.2 | 112.1 | 51 | 62 | 169‖ | 1 | 66.5 |
+| `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.33 `strata-inkling` (DFlash 2) | passed | 158.2 | 2,218.5 | 73.1 | — | — | — | — | 64.7 |
+| `hy4-flash-sq-64-strata` | Strata 0.2.33 `strata-hy4` (Dec 17) | passed | 96.4 | 565.5 | 44.1 | — | — | — | — | 54.2 |
 | `qwen4-35b-radiance-iq4r` | Radiance 2.9.0 TP2 patched | passed | 340.3 | 6,527 | 53.1 | — | — | — | — | 57.9 |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.9.0 TP2 patched | passed | 208.0 | 3,943 | 43.0 | — | — | — | — | 66.0 |
-| `qwen4-35b-strata` | Strata-rdna3 TP2 b69cf81 | passed | 254.9 | 4,167 | 17.0 | — | — | — | — | 54.9 |
-| `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.19 (Dec 15) | passed | 17.5 | 125.6 | 63.1 | — | — | — | — | 64.0 |
-| `glm-5.3-flash-maya` | Maya 1.2.19 (Dec 15) | passed | 13.9 | 297.0 | 92.1 | 53 | 62 | 136 | 9 | 53.6 |
+| `qwen4-35b-strata` | Strata-rdna3 TP2 29ab4f2 | passed | 216.4 | 4,214.6 | 22.8 | — | — | — | — | 54.9 |
+| `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.22 (Dec 17) | passed | 17.3 | 113.4 | 67.1 | — | — | — | — | 64.0 |
+| `glm-5.3-flash-maya` | Maya 1.2.22 (Dec 17) | passed | 14.0 | 281.8 | 176.2 | 53 | 62 | 136 | 9 | 53.6 |
 | `empero-qwen3.8-35b-a3b` (retired Nov 23) | llama.cpp | passed | 173.3 | 2,893 | 47.7 | 53 | 62 | 151 | 6 | — |
 | `inkling-2-mini-q8` (retired Nov 23) | llama.cpp (RDNA3 branch) | passed | 43.0 | 1,508 | 48.7 | — | — | 149# | 7 | — |
 | `nemotron-3.5-bolt-vllm` (retired Nov 23) | vLLM | passed | 40.1 | 1,963 | 219.4 | 52 | 61 | 143 | 8 | — |

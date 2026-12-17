@@ -17,7 +17,7 @@
     "20"
   ],
   "backend": "hip",
-  "cwd": "/opt/local-llm/qualified-sources/maya-f8cbd3e0ba75",
+  "cwd": "/opt/local-llm/qualified-sources/maya-223fb900e78b",
   "env": {
     "DS4_ENGRAM_CACHE_MB": "1024",
     "DS4_IQ_Q8K": "0",
@@ -30,7 +30,7 @@
     "STRATA_REQUEST_QUIET_S": "1800",
     "STRATA_ENGINE_STALL_S": "1800"
   },
-  "exe": "/opt/local-llm/qualified-sources/maya-f8cbd3e0ba75/build-hip/maya-ds4",
+  "exe": "/opt/local-llm/qualified-sources/maya-223fb900e78b/build-hip/maya-ds4",
   "gpu": [
     0,
     1
@@ -66,10 +66,10 @@
   "engine_ready_s": 1800,
   "local_validation": {
     "status": "requires-local-validation",
-    "source_commit": "f8cbd3e0ba75bd661664dc146ea64ec5ea1017fb",
-    "binary_sha256": "9fcd61d4958b28533a41c0d5d71259096355aca60866599260d14ad81042385c",
+    "source_commit": "223fb900e78bd4bca0eb41e987428686c353c1ce",
+    "binary_sha256": "ad575bb73a2d8d2469407957c09d718dedd3d6d3e5198b3641cf902b771b030c",
     "scope": "Sanitized source-host short-test reference; independently qualify and seal on the receiving host.",
-    "config_sha256": "99da09f26fe1b741c3292e0f558391ca7e9ab7d607e82c83548ef3cf858f92fd",
-    "evidence": "hardware/MAYA-1-2-19-2026-12-15.md"
+    "config_sha256": "241a239339d7dde512fc4eb37da1cdbd4f3bd69b8d46c67a5e51df83e4bff32c",
+    "evidence": "hardware/generated/daily-update/2026-12-17T-maya/maya"
   }
 }

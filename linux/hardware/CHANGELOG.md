@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 17.** [Engine checks](ENGINE-UPDATE-2026-12-17.md) updated llama.cpp 0c93da0d76cb (inactive), Maya 1.2.22, Qwen4 Strata-rdna3 29ab4f2, Strata 0.2.33.
+
 - **Dec 16.** [Engine updates](ENGINE-UPDATE-2026-12-16.md) promoted llama.cpp 3be4d10d9b05 and Qwen4 Strata-rdna3 b69cf81.
 
 - **Dec 15.** [Maya GLM tuning and expert loading](MAYA-CACHE-2026-12-15.md) corrected the gfx1100 table and enabled sequential warm-up. DeepSeek settings retained.
