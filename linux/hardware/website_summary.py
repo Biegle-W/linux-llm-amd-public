@@ -247,7 +247,7 @@ def render():
           '| Model and quant | Route | Agent core /12 | Agent extra /8 | Tool calls /16 | General /10 | Date | Note |', '|---|---|---:|---:|---:|---:|---|---|']
     L += [f'| {q[0]} | `{q[1]}` | {q[2]} | {q[3]} | {q[4]} | {q[5]} | {q[6]} | {q[7]} |' for q in QUICK]
     L += ['', '### Sustained generation (December 17)', '',
-          f'[Radiance endurance test]({GH}hardware/AMD-PRODUCTION-2026-12-17.md) · IQ4R-V4 completed 78 streams, with 186.1 tok/s for prose and 381.2 for Python at the 128K tier. IQ8R stalled on stream 22 and triggered a GPU hold. Six sustained tests remain pending.', '']
+          f'[Strata and Maya endurance]({GH}hardware/STRATA-MAYA-SUSTAINED-2026-12-17.md) · Qwen4 Strata completed 84 streams. At the 128K tier its median client decode was 254.3 tok/s for prose and 422.0 for Python. All six Strata and Maya routes finished. Both Radiance routes remain latched after the IQ8R stall.', '']
     L += ['### Maya 1214 long-context tests (December 14)', '',
           f'[Isolated ledger tests]({GH}hardware/MAYA-1214-LONG-CONTEXT-2026-12-14.md) · Maya 1214 retrieved all three codes in order and generated 512 tokens at 32K, 64K, 128K and 256K. Production now uses 128K. Decode rates were 10.07 / 11.58 / 11.23 / 8.58 tok/s respectively.', '']
     L += ['### Long-context retrieval (December 12)', '',
