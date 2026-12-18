@@ -1,0 +1,28 @@
+diff --git a/kernelcommon/rad_ar_entry.h b/kernelcommon/rad_ar_entry.h
+index fcf2580..11af074 100644
+--- a/kernelcommon/rad_ar_entry.h
++++ b/kernelcommon/rad_ar_entry.h
+@@ -2964,6 +2964,11 @@ extern "C" int RAD_AR_FN(rad_ar_gather_hc_write)(const RadArgs* a, RadStream s)
+     if (nblocks > in->max_blocks) nblocks = in->max_blocks;
+ 
+     const long gate = link_gate(a), early = in->host ? 0L : gate;
++#if !RAD_AR_EXTENDED
++    // TP2 host mailboxes: fence every writer before publishing the flag
++    // and every reader after observing it. Leave peer traffic unchanged.
++    if (in->host) { cfgv.drain = 1; cfgv.acq = 1; }
++#endif
+     const int rc = RAD_AR_FN(ar_gather_hc_write)(
+         in->peer_scratch[0], in->my_scratch, in->peer_flags[0], in->my_flags, in->my_seq,
+         in->slot16, RAD_AR_FN(addr)(y), RAD_AR_FN(addr)(inj), RAD_AR_FN(addr)(h), (long)M, (long)n, (long)hc,
+@@ -3134,6 +3139,11 @@ extern "C" int RAD_AR_FN(rad_ar_hc_write)(const RadArgs* a, RadStream s) {
+     const long gate = link_gate(a), early = in->host ? 0L : gate;
+ #if RAD_AR_EXTENDED
+     traffic_uncounted_rank();
++#endif
++#if !RAD_AR_EXTENDED
++    // TP2 host mailboxes: fence every writer before publishing the flag
++    // and every reader after observing it. Leave peer traffic unchanged.
++    if (in->host) { cfgv.drain = 1; cfgv.acq = 1; }
+ #endif
+     RAD_AR_TRY_BEGIN
+         RAD_AR_FN(ar_hc_write)(in->peer_scratch[0], in->my_scratch, in->peer_flags[0], in->my_flags,

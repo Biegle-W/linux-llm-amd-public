@@ -32,7 +32,8 @@
     "STRATA_REQUEST_QUIET_S": "1800",
     "STRATA_ENGINE_STALL_S": "1800",
     "MAYA_GLM_WARM_SEQ": "1",
-    "MAYA_GLM_READ_CHUNKS": "4"
+    "MAYA_GLM_READ_CHUNKS": "4",
+    "MAYA_GLM_PREFILL_CPU": "0"
   },
   "exe": "/opt/local-llm/qualified-sources/maya-223fb900e78b/build-hip/maya",
   "expert_profile_seed_sha256": "53b03a13482b6fedc599d149be2d69f88c38d9edc4611a740da46314ab1dc5a7",
@@ -59,8 +60,8 @@
     "source_commit": "223fb900e78bd4bca0eb41e987428686c353c1ce",
     "binary_sha256": "ab8f52595ec2bc3e8614a5472deb81da9c0486e1ca45729777ad92c8a989708e",
     "scope": "Sanitized source-host short-test reference; independently qualify and seal on the receiving host.",
-    "config_sha256": "9add425d6f77f44729c4bcb5bd07812253744476077be03a6199a741e2d7ac14",
-    "evidence": "hardware/generated/daily-update/2026-12-17T-maya/maya"
+    "config_sha256": "cf0d79513abdb65aa1d28a4037efe79579afe98bfa3b28b82539de9c9b87b602",
+    "evidence": "hardware/generated/fix-1218/cool"
   },
   "log": "/opt/local-llm/dsh/logs/maya-glm-5.3-flash-maya.log",
   "mcp_servers": {},

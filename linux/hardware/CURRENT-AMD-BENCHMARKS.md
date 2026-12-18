@@ -1,12 +1,12 @@
-# Current AMD results — December 17, 2026
+# Current AMD results — December 18, 2026
 
 [Guard audit](GUARD-AUDIT-2026-12-17.md) · The December 12 vLLM client timing has unknown cache reuse.
 
-[Radiance 2.10.1](RADIANCE-GATHER-2026-12-17.md) passed strict checks on both routes. Quality scores remain from December 12.
+[Radiance 2.10.1 host-fence and GLM thermal fixes](RADIANCE-GLM-FIXES-2026-12-18.md) passed strict hub checks on IQ4R-V4, IQ8R and GLM, cleared both Radiance latches after a 36-stream isolated IQ8R replay (128K prose 83.7 / Python 176.3 tok/s), and reduced GLM peak CPU temperature from 97 °C to 88 °C.
 
 [Production measurements](AMD-RUN-2026-12-12.md) cover 96 full streams. At the 128K tier, prose/Python client decode in tokens/s was Strata TP2 260.0/437.6, Radiance IQ4R-V4 121.1/273.0, Radiance IQ8R 61.8/142.0.
 
-[Strata and Maya endurance](STRATA-MAYA-SUSTAINED-2026-12-17.md) · Qwen4 Strata completed 84 streams. At the 128K tier its median client decode was 254.3 tok/s for prose and 422.0 for Python. All six Strata and Maya routes finished. Both Radiance routes remain latched after the IQ8R stall. These are separate from the short checks below.
+[Strata and Maya endurance](STRATA-MAYA-SUSTAINED-2026-12-17.md) · Qwen4 Strata completed 84 streams (128K median prose 254.3 / Python 422.0 tok/s). All six Strata and Maya routes finished, and [December 18 fixes](RADIANCE-GLM-FIXES-2026-12-18.md) resolved the IQ8R stall and GLM 97 °C CPU peak. These are separate from the short checks below.
 
 [December 17 validation](ENGINE-UPDATE-2026-12-17.md) · Ten routes are enabled ([Maya 1214](MAYA-1214-128K-2026-12-14.md)). Routes retired since November 9 are marked below (`kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, measured on December 2–17 ([results JSON](results/tooluse-short-shared-2026-12.json)). The December 12 additions were the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). [December 15 maintenance](ENGINE-UPDATE-2026-12-15.md) updated llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. [Maya 1.2.19](MAYA-1-2-19-2026-12-15.md) subsequently passed both routes. Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
 
@@ -19,11 +19,11 @@
 | `qwen3.8-flash-next-iq3_xxs` | Strata 0.2.33 (Dec 17) | passed | 67.7 | 1,428.2 | 112.1 | 51 | 62 | 169‖ | 1 | 66.5 |
 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.33 `strata-inkling` (DFlash 2) | passed | 158.2 | 2,218.5 | 73.1 | — | — | — | — | 64.7 |
 | `hy4-flash-sq-64-strata` | Strata 0.2.33 `strata-hy4` (Dec 17) | passed | 96.4 | 565.5 | 44.1 | — | — | — | — | 54.2 |
-| `qwen4-35b-radiance-iq4r` | Radiance 2.10.1 TP2 patched | passed | 320.9 | 6,506.0 | 54.1 | — | — | — | — | 59.2 |
-| `qwen4-35b-radiance-iq8r` | Radiance 2.10.1 TP2 patched | passed | 212.4 | 3,913.5 | 44.1 | — | — | — | — | 66.0 |
+| `qwen4-35b-radiance-iq4r` | Radiance 2.10.1 TP2 host-fence | passed | 353.5 | 6,418.5 | 57.0 | — | — | — | — | 59.2 |
+| `qwen4-35b-radiance-iq8r` | Radiance 2.10.1 TP2 host-fence | passed | 180.2 | 3,833.0 | 92.1 | — | — | — | — | 66.0 |
 | `qwen4-35b-strata` | Strata-rdna3 TP2 29ab4f2 | passed | 216.4 | 4,214.6 | 22.8 | — | — | — | — | 67.2 |
 | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.22 (Dec 17) | passed | 17.3 | 113.4 | 67.1 | — | — | — | — | 64.0 |
-| `glm-5.3-flash-maya` | Maya 1.2.22 (Dec 17) | passed | 14.0 | 281.8 | 176.2 | 53 | 62 | 136 | 9 | 53.6 |
+| `glm-5.3-flash-maya` | Maya 1.2.22 (`PREFILL_CPU=0`, Dec 18) | passed | 7.3 | 126.5 | 123.2 | 53 | 62 | 136 | 9 | 53.6 |
 | `empero-qwen3.8-35b-a3b` (retired Nov 23) | llama.cpp | passed | 173.3 | 2,893 | 47.7 | 53 | 62 | 151 | 6 | — |
 | `inkling-2-mini-q8` (retired Nov 23) | llama.cpp (RDNA3 branch) | passed | 43.0 | 1,508 | 48.7 | — | — | 149# | 7 | — |
 | `nemotron-3.5-bolt-vllm` (retired Nov 23) | vLLM | passed | 40.1 | 1,963 | 219.4 | 52 | 61 | 143 | 8 | — |

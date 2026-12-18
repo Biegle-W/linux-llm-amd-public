@@ -13,10 +13,10 @@ from shared_storage import NEW_STREAM_MODELS, ensure_model_paths
 from streaming_memory import require_free_ram
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = ROOT / 'runtimes/radiance-2.10.1-gather'
+PIN = ROOT / 'runtimes/radiance-2.10.1-host-fence'
 BINARY = PIN / 'bin/radiance'
-SHA256 = '3772b16f54777798ac2e1970871f20c95193db3758b1713d5df8453453edd491'
-R3D_SHA256 = '564609b0a2e67926b6f01f449cfe8c98545573322de110734573463febb1ec2c'
+SHA256 = '5e571408eebc5f6281228624d2b7d8e6efb902d0a7df40a169306fb467bc222f'
+R3D_SHA256 = 'bced00f8c6a27e0b4158d1752730b33931f6baffcb6704531065f994bd50ce23'
 RKB_SHA256 = '1ef17fb9cf0a5401f8426b110fcc665c9a70ef6c568b7cf01e8141a17c6a92dd'
 PORT = 30041
 LAYOUTS = {
