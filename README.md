@@ -1,6 +1,6 @@
 # Local LLM benchmarks on two Radeon RX 7900 XTX cards
 
-[H3 at 768p](linux/graphics/H3-768P-2026-12-18.md) · Tela completed the five-second clip in 654.4 s. ComfyUI ran out of VRAM at step one. GPU hold pending owner release.
+[H3 at 768p](linux/graphics/H3-768P-2026-12-18.md) · Tela rendered 5 s in 10 min 54 s and 15 s in 52 min 44 s. ComfyUI ran out of VRAM again at step one. A new GPU hold awaits owner release.
 
 [Dual GPU H3 test](linux/graphics/TELA-TP2-2026-12-18.md) · Tela took 139.3 s and ComfyUI 142.4 s from launch to file for one 39-frame H3 clip. Tela needed BF16 transfers with graphs disabled. ComfyUI remains the default.
 
