@@ -1,5 +1,7 @@
 # Graphics model collection
 
+[Standalone Tela ROCm for H3](TELA-ROCM-2026-12-18.md) uses the non-display GPU. ComfyUI remains the default.
+
 **December 15.** [ComfyUI 0.49.0](../hardware/ENGINE-UPDATE-2026-12-15.md) passed all seven saved workflows on both RX 7900 XTX cards.
 
 **November 16: ComfyUI moved to 0.45.5** (a partner-node and templates release; all seven saved workflows re-run, see [the update ledger](../hardware/DAILY-UPDATES.md)).

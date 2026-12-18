@@ -1,5 +1,9 @@
 # Forum optimization sources
 
+## Tela ROCm, December 18, 2026
+
+[Terry, LCZ, December 18](https://lcz.me/topic/3968/1) compared MiniMax H3 FL2VA INT8 ConvRot and the BF16 eight-step Turbo LoRA on one RX 7900 XTX at 832×480 and 1344×768, 124 or 362 frames. The post tested Tela 0.5.21 with streaming and separate ComfyUI attention plugins. Its table lacks a matched 362-frame Tela result at 1344×768. Level1Techs and Digital Spaceport searches returned no matching Tela ROCm report. [Upstream 8441841](https://github.com/jaseyou/tela-rocm/tree/8441841d1109166215120d56eb46c2025e5dcb41) documents gfx1100 and reports TP2 on R9700. [Local installation](../graphics/TELA-ROCM-2026-12-18.md) uses one XTX with the existing FP16 VAE. There is no local speed comparison.
+
 ## Qwen4 and llama.cpp review, December 16, 2026
 
 [Ben Lee, LCZ, December 2026](https://lcz.me/topic/3742) tested Qwen4 UD-Q4_K_M on two RX 7900 XTX cards up to 1M context. [aussie6869, Level1Techs, December 10](https://forum.level1techs.com/t/dual-radeon-7900xtxs-in-a-proxmox-vm-deployment-help/261895) discussed a Proxmox deployment with Qwen3.8-27B Q4_K_M. [Digital Spaceport, October](https://digitalspaceport.com/local-ai-gpu-price-analysis-and-predictions-for-october-2026/) covered hardware pricing. These differ from the local UD-IQ4_XS tool check. [Pinned revisions and local results](ENGINE-UPDATE-2026-12-16.md) record the changes.

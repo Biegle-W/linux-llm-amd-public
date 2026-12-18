@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 18.** [Tela ROCm for MiniMax H3](../graphics/TELA-ROCM-2026-12-18.md) installed alongside ComfyUI with an INT8 encoder and eight-step Turbo LoRA.
+
 - **Dec 18.** [Radiance host-fence and GLM thermal fixes](RADIANCE-GLM-FIXES-2026-12-18.md) · Radiance 2.10.1 host-mailbox fences completed 36 IQ8R streams with zero faults and cleared both latches; `MAYA_GLM_PREFILL_CPU=0` lowered GLM peak CPU temperature from 97 °C to 88 °C.
 
 - **Dec 17.** [Strata and Maya endurance](STRATA-MAYA-SUSTAINED-2026-12-17.md) completed 102 streams. GLM reached 97 °C CPU package temperature. Both Radiance latches remain set.

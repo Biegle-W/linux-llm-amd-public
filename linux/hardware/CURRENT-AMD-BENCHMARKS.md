@@ -1,5 +1,7 @@
 # Current AMD results — December 18, 2026
 
+[Tela ROCm for MiniMax H3](../graphics/TELA-ROCM-2026-12-18.md) is available separately. ComfyUI results and defaults are unchanged.
+
 [Guard audit](GUARD-AUDIT-2026-12-17.md) · The December 12 vLLM client timing has unknown cache reuse.
 
 [Radiance 2.10.1 host-fence and GLM thermal fixes](RADIANCE-GLM-FIXES-2026-12-18.md) passed strict hub checks on IQ4R-V4, IQ8R and GLM, cleared both Radiance latches after a 36-stream isolated IQ8R replay (128K prose 83.7 / Python 176.3 tok/s), and reduced GLM peak CPU temperature from 97 °C to 88 °C.
