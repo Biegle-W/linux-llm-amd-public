@@ -1,5 +1,7 @@
 # Current AMD results — December 18, 2026
 
+[H3 at 768p](../graphics/H3-768P-2026-12-18.md) · Tela completed the five-second clip in 654.4 s. ComfyUI ran out of VRAM at step one. GPU hold pending owner release.
+
 [Dual GPU comparison](../graphics/TELA-TP2-2026-12-18.md) · Tela took 139.3 s and ComfyUI 142.4 s from launch to file for one 39-frame H3 clip. Tela needed BF16 transfers with graphs disabled. ComfyUI remains the default.
 
 [Tela ROCm for MiniMax H3](../graphics/TELA-ROCM-2026-12-18.md) is available separately. ComfyUI results and defaults are unchanged.
