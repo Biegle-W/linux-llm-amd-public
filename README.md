@@ -1,5 +1,7 @@
 # Local LLM benchmarks on two Radeon RX 7900 XTX cards
 
+[December 18 · Tela ROCm for H3](linux/graphics/TELA-ROCM-2026-12-18.md) adds a standalone single-card video option. The two-card ComfyUI workflow remains the default.
+
 [Set up your GPUs](docs/SETUP.md) · [Compare long prompts and sustained generation](docs/BENCHMARKS.md) · [Find a model profile](docs/PROFILES.md) · [Browse raw results](linux/hardware/results/)
 
 Two 24 GB cards, an Intel i5-13600KF and 64 GB of DDR5. How far can this Linux machine go with a model in VRAM, and what changes when it needs RAM or NVMe?
