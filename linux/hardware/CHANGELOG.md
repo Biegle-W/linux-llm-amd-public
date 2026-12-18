@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 18.** [Dual GPU comparison](../graphics/TELA-TP2-2026-12-18.md) · Tela took 139.3 s and ComfyUI 142.4 s from launch to file for one 39-frame H3 clip. Tela needed BF16 transfers with graphs disabled. ComfyUI remains the default.
+
 - **Dec 18.** [Tela ROCm for MiniMax H3](../graphics/TELA-ROCM-2026-12-18.md) installed alongside ComfyUI with an INT8 encoder and eight-step Turbo LoRA.
 
 - **Dec 18.** [Radiance host-fence and GLM thermal fixes](RADIANCE-GLM-FIXES-2026-12-18.md) · Radiance 2.10.1 host-mailbox fences completed 36 IQ8R streams with zero faults and cleared both latches; `MAYA_GLM_PREFILL_CPU=0` lowered GLM peak CPU temperature from 97 °C to 88 °C.
