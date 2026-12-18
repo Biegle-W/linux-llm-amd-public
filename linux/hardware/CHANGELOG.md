@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 18.** [Radiance host-fence and GLM thermal fixes](RADIANCE-GLM-FIXES-2026-12-18.md) · Radiance 2.10.1 host-mailbox fences completed 36 IQ8R streams with zero faults and cleared both latches; `MAYA_GLM_PREFILL_CPU=0` lowered GLM peak CPU temperature from 97 °C to 88 °C.
+
 - **Dec 17.** [Strata and Maya endurance](STRATA-MAYA-SUSTAINED-2026-12-17.md) completed 102 streams. GLM reached 97 °C CPU package temperature. Both Radiance latches remain set.
 
 - **Dec 17.** [Production rankings and sustained generation](AMD-PRODUCTION-2026-12-17.md) · IQ8R stalled on stream 22. GPU work stopped. Retired 1017 weights freed 233 GB. Qwen4 Strata led the three Qwen4 routes in tool use at 67.2/100 and Radiance IQ8R led them in broad accuracy at 32/45.

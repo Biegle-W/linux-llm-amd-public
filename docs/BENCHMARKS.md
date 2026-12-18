@@ -19,7 +19,7 @@ The [December 14 Radiance change](../linux/hardware/RADIANCE-RAM-2026-12-14.md) 
 
 ## How fast is a long answer?
 
-[Strata and Maya endurance](../linux/hardware/STRATA-MAYA-SUSTAINED-2026-12-17.md) · Qwen4 Strata completed 84 streams. At the 128K tier its median client decode was 254.3 tok/s for prose and 422.0 for Python. All six Strata and Maya routes finished. Both Radiance routes remain latched after the IQ8R stall. These streams requested 4,096 output tokens. The linked report lists actual input lengths, time to first content and per-stream measurements.
+[Strata and Maya endurance](../linux/hardware/STRATA-MAYA-SUSTAINED-2026-12-17.md) · Qwen4 Strata completed 84 streams (128K median prose 254.3 / Python 422.0 tok/s) across six finished routes. [December 18 fixes](../linux/hardware/RADIANCE-GLM-FIXES-2026-12-18.md) resolved the IQ8R stall (36 isolated streams, 128K prose 83.7 / Python 176.3 tok/s, zero faults, latches cleared) and cut GLM peak CPU temperature from 97 °C to 88 °C. These streams requested 4,096 output tokens. The linked reports list actual input lengths, time to first content and per-stream measurements.
 
 [DeepSeek 1214 on Maya](../linux/hardware/MAYA-1214-LONG-CONTEXT-2026-12-14.md) retrieved all three codes at every length. With 130,437 input tokens, it took 129.43 s to first token and generated 512 tokens at 11.23 tok/s. The 256K experiment succeeded at 8.58 tok/s. [The deployed limit is 128K](../linux/hardware/MAYA-1214-128K-2026-12-14.md).
 
