@@ -81,7 +81,7 @@ Eight shared API names cover seven model families. AMD and NVIDIA DeepSeek revis
 | Strata Qwen4 | `29ab4f2` + Q4_K down and tool patches plus automatic tool guidance in `runtimes/strata-rdna3-29ab4f2-20261217/` with `dsh/strata-qwen4-35b-a3b-tp2-profile.json` |
 | Maya | `223fb900e78b` (v1.2.22, Dec 17) in `runtimes/daily-update/2026-12-17T-maya/` (rollback: `2026-12-15T-maya-owner/`, v1.2.19) |
 | Strata DeepSeek (retired) | `13eedf552417` (frozen: upstream removed this engine) in `runtimes/daily-update/2026-11-12T-manual/strata-dsv41/src` |
-| Graphics | [Tela ROCm for MiniMax H3](../graphics/TELA-ROCM-2026-12-18.md) is standalone on GPU 1. See [sources](../hardware/FORUM-OPTIMIZATION-SOURCES.md). Default ComfyUI 0.49.0; see `graphics/runtime-versions.json` |
+| Graphics | Isolated [Dual GPU comparison](../graphics/TELA-TP2-2026-12-18.md) passed with pull_bf16 and graphs off after automatic TP2 stalled. [Tela ROCm for MiniMax H3](../graphics/TELA-ROCM-2026-12-18.md) is standalone on GPU 1. See [sources](../hardware/FORUM-OPTIMIZATION-SOURCES.md). Default ComfyUI 0.49.0; see `graphics/runtime-versions.json` |
 <!-- daily-update:end -->
 
 Strata and Maya source/binary/profile/backing identities are sealed per profile in `dsh/qualified-native-profiles.json` and `dsh/qualified-strata-qwen-profiles.json`. Retired legacy pins remain separate; they are not the selected native sources.

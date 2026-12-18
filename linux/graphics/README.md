@@ -1,5 +1,7 @@
 # Graphics model collection
 
+[Two-card H3 test](TELA-TP2-2026-12-18.md) · Tela took 139.3 s and ComfyUI 142.4 s from launch to file for one 39-frame H3 clip. Tela needed BF16 transfers with graphs disabled. ComfyUI remains the default.
+
 [Standalone Tela ROCm for H3](TELA-ROCM-2026-12-18.md) uses the non-display GPU. ComfyUI remains the default.
 
 **December 15.** [ComfyUI 0.49.0](../hardware/ENGINE-UPDATE-2026-12-15.md) passed all seven saved workflows on both RX 7900 XTX cards.

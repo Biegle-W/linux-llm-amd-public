@@ -1,5 +1,7 @@
 # Local LLM benchmarks on two Radeon RX 7900 XTX cards
 
+[Dual GPU H3 test](linux/graphics/TELA-TP2-2026-12-18.md) · Tela took 139.3 s and ComfyUI 142.4 s from launch to file for one 39-frame H3 clip. Tela needed BF16 transfers with graphs disabled. ComfyUI remains the default.
+
 [December 18 · Tela ROCm for H3](linux/graphics/TELA-ROCM-2026-12-18.md) adds a standalone single-card video option. The two-card ComfyUI workflow remains the default.
 
 [Set up your GPUs](docs/SETUP.md) · [Compare long prompts and sustained generation](docs/BENCHMARKS.md) · [Find a model profile](docs/PROFILES.md) · [Browse raw results](linux/hardware/results/)
