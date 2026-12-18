@@ -1,5 +1,7 @@
 # Graphics model collection
 
+[H3 at 768p](H3-768P-2026-12-18.md) · Tela completed the five-second clip in 654.4 s. ComfyUI ran out of VRAM at step one. GPU hold pending owner release.
+
 [Two-card H3 test](TELA-TP2-2026-12-18.md) · Tela took 139.3 s and ComfyUI 142.4 s from launch to file for one 39-frame H3 clip. Tela needed BF16 transfers with graphs disabled. ComfyUI remains the default.
 
 [Standalone Tela ROCm for H3](TELA-ROCM-2026-12-18.md) uses the non-display GPU. ComfyUI remains the default.
