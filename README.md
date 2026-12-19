@@ -1,5 +1,7 @@
 # Local LLM benchmarks on two Radeon RX 7900 XTX cards
 
+[Pending model tests](linux/hardware/FUTURE-MODEL-TEST-PLAN-2026-11-02.md#pending-model-tests) · Meta Muse Glimmer 1.5 and Mistral 5 Nano
+
 [H3 at 768p](linux/graphics/H3-768P-2026-12-18.md) · ComfyUI now limits activation memory for two-GPU H3 video. All seven saved workflows passed. The 15 s production candidate took 50 min 01 s from submission. Earlier cold launches took 49 min 29 s for isolated ComfyUI and 52 min 44 s for Tela.
 
 [Dual GPU H3 test](linux/graphics/TELA-TP2-2026-12-18.md) · Tela took 139.3 s and ComfyUI 142.4 s from launch to file for one 39-frame H3 clip. Tela needed BF16 transfers with graphs disabled. ComfyUI remains the default.

@@ -115,6 +115,8 @@ Use the existing private bearer key and access policy. Keep credentials out of h
 
 ## Open items
 
+**[Pending model tests](../hardware/FUTURE-MODEL-TEST-PLAN-2026-11-02.md#pending-model-tests)** · Meta Muse Glimmer 1.5 and Mistral 5 Nano await separate authorization to run.
+
 **Qwen4 production.** [Strata TP2 and both Radiance variants](../hardware/QWEN4-TP2-PRODUCTION-2026-12-12.md) passed strict hub validation. Review Qwen4 with routine Strata updates and retain the Radiance CPU packing fix. See [quality and generation](../hardware/QWEN4-TP2-QUALITY-2026-12-12.md) and the [source log](../hardware/FORUM-OPTIMIZATION-SOURCES.md#custom-engines-december-12-2026).
 
 1. **Daily engine updates.** Daily agent maintenance runs at 03:00 Toronto time for Maya, llama.cpp, Strata including Qwen4, vLLM, SGLang, Radiance and ComfyUI. Validate eligible updates individually and roll back failed changes. The retired systemd updater stays disabled. DeepSeek Strata remains frozen. llama.cpp has no enabled route.

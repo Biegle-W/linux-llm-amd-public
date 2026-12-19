@@ -2,6 +2,22 @@
   "schema": "amd-short-harness-plan-v1",
   "date": "2026-11-02",
   "status": "plan/source annotation; no model execution",
+  "pending_models": [
+    {
+      "model": "Meta Muse Glimmer 1.5",
+      "added": "2026-12-19",
+      "status": "planned",
+      "test": "strict_dsh_read",
+      "execution_authorized": false
+    },
+    {
+      "model": "Mistral 5 Nano",
+      "added": "2026-12-19",
+      "status": "planned",
+      "test": "strict_dsh_read",
+      "execution_authorized": false
+    }
+  ],
   "sequence": [
     "admit_one_requested_model",
     "one_real_harness_tool_round_trip",
