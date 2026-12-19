@@ -1,7 +1,8 @@
 {
   "backend": "hip-amd",
   "models": [
-    "nemotron-3.5-super-iq3"
+    "nemotron-3.5-super-iq3",
+    "muse-glimmer-1.5-llamacpp"
   ],
   "source_commit": "76559a2ae2a098a09386e04b0a36d6bce6d0f2d7",
   "runtime_overrides": {},

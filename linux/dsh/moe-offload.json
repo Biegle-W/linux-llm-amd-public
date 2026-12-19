@@ -34,6 +34,25 @@
       "validation": "Passed arithmetic, JSON, tool round trip, streaming, residency and fixed ~8K timing trials; near-28K input marker retrieval passed",
       "tensor_split": "21,19",
       "mtp_draft_experts_on_gpu": false
+    },
+    "muse-glimmer-1.5-llamacpp": {
+      "backend": "hip-amd",
+      "context": 131072,
+      "minimum_host_ram_gib": 12,
+      "cpu_expert_layers": [],
+      "host_expert_bytes": 0,
+      "gpu_expert_cache_mib": 0,
+      "kv_cache": "f16",
+      "load_mode": "auto",
+      "memory_placement": "vram_only",
+      "minimum_available_ram_gib": 1,
+      "batch_size": 2048,
+      "ubatch_size": 512,
+      "min_free_vram_gib": 3,
+      "min_start_vram_gib": 21,
+      "device": "ROCm0,ROCm1",
+      "tensor_split": "1,1",
+      "override_tensor": "token_embd.*=ROCm0"
     }
   }
 }

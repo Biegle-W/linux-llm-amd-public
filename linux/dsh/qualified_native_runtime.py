@@ -94,12 +94,12 @@ def require_profile(cfg,record,before_handover=False):
     if actual!=revision or subprocess.run(['git','-C',str(source),'diff','--quiet','HEAD','--'],timeout=10).returncode:
         raise RuntimeError('Qualified native source changed')
     binary=Path(record['binary']);expected=source/record['binary_relative']
-    if (record['binary_relative'] not in ['build-hip/maya','build-hip/maya-ds4','build-hip/strata-dsv41']
+    if (record['binary_relative'] not in ['build-hip/maya','build-hip/maya-ds4','build-hip/maya-nemochonk','build-hip/strata-dsv41']
             or Path(cfg['exe'])!=binary or binary!=expected or Path(cfg['cwd'])!=source
             or not os.access(binary,os.X_OK) or digest(binary)!=record['binary_sha256']):
         raise RuntimeError('Qualified native executable identity changed')
     args=cfg['args']
-    checked_flags=('--max-context','--tp','--reserve-mib','--vram-reserve-mib','--vram-reserve-later-mib','--pack','--glm-pack')
+    checked_flags=('--max-context','--tp','--reserve-mib','--vram-reserve-mib','--vram-reserve-later-mib','--pack','--glm-pack','--model','--gpus','--reserve-gb')
     if (any(a.startswith(f+'=') for a in args for f in checked_flags)
             or any(args.count(f)>1 for f in checked_flags)
             or (args and args[-1] in checked_flags)):
@@ -112,6 +112,8 @@ def require_profile(cfg,record,before_handover=False):
     if value('--max-context') != expected_context:
         raise RuntimeError('Native context differs from the qualified limit of ' + expected_context)
     glm='--glm-pack' in args
+    # Mistral 5 Nano (maya-nemochonk) reads its GGUF in place and splits layers across the named cards itself.
+    nano=record['binary_relative']=='build-hip/maya-nemochonk'
     if glm:
         ram_gb=record.get('glm_ram_gb',8)
         if (record['family']!='maya' or record['binary_relative']!='build-hip/maya'
@@ -121,8 +123,13 @@ def require_profile(cfg,record,before_handover=False):
                 or type(ram_gb) is not int or ram_gb not in (8,24,40)
                 or cfg.get('env',{}).get('MAYA_GLM_RAM_GB')!=str(ram_gb)):
             raise RuntimeError('GLM must retain its tested dual-card placement, RAM tier and disabled fused prefill')
+    elif nano:
+        if (record['family']!='maya' or value('--gpus')!='0,1' or value('--tp') is not None or value('--pack') is not None
+                or value('--model') is None or value('--reserve-gb') is None):
+            raise RuntimeError('Nano must retain its tested dual-card GGUF placement')
     elif value('--tp')!='2':raise RuntimeError('Native placement must retain both tested layer groups')
     reserves=[int(value(flag)) for flag in ['--reserve-mib','--vram-reserve-mib','--vram-reserve-later-mib'] if flag in args]
+    if nano:reserves=[int(float(value('--reserve-gb'))*1024)]
     if not reserves or min(reserves)<MIN_RESERVE_MIB:
         raise RuntimeError('Qualified normal profile must retain at least its 2 GiB requested per-card reserve')
     for key,env_value in cfg.get('env',{}).items():
@@ -130,7 +137,8 @@ def require_profile(cfg,record,before_handover=False):
             raise RuntimeError('Quality-changing expert/prompt skipping must remain disabled')
         if key.endswith('GLM_DISK_SKIP_FROM') and int(env_value)>=0:
             raise RuntimeError('Quality-changing GLM expert skipping must remain disabled')
-    flag='--glm-pack' if '--glm-pack' in args else '--pack';pack=Path(value(flag))
+    flag='--glm-pack' if '--glm-pack' in args else '--pack'
+    pack=Path(value('--model')).parent if nano else Path(value(flag))
     family_root=STREAM_MODELS/('Maya' if record['family']=='maya' else 'Strata')
     if pack!=Path(record['pack']) or not pack.is_relative_to(family_root):
         raise RuntimeError('Qualified native backing location changed')

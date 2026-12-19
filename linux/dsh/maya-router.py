@@ -165,7 +165,8 @@ def startup_floor(cfg):
     """Whole-card free VRAM required once loaded: the profile's requested reserve less 1 GiB, between 1 and 6 GiB.
     Owner choice, November 8 2026: per-card reserves may step down to 2 GiB; 8 GiB profiles keep the 6 GiB floor."""
     args=cfg['args'];flag='--vram-reserve-mib' if '--glm-pack' in args else '--reserve-mib'
-    reserve=int(args[args.index(flag)+1])*1024**2
+    if '--reserve-gb' in args:reserve=int(float(args[args.index('--reserve-gb')+1])*1024**3)
+    else:reserve=int(args[args.index(flag)+1])*1024**2
     return min(6*1024**3,max(1024**3,reserve-1024**3))
 
 

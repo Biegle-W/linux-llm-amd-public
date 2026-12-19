@@ -14,7 +14,7 @@
 
 [Strata and Maya endurance](STRATA-MAYA-SUSTAINED-2026-12-17.md) · Qwen4 Strata completed 84 streams (128K median prose 254.3 / Python 422.0 tok/s). All six Strata and Maya routes finished, and [December 18 fixes](RADIANCE-GLM-FIXES-2026-12-18.md) resolved the IQ8R stall and GLM 97 °C CPU peak. These are separate from the short checks below.
 
-[December 19 validation](ENGINE-UPDATE-2026-12-19.md) · Ten routes are enabled ([Maya 1214](MAYA-1214-128K-2026-12-14.md)). Routes retired since November 9 are marked below (`kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, measured on December 2–17 ([results JSON](results/tooluse-short-shared-2026-12.json)). The December 12 additions were the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). [December 15 maintenance](ENGINE-UPDATE-2026-12-15.md) updated llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. [Maya 1.2.19](MAYA-1-2-19-2026-12-15.md) subsequently passed both routes. Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
+[December 19 validation](ENGINE-UPDATE-2026-12-19.md) · Twelve routes are enabled ([Maya 1214](MAYA-1214-128K-2026-12-14.md); [Mistral 5 Nano and Muse Glimmer 1.5](GLIMMER-NANO-PRODUCTION-2026-12-19.md) since December 19). Routes retired since November 9 are marked below (`kolibri-1.1-iq4_xs` and `ripple-65b-vllm` were retired on December 5). Speed figures in the first table come from the standard short tool-call check (latest check since each route's current engine was installed; none is a sustained or full-context benchmark). **Main quality ranking:** the broad [rank tier](#broad-ranking-test-november-26) (shared with NVIDIA since December 4). **Tool-calling ranking:** the [short tool-use test](#short-tool-use-ranking) on the shared 55-item list, measured on December 2–17 ([results JSON](results/tooluse-short-shared-2026-12.json)). The December 12 additions were the two [Radiance TP2 routes](RADIANCE-PRODUCTION-2026-12-12.md). [December 15 maintenance](ENGINE-UPDATE-2026-12-15.md) updated llama.cpp 1a7536af0de9, Qwen4 Strata-rdna3 30f2e5f, Strata 0.2.32 and ComfyUI 0.49.0. [Maya 1.2.19](MAYA-1-2-19-2026-12-15.md) subsequently passed both routes. Older history lives in the [benchmark history](BENCHMARK-HISTORY.md) and [changelog](CHANGELOG.md).
 
 [Reader comparison](../../README.md#benchmark-results) · [Measurement guide](../../docs/BENCHMARKS.md). SGLang retains the November 9 timing. For vLLM see the [December 12 client measurement](../../docs/WEBSITE-SUMMARY.md#2-speed-standard-short-tool-call-check).
 
@@ -30,6 +30,8 @@
 | `qwen4-35b-strata` | Strata-rdna3 TP2 ec46280 | passed | 49.6 | 4,601.4 | 42.1 | — | — | — | — | 67.2 |
 | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.30 (Dec 19) | passed | 21.0 | 116.0 | 67.1 | — | — | — | — | 64.0 |
 | `glm-5.3-flash-maya` | Maya 1.2.30 (`PREFILL_CPU=0`, Dec 19) | passed | 14.9 | 340.4 | 186.2 | 53 | 62 | 136 | 9 | 53.6 |
+| `mistral-5-nano-maya` | Maya 1.2.31 `maya-nemochonk` (Dec 19) | passed | 92.5 | 1,981.9 | 107.1 | — | — | — | — | 54.9 |
+| `muse-glimmer-1.5-llamacpp` | llama.cpp HIP 76559a2 + DFlash (Dec 19, preloaded repeat) | passed | 228.4 | 1,455.2 | 8.3 | — | — | — | — | 55.4 |
 | `empero-qwen3.8-35b-a3b` (retired Nov 23) | llama.cpp | passed | 173.3 | 2,893 | 47.7 | 53 | 62 | 151 | 6 | — |
 | `inkling-2-mini-q8` (retired Nov 23) | llama.cpp (RDNA3 branch) | passed | 43.0 | 1,508 | 48.7 | — | — | 149# | 7 | — |
 | `nemotron-3.5-bolt-vllm` (retired Nov 23) | vLLM | passed | 40.1 | 1,963 | 219.4 | 52 | 61 | 143 | 8 | — |
@@ -68,13 +70,17 @@ How to read it:
 
 [DeepSeek V4.1 Flash 1214 IQ1_M](DEEPSEEK-1214-IQ1M-2026-12-14.md) · Maya and frozen Strata passed isolated dual-GPU read-tool validation at 8K. llama.cpp loaded with lazy Engram reads but timed out before the first token. No route was added. The short first-step decode samples were 17.60, 7.71 tok/s respectively. These are outside the rankings.
 
+## Mistral 5 Nano and Muse Glimmer 1.5 in production
+
+[Production report](GLIMMER-NANO-PRODUCTION-2026-12-19.md) · Mistral 5 Nano and Muse Glimmer 1.5 are now hub routes, making twelve. `mistral-5-nano-maya` runs Maya 1.2.31 with Maya-M IQ3_S on both cards at 32K. `muse-glimmer-1.5-llamacpp` runs llama.cpp HIP 76559a2 on both cards at 131K with the DFlash drafter and image input. Both passed strict hub validation. With the drafter, Glimmer generated about 19% slower on two cards than on one and read a 25K prompt about 50% faster.
+
 ## Mistral 5 Nano trial
 
 [Mistral 5 Nano](MISTRAL-5-NANO-MAYA-2026-12-19.md) · Maya 1.2.31 `maya-nemochonk` with Maya-M IQ3_S passed isolated dual-GPU read-tool validation at 32K (load 48.5 s, prompt 2,012.8 tok/s, decode 66.4 tok/s in one short sample). No route was added. The figures are outside the rankings.
 
 ## New-model quality tests
 
-[Quality tests](NEW-MODEL-QUALITY-2026-12-19.md) · Muse Glimmer 1.5 scored 38/45 on the broad ranking and 55.4/100 on tool use; Mistral 5 Nano scored 34/45 and 54.9/100. Glimmer also passed a two-card validation at 131K context with the drafter and vision projector loaded. Both remain trials. These trial scores are not part of the route rankings below.
+[Quality tests](NEW-MODEL-QUALITY-2026-12-19.md) · Muse Glimmer 1.5 scored 38/45 on the broad ranking and 55.4/100 on tool use; Mistral 5 Nano scored 34/45 and 54.9/100. Glimmer also passed a two-card validation at 131K context with the drafter and vision projector loaded. Both became routes later that day, and these isolated scores are in the rankings below.
 
 ## Muse Glimmer 1.5 trial
 
@@ -98,7 +104,7 @@ Earlier run — [All nine routes and both Radiance trials](ALL-ROUTES-LONG-CONTE
 
 ## Broad ranking test (November 26)
 
-[December 17 hub runs](AMD-PRODUCTION-2026-12-17.md) refreshed all three Qwen4 entries. The other seven retain their earlier grades.
+[December 17 hub runs](AMD-PRODUCTION-2026-12-17.md) refreshed all three Qwen4 entries. The other seven retain their earlier grades. Mistral 5 Nano and Muse Glimmer 1.5 were graded on [isolated servers on December 19](NEW-MODEL-QUALITY-2026-12-19.md), Glimmer on one card, before they became routes.
 
 Eight shared API names cover seven model families. The DeepSeek revisions differ. Validation now uses the same strict two-step DSH task and client timing definitions. Both servers rank the first 45 frozen items and report core and coverage separately. Historical engine timings retain their original definitions.
 
@@ -106,16 +112,18 @@ The [shared rank tier](../benchmarks/shared/rank/README.md) uses the same first 
 
 | Rank | Route | Strict /45 | Core /30 | Items graded | Minutes |
 |---:|---|---:|---:|---:|---:|
-| 1 | `qwen3.8-flash-next-iq3_xxs` | 37 | 24 | 137 | 14.77 |
-| 2 | `qwen3.8-27b-sglang-dflash2` | 36 | 26 | 134 | 14.84 |
-| 3 | `qwen3.8-27b-vllm` | 34 | 25 | 123 | 14.97 |
-| 4 | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | 32 | 24 | 45 | 29.58 |
-| 4 | `qwen4-35b-radiance-iq8r` | 32 | 21 | 144 | 8.97 |
-| 6 | `qwen4-35b-strata` | 31 | 21 | 144 | 3.62 |
-| 7 | `qwen4-35b-radiance-iq4r` | 30 | 19 | 144 | 4.51 |
-| 8 | `hy4-flash-sq-64-strata` | 28 | 18 | 144 | 16.43 |
-| 9 | `inkling-2-mini-sq-20-strata-2gpu` | 23 | 16 | 144 | 13.94 |
-| 10 | `glm-5.3-flash-maya` | 22 | 16 | 111 | 30.00 |
+| 1 | `muse-glimmer-1.5-llamacpp` | 38 | 26 | 144 | 11.49 |
+| 2 | `qwen3.8-flash-next-iq3_xxs` | 37 | 24 | 137 | 14.77 |
+| 3 | `qwen3.8-27b-sglang-dflash2` | 36 | 26 | 134 | 14.84 |
+| 4 | `qwen3.8-27b-vllm` | 34 | 25 | 123 | 14.97 |
+| 4 | `mistral-5-nano-maya` | 34 | 24 | 144 | 17.29 |
+| 6 | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | 32 | 24 | 45 | 29.58 |
+| 6 | `qwen4-35b-radiance-iq8r` | 32 | 21 | 144 | 8.97 |
+| 8 | `qwen4-35b-strata` | 31 | 21 | 144 | 3.62 |
+| 9 | `qwen4-35b-radiance-iq4r` | 30 | 19 | 144 | 4.51 |
+| 10 | `hy4-flash-sq-64-strata` | 28 | 18 | 144 | 16.43 |
+| 11 | `inkling-2-mini-sq-20-strata-2gpu` | 23 | 16 | 144 | 13.94 |
+| 12 | `glm-5.3-flash-maya` | 22 | 16 | 111 | 30.00 |
 
 [Active results](results/amd-production-2026-12-17.json) include the December 17 Qwen4 grades and the previous seven measurements.
 
@@ -135,8 +143,10 @@ Tool-calling ranking beside the broad test above, run on the **shared 55-item BF
 | 6 | `inkling-2-mini-sq-20-strata-2gpu` | Strata 0.2.23 `strata-inkling` DFlash 2 (Dec 4) | 64.7 | 34 | 4 | 88 | 5.7 |
 | 7 | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.16 (Dec 14) | 64.0 (59.6) | 29 | 5 | 52 | 47.9 |
 | 8 | `qwen4-35b-radiance-iq4r` | Radiance 2.10.1 TP2 (Dec 17) | 59.2 (59.2) | 34 | 3 | 57 | 4.7 |
-| 9 | `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` (Dec 9) | 54.2 (54.2†) | 30 | 3 | 51 | 56.0 |
-| 10 | `glm-5.3-flash-maya` | Maya 1.2.9 (Dec 9) | 53.6 (52.5) | 34 | 2 | 104 | 34.4 |
+| 9 | `muse-glimmer-1.5-llamacpp` | llama.cpp HIP 76559a2 + DFlash, isolated one-card run (Dec 19) | 55.4 | 31 | 3 | — | 5.6 |
+| 10 | `mistral-5-nano-maya` | Maya 1.2.31, isolated run (Dec 19) | 54.9 (53.8) | 35 | 2 | — | 17.8 |
+| 11 | `hy4-flash-sq-64-strata` | Strata 0.2.29 `strata-hy4` (Dec 9) | 54.2 (54.2†) | 30 | 3 | 51 | 56.0 |
+| 12 | `glm-5.3-flash-maya` | Maya 1.2.9 (Dec 9) | 53.6 (52.5) | 34 | 2 | 104 | 34.4 |
 
 - One episode moves the score by 5.6 points, one single-turn item by 1.25; routes a few points apart are not separated (no significance test was run).
 - † Hy4-Flash completed all 40 single-turn items and 9/9 core episodes; the 56-minute item budget ended after 14 of 15 total episodes (1 extra episode unrun).

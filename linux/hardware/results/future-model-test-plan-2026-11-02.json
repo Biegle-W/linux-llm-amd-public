@@ -21,6 +21,10 @@
         "tools_100": 55.4,
         "gbench_six": "6/6",
         "report": "hardware/NEW-MODEL-QUALITY-2026-12-19.md"
+      },
+      "route_2026_12_19": {
+        "route": "muse-glimmer-1.5-llamacpp",
+        "report": "hardware/GLIMMER-NANO-PRODUCTION-2026-12-19.md"
       }
     },
     {
@@ -41,6 +45,10 @@
         "tools_100": 54.9,
         "gbench_six": "2 passed, 4 harness errors",
         "report": "hardware/NEW-MODEL-QUALITY-2026-12-19.md"
+      },
+      "route_2026_12_19": {
+        "route": "mistral-5-nano-maya",
+        "report": "hardware/GLIMMER-NANO-PRODUCTION-2026-12-19.md"
       }
     }
   ],
