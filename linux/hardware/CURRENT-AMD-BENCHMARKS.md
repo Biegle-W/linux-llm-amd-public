@@ -27,7 +27,7 @@
 | `hy4-flash-sq-64-strata` | Strata 0.2.34 `strata-hy4` (Dec 19) | passed | 91.5 | 561.9 | 49.1 | — | — | — | — | 54.2 |
 | `qwen4-35b-radiance-iq4r` | Radiance 2.10.1 TP2 host-fence | passed | 353.5 | 6,418.5 | 57.0 | — | — | — | — | 59.2 |
 | `qwen4-35b-radiance-iq8r` | Radiance 2.10.1 TP2 host-fence | passed | 180.2 | 3,833.0 | 92.1 | — | — | — | — | 66.0 |
-| `qwen4-35b-strata` | Strata-rdna3 TP2 ec46280 | passed | 49.6 | 4,601.4 | 42.1 | — | — | — | — | 67.2 |
+| `qwen4-35b-strata` | Strata-rdna3 TP2 ec46280 | passed | 216.4¶ | 4,214.6¶ | 22.8¶ | — | — | — | — | 67.2 |
 | `deepseek-v4.1-flash-1214-maya-atomic-iq1_m` | Maya 1.2.30 (Dec 19) | passed | 21.0 | 116.0 | 67.1 | — | — | — | — | 64.0 |
 | `glm-5.3-flash-maya` | Maya 1.2.30 (`PREFILL_CPU=0`, Dec 19) | passed | 14.9 | 340.4 | 186.2 | 53 | 62 | 136 | 9 | 53.6 |
 | `mistral-5-nano-maya` | Maya 1.2.31 `maya-nemochonk` (Dec 19) | passed | 92.5 | 1,981.9 | 107.1 | — | — | — | — | 54.9 |
@@ -38,7 +38,7 @@
 | `ripple-65b-vllm` (retired Dec 5) | vLLM TP2 0.34.0 | passed | 28.0 | 764 | 117.6 | 53* | 63* | 134§ | 10 | — |
 | `kolibri-1.1-iq4_xs` (retired Dec 5) | llama.cpp (PR #32891) | passed | 80.3 | 2,466 | 82.8 | — | — | — | — | 44.3 |
 
-Maya 1.2.30, Strata 0.2.34 and Qwen4 use the [shared client clock](QWEN4-TP2-PRODUCTION-2026-12-12.md) with 5.4–7K uncached prompt tokens. Client decode on short, buffered tool calls is sensitive to chunk timing.
+Maya 1.2.30, Strata 0.2.34 and Qwen4 use the [shared client clock](QWEN4-TP2-PRODUCTION-2026-12-12.md) with 5.4–7K uncached prompt tokens. Client decode on short, buffered tool calls is sensitive to chunk timing. ¶ Qwen4 Strata uses the December 17 hub check; the December 19 reading was a [harness timing artifact](QWEN4-TIMING-2026-12-19.md).
 
 How to read it:
 - **Tool call:** one DSH read-tool round trip with about 5.4–7.9K prompt tokens and 25 tool definitions, under the guarded harness ([standard](AMD-ALL-MODELS-SHORT-TOOL-2026-11-07.md)).

@@ -20,7 +20,7 @@ Two 24 GB cards, an Intel i5-13600KF and 64 GB of DDR5. How far can this Linux m
 
 ## Benchmark results
 
-[December 19 engine update](linux/hardware/ENGINE-UPDATE-2026-12-19.md) · Maya 1.2.30, Strata 0.2.34 and Qwen4 RDNA3 ec46280 passed six production routes. The Qwen4 short response differed substantially between the isolated and hub checks.
+[December 19 engine update](linux/hardware/ENGINE-UPDATE-2026-12-19.md) · Maya 1.2.30, Strata 0.2.34 and Qwen4 RDNA3 ec46280 passed six production routes. The Qwen4 hub reading was a [test-harness timing artifact](linux/hardware/QWEN4-TIMING-2026-12-19.md); its speeds now come from the December 17 hub check.
 
 Through December 19, 2026 · one active model at a time · sorted by broad score. Follow a model link for the settings behind the run.
 
@@ -33,7 +33,7 @@ Through December 19, 2026 · one active model at a time · sorted by broad score
 | [Mistral 5 Nano Maya-M IQ3_S · Maya](linux/dsh/mistral-5-nano-maya-profile.json) § | 32,768 | 1,981.9 | 92.5 | 34 | 54.9 |
 | [DeepSeek V4.1 Flash 1214 IQ1_M · Maya](linux/hardware/MAYA-1214-128K-2026-12-14.md) | 131,072 | 116.0 | 21.0 | 32 | 64.0 |
 | [Qwen4 IQ8R · Radiance](linux/hardware/RADIANCE-GLM-FIXES-2026-12-18.md) | 131,072 | 3,833.0 | 180.2 | 32 | 66.0 |
-| [Qwen4 UD-IQ4_XS · Strata](linux/dsh/strata-qwen4-35b-a3b-tp2-profile.json) | 131,072 | 4,601.4 | 49.6 | 31 | 67.2 |
+| [Qwen4 UD-IQ4_XS · Strata](linux/dsh/strata-qwen4-35b-a3b-tp2-profile.json) | 131,072 | 4,214.6 | 216.4 | 31 | 67.2 |
 | [Qwen4 IQ4R-V4 · Radiance](linux/hardware/RADIANCE-GLM-FIXES-2026-12-18.md) | 131,072 | 6,418.5 | 353.5 | 30 | 59.2 |
 | [Hy4-Flash SQ-64 · Strata](linux/dsh/strata-hy4-flash-sq64-2gpu-profile.json) | 32,768 | 561.9 | 91.5 | 28 | 54.2 |
 | [Inkling 2 Mini SQ-20 · Strata](linux/dsh/strata-inkling-sq20-2gpu-profile.json) | 262,144 | 2,210.6 | 157.9 | 23 | 64.7 |
@@ -56,6 +56,6 @@ The test machine uses a PCIe 4.0 x16 switch uplink with x8 to each card. The fir
 ## Explore the evidence
 
 - [GPU startup and reservation checks](linux/hardware/GUARD-AUDIT-2026-12-17.md) · [Storage planning](linux/hardware/MODEL-STORAGE-INVENTORY.md)
-- **Latest measurements** · [Mistral 5 Nano and Muse Glimmer 1.5 routes](linux/hardware/GLIMMER-NANO-PRODUCTION-2026-12-19.md) · [Radiance host-fence & GLM thermal fixes](linux/hardware/RADIANCE-GLM-FIXES-2026-12-18.md) · [Radiance 2.10.1 gather fix](linux/hardware/RADIANCE-GATHER-2026-12-17.md) · [December 19 checks](linux/hardware/ENGINE-UPDATE-2026-12-19.md) · [GLM tuning and DeepSeek cache trials](linux/hardware/MAYA-CACHE-2026-12-15.md) · [Maya 1.2.19](linux/hardware/MAYA-1-2-19-2026-12-15.md) · [December 15 engine checks](linux/hardware/ENGINE-UPDATE-2026-12-15.md) · [Radiance RAM placement](linux/hardware/RADIANCE-RAM-2026-12-14.md) · [DeepSeek 1214 at 128K](linux/hardware/MAYA-1214-128K-2026-12-14.md)
+- **Latest measurements** · [Qwen4 timing artifact](linux/hardware/QWEN4-TIMING-2026-12-19.md) · [Mistral 5 Nano and Muse Glimmer 1.5 routes](linux/hardware/GLIMMER-NANO-PRODUCTION-2026-12-19.md) · [Radiance host-fence & GLM thermal fixes](linux/hardware/RADIANCE-GLM-FIXES-2026-12-18.md) · [Radiance 2.10.1 gather fix](linux/hardware/RADIANCE-GATHER-2026-12-17.md) · [December 19 checks](linux/hardware/ENGINE-UPDATE-2026-12-19.md) · [GLM tuning and DeepSeek cache trials](linux/hardware/MAYA-CACHE-2026-12-15.md) · [Maya 1.2.19](linux/hardware/MAYA-1-2-19-2026-12-15.md) · [December 15 engine checks](linux/hardware/ENGINE-UPDATE-2026-12-15.md) · [Radiance RAM placement](linux/hardware/RADIANCE-RAM-2026-12-14.md) · [DeepSeek 1214 at 128K](linux/hardware/MAYA-1214-128K-2026-12-14.md)
 - **More experiments** · [All benchmark reports](linux/hardware/CURRENT-AMD-BENCHMARKS.md) · [Trials and retired models](TRIALS.md) · [ComfyUI image and video](linux/graphics/README.md)
 - **Project reference** · [Repository map and rules](REFERENCE.md) · [Changelog](linux/hardware/CHANGELOG.md) · [Runtime inventory](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md)

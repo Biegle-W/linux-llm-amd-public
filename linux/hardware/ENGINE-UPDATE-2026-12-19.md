@@ -33,7 +33,7 @@ Updated llama.cpp 76559a2 (inactive), Maya 1.2.30, Qwen4 Strata-rdna3 ec46280, S
 
 ## Strict hub checks
 
-The Qwen4 client measured 230.8 output tokens/s in the isolated check (39 tokens) and 49.6 through the hub (40 tokens). The difference is unresolved. Both calls were short and neither establishes sustained speed. No additional performance tests were run.
+The Qwen4 client measured 230.8 output tokens/s in the isolated check (39 tokens) and 49.6 through the hub (40 tokens). Resolved later the same day: the hub figure was a [harness timing artifact](QWEN4-TIMING-2026-12-19.md), and the engine generated at 146.2 tok/s. Both calls were short and neither establishes sustained speed. No additional performance tests were run.
 
 Each route completed one structured read, its matching result and the exact follow-up, followed by owned unload. Short client timings exclude load. Quality scores and long-context results remain historical.
 
