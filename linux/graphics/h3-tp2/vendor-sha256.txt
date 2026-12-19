@@ -1,3 +1,5 @@
+58789420891f4803def718cc99b229f046d2b24afae0a27c25ea1b4fae17940a  core-rotation-1218/core.py
+a825fb5c06a3cd6c54becb2bab4d865bdac2736b9cfcff298fd702c46375cf78  core-rotation-1218/tp_linear.py
 fe16181ae04aaa7a0c81b0e80f1a4b722389690ad8c97650cb888ef10a6e75ec  core/core.py
 18306ef14957bef50b6eabfb596add7c28742c3d6e691ae7eeea9aa4cb452e26  core/tp_linear.py
 daec94f37f7a210723eb8ecc1750771122d9432ed38f828337b1730301ae1891  custom_nodes/ComfyUI-INT8-Fast-ROCM/convert_to_comfy.py

@@ -1,5 +1,11 @@
 # Forum optimization sources
 
+## Muse Glimmer 1.5, December 18, 2026
+
+[Meta Superintelligence Labs, December 2026](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) reports DeepSWE v1.1 with mini_swe_agent_v2 at xhigh effort. Muse Glimmer 1.5 scores 74.1, Qwen4-35B-A3B 63.0, Qwen3.8-27B 49.1 and Inkling 2 Mini 48.2. The same card reports Intelligence Index v5.0.2 scores of 34, 25, 20 and 20 respectively. [Artificial Analysis, December 18](https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5) separately reports 31 versus 24 for Glimmer and Qwen4 on v5.1. Keep the index versions separate.
+
+Meta describes a dense 30B multimodal model and an INT4 weight / INT8 activation option for AMD. These external evaluations do not establish the performance of that quantization on dual gfx1100 cards at any particular context length. Searches of LCZ, Level1Techs and Digital Spaceport found no matching 1.5 dual-XTX validation. No local weights, runtime or route were added.
+
 ## Tela ROCm, December 18, 2026
 
 [Terry, LCZ, December 18](https://lcz.me/topic/3968/1) compared MiniMax H3 FL2VA INT8 ConvRot and the BF16 eight-step Turbo LoRA on one RX 7900 XTX at 832×480 and 1344×768, 124 or 362 frames. The post tested Tela 0.5.21 with streaming and separate ComfyUI attention plugins. Its table lacks a matched 362-frame Tela result at 1344×768. Level1Techs and Digital Spaceport searches returned no matching Tela ROCm report. [Upstream 8441841](https://github.com/jaseyou/tela-rocm/tree/8441841d1109166215120d56eb46c2025e5dcb41) documents gfx1100 and reports TP2 on R9700. [Local installation](../graphics/TELA-ROCM-2026-12-18.md) uses one XTX with the existing FP16 VAE. [Dual GPU comparison](../graphics/TELA-TP2-2026-12-18.md) used 20 base steps without Turbo.
