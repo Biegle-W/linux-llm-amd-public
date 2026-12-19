@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 18.** [H3 activation rotation retry](../graphics/H3-768P-2026-12-18.md#activation-rotation-retry) · Isolated ComfyUI passed 362 frames at 768p in 49 min 29 s. Both workers unloaded and the GPU hold cleared.
+
 - **Dec 18.** [Isolated ComfyUI at 768p](../graphics/H3-768P-2026-12-18.md#isolated-row-processing) · Chunked quantization with CPU offload passed 5 s. Activation rotation exhausted VRAM at 15 s and triggered a new hold.
 
 - **Dec 18.** [H3 15-second result](../graphics/H3-768P-2026-12-18.md#fifteen-seconds) · Tela finished in 52 min 44 s. The isolated ComfyUI five-second retry triggered a new VRAM hold on both cards.

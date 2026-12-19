@@ -1,6 +1,6 @@
 # Graphics model collection
 
-[H3 at 768p](H3-768P-2026-12-18.md) · For 5 s, isolated ComfyUI took 10 min 34 s and Tela took 10 min 54 s. Only Tela finished 15 s (52 min 44 s). The ComfyUI 15 s VRAM failure triggered a GPU hold.
+[H3 at 768p](H3-768P-2026-12-18.md) · For 5 s, isolated ComfyUI took 10 min 34 s and Tela took 10 min 54 s. For 15 s, isolated ComfyUI finished in 49 min 29 s with smaller activation batches and Tela took 52 min 44 s. GPU hold cleared.
 
 [Two-card H3 test](TELA-TP2-2026-12-18.md) · Tela took 139.3 s and ComfyUI 142.4 s from launch to file for one 39-frame H3 clip. Tela needed BF16 transfers with graphs disabled. ComfyUI remains the default.
 
