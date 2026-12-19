@@ -8,14 +8,23 @@
       "added": "2026-12-19",
       "status": "planned",
       "test": "strict_dsh_read",
-      "execution_authorized": false
+      "execution_authorized": false,
+      "excluded_engines": [
+        "llama.cpp"
+      ],
+      "engine": null
     },
     {
       "model": "Mistral 5 Nano",
       "added": "2026-12-19",
-      "status": "planned",
+      "status": "passed",
       "test": "strict_dsh_read",
-      "execution_authorized": false
+      "execution_authorized": true,
+      "tested": "2026-12-19",
+      "engine": "Maya 1.2.31 maya-nemochonk",
+      "weights": "Maya-M IQ3_S",
+      "context": 32768,
+      "report": "hardware/MISTRAL-5-NANO-MAYA-2026-12-19.md"
     }
   ],
   "sequence": [

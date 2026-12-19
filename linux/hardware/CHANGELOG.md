@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 19.** [Mistral 5 Nano](MISTRAL-5-NANO-MAYA-2026-12-19.md) · Maya 1.2.31 `maya-nemochonk` with Maya-M IQ3_S passed isolated dual-GPU read-tool validation at 32K (load 48.5 s, prompt 2,012.8 tok/s, decode 66.4 tok/s in one short sample). No route was added.
+
 - **Dec 19.** Added Meta Muse Glimmer 1.5 and Mistral 5 Nano to the [model test plan](FUTURE-MODEL-TEST-PLAN-2026-11-02.md#pending-model-tests). No runs scheduled.
 
 - **Dec 19.** [Engine checks](ENGINE-UPDATE-2026-12-19.md) updated llama.cpp 76559a2 (inactive), Maya 1.2.30, Qwen4 Strata-rdna3 ec46280, Strata 0.2.34.
