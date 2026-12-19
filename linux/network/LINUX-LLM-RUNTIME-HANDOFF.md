@@ -115,7 +115,7 @@ Use the existing private bearer key and access policy. Keep credentials out of h
 
 ## Open items
 
-**[Pending model tests](../hardware/FUTURE-MODEL-TEST-PLAN-2026-11-02.md#pending-model-tests)** · Meta Muse Glimmer 1.5 and Mistral 5 Nano await separate authorization to run.
+**[Pending model tests](../hardware/FUTURE-MODEL-TEST-PLAN-2026-11-02.md#pending-model-tests)** · [Mistral 5 Nano](../hardware/MISTRAL-5-NANO-MAYA-2026-12-19.md) passed isolated validation on December 19: Maya 1.2.31 `maya-nemochonk` with Maya-M IQ3_S passed isolated dual-GPU read-tool validation at 32K (load 48.5 s, prompt 2,012.8 tok/s, decode 66.4 tok/s in one short sample). No route was added. Its Maya-M weights (45.93 GB) stay on shared NVMe as trial weights, and the Maya 1.2.31 Nano build is only in the scratch stage `hardware/generated/nano-20261219`. Meta Muse Glimmer 1.5 awaits an engine decision; the owner excluded llama.cpp ([engine review](../hardware/FORUM-OPTIMIZATION-SOURCES.md#muse-glimmer-15-engines-december-19-2026)).
 
 **Qwen4 production.** [Strata TP2 and both Radiance variants](../hardware/QWEN4-TP2-PRODUCTION-2026-12-12.md) passed strict hub validation. Review Qwen4 with routine Strata updates and retain the Radiance CPU packing fix. See [quality and generation](../hardware/QWEN4-TP2-QUALITY-2026-12-12.md) and the [source log](../hardware/FORUM-OPTIMIZATION-SOURCES.md#custom-engines-december-12-2026).
 

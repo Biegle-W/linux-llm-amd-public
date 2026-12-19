@@ -2,12 +2,12 @@
 
 ## Pending model tests
 
-Added December 19, 2026. Both candidates await authorization to run. No weights, engine selection or context limit have been approved.
+Added December 19, 2026. Mistral 5 Nano passed its first check the same day. Muse Glimmer 1.5 awaits an engine decision.
 
 | Candidate | First compatibility check |
 |---|---|
-| Meta Muse Glimmer 1.5 | Verify a gfx1100 runtime and quantization that support the model’s chat template and structured tool calls. Keep [published comparisons](FORUM-OPTIMIZATION-SOURCES.md#muse-glimmer-15-december-18-2026) separate from local results. |
-| Mistral 5 Nano | Check the [Maya 1.2.30 path](https://github.com/mw00/project-maya/releases/tag/v1.2.30) for a supported weight format, tool handling and KV cache requirements on the two RX 7900 XTX cards. |
+| Meta Muse Glimmer 1.5 | Verify a gfx1100 runtime and quantization that support the model’s chat template and structured tool calls. Keep [published comparisons](FORUM-OPTIMIZATION-SOURCES.md#muse-glimmer-15-december-18-2026) separate from local results. The owner excluded llama.cpp on December 19. No released non-llama.cpp engine runs 1.5 on gfx1100 yet ([engine review](FORUM-OPTIMIZATION-SOURCES.md#muse-glimmer-15-engines-december-19-2026)). |
+| Mistral 5 Nano | **Passed December 19.** [Report](MISTRAL-5-NANO-MAYA-2026-12-19.md): Maya 1.2.31 `maya-nemochonk`, Maya-M IQ3_S, both cards, 32,768 context. Not a hub route. |
 
 For each candidate, record the exact revision, quantization, runtime and safe context after storage and memory checks. Test one model at a time. Require one DSH read, matching tool-call and result IDs, an exact marker reply, then owned unload and verified release before switching.
 
