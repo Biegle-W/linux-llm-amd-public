@@ -1,0 +1,68 @@
+--- a/core.py
++++ b/core.py
+@@ -110,6 +110,7 @@
+                 a = a.to(x.dtype)
+         x = M._mod_gate(x, gate_msa, a, mod_segments)
++        del a, h
+         h = M._mod_scale_shift(self.norm2(x), shift_mlp, scale_mlp, mod_segments)
+-        m = self.mlp(h)
++        m = bounded_mlp(self.mlp, h)
+         if which in ("both", "mlp"):
+             dist.all_reduce(m)
+@@ -180,2 +181,18 @@
+           f"fc1_out={b0.mlp.fc1.out_features} 行并行层={n}", flush=True)
+     return n
++
++_seen = False
++def bounded_mlp(mlp, h, limit=32768):
++    global _seen
++    if h.size(0) <= limit:
++        return mlp(h)
++    if not _seen:
++        print("H3 bounded MLP", tuple(h.shape), limit, flush=True)
++        _seen = True
++    for start in range(0, h.size(0), limit):
++        part = mlp(h[start:start+limit])
++        if start == 0:
++            out = h if part.dtype == h.dtype else torch.empty_like(h, dtype=part.dtype)
++        out[start:start+limit].copy_(part)
++        del part
++    return out
+--- a/tp_linear.py
++++ b/tp_linear.py
+@@ -23,11 +23,8 @@
+
+     def qr(x):
+-        y, s = orig(x)
+         sh = _SHARED["scale"]
+         if sh is None:
+-            return y, s
+-        xf = x.float()
+-        y = torch.floor(xf / sh + 0.5).clamp_(-128, 127).to(torch.int8)
+-        return y, sh
++            return orig(x)
++        return quant(x, sh), sh
+
+     fk.triton_quantize_rowwise = qr
+@@ -58,5 +55,6 @@
+             s = forced
+         else:
+-            s = (xr.float().abs().amax(dim=1, keepdim=True) / 127.0).clamp_min(1e-30)
++            s = scale(xr)
++        del xr
+         if dist.is_initialized():
+             dist.all_reduce(s, op=dist.ReduceOp.MAX)
+@@ -81,2 +79,13 @@
+     lin.forward = fwd
+     lin._tp_row_installed = True
++
++def scale(x):
++    return torch.cat([(v.float().abs().amax(dim=1,keepdim=True) / 127.0).clamp_min(1e-30) for v in x.split(1024)])
++def quant(x,sh):
++    y=torch.empty(x.shape,device=x.device,dtype=torch.int8)
++    for start in range(0,len(x),1024):
++        block=x[start:start+1024].float()
++        y[start:start+1024]=torch.floor(block/sh[start:start+1024]+0.5).clamp_(-128,127).to(torch.int8)
++    return y
++
++print("H3 isolated row blocks 1024",flush=True)

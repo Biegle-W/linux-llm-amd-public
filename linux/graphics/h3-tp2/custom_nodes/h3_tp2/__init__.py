@@ -304,3 +304,29 @@ if RANK == 0 and FOLLOWER:
             pass
 
     PromptServer.instance.app.middlewares.append(_forward_interrupt)
+
+
+def _scope_tp2_memory(executor, mm):
+    """ComfyUI runs one queued prompt at a time in each rank."""
+    original = executor.execute_async
+
+    async def execute_async(self, prompt, *args, **kwargs):
+        if not any(node.get("class_type") == "H3TP2UNetLoader" for node in prompt.values()):
+            return await original(self, prompt, *args, **kwargs)
+        previous = mm.vram_state, mm.DISABLE_SMART_MEMORY, mm.EXTRA_RESERVED_VRAM
+        try:
+            mm.vram_state = mm.VRAMState.NO_VRAM
+            mm.DISABLE_SMART_MEMORY = True
+            mm.EXTRA_RESERVED_VRAM = 4 * 1024**3
+            print("[h3_tp2] scoped CPU offload enabled", flush=True)
+            return await original(self, prompt, *args, **kwargs)
+        finally:
+            mm.vram_state, mm.DISABLE_SMART_MEMORY, mm.EXTRA_RESERVED_VRAM = previous
+            print("[h3_tp2] memory settings restored", flush=True)
+
+    executor.execute_async = execute_async
+
+
+if RANK in (0, 1) and "execution" in sys.modules:
+    import comfy.model_management as _mm
+    _scope_tp2_memory(sys.modules["execution"].PromptExecutor, _mm)

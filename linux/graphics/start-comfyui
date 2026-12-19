@@ -48,7 +48,7 @@ common=(--extra-model-paths-config "$paths"
     --disable-dynamic-vram --cache-none --disable-partner-nodes)
 if [[ "$mode" == tp2 ]]; then
     python3 "$repo/graphics/h3-tp2/verify_vendor.py"
-    export COMFY_ROOT="$runtime" H3_TP2_CORE="$repo/runtime/h3-tp2/core" H3_TP2_DEVICES="$devices"
+    export COMFY_ROOT="$runtime" H3_TP2_CORE="$repo/runtime/h3-tp2/core-rotation-1218" H3_TP2_DEVICES="$devices"
     cmd=("$runtime/.venv/bin/python" "$repo/graphics/h3-tp2/tp2_pair.py"
         --cuda-device all --default-device 0 --listen 127.0.0.1 --port 8188
         "${common[@]}" --use-ck-attention)
