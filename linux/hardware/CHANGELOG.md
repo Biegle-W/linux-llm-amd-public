@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 19.** Added Meta Muse Glimmer 1.5 and Mistral 5 Nano to the [model test plan](FUTURE-MODEL-TEST-PLAN-2026-11-02.md#pending-model-tests). No runs scheduled.
+
 - **Dec 19.** [Engine checks](ENGINE-UPDATE-2026-12-19.md) updated llama.cpp 76559a2 (inactive), Maya 1.2.30, Qwen4 Strata-rdna3 ec46280, Strata 0.2.34.
 
 - **Dec 18.** [ComfyUI H3 production promotion](../graphics/H3-768P-2026-12-18.md#production-promotion) · Bounded activation batches and per-job CPU offload passed all seven workflows and the 362-frame regression. [Muse Glimmer 1.5 evidence](FORUM-OPTIMIZATION-SOURCES.md#muse-glimmer-15-december-18-2026) reviewed separately.

@@ -1,6 +1,17 @@
 # Future model checks and benchmark guardrails — November 2, 2026
 
-**November 22, 2026:** the quality step for a new model is now the [quick quality test](quant-eval/quick/README.md), run once per new model or weight file; existing routes are not rerun. The loading, guard and unload steps below still apply.
+## Pending model tests
+
+Added December 19, 2026. Both candidates await authorization to run. No weights, engine selection or context limit have been approved.
+
+| Candidate | First compatibility check |
+|---|---|
+| Meta Muse Glimmer 1.5 | Verify a gfx1100 runtime and quantization that support the model’s chat template and structured tool calls. Keep [published comparisons](FORUM-OPTIMIZATION-SOURCES.md#muse-glimmer-15-december-18-2026) separate from local results. |
+| Mistral 5 Nano | Check the [Maya 1.2.30 path](https://github.com/mw00/project-maya/releases/tag/v1.2.30) for a supported weight format, tool handling and KV cache requirements on the two RX 7900 XTX cards. |
+
+For each candidate, record the exact revision, quantization, runtime and safe context after storage and memory checks. Test one model at a time. Require one DSH read, matching tool-call and result IDs, an exact marker reply, then owned unload and verified release before switching.
+
+The December 4 policy supersedes the November 22 quality step. Run quality or comparative benchmarks only on a separate request. The [machine-readable queue](results/future-model-test-plan-2026-11-02.json) is independent of daily engine maintenance.
 
 The normal sequence is **admit one model → one short harness tool round trip →
 unload and verify release → switch to the next model**. Apply this to future
@@ -140,7 +151,7 @@ Source of truth: [MoE profiles](../dsh/moe-offload.json),
 [swap policy](swap_activity.py). Exact source hashes and the reusable result
 template are in [structured policy](results/future-model-test-plan-2026-11-02.json).
 
-## Status
+## Status on November 2, 2026
 
 Documentation/source review only. No model was loaded, unloaded or switched by
 creating this plan. No new functional result, throughput or memory peak is claimed.
