@@ -6,13 +6,14 @@
     {
       "model": "Meta Muse Glimmer 1.5",
       "added": "2026-12-19",
-      "status": "planned",
+      "status": "passed",
       "test": "strict_dsh_read",
-      "execution_authorized": false,
-      "excluded_engines": [
-        "llama.cpp"
-      ],
-      "engine": null
+      "execution_authorized": true,
+      "engine": "llama.cpp HIP 76559a2 (owner stopgap; llama.cpp not preferred)",
+      "tested": "2026-12-19",
+      "weights": "Meta INT4 Q4_K GGUF",
+      "context": 32768,
+      "report": "hardware/MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md"
     },
     {
       "model": "Mistral 5 Nano",

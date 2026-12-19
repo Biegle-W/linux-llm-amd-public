@@ -1,6 +1,8 @@
 # Local LLM benchmarks on two Radeon RX 7900 XTX cards
 
-[Mistral 5 Nano trial](linux/hardware/MISTRAL-5-NANO-MAYA-2026-12-19.md) · Maya 1.2.31 `maya-nemochonk` with Maya-M IQ3_S passed isolated dual-GPU read-tool validation at 32K (load 48.5 s, prompt 2,012.8 tok/s, decode 66.4 tok/s in one short sample). No route was added. [Muse Glimmer 1.5](linux/hardware/FUTURE-MODEL-TEST-PLAN-2026-11-02.md#pending-model-tests) is still pending.
+[Mistral 5 Nano trial](linux/hardware/MISTRAL-5-NANO-MAYA-2026-12-19.md) · Maya 1.2.31 `maya-nemochonk` with Maya-M IQ3_S passed isolated dual-GPU read-tool validation at 32K (load 48.5 s, prompt 2,012.8 tok/s, decode 66.4 tok/s in one short sample). No route was added.
+
+[Muse Glimmer 1.5 trial](linux/hardware/MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md) · llama.cpp HIP 76559a2 with Meta’s official INT4 Q4_K GGUF passed isolated single-GPU read-tool validation at 32K, with and without the DFlash drafter (engine decode 41.7 and 103.9 tok/s in one short sample each). No route was added.
 
 [H3 at 768p](linux/graphics/H3-768P-2026-12-18.md) · ComfyUI now limits activation memory for two-GPU H3 video. All seven saved workflows passed. The 15 s production candidate took 50 min 01 s from submission. Earlier cold launches took 49 min 29 s for isolated ComfyUI and 52 min 44 s for Tela.
 
