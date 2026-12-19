@@ -1,6 +1,6 @@
 {
- "method": "Every file from the ComfyUI output folder; PNG pixels and encoded MP4 video/audio unchanged; embedded generation/workflow metadata removed",
- "count": 79,
+ "method": "Every file from the ComfyUI output folder, plus clips from dated reports marked curated (each with a JPEG poster); PNG pixels and encoded MP4 video/audio unchanged; embedded generation/workflow metadata removed",
+ "count": 81,
  "artifacts": [
   {
    "file": "comfy-latest-20261105/graphics-flux-i2i_00001_.png",
@@ -1065,6 +1065,77 @@
    "pixels_unchanged": true,
    "bytes": 23170016,
    "sha256": "a5c2a692737b87d3636174b7edae8ce740de3df13b7aab5bcea7234efa11a99e"
+  },
+  {
+   "file": "h3-20261218/h3-market-1344x768-362f.mp4",
+   "generated": "2026-12-18",
+   "source_sha256": "e69de7b6bac4701ee5c836fc58aef24c179ae29fae1e228dbacc39cbfae99db1",
+   "curated": true,
+   "title": "Rainy night market, 15 seconds (production)",
+   "report": "../H3-768P-2026-12-18.md#production-promotion",
+   "prompt": "A continuous cinematic street-level tracking shot of a bustling canal-side night market in the rain at blue hour. A courier in a bright yellow raincoat rides a red vintage scooter from left to right across the foreground, tires spraying water from a puddle. The camera pans right with the scooter. Behind it, steam curls from a noodle stall, pedestrians carry translucent umbrellas under glowing amber paper lanterns, and a small wooden boat glides beneath a stone bridge. Rippling gold and teal reflections shimmer on wet cobblestones and canal water. Natural realistic motion, crisp detail, no cuts, no lettering. Audio: steady rain, scooter engine, water splashing and soft crowd murmur. No music.",
+   "model": "MiniMax H3 FL2VA pruned INT8 ConvRot with the projected Qwen3-VL 8B FP8 text encoder",
+   "engine": "ComfyUI 0.49.0, bounded TP2 core on two RX 7900 XTX",
+   "width": 1344,
+   "height": 768,
+   "frames": 362,
+   "fps": 24,
+   "steps": 20,
+   "sampler": "res_multistep",
+   "cfg": 1,
+   "seed": 731942,
+   "audio": true,
+   "seconds": 3001.25,
+   "seconds_measure": "submission to file, excluding server launch",
+   "web_reencode": false,
+   "poster_seconds": 4,
+   "kind": "video",
+   "streams": [
+    "h264",
+    "aac"
+   ],
+   "streams_copied": true,
+   "duration_seconds": 15.083,
+   "poster": "h3-20261218/h3-market-1344x768-362f.poster.jpg",
+   "poster_sha256": "eb80174291f6717464fb4a312774c71a29165fb08648481938cf7655bd120aa8",
+   "bytes": 13085995,
+   "sha256": "c4006a586f095f822d8ca0ba10e5deddd6f013652a870f3de5a55ff78d6a23db"
+  },
+  {
+   "file": "h3-20261218/tela-sailboat-608x352-39f.mp4",
+   "generated": "2026-12-18",
+   "source_sha256": "a7286c91755fbbb952bd644ec1e344cc7e12edc7b3efbc92febf150eca81fb67",
+   "curated": true,
+   "title": "Tela ROCm single-card validation",
+   "report": "../TELA-ROCM-2026-12-18.md#guarded-validation",
+   "prompt": "A blue sailboat crosses a quiet lake at dawn.",
+   "model": "MiniMax H3 FL2VA pruned INT8 ConvRot with the Qwen3-VL 32B INT8 ConvRot text encoder and the FL2V turbo 8-step LoRA",
+   "engine": "Tela ROCm 0.5.23 (jaseyou/tela-rocm 8441841) on one RX 7900 XTX",
+   "width": 608,
+   "height": 352,
+   "frames": 39,
+   "fps": 24,
+   "steps": 8,
+   "sampler": "euler",
+   "cfg": 1,
+   "seed": 42,
+   "audio": true,
+   "seconds": 66.45,
+   "seconds_measure": "guarded run including startup and model loading; Tela reported 18.42 s internally",
+   "engine_seconds": 18.42,
+   "web_reencode": false,
+   "poster_seconds": 0,
+   "kind": "video",
+   "streams": [
+    "h264",
+    "aac"
+   ],
+   "streams_copied": true,
+   "duration_seconds": 1.625,
+   "poster": "h3-20261218/tela-sailboat-608x352-39f.poster.jpg",
+   "poster_sha256": "5eb15601ebc6c5c2eec6227a90b25bf6510d85330f5be3ef579443e622a1d97e",
+   "bytes": 351480,
+   "sha256": "cd2516477d9a155dc602be35255d3bfd09d2e57b898cd953e6ff7003793ee5d6"
   }
  ]
 }

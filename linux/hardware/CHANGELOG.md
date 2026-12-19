@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 19.** [MiniMax H3 sample clips](../graphics/samples/README.md) · Published the 15-second 1344×768 production market clip from the [ComfyUI promotion](../graphics/H3-768P-2026-12-18.md#production-promotion) and the [Tela ROCm](../graphics/TELA-ROCM-2026-12-18.md#guarded-validation) sailboat validation as metadata-free stream copies with posters. `export-samples.py --add` records such report clips in the media manifest and keeps them on refresh.
+
 - **Dec 19.** [Qwen4 timing artifact](QWEN4-TIMING-2026-12-19.md) · The Qwen4 hub reading of 49.6 tok/s was a validation-harness artifact: per-chunk progress fsyncs were timed as decode. The engine generated at 146.2 tok/s in that run. Published figures now use the December 17 hub check (216.4 tok/s), and the harness writes progress off the timed loop.
 
 - **Dec 19.** [New routes](GLIMMER-NANO-PRODUCTION-2026-12-19.md) · Mistral 5 Nano and Muse Glimmer 1.5 are now hub routes, making twelve. `mistral-5-nano-maya` runs Maya 1.2.31 with Maya-M IQ3_S on both cards at 32K. `muse-glimmer-1.5-llamacpp` runs llama.cpp HIP 76559a2 on both cards at 131K with the DFlash drafter and image input. Both passed strict hub validation. With the drafter, Glimmer generated about 19% slower on two cards than on one and read a 25K prompt about 50% faster.
