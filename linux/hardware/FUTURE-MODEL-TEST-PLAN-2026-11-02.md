@@ -2,7 +2,7 @@
 
 ## Pending model tests
 
-Added December 19, 2026. Mistral 5 Nano passed its first check the same day. Muse Glimmer 1.5 passed on llama.cpp the same day, chosen by the owner as a stopgap.
+Added December 19, 2026. Both candidates passed their checks and [became hub routes](GLIMMER-NANO-PRODUCTION-2026-12-19.md) the same day: `mistral-5-nano-maya` and `muse-glimmer-1.5-llamacpp`. llama.cpp is the owner's stopgap for Glimmer.
 
 | Candidate | First compatibility check |
 |---|---|

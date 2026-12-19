@@ -657,7 +657,7 @@ class Maya(Engine):
     url = 'https://github.com/mw00/project-maya.git'
     src = ROOT/'maya/upstream'
     pin = ROOT/'maya/runtime.json'
-    binaries = ('maya', 'maya-ds4')
+    binaries = ('maya', 'maya-ds4', 'maya-nemochonk')
     # Kernel parity tests run on each GPU before install (as for 1.1.24). hip_prefill_fused_parity
     # is recorded but not blocking: that path failed parity on gfx1100 and production disables it
     # (MAYA_GLM_PREFILL_FUSED=0 in the GLM profile).

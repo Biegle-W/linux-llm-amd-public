@@ -27,5 +27,11 @@
     "name": "DeepSeek-V4.1-Flash-1214 Maya AtomicChat IQ1_M (128K, dual AMD, CPU/NVMe)",
     "context": 131072,
     "enabled": true
+  },
+  "mistral-5-nano-maya": {
+    "config": "mistral-5-nano-maya-profile.json",
+    "name": "Mistral 5 Nano 95B-A7B Maya-M IQ3_S (32K, dual AMD, VRAM experts, built-in MTP)",
+    "context": 32768,
+    "enabled": true
   }
 }

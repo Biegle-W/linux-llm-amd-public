@@ -278,6 +278,58 @@
       "evidence": "hardware/generated/daily-update/2026-12-19T-maya-b/maya",
       "transport": "Dual-card layer groups; no direct peer-copy claim",
       "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."
+    },
+    "mistral-5-nano-maya": {
+      "status": "requires-local-validation",
+      "family": "maya",
+      "source": "/opt/local-llm/qualified-sources/maya-3c63a56cafd8",
+      "source_commit": "3c63a56cafd8337439cfb52b659a878f877fd1b1",
+      "binary": "/opt/local-llm/qualified-sources/maya-3c63a56cafd8/build-hip/maya-nemochonk",
+      "binary_relative": "build-hip/maya-nemochonk",
+      "binary_sha256": "d8343520413fe6da3815a44f78f281e32b30813650e4270dbb65df7fc0cd26fe",
+      "config_sha256": "1200199880bff0c8ad0e2e96084ed083d8d73dbeb5b892d66c4a9240959354ed",
+      "pack": "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M",
+      "pack_metadata_sha256": {
+        "tokenizer/chat_template.jinja": "2ad40121a3faf537e7c3e74cce0317d1695849261b2669f344a0ca12941303a0",
+        "tokenizer/merges.txt": "44af2089c26f43ba855ed2f8527422075707f63d0476416c096e82477c311526",
+        "tokenizer/token_type.json": "e2d67522315833e4d40242d4c92a1841060f6b658e1644baa7a51e37af78adca",
+        "tokenizer/tokenizer.json": "f316484fbeea168e1c33a6bdd339f421f32c2afc894258ce9bcba596792e45e3",
+        "tokenizer/vocab.json": "d672caf0307106d7679a72eeb3dc4b2ed97fbaacd773029725f8e8271a0ebf16"
+      },
+      "tokenizer": "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M/tokenizer",
+      "backing_identity": {
+        "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M/tokenizer/chat_template.jinja": {
+          "bytes": 17947,
+          "sha256": "2ad40121a3faf537e7c3e74cce0317d1695849261b2669f344a0ca12941303a0"
+        },
+        "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M/tokenizer/merges.txt": {
+          "bytes": 6578656,
+          "sha256": "44af2089c26f43ba855ed2f8527422075707f63d0476416c096e82477c311526"
+        },
+        "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M/tokenizer/token_type.json": {
+          "bytes": 786432,
+          "sha256": "e2d67522315833e4d40242d4c92a1841060f6b658e1644baa7a51e37af78adca"
+        },
+        "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M/tokenizer/tokenizer.json": {
+          "bytes": 631,
+          "sha256": "f316484fbeea168e1c33a6bdd339f421f32c2afc894258ce9bcba596792e45e3"
+        },
+        "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M/tokenizer/vocab.json": {
+          "bytes": 6513539,
+          "sha256": "d672caf0307106d7679a72eeb3dc4b2ed97fbaacd773029725f8e8271a0ebf16"
+        },
+        "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M/NemoChonk-Nano-95B-A7B-Preview-Maya-M-IQ3_S-00001-of-00002.gguf": {
+          "bytes": 44439694368,
+          "sha256": "c2afe4bb13be7054a80157b44d08cba43b4bdc80a8510599bda156ade72867cf"
+        },
+        "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M/NemoChonk-Nano-95B-A7B-Preview-Maya-M-IQ3_S-00002-of-00002.gguf": {
+          "bytes": 1486456320,
+          "sha256": "ed452dcadc52b7f4b52e8201aea7e4862c13f3bc04f2c29de4bfe8814045ae9f"
+        }
+      },
+      "evidence": "hardware/generated/nano-20261219/maya-32k",
+      "transport": "Dual-card layer groups; no direct peer-copy claim",
+      "reference_note": "Source-host content references; local device/inode/mtime seals omitted. Independent local qualification required."
     }
   }
 }

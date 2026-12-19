@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 19.** [New routes](GLIMMER-NANO-PRODUCTION-2026-12-19.md) · Mistral 5 Nano and Muse Glimmer 1.5 are now hub routes, making twelve. `mistral-5-nano-maya` runs Maya 1.2.31 with Maya-M IQ3_S on both cards at 32K. `muse-glimmer-1.5-llamacpp` runs llama.cpp HIP 76559a2 on both cards at 131K with the DFlash drafter and image input. Both passed strict hub validation. With the drafter, Glimmer generated about 19% slower on two cards than on one and read a 25K prompt about 50% faster.
+
 - **Dec 19.** [New-model quality tests](NEW-MODEL-QUALITY-2026-12-19.md) · Muse Glimmer 1.5 scored 38/45 on the broad ranking and 55.4/100 on tool use; Mistral 5 Nano scored 34/45 and 54.9/100. Glimmer also passed a two-card validation at 131K context with the drafter and vision projector loaded. Both remain trials.
 
 - **Dec 19.** [Muse Glimmer 1.5](MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md) · llama.cpp HIP 76559a2 with Meta’s official INT4 Q4_K GGUF passed isolated single-GPU read-tool validation at 32K, with and without the DFlash drafter (engine decode 41.7 and 103.9 tok/s in one short sample each). No route was added.

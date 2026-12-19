@@ -1,0 +1,70 @@
+{
+  "args": [
+    "--serve",
+    "--backend",
+    "hip",
+    "--model",
+    "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M/NemoChonk-Nano-95B-A7B-Preview-Maya-M-IQ3_S-00001-of-00002.gguf",
+    "--max-context",
+    "32768",
+    "--kv",
+    "auto",
+    "--gpus",
+    "0,1",
+    "--reserve-gb",
+    "2.0",
+    "--drafting",
+    "auto"
+  ],
+  "backend": "hip",
+  "chat_template": "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M/tokenizer/chat_template.jinja",
+  "cwd": "/opt/local-llm/qualified-sources/maya-3c63a56cafd8",
+  "engine_ready_s": 1800,
+  "exe": "/opt/local-llm/qualified-sources/maya-3c63a56cafd8/build-hip/maya-nemochonk",
+  "gpu": [
+    0,
+    1
+  ],
+  "host": "127.0.0.1",
+  "idle_unload_s": 0,
+  "installer": {
+    "family": "nemochonk",
+    "quant": "NemoChonk-Nano-95B-A7B-Preview-Maya-M",
+    "nemochonk_quant": "maya-m",
+    "mtp": "builtin",
+    "drafting": "auto"
+  },
+  "lib_dirs": [
+    "/opt/local-llm/llm-tools/rocm-sdk/opt/rocm-7.2.3/lib"
+  ],
+  "log": "/opt/local-llm/dsh/logs/maya-mistral-5-nano-maya.log",
+  "mcp_servers": {},
+  "model_name": "mistral-5-nano-maya",
+  "open_browser": false,
+  "parallel": 1,
+  "port": 18032,
+  "reasoning_effort": "high",
+  "resource_guard_policy": "owner-headroom-v1",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "min_p": 0.005
+  },
+  "split_skip_if_fits": false,
+  "startup_free_vram_gib": 0.125,
+  "tokenizer": "/opt/local-llm/models/streaming/Maya/NemoChonk-Nano-Maya-M/tokenizer",
+  "worker_memory_limits": {
+    "memory.high": "max",
+    "memory.max": 65017118720,
+    "memory.swap.max": 36000755712
+  },
+  "worker_swap_max_bytes": null,
+  "local_validation": {
+    "status": "requires-local-validation",
+    "source_commit": "3c63a56cafd8337439cfb52b659a878f877fd1b1",
+    "binary_sha256": "d8343520413fe6da3815a44f78f281e32b30813650e4270dbb65df7fc0cd26fe",
+    "config_sha256": "1200199880bff0c8ad0e2e96084ed083d8d73dbeb5b892d66c4a9240959354ed",
+    "scope": "Sanitized source-host short-test reference; independently qualify and seal on the receiving host.",
+    "evidence": "hardware/generated/nano-20261219/maya-32k"
+  }
+}

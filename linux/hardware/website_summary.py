@@ -36,6 +36,10 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
      'Maya 1.2.30 (`7faecada4bf6`)', 131072, '231.47 GB, shared NVMe SSD', 'Partly in system memory (RAM expert tier, streamed from SSD)'),
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS GGUF',
      'Maya 1.2.30 (`7faecada4bf6`, `MAYA_GLM_PREFILL_CPU=0`)', 32768, '96.5 GB, second NVMe SSD', 'Partly in system memory (40 GB RAM tier, streamed from SSD)'),
+    ('mistral-5-nano-maya', 'Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview) Maya-M IQ3_S GGUF',
+     'Maya 1.2.31 (`3c63a56cafd8`) `maya-nemochonk`', 32768, '45.93 GB, shared NVMe SSD', 'VRAM (both cards, layer split; 121 of 14,336 routed experts in RAM)'),
+    ('muse-glimmer-1.5-llamacpp', 'Muse Glimmer 1.5 30B Meta INT4 Q4_K GGUF + DFlash drafter + vision projector',
+     'llama.cpp HIP `76559a2ae2a0`', 131072, '19.23 GB, shared SATA SSD', 'VRAM only (both cards, layer split)'),
     ('qwen4-35b-radiance-iq4r', 'Qwen4-35B-A3B IQ4R-V4 DFlash2', 'Radiance 2.10.1 fb0b4a3cfdf4 + CPU packing, gather fix and host fences', 131072, '42.8 GB, second NVMe SSD', 'TP2, BF16 KV, RAM n-grams, P2P on'),
     ('qwen4-35b-radiance-iq8r', 'Qwen4-35B-A3B IQ8R DFlash2', 'Radiance 2.10.1 fb0b4a3cfdf4 + CPU packing, gather fix and host fences', 131072, '58.2 GB, second NVMe SSD', 'TP2, BF16 KV, RAM n-grams, P2P off'),
     ('qwen4-35b-strata', 'Qwen4-35B-A3B Unsloth UD-IQ4_XS GGUF (packed for Strata)',
@@ -48,11 +52,12 @@ ROUTES = [  # id, model and quant, engine and version, context, weights (size, d
 SPEED = {  # id: (prefill t/s, TTFT s, decode t/s or None, prompt tokens, answer tokens, date, evidence)
     'qwen3.8-27b-sglang-dflash2': (1736, 3.86, 208.5, 6705, 80, '2026-11-09', 'hardware/results/AMD-ALL-MODELS-TOOL-AND-QUALITY-2026-11-09.json'),
 }
-CLIENT_ONLY = {'qwen3.8-27b-vllm', 'glm-5.3-flash-maya', 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m', 'hy4-flash-sq-64-strata', 'inkling-2-mini-sq-20-strata-2gpu', 'qwen3.8-flash-next-iq3_xxs', 'qwen4-35b-radiance-iq4r', 'qwen4-35b-radiance-iq8r', 'qwen4-35b-strata'}
+CLIENT_ONLY = {'mistral-5-nano-maya', 'muse-glimmer-1.5-llamacpp', 'qwen3.8-27b-vllm', 'glm-5.3-flash-maya', 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m', 'hy4-flash-sq-64-strata', 'inkling-2-mini-sq-20-strata-2gpu', 'qwen3.8-flash-next-iq3_xxs', 'qwen4-35b-radiance-iq4r', 'qwen4-35b-radiance-iq8r', 'qwen4-35b-strata'}
 SPEED_NOTES = [
     'Qwen4 Strata TP2 passed on December 19 and both Radiance routes and GLM passed on December 18.',
     'Flash-Next, Inkling and Hy4-Flash passed strict DSH checks on Strata 0.2.34 on December 19.',
     'Maya 1.2.30 passed with GLM and DeepSeek 1214 on December 19.',
+    'Mistral 5 Nano and Muse Glimmer 1.5 passed strict hub checks on December 19, when they became routes. The Glimmer entry is its preloaded repeat: llama.cpp loads the model on the first request, so the first run included the load in its first-token time.',
     'The historical Qwen3.8-27B SGLang measurement uses the November 9 method.',
     'Decode here is a short burst (23–121 answer tokens), not a sustained rate.',
     'Each evidence link is the page that records the check or the engine update it followed; the raw per-request timings stay in the private stage folders.',
@@ -92,18 +97,22 @@ TOOLUSE = [  # route, model and quant, engine at the run, score, single/40, epis
     ('qwen4-35b-radiance-iq8r', 'Qwen4-35B-A3B IQ8R', 'Radiance 2.10.1 TP2 (Dec 17)', 66.0, 35, 4, 63.8, 'complete (15/15 episodes)'),
     ('hy4-flash-sq-64-strata', 'Hy4-Flash SQ-64', 'Strata 0.2.29 `strata-hy4` (Dec 9)', 54.2, 30, 3, 54.2, 'core complete; 1 of 6 extra episodes cut by the 56-min budget'),
     ('glm-5.3-flash-maya', 'GLM-5.3-Flash Maya-S v2 IQ2_XXS', 'Maya 1.2.9 (Dec 9)', 53.6, 34, 2, 52.5, 'complete (15/15 episodes)'),
+    ('muse-glimmer-1.5-llamacpp', 'Muse Glimmer 1.5 INT4 Q4_K + DFlash', 'llama.cpp HIP 76559a2, isolated one-card run (Dec 19)', 55.4, 31, 3, None, 'complete'),
+    ('mistral-5-nano-maya', 'Mistral 5 Nano Maya-M IQ3_S', 'Maya 1.2.31, isolated run (Dec 19)', 54.9, 35, 2, 53.8, 'complete (15/15 episodes)'),
 ]
-BROAD = [  # rank, route, correct/45, core/30, coverage through December 17
-    (1, 'qwen3.8-flash-next-iq3_xxs', 37, 24, 137),
-    (2, 'qwen3.8-27b-sglang-dflash2', 36, 26, 134),
-    (3, 'qwen3.8-27b-vllm', 34, 25, 123),
-    (4, 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m', 32, 24, 45),
-    (4, 'qwen4-35b-radiance-iq8r', 32, 21, 144),
-    (6, 'qwen4-35b-strata', 31, 21, 144),
-    (7, 'qwen4-35b-radiance-iq4r', 30, 19, 144),
-    (8, 'hy4-flash-sq-64-strata', 28, 18, 144),
-    (9, 'inkling-2-mini-sq-20-strata-2gpu', 23, 16, 144),
-    (10, 'glm-5.3-flash-maya', 22, 16, 111),
+BROAD = [  # rank, route, correct/45, core/30, coverage through December 19
+    (1, 'muse-glimmer-1.5-llamacpp', 38, 26, 144),
+    (2, 'qwen3.8-flash-next-iq3_xxs', 37, 24, 137),
+    (3, 'qwen3.8-27b-sglang-dflash2', 36, 26, 134),
+    (4, 'qwen3.8-27b-vllm', 34, 25, 123),
+    (4, 'mistral-5-nano-maya', 34, 24, 144),
+    (6, 'deepseek-v4.1-flash-1214-maya-atomic-iq1_m', 32, 24, 45),
+    (6, 'qwen4-35b-radiance-iq8r', 32, 21, 144),
+    (8, 'qwen4-35b-strata', 31, 21, 144),
+    (9, 'qwen4-35b-radiance-iq4r', 30, 19, 144),
+    (10, 'hy4-flash-sq-64-strata', 28, 18, 144),
+    (11, 'inkling-2-mini-sq-20-strata-2gpu', 23, 16, 144),
+    (12, 'glm-5.3-flash-maya', 22, 16, 111),
 ]
 RANKING_216 = [  # model, best route, correct/216, score, 95% interval, code/20, instr/32, knowledge/60, math/40, reasoning/32, tools/32, other engines
     ('Qwen3.8-Flash-Next IQ3_XXS', 'qwen3.8-flash-next-iq3_xxs', 169, '78.2%', '72.3-83.2%', 12, 30, 48, 33, 23, 23,
@@ -127,10 +136,10 @@ QUICK = [  # model, route, agent core/12, agent extra/8, tool calls/16, general/
 # 6. Trials (not router entries) ---------------------------------------------------------------------------
 TRIALS = [
     ('Muse Glimmer 1.5 INT4 Q4_K', 'llama.cpp HIP 76559a2, one RX 7900 XTX card, 32,768 context', '2026-12-19',
-     'passed the strict tool check with and without the DFlash drafter; quality tests: 38/45 broad, 55.4/100 tools; two-card 131K validation passed; engine decode 41.7 and 103.9 t/s in one short sample each; a 6,073-token prompt read at about 990 t/s',
+     'became the route `muse-glimmer-1.5-llamacpp` on December 19 (two cards, 131,072 context); passed the strict tool check with and without the DFlash drafter; quality tests: 38/45 broad, 55.4/100 tools; two-card 131K validation passed; engine decode 41.7 and 103.9 t/s in one short sample each; a 6,073-token prompt read at about 990 t/s',
      'hardware/MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md'),
     ('Mistral 5 Nano Maya-M IQ3_S', 'Maya 1.2.31 isolated build, both RX 7900 XTX cards, 32,768 context', '2026-12-19',
-     'passed the strict tool check; quality tests: 34/45 broad, 54.9/100 tools; one short sample read a 5,631-token prompt at 2,012.8 t/s and decoded at 66.4 t/s; load 48.5 s',
+     'became the route `mistral-5-nano-maya` on December 19; passed the strict tool check; quality tests: 34/45 broad, 54.9/100 tools; one short sample read a 5,631-token prompt at 2,012.8 t/s and decoded at 66.4 t/s; load 48.5 s',
      'hardware/MISTRAL-5-NANO-MAYA-2026-12-19.md'),
     ('DeepSeek V4.1 Flash 1214 IQ1_M', 'two RX 7900 XTX cards, 8K context', '2026-12-14',
      'Maya 1.2.16 passed at 17.60 tok/s and frozen Strata passed at 7.71 tok/s. llama.cpp HIP timed out before the first token',
@@ -171,6 +180,7 @@ def render():
          f'Machine-readable summary for biegle.ca (read every 6 hours). AMD server only (two RX 7900 XTX); the NVIDIA server has its own repository. '
          f'Updated {UPDATED}, in the same commit as any change to the routes or the results. Generated by `linux/hardware/website_summary.py` from the dated reports; '
          f'links point at the evidence.', '']
+    L += [f'[New routes]({GH}hardware/GLIMMER-NANO-PRODUCTION-2026-12-19.md) · Mistral 5 Nano and Muse Glimmer 1.5 are now hub routes, making twelve. `mistral-5-nano-maya` runs Maya 1.2.31 with Maya-M IQ3_S on both cards at 32K. `muse-glimmer-1.5-llamacpp` runs llama.cpp HIP 76559a2 on both cards at 131K with the DFlash drafter and image input. Both passed strict hub validation. With the drafter, Glimmer generated about 19% slower on two cards than on one and read a 25K prompt about 50% faster.', '']
     L += [f'[H3 at 768p]({GH}graphics/H3-768P-2026-12-18.md) · ComfyUI now limits activation memory for two-GPU H3 video. All seven saved workflows passed. The 15 s production candidate took 50 min 01 s from submission. Earlier cold launches took 49 min 29 s for isolated ComfyUI and 52 min 44 s for Tela.', '']
     L += [f'[Dual GPU H3 test]({GH}graphics/TELA-TP2-2026-12-18.md) · Tela took 139.3 s and ComfyUI 142.4 s from launch to file for one 39-frame H3 clip. Tela needed BF16 transfers with graphs disabled. ComfyUI remains the default.', '']
     L += [f'[Tela ROCm for H3]({GH}graphics/TELA-ROCM-2026-12-18.md) · Standalone single-card graphics install. ComfyUI remains the default.', '']
@@ -205,8 +215,10 @@ def render():
           '| qwen4-35b-strata | 5,729 / 40 | 4,601.4 | 1.25 | 49.6 | 0 | 2026-12-19 |',
           '| qwen4-35b-radiance-iq4r | 5,734 / 56 | 6,418.5 | 0.89 | 353.5 | 0 | 2026-12-18 |',
           '| qwen4-35b-radiance-iq8r | 5,737 / 41 | 3,833.0 | 1.50 | 180.2 | 0 | 2026-12-18 |',
-          '| qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |', '',
-          'One strict DSH run per entry, load excluded. Eight entries reported zero cached tokens. Cache reuse for Qwen3.8-27B vLLM is unknown. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.', '',
+          '| qwen3.8-27b-vllm | 5,825 / 38 | 1,721.1 | 3.38 | 193.1 | Unknown | 2026-12-12 |',
+          '| mistral-5-nano-maya | 5,629 / 38 | 1,981.9 | 2.84 | 92.5 | 0 | 2026-12-19 |',
+          '| muse-glimmer-1.5-llamacpp | 6,072 / 76 | 1,455.2 | 4.17 | 228.4 | 0 | 2026-12-19 |', '',
+          'One strict DSH run per entry, load excluded. Ten entries reported zero cached tokens. Cache reuse for Qwen3.8-27B vLLM is unknown. Gross prompt rate includes any cache reuse. Client decode uses the first and last meaningful streamed deltas and can be distorted by buffering.', '',
           '### Historical speed records', '',
           'One DSH read-tool round trip through the hub from a cold start: about 6.2-7.6K prompt tokens and 25 tool definitions. '
           'Historical rows use earlier client timing estimates. For new comparisons use dsh-client-v1 effective prefill, client first token and client decode. Report cache state, prompt and answer counts, build, context and storage. Report the first valid run and label any repeat separately.', '',
@@ -222,7 +234,7 @@ def render():
     L += ['', '## 4. Quality ranking', '',
           'The active tables include Maya 1214 and exclude both retired 1017 routes.', '',
           '**Standard (owner, November 26): the broad ranking test.** A broad mix (knowledge, math, code, instructions, reasoning, tool calls) in 15 minutes for smaller models and 30 for large ones. '
-          'Each route answers a 30-item core and up to 144 items. All reached the 45-item ranking checkpoint. Qwen4 grades come from December 17 production runs. '
+          'Each route answers a 30-item core and up to 144 items. All reached the 45-item ranking checkpoint. Qwen4 grades come from December 17 production runs. Mistral 5 Nano and Muse Glimmer 1.5 grades come from isolated December 19 runs, Glimmer on one card. '
           'Temperature zero, thinking off.', '',
           '| Rank | Route | Correct /45 | Core /30 | Items answered in budget |', '|---:|---|---:|---:|---:|']
     L += [f'| {b[0]} | `{public.get(b[1],b[1])}` | {b[2]} | {b[3]} | {b[4]} |' for b in BROAD]
@@ -231,7 +243,7 @@ def render():
           '### Tool-calling ranking: short tool-use test (shared 55-item list, December 2-17)', '',
           'The exact same 55-item BFCL v4 list the NVIDIA server runs (`benchmarks/shared/tooluse-short-manifest.json`, seed 20261122): 40 single-turn tool-calling items '
           '(parallel calls, irrelevance, simple calls) and 9 core multi-turn episodes; score = 50 x single-turn correct / 40 + 50 x episodes passed / 9, out of 100. '
-          'Larger models (the large group) also run 6 extra episodes, shown as a 15-episode score. Measured for the ten active routes on December 2-17 through the hub at temperature 0.6.', '',
+          'Larger models (the large group) also run 6 extra episodes, shown as a 15-episode score. Measured for ten routes on December 2-17 through the hub at temperature 0.6. Mistral 5 Nano and Muse Glimmer 1.5 were measured on isolated servers on December 19, before they became routes.', '',
           '| Rank | Route | Model and quant | Engine at the run | Score /100 | Single-turn /40 | Episodes /9 | 15-episode score | Coverage |',
           '|---:|---|---|---|---:|---:|---:|---:|---|']
     prev, rank = None, 0

@@ -23,7 +23,7 @@ class Retirement(unittest.TestCase):
 
     def test_both_xs_aliases_remain_and_retired_s_cannot_be_selected(self):
         models = catalog(ROOT)
-        self.assertEqual(len(models), 10)  # Includes both AMD-only Radiance routes.
+        self.assertEqual(len(models), 12)  # Includes the AMD-only Radiance, Nano and Glimmer routes.
         for model in ['kolibri-1.1-iq4_xs', 'ripple-65b-vllm']:  # retired by owner Dec 5, weights kept
             self.assertNotIn(model, models)
         for model in ['empero-qwen3.8-35b-a3b', 'nemotron-3.5-bolt-vllm', 'inkling-2-mini-q8', 'inkling-2-mini-sq-20-strata']:  # retired by owner Nov 23, weights kept

@@ -1,10 +1,8 @@
 # Local LLM benchmarks on two Radeon RX 7900 XTX cards
 
-[New-model quality tests](linux/hardware/NEW-MODEL-QUALITY-2026-12-19.md) · Muse Glimmer 1.5 scored 38/45 on the broad ranking and 55.4/100 on tool use; Mistral 5 Nano scored 34/45 and 54.9/100. Glimmer also passed a two-card validation at 131K context with the drafter and vision projector loaded. Both remain trials.
+[New routes](linux/hardware/GLIMMER-NANO-PRODUCTION-2026-12-19.md) · Mistral 5 Nano and Muse Glimmer 1.5 are now hub routes, making twelve. `mistral-5-nano-maya` runs Maya 1.2.31 with Maya-M IQ3_S on both cards at 32K. `muse-glimmer-1.5-llamacpp` runs llama.cpp HIP 76559a2 on both cards at 131K with the DFlash drafter and image input. Both passed strict hub validation. With the drafter, Glimmer generated about 19% slower on two cards than on one and read a 25K prompt about 50% faster.
 
-[Mistral 5 Nano trial](linux/hardware/MISTRAL-5-NANO-MAYA-2026-12-19.md) · Maya 1.2.31 `maya-nemochonk` with Maya-M IQ3_S passed isolated dual-GPU read-tool validation at 32K (load 48.5 s, prompt 2,012.8 tok/s, decode 66.4 tok/s in one short sample). No route was added.
-
-[Muse Glimmer 1.5 trial](linux/hardware/MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md) · llama.cpp HIP 76559a2 with Meta’s official INT4 Q4_K GGUF passed isolated single-GPU read-tool validation at 32K, with and without the DFlash drafter (engine decode 41.7 and 103.9 tok/s in one short sample each). No route was added.
+[New-model quality tests](linux/hardware/NEW-MODEL-QUALITY-2026-12-19.md) · Muse Glimmer 1.5 scored 38/45 on the broad ranking and 55.4/100 on tool use; Mistral 5 Nano scored 34/45 and 54.9/100, both on isolated servers before they became routes.
 
 [H3 at 768p](linux/graphics/H3-768P-2026-12-18.md) · ComfyUI now limits activation memory for two-GPU H3 video. All seven saved workflows passed. The 15 s production candidate took 50 min 01 s from submission. Earlier cold launches took 49 min 29 s for isolated ComfyUI and 52 min 44 s for Tela.
 
@@ -17,7 +15,7 @@
 Two 24 GB cards, an Intel i5-13600KF and 64 GB of DDR5. How far can this Linux machine go with a model in VRAM, and what changes when it needs RAM or NVMe?
 
 - **For tool use**, Qwen3.8-27B on SGLang scored **77.1/100**. Its weights and draft model fit on the two cards.
-- **For broad accuracy**, Flash-Next on Strata led with **37/45**. It streams experts from NVMe.
+- **For broad accuracy**, Muse Glimmer 1.5 on llama.cpp scored **38/45** in an isolated run, one item ahead of Flash-Next on Strata, which streams experts from NVMe.
 - **For long Qwen4 prompts**, dual-GPU Strata retrieved three codes from 130,579 tokens in **19.56 s**. Radiance runs both quantizations with a corrected two-GPU gather kernel. [See the two workloads side by side](docs/BENCHMARKS.md).
 
 ## Benchmark results
@@ -28,9 +26,11 @@ Through December 19, 2026 · one active model at a time · sorted by broad score
 
 | Model / engine | Context limit | Prompt tok/s | Decode tok/s | Broad /45 | Tools /100 |
 |---|---:|---:|---:|---:|---:|
-| [Flash-Next IQ3_XXS · Strata](linux/dsh/strata-iq3-upstream-profile.json) | 262,144 | 1,408.9 | 197.2 | **37** | 66.5 |
+| [Muse Glimmer 1.5 INT4 Q4_K · llama.cpp + DFlash](linux/hardware/GLIMMER-NANO-PRODUCTION-2026-12-19.md) § | 131,072 | 1,455.2 | 228.4 | **38** | 55.4 |
+| [Flash-Next IQ3_XXS · Strata](linux/dsh/strata-iq3-upstream-profile.json) | 262,144 | 1,408.9 | 197.2 | 37 | 66.5 |
 | [Qwen3.8-27B W4A16 · SGLang + DFlash2](linux/dsh/sglang-profiles.json) † | 163,840 | 1,736 | 208.5 | 36 | **77.1** |
 | [Qwen3.8-27B W4A16 · vLLM](linux/vllm/start-qwen-rocm) ‡ | 163,840 | 1,721.1 | 193.1 | 34 | 66.5 |
+| [Mistral 5 Nano Maya-M IQ3_S · Maya](linux/dsh/mistral-5-nano-maya-profile.json) § | 32,768 | 1,981.9 | 92.5 | 34 | 54.9 |
 | [DeepSeek V4.1 Flash 1214 IQ1_M · Maya](linux/hardware/MAYA-1214-128K-2026-12-14.md) | 131,072 | 116.0 | 21.0 | 32 | 64.0 |
 | [Qwen4 IQ8R · Radiance](linux/hardware/RADIANCE-GLM-FIXES-2026-12-18.md) | 131,072 | 3,833.0 | 180.2 | 32 | 66.0 |
 | [Qwen4 UD-IQ4_XS · Strata](linux/dsh/strata-qwen4-35b-a3b-tp2-profile.json) | 131,072 | 4,601.4 | 49.6 | 31 | 67.2 |
@@ -41,7 +41,7 @@ Through December 19, 2026 · one active model at a time · sorted by broad score
 
 **Read the speed columns as short bursts.** The client timed a streamed tool call with about 5,400–7,000 input tokens and 23–93 answer tokens. Model loading is excluded. Prompt rate divides input tokens by time to first token. Buffering can skew decode. Context is the configured limit, not the measured input length.
 
-† SGLang uses the November 9 timing method. ‡ vLLM uses the December 12 client measurement with unknown cache reuse. The other eight rows had zero cached tokens. Quality tests ran separately, sometimes on earlier builds. [Dates, builds and cache state](docs/WEBSITE-SUMMARY.md) · [Scoring and measurement guide](docs/BENCHMARKS.md)
+† SGLang uses the November 9 timing method. ‡ vLLM uses the December 12 client measurement with unknown cache reuse. The other ten rows had zero cached tokens. § Added December 19. Their quality scores come from isolated runs that day, Glimmer's on one card; the Glimmer speeds are from its preloaded repeat. Quality tests ran separately, sometimes on earlier builds. [Dates, builds and cache state](docs/WEBSITE-SUMMARY.md) · [Scoring and measurement guide](docs/BENCHMARKS.md)
 
 [Radiance host-fence and GLM thermal fixes](linux/hardware/RADIANCE-GLM-FIXES-2026-12-18.md) · Radiance 2.10.1 host-mailbox fences completed 36 isolated IQ8R streams (128K prose 83.7 / Python 176.3 tok/s) with zero faults and cleared both latches; `MAYA_GLM_PREFILL_CPU=0` cut GLM peak CPU temperature from 97 °C to 88 °C. [Strata and Maya endurance](linux/hardware/STRATA-MAYA-SUSTAINED-2026-12-17.md) completed 102 streams across six routes (Qwen4 Strata 128K prose 254.3 / Python 422.0 tok/s).
 
@@ -56,6 +56,6 @@ The test machine uses a PCIe 4.0 x16 switch uplink with x8 to each card. The fir
 ## Explore the evidence
 
 - [GPU startup and reservation checks](linux/hardware/GUARD-AUDIT-2026-12-17.md) · [Storage planning](linux/hardware/MODEL-STORAGE-INVENTORY.md)
-- **Latest measurements** · [Radiance host-fence & GLM thermal fixes](linux/hardware/RADIANCE-GLM-FIXES-2026-12-18.md) · [Radiance 2.10.1 gather fix](linux/hardware/RADIANCE-GATHER-2026-12-17.md) · [December 19 checks](linux/hardware/ENGINE-UPDATE-2026-12-19.md) · [GLM tuning and DeepSeek cache trials](linux/hardware/MAYA-CACHE-2026-12-15.md) · [Maya 1.2.19](linux/hardware/MAYA-1-2-19-2026-12-15.md) · [December 15 engine checks](linux/hardware/ENGINE-UPDATE-2026-12-15.md) · [Radiance RAM placement](linux/hardware/RADIANCE-RAM-2026-12-14.md) · [DeepSeek 1214 at 128K](linux/hardware/MAYA-1214-128K-2026-12-14.md)
+- **Latest measurements** · [Mistral 5 Nano and Muse Glimmer 1.5 routes](linux/hardware/GLIMMER-NANO-PRODUCTION-2026-12-19.md) · [Radiance host-fence & GLM thermal fixes](linux/hardware/RADIANCE-GLM-FIXES-2026-12-18.md) · [Radiance 2.10.1 gather fix](linux/hardware/RADIANCE-GATHER-2026-12-17.md) · [December 19 checks](linux/hardware/ENGINE-UPDATE-2026-12-19.md) · [GLM tuning and DeepSeek cache trials](linux/hardware/MAYA-CACHE-2026-12-15.md) · [Maya 1.2.19](linux/hardware/MAYA-1-2-19-2026-12-15.md) · [December 15 engine checks](linux/hardware/ENGINE-UPDATE-2026-12-15.md) · [Radiance RAM placement](linux/hardware/RADIANCE-RAM-2026-12-14.md) · [DeepSeek 1214 at 128K](linux/hardware/MAYA-1214-128K-2026-12-14.md)
 - **More experiments** · [All benchmark reports](linux/hardware/CURRENT-AMD-BENCHMARKS.md) · [Trials and retired models](TRIALS.md) · [ComfyUI image and video](linux/graphics/README.md)
 - **Project reference** · [Repository map and rules](REFERENCE.md) · [Changelog](linux/hardware/CHANGELOG.md) · [Runtime inventory](linux/network/LINUX-LLM-RUNTIME-HANDOFF.md)

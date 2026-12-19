@@ -9,12 +9,14 @@ The December 17 tracker classified the weights. Filesystem counters on the same 
 | Drive | Mount | FS | Used | Available | Active weights |
 |---|---|---|---:|---:|---|
 | System NVMe | `/` | ext4 | 34.51% | 588.6 GB | Streaming packs, tokenizers and profiles |
-| Shared NVMe | `/mnt/shared-nvme` | exFAT | 65.82% | 341.9 GB | GLM, DeepSeek 1214 IQ1_M (231.5 GB), Flash-Next, Inkling, Hy4-Flash and Radiance (101.0 GB) |
-| Shared SATA | `/mnt/shared` | exFAT | 24.95% | 750.6 GB | Qwen3.8-27B, Qwen4 Strata and ComfyUI |
+| Shared NVMe | `/mnt/shared-nvme` | exFAT | 70.41% | 296.0 GB | GLM, DeepSeek 1214 IQ1_M (231.5 GB), Flash-Next, Inkling, Hy4-Flash and Radiance (101.0 GB), Mistral 5 Nano (45.9 GB) |
+| Shared SATA | `/mnt/shared` | exFAT | 29.79% | 702.3 GB | Qwen3.8-27B, Qwen4 Strata and ComfyUI, Muse Glimmer 1.5 (19.2 GB) |
 
 The shared NVMe has about 241.9 GB of headroom before the 90% limit. Always run the placement check first. [Removing the retired 1017 set](AMD-PRODUCTION-2026-12-17.md) freed 233 GB. Rollback requires reacquiring those weights.
 
 ## Recent storage changes
+
+- **December 19.** Mistral 5 Nano Maya-M IQ3_S (45.93 GB, shared NVMe) and Muse Glimmer 1.5 INT4 Q4_K with its drafter and projector (19.23 GB, shared SATA) became active route weights. The shared drive rows above were measured that day.
 
 - **Dec 9:** Pruned superseded `hardware/generated/` engine build trees (Maya Dec 1–8 stages, old llama/Strata builds; live builds + 1 rollback per engine and all daily-update logs retained), reclaiming ~21 GB on `/` (31% → 29%). Fixed `hardware/weights_tracker.py` to follow multi-hop symlinks and track `.strata` files (`0 missing refs`, `0.0 GB` unused on `shared NVMe (`/mnt/shared-nvme`)`).
 - **Dec 7:** Large weight files of GLM (96.5 GB), DeepSeek UD-IQ1_S (217/233 GB) and Flash-Next (78 GB) moved to `shared NVMe (`/mnt/shared-nvme`)/LLM-Models`, and Qwen4-35B (52 GB) to `shared SATA (`/mnt/shared`)/GGUF-Models`; old paths under `models/streaming/` are symlinks. System SSD 82% → 31% ([report](WEIGHTS-MOVE-2026-12-07.md)).

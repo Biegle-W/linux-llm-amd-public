@@ -33,6 +33,8 @@ NAMES = {
     'hy4-flash-sq-64-strata': 'Hy4-Flash SQ-64 · Strata (2 GPU)',
     'qwen4-35b-strata': 'Qwen4 35B-A3B · Strata DFlash2',
     'glm-5.3-flash-maya': 'GLM 5.3 Flash · Maya',
+    'mistral-5-nano-maya': 'Mistral 5 Nano Maya-M · Maya',
+    'muse-glimmer-1.5-llamacpp': 'Muse Glimmer 1.5 · llama.cpp DFlash',
 }
 
 
