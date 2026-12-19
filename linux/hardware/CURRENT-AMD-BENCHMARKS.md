@@ -72,6 +72,10 @@ How to read it:
 
 [Mistral 5 Nano](MISTRAL-5-NANO-MAYA-2026-12-19.md) · Maya 1.2.31 `maya-nemochonk` with Maya-M IQ3_S passed isolated dual-GPU read-tool validation at 32K (load 48.5 s, prompt 2,012.8 tok/s, decode 66.4 tok/s in one short sample). No route was added. The figures are outside the rankings.
 
+## Muse Glimmer 1.5 trial
+
+[Muse Glimmer 1.5](MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md) · llama.cpp HIP 76559a2 with Meta’s official INT4 Q4_K GGUF passed isolated single-GPU read-tool validation at 32K, with and without the DFlash drafter (engine decode 41.7 and 103.9 tok/s in one short sample each). No route was added. The figures are outside the rankings.
+
 ## Long-context retrieval
 
 [Maya 1214](MAYA-1214-LONG-CONTEXT-2026-12-14.md) · Maya 1214 retrieved all three codes in order and generated 512 tokens at 32K, 64K, 128K and 256K. Production now uses 128K. Decode rates were 10.07 / 11.58 / 11.23 / 8.58 tok/s respectively.
