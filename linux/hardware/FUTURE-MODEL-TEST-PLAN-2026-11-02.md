@@ -6,8 +6,8 @@ Added December 19, 2026. Mistral 5 Nano passed its first check the same day. Mus
 
 | Candidate | First compatibility check |
 |---|---|
-| Meta Muse Glimmer 1.5 | **Passed December 19.** [Report](MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md): llama.cpp HIP 76559a2, Meta INT4 Q4_K GGUF, one card, 32,768 context, with and without DFlash. Not a hub route. The owner prefers another engine once one supports 1.5 on gfx1100 ([engine review](FORUM-OPTIMIZATION-SOURCES.md#muse-glimmer-15-engines-december-19-2026)). Keep [published comparisons](FORUM-OPTIMIZATION-SOURCES.md#muse-glimmer-15-december-18-2026) separate from local results. |
-| Mistral 5 Nano | **Passed December 19.** [Report](MISTRAL-5-NANO-MAYA-2026-12-19.md): Maya 1.2.31 `maya-nemochonk`, Maya-M IQ3_S, both cards, 32,768 context. Not a hub route. |
+| Meta Muse Glimmer 1.5 | **Passed December 19; [quality tests](NEW-MODEL-QUALITY-2026-12-19.md) 38/45 broad, 55.4 tools.** [Report](MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md): llama.cpp HIP 76559a2, Meta INT4 Q4_K GGUF, one card, 32,768 context, with and without DFlash. Not a hub route. The owner prefers another engine once one supports 1.5 on gfx1100 ([engine review](FORUM-OPTIMIZATION-SOURCES.md#muse-glimmer-15-engines-december-19-2026)). Keep [published comparisons](FORUM-OPTIMIZATION-SOURCES.md#muse-glimmer-15-december-18-2026) separate from local results. |
+| Mistral 5 Nano | **Passed December 19; [quality tests](NEW-MODEL-QUALITY-2026-12-19.md) 34/45 broad, 54.9 tools.** [Report](MISTRAL-5-NANO-MAYA-2026-12-19.md): Maya 1.2.31 `maya-nemochonk`, Maya-M IQ3_S, both cards, 32,768 context. Not a hub route. |
 
 For each candidate, record the exact revision, quantization, runtime and safe context after storage and memory checks. Test one model at a time. Require one DSH read, matching tool-call and result IDs, an exact marker reply, then owned unload and verified release before switching.
 
