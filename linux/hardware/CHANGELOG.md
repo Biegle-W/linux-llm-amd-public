@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 19.** [Engine checks](ENGINE-UPDATE-2026-12-19.md) updated llama.cpp 76559a2 (inactive), Maya 1.2.30, Qwen4 Strata-rdna3 ec46280, Strata 0.2.34.
+
 - **Dec 18.** [ComfyUI H3 production promotion](../graphics/H3-768P-2026-12-18.md#production-promotion) · Bounded activation batches and per-job CPU offload passed all seven workflows and the 362-frame regression. [Muse Glimmer 1.5 evidence](FORUM-OPTIMIZATION-SOURCES.md#muse-glimmer-15-december-18-2026) reviewed separately.
 
 - **Dec 18.** [H3 activation rotation retry](../graphics/H3-768P-2026-12-18.md#activation-rotation-retry) · Isolated ComfyUI passed 362 frames at 768p in 49 min 29 s. Both workers unloaded and the GPU hold cleared.

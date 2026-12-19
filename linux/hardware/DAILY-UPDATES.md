@@ -4,6 +4,10 @@ Daily agent maintenance runs at 03:00 Toronto time for Maya, llama.cpp, Strata i
 
 **Policy:** see [Promotion policy](daily-update/README.md#promotion-policy-owner-november-7). The Strata DeepSeek `146df3c` rejection (IQ3_XXS 3.14e-3 vs 3e-3, unchanged since October 25) was cleared for retry.
 
+## December 19, 2026
+
+[Production checks](ENGINE-UPDATE-2026-12-19.md) · llama.cpp 76559a2 (inactive), Maya 1.2.30, Qwen4 Strata-rdna3 ec46280, Strata 0.2.34.
+
 ## December 18, 2026
 
 [Radiance 2.10.1 host-fence and GLM thermal fixes](RADIANCE-GLM-FIXES-2026-12-18.md) · Promoted `runtimes/radiance-2.10.1-host-fence/` (CPU packing + gather + host-mailbox fences) after 24/24 per-card parity, 36-stream isolated IQ8R replay and strict hub checks on both routes; cleared both Radiance latches. Enabled `MAYA_GLM_PREFILL_CPU=0` on `glm-5.3-flash-maya` (peak CPU 88 °C vs 97 °C) and passed strict hub validation.
