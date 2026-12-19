@@ -13,7 +13,15 @@
       "tested": "2026-12-19",
       "weights": "Meta INT4 Q4_K GGUF",
       "context": 32768,
-      "report": "hardware/MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md"
+      "report": "hardware/MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md",
+      "quality_2026_12_19": {
+        "broad_45": 38,
+        "core_30": 26,
+        "all_144": 117,
+        "tools_100": 55.4,
+        "gbench_six": "6/6",
+        "report": "hardware/NEW-MODEL-QUALITY-2026-12-19.md"
+      }
     },
     {
       "model": "Mistral 5 Nano",
@@ -25,7 +33,15 @@
       "engine": "Maya 1.2.31 maya-nemochonk",
       "weights": "Maya-M IQ3_S",
       "context": 32768,
-      "report": "hardware/MISTRAL-5-NANO-MAYA-2026-12-19.md"
+      "report": "hardware/MISTRAL-5-NANO-MAYA-2026-12-19.md",
+      "quality_2026_12_19": {
+        "broad_45": 34,
+        "core_30": 24,
+        "all_144": 111,
+        "tools_100": 54.9,
+        "gbench_six": "2 passed, 4 harness errors",
+        "report": "hardware/NEW-MODEL-QUALITY-2026-12-19.md"
+      }
     }
   ],
   "sequence": [

@@ -4,6 +4,8 @@ Newest first. One line per change, with a link to the dated report holding its e
 
 ## December 2026
 
+- **Dec 19.** [New-model quality tests](NEW-MODEL-QUALITY-2026-12-19.md) · Muse Glimmer 1.5 scored 38/45 on the broad ranking and 55.4/100 on tool use; Mistral 5 Nano scored 34/45 and 54.9/100. Glimmer also passed a two-card validation at 131K context with the drafter and vision projector loaded. Both remain trials.
+
 - **Dec 19.** [Muse Glimmer 1.5](MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md) · llama.cpp HIP 76559a2 with Meta’s official INT4 Q4_K GGUF passed isolated single-GPU read-tool validation at 32K, with and without the DFlash drafter (engine decode 41.7 and 103.9 tok/s in one short sample each). No route was added.
 
 - **Dec 19.** [Mistral 5 Nano](MISTRAL-5-NANO-MAYA-2026-12-19.md) · Maya 1.2.31 `maya-nemochonk` with Maya-M IQ3_S passed isolated dual-GPU read-tool validation at 32K (load 48.5 s, prompt 2,012.8 tok/s, decode 66.4 tok/s in one short sample). No route was added.

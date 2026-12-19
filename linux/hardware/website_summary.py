@@ -127,10 +127,10 @@ QUICK = [  # model, route, agent core/12, agent extra/8, tool calls/16, general/
 # 6. Trials (not router entries) ---------------------------------------------------------------------------
 TRIALS = [
     ('Muse Glimmer 1.5 INT4 Q4_K', 'llama.cpp HIP 76559a2, one RX 7900 XTX card, 32,768 context', '2026-12-19',
-     'passed the strict tool check with and without the DFlash drafter; engine decode 41.7 and 103.9 t/s in one short sample each; a 6,073-token prompt read at about 990 t/s',
+     'passed the strict tool check with and without the DFlash drafter; quality tests: 38/45 broad, 55.4/100 tools; two-card 131K validation passed; engine decode 41.7 and 103.9 t/s in one short sample each; a 6,073-token prompt read at about 990 t/s',
      'hardware/MUSE-GLIMMER-1.5-LLAMA-2026-12-19.md'),
     ('Mistral 5 Nano Maya-M IQ3_S', 'Maya 1.2.31 isolated build, both RX 7900 XTX cards, 32,768 context', '2026-12-19',
-     'passed the strict tool check; one short sample read a 5,631-token prompt at 2,012.8 t/s and decoded at 66.4 t/s; load 48.5 s',
+     'passed the strict tool check; quality tests: 34/45 broad, 54.9/100 tools; one short sample read a 5,631-token prompt at 2,012.8 t/s and decoded at 66.4 t/s; load 48.5 s',
      'hardware/MISTRAL-5-NANO-MAYA-2026-12-19.md'),
     ('DeepSeek V4.1 Flash 1214 IQ1_M', 'two RX 7900 XTX cards, 8K context', '2026-12-14',
      'Maya 1.2.16 passed at 17.60 tok/s and frozen Strata passed at 7.71 tok/s. llama.cpp HIP timed out before the first token',
